@@ -1,62 +1,150 @@
-# dusurf
+# Wing Browser (dusurf)
 
-Нативная оболочка браузера под DunitOS x86_64. Используются Rust nightly, no_std + alloc, Dunit Rust SDK, ARGB-окно Dunit-WM, шрифт системы и dunit_svg. Нужен оконный менеджер для запуска процесса. Qt, GTK и Wayland не требуются.
+A native browser shell for DunitOS x86_64. The current crate, application ID and
+binary are named `dusurf`. It uses Rust nightly, `no_std + alloc`, the Dunit
+Rust SDK, an ARGB window managed by Dunit-WM, the system font and
+`dunit_svg`. The guest application requires Dunit-WM; it does not depend on
+Qt, GTK or Wayland in the guest.
 
-## Как работает WebKit
+Development follows the
+[Dunit OS contributor contract](https://github.com/DunitOS/dunit-os/blob/main/.github/contributors/CLAUDE.md).
+Use the native SDK and compositor contracts, and distinguish host-side tests
+from native runtime verification.
 
-Приложение на DunitOS передаёт URL и события ввода через системный клиент `browser_netd`. Локальный процесс Linux запускает настоящую страницу в WPE WebKit 2.0 с WPEBackend-fdo и возвращает кадры SHM. Код клиента скомпилирован под DunitOS. Сам WebKit работает на хосте QEMU. Автономного порта WebKit под ABI DunitOS пока нет.
+## WebKit architecture
 
-## Запуск
+The DunitOS application sends URLs and input events through the SDK's
+`BrowserClient` to the isolated `browser_netd` service. A local Linux host
+process renders real pages using WPE WebKit 2.0 and WPEBackend-fdo. The host
+bridge returns compressed BGRA shared-memory frames, which the guest decodes
+and draws into the Dunit-WM window. The client runs natively on DunitOS;
+WebKit currently runs on the QEMU host. A standalone WebKit port to the
+DunitOS ABI is not included in this repository.
 
-На Linux с установленным WPE 2.0 запустите в отдельных терминалах из каталога dusurf
+The shell's model, window/input loop, appearance, rendering and frame
+transport are separated in `src/model.rs`, `src/main.rs`, `src/theme.rs`,
+`src/view.rs` / `src/paint.rs`, and `src/web.rs` / `src/frame.rs`,
+respectively.
+
+## Running the host engine
+
+On Linux with WPE WebKit 2.0 installed, run the following in separate
+terminals from the `dusurf` directory:
 
 ```sh
 # Debian 13
 sudo apt install python3 libwpewebkit-2.0-1 libwpebackend-fdo-1.0-1 libgles2
 python3 engine/server.py
-# Для локального теста
+
+# Local test page
 python3 -m http.server 19762 --bind 127.0.0.1 --directory engine/demo
 ```
 
-Сервис использует только 127.0.0.1 на порту 19761. В DunitOS для него предусмотрен адрес хоста QEMU 10.0.2.2. Сервер обслуживает одно окно и одну активную страницу. При смене вкладки URL загружается заново. Ввод адресов, переходы по ссылкам, JavaScript, базовые нажатия клавиш, нажатие мышью и прокрутка передаются движку. История открытых адресов хранится до выхода. Для проверки введите в dusurf `http://127.0.0.1:19762/` с явным http и нажмите See the night. Команда `python3 engine/test.py` проверяет тестовую страницу на хосте и заменяет активную страницу.
+The service listens only on 127.0.0.1:19761; the guest reaches it through
+QEMU's host address 10.0.2.2. The bridge hosts one active WebKit view.
+Switching to a tab with another URL reloads that URL instead of preserving
+independent live WebKit sessions. Address navigation, links, JavaScript,
+basic keyboard input, mouse clicks and scrolling are forwarded to the engine.
+The shell keeps navigation history until it exits.
 
-Экспериментальная сборка для одной доверенной ВМ на локальном компьютере. Мост без аутентификации. Хост видит ввод и содержимое страниц, адреса открываются с его сетевыми правами. Не публикуйте порты и не используйте для паролей или приватных данных. При высокой нагрузке запрос кадра может блокировать интерфейс до 6 секунд. Размер области WebKit 1024 × 512. Крупные кадры (более 1 000 000 байт после сжатия), звук в гостевой ОС, плавное воспроизведение видео и загрузка файлов пока не поддерживаются.
+To try the local page in the browser, enter the explicit URL
+`http://127.0.0.1:19762/` and click **See the night**.
+`python3 engine/test.py` tests the real host WPE service and replaces its
+active page; it is not a guest UI test.
 
-Live ISO предназначен для QEMU с BIOS и обычной VGA. Пример для Linux без KVM
+This is an experimental bridge for one trusted local VM. It is not
+authenticated, and the host can see the page content and input. Do not expose
+the ports or use it for passwords or private data. A frame request can block
+the interface for up to six seconds. The WebKit viewport is fixed at
+1024 x 512; frames compressed to more than 1,000,000 bytes, guest audio,
+smooth video playback and file downloads are not supported.
+
+## Live images and verification
+
+The demo builds separate dark and light Live ISOs for QEMU BIOS and ordinary
+VGA, using Dunit-WM system profiles with Iris wallpaper. It adds dusurf to
+the application list, autostarts it and pins it in the dock alongside system
+applications. The Terminal window is sized for the two-column dufetch
+display. The distribution and its existing `gui_browser` are unchanged.
+
+For contributor runtime verification, use the main OS QEMU harness rather
+than manual QEMU commands. After building the ISO and starting the host
+engine, a bounded GUI startup smoke can be run with:
 
 ```sh
-qemu-system-x86_64 -machine q35,accel=tcg -cpu max -smp 2 -m 1024 \
-  -nic user,model=e1000 -boot d -cdrom dusurf-dark.iso -no-reboot \
-  -device VGA,vgamem_mb=32,edid=on,xres=1440,yres=900
+python3 "$DUNIT_OS/tools/qemu_test.py" \
+  --iso "$DUNIT_OS/build/dusurf/dusurf-dark.iso" \
+  --accel tcg --cpus 2 --mem 1024M --qmp-transport stdio \
+  --qemu-arg=-nic --qemu-arg=user,model=e1000 \
+  --ready-marker "gui_server: desktop ready" \
+  --require-marker "dusurf: SDK window ready" \
+  --forbid-marker "[PANIC]" --forbid-marker "[USER-FAULT]" \
+  --boot-timeout 120 --timeout 220 --settle 4
 ```
 
-Доступны два варианта Live с системными профилями Dunit-WM и обоями Iris. Для светлого варианта подставьте dusurf-light.iso вместо dusurf-dark.iso. Сборка демо добавляет dusurf в список приложений, запускает его при старте и закрепляет в доке рядом с системными приложениями. Окно терминала рассчитано на вывод dufetch в две колонки. Дистрибутив и штатный gui_browser остаются без изменений.
+Use `dusurf-light.iso` for the light variant. The startup smoke proves only
+that the native shell opens; actual WebKit page navigation and input require
+their own guest test. The command above is a proposed verification
+invocation, not a new test result.
 
-В режиме `theme = "system"` приложение читает активный профиль рабочего стола и цвета Dunit SDK. Смена профиля учитывается при возврате фокуса и по F5. Для фиксированного оформления окна можно установить `theme = "dark"` или `theme = "light"` в /persist/config/dusurf.toml либо выбрать тему в редакторе оформления. Обои и рамку окна рисует Dunit-WM.
+In `theme = "system"` mode, the application reads the active desktop profile
+and Dunit SDK colors. It refreshes the theme when focus returns or on F5.
+Set `theme = "dark"` or `theme = "light"` in
+`/persist/config/dusurf.toml`, or select a fixed theme in the appearance
+editor. Dunit-WM draws the wallpaper and window frame.
 
-## Управление
+## Controls
 
-* Ctrl+T, Ctrl+Tab, Ctrl+W открывают, переключают и закрывают вкладки.
-* Ctrl+L открывает ввод адреса, даже если его убрали с панели. Alt+Left, Alt+Right и Alt+Home управляют навигацией.
-* Ctrl+D добавляет адрес в закладки или убирает его. Ctrl+B открывает закладки, Ctrl+H открывает историю.
-* Если включён быстрый доступ, плюс в центре добавляет ссылку. Плюс в строке вкладок открывает вкладку.
-* Ctrl+, или кнопка справа от адресной строки открывает оформление. В редакторе панелей плюс добавляет кнопку, галочка убирает, стрелка сдвигает её. Esc закрывает редактор.
-* F5 или Ctrl+R перечитывает /persist/config/dusurf.toml. Компактная раскладка находится в assets/default.toml, вариант с боковой панелью и поиском по центру в assets/air.toml. Чтобы сменить вид, перенесите поля оформления из выбранного образца в профиль, сохранив свои shortcuts и bookmarks. Изменения в интерфейсе записываются при каждом действии, TOML сериализуется заново без комментариев. Ошибка разбора оставляет текущую конфигурацию. При старте с ошибкой загружаются стандартные параметры. В Live без постоянного раздела настройки остаются до перезагрузки ОС.
-* Панели поддерживают до шести боковых действий, адресная строка размещается только вверху. Можно сохранить четыре быстрых ссылки, 32 закладки и открыть до 24 вкладок.
+- Ctrl+T, Ctrl+Tab and Ctrl+W create, switch and close tabs.
+- Ctrl+L opens the address field even when it is hidden from the toolbar.
+  Alt+Left, Alt+Right and Alt+Home navigate.
+- Ctrl+D toggles the current bookmark; Ctrl+B opens bookmarks and
+  Ctrl+H opens history.
+- When quick access is enabled, the central plus adds a shortcut.
+  The tab-strip plus opens a tab.
+- Ctrl+, or the button to the right of the address field opens appearance
+  settings. In the layout editor, plus adds a button, the check mark removes
+  it and the arrow moves it. Esc closes the editor.
+- F5 or Ctrl+R reloads the active page and rereads
+  `/persist/config/dusurf.toml`. The compact layout is in
+  `assets/default.toml`; the sidebar and centered-search layout is in
+  `assets/air.toml`. Copy the desired appearance fields to the profile while
+  retaining your shortcuts and bookmarks. UI changes are saved immediately.
+  TOML is serialized without comments. Invalid configuration is not
+  overwritten and leaves the current configuration active; at initial
+  startup, a parse failure selects defaults. Without persistent storage,
+  Live settings last only until reboot.
+- The side rail supports up to six actions; the address field can only be
+  placed on the top toolbar. Limits are four quick shortcuts, 32 bookmarks
+  and 24 tabs.
 
-## Сборка
+## Building
 
-Проверено с DunitOS d5b2f9cc5ac157a24132929414e6e201c3fa940e, Dunit-WM 12d77026e72b013d04a655b91c6554957f420747, rustc nightly 1.103.0 (543beefeb) и QEMU 10.0.13. Требуются зависимости сборки DunitOS, включая Rust nightly с rust-src, LLVM tools, NASM, LLD, GCC, xorriso, mtools, dosfstools и Python 3.
+The original project documentation records verification with DunitOS
+`d5b2f9cc5ac157a24132929414e6e201c3fa940e`, Dunit-WM
+`12d77026e72b013d04a655b91c6554957f420747`, rustc nightly 1.103.0
+(`543beefeb`) and QEMU 10.0.13. Required tools include the DunitOS build
+dependencies, Rust nightly with rust-src, LLVM tools, NASM, LLD, GCC,
+xorriso, mtools, dosfstools and Python 3.
+
+From `dusurf/`:
 
 ```sh
 git clone https://github.com/DunitOS/dunit-os.git ../dunit-os
 export DUNIT_OS="$(realpath ../dunit-os)"
 git -C "$DUNIT_OS" checkout d5b2f9cc5ac157a24132929414e6e201c3fa940e
 git -C "$DUNIT_OS" submodule update --init --recursive
+
 cargo test --manifest-path tests/Cargo.toml
 tools/build.sh
 (cd "$DUNIT_OS" && make iso-dwm)
 tools/demo.sh
 ```
 
-Из каталога dusurf запускайте tools/build.sh, который копирует крейт в DUNIT_OS/build/dusurf для подключения SDK из дерева ОС и проверяет ELF через tools/check_userspace_elf.py. Готовое приложение находится в build/dusurf/overlay/app/dusurf относительно корня ОС. tools/demo.sh создаёт build/dusurf/dusurf-dark.iso и build/dusurf/dusurf-light.iso без установщика, используя уже собранное ядро и приложения DWM.
+`tools/build.sh` stages the crate under `$DUNIT_OS/build/dusurf` to use the
+SDK from that OS checkout, builds `core,alloc` for the Dunit userspace
+target and verifies the ELF with `tools/check_userspace_elf.py`.
+The resulting application is `build/dusurf/overlay/app/dusurf`, relative to
+the OS root. `tools/demo.sh` produces `build/dusurf/dusurf-dark.iso`
+and `build/dusurf/dusurf-light.iso` without an installer, using the
+already-built kernel and DWM applications.

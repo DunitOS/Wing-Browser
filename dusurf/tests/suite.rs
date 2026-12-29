@@ -57,10 +57,10 @@ fn navigate_and_bookmark() {
 fn unicode_edit_and_query() {
     let mut b = browser();
     b.act(A::Search);
-    type_in(&mut b, "я ?");
+    type_in(&mut b, "\u{044f} ?");
     b.input(0x4b, 0);
     b.input(0xe, 0);
-    assert_eq!(b.text, "я?");
+    assert_eq!(b.text, "\u{044f}?");
     b.act(A::Go);
     assert!(b.tab().url().ends_with("%D1%8F%3F"));
 }
