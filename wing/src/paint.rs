@@ -20,11 +20,9 @@ pub enum Icon {
     Search,
     Brand,
     Globe,
-    Checked,
     Down,
     Up,
     Saved,
-    Palette,
 }
 fn path(key: Icon) -> &'static str {
     use Icon::Tool as Button;
@@ -36,8 +34,6 @@ fn path(key: Icon) -> &'static str {
         Button(Home)=>"M3 10 12 3 21 10v9q0 2-2 2h-5v-7h-4v7H5q-2 0-2-2Z",
         Button(History)=>"M3.3 10a9 9 0 1 1 1 7M3 5v5h5m4-3v5l3 2",
         Button(Night)=>"M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z",
-        Icon::Palette=>"M3 21l5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L4 16ZM14 6l4 4",
-        Button(Settings)=>"M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0",
         Button(Star)|Icon::Saved=>"M12 2.7l3 6 6.7 1-4.9 4.7 1.2 6.7-6-3.1-6 3.1 1.2-6.7-4.9-4.7 6.7-1Z",
         Button(Bookmarks)=>"M5 5q0-2 2-2h10q2 0 2 2v16l-7-4-7 4Z",
         Button(Sidebar)=>"M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM9 4v16",
@@ -45,7 +41,6 @@ fn path(key: Icon) -> &'static str {
         Icon::Plus=>"M12 4v16M4 12h16",
         Icon::Close=>"M5 5l14 14m0-14L5 19",
         Icon::Globe=>"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3C7 8 7 16 12 21C17 16 17 8 12 3",
-        Icon::Checked=>"M4 12l5 5L20 6",
         Icon::Down=>"M5 9l7 7 7-7", Icon::Up=>"M5 15l7-7 7 7",
         Icon::Brand=>"",
     }
@@ -59,7 +54,7 @@ impl Icons {
         }
         let fill = if key == Icon::Saved { "black" } else { "none" };
         let svg = if key == Icon::Brand {
-            include_str!("../assets/dusurf.svg").into()
+            include_str!("../assets/wing.svg").into()
         } else {
             format!("<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='{}' fill='{fill}' stroke='black' stroke-width='1.85' stroke-linejoin='round' stroke-linecap='round'/></svg>",path(key))
         };

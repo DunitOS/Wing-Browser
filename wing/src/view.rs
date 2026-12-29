@@ -1,7 +1,5 @@
-use crate::model::ThemeMode;
-use crate::model::{Action as A, Browser, Focus, Panel, Tool as T, TOOLS};
+use crate::model::{Action as A, Browser, Focus, Panel, Tool as T};
 use crate::paint::{alpha, Icon as I, Paint};
-use alloc::format;
 
 pub fn draw(p: &mut Paint, b: &Browser, web: &mut crate::web::Web) {
     let (w, h) = (p.width, p.height);
@@ -66,12 +64,6 @@ pub fn draw(p: &mut Paint, b: &Browser, web: &mut crate::web::Web) {
         for (i, t) in s.rail.iter().enumerate() {
             tool(p, b, *t, x, y + step * i as i32 + step / 2, step.min(36))
         }
-    }
-    if s.customize {
-        let x = if s.right { 40 } else { w - 40 };
-        let y = h - 38;
-        p.glass(x - 19, y - 19, 38, 38, 19, p.pill());
-        p.button(I::Palette, A::Panel(Panel::Look), x, y, 36, 19, p.ink())
     }
     if b.focus == Some(Focus::Address) && !s.toolbar.contains(&T::Address) {
         p.glass(30, 12, w - 60, 48, 24, alpha(p.sheet(), 250));
@@ -253,9 +245,9 @@ fn start(p: &mut Paint, b: &Browser, x: i32, y: i32) {
         } else {
             40
         };
-        let left = x - (p.tw("dusurf", size) + size + 16) / 2;
+        let left = x - (p.tw("Wing", size) + size + 16) / 2;
         p.icon(I::Brand, left + size / 2, cy - 1, size + 10, 0);
-        p.text("dusurf", left + size + 14, cy, size, p.ink())
+        p.text("Wing", left + size + 14, cy, size, p.ink())
     }
     let d = (p.width - 202).min(540);
     let left = x - d / 2;
@@ -339,7 +331,7 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
     use Panel::*;
     let (w, h) = (p.width, p.height);
     let n = if panel == Add { 184 } else { (h - 34).min(508) };
-    let width = if panel == Layout { 522 } else { 456 };
+    let width = 456;
     let left = (w - width) / 2;
     let y = (h - n) / 2;
     let x = left + 28;
@@ -349,8 +341,6 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
     p.glass(left, y, width, n, 26, alpha(p.sheet(), 249));
     p.hit(left, y, width, n, A::Scroll(0));
     let title = match panel {
-        Look => "Appearance",
-        Layout => "Toolbars",
         History => "History",
         Bookmarks => "Bookmarks",
         Add => "Shortcuts",
@@ -358,165 +348,7 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
     };
     p.text(title, x, y + 35, 21, p.ink());
     p.button(I::Close, A::Dismiss, right - 3, y + 35, 30, 17, p.ink());
-    let s = &b.settings;
     match panel {
-        Look => {
-            let opts = [
-                ("Theme", false),
-                ("Sidebar", s.sidebar),
-                ("Sidebar on the right", s.right),
-                ("Compact mode", s.compact),
-                ("Logo", s.wordmark),
-                ("Center search", s.search),
-                ("Customize button", s.customize),
-                ("Tab bar", s.tabs),
-                ("Transparency", false),
-                ("Shortcuts", s.quick_access),
-            ];
-            let row = (n - 120) / opts.len() as i32;
-            for (i, (name, on)) in opts.iter().enumerate() {
-                let cy = y + 58 + row / 2 + i as i32 * row;
-                if i == 0 {
-                    p.text(name, x, cy, 14, p.ink());
-                    let height = (row - 2).min(28);
-                    for (j, (mode, label)) in [
-                        (ThemeMode::System, "System"),
-                        (ThemeMode::Light, "Light"),
-                        (ThemeMode::Dark, "Dark"),
-                    ]
-                    .into_iter()
-                    .enumerate()
-                    {
-                        chip(
-                            p,
-                            label,
-                            right - 303 + 103 * j as i32,
-                            cy - height / 2,
-                            97,
-                            height,
-                            A::Theme(mode),
-                            s.theme == mode,
-                        );
-                    }
-                    continue;
-                }
-                let a = A::Toggle(i);
-                p.hit(x - 6, cy - row / 2, width - 44, row, a);
-                if p.hover == a {
-                    p.rect(x - 8, cy - row / 2, width - 40, row, 10, p.highlight())
-                }
-                p.text(name, x, cy, 14, p.ink());
-                if i == 8 {
-                    let start = right - 184;
-                    let fill = 120 * s.glass as i32 / 100;
-                    p.rect(start, cy - 2, 120, 4, 2, p.palette.line);
-                    p.rect(start, cy - 2, fill, 4, 2, alpha(p.accent(), 255));
-                    p.rect(start + fill - 7, cy - 7, 14, 14, 7, alpha(p.accent(), 255));
-                    for i in 0..=20 {
-                        p.hit(start + 6 * i - 3, cy - 10, 6, 20, A::Glass((i * 5) as u8))
-                    }
-                    p.text(&format!("{}%", s.glass), right - 47, cy, 14, p.accent());
-                    continue;
-                }
-                p.rect(
-                    right - 36,
-                    cy - 10,
-                    36,
-                    20,
-                    10,
-                    if *on {
-                        alpha(p.accent(), 255)
-                    } else {
-                        p.muted()
-                    },
-                );
-                p.rect(
-                    right - if *on { 19 } else { 33 },
-                    cy - 7,
-                    14,
-                    14,
-                    7,
-                    0xffffffff,
-                )
-            }
-            chip(
-                p,
-                "Reset layout",
-                x,
-                y + n - 48,
-                136,
-                32,
-                A::Defaults,
-                false,
-            );
-            chip(
-                p,
-                "Edit toolbars",
-                right - 166,
-                y + n - 48,
-                166,
-                32,
-                A::Panel(Layout),
-                true,
-            )
-        }
-        Layout => {
-            let row = (n - 136) / TOOLS.len() as i32;
-            p.text("Top", right - 200, y + 65, 13, p.muted());
-            p.text("Side", right - 81, y + 65, 13, p.muted());
-            for (i, &t) in TOOLS.iter().enumerate() {
-                let cy = y + 79 + i as i32 * row + row / 2;
-                p.icon(I::Tool(t), x + 8, cy, 16, p.accent());
-                p.text(t.label(), x + 26, cy, 13, p.ink());
-                for rail in [true, false] {
-                    if rail && t == T::Address {
-                        continue;
-                    }
-                    let col = right - if rail { 62 } else { 178 };
-                    let list = if rail { &s.rail } else { &s.toolbar };
-                    let idx = list.iter().position(|k| *k == t);
-                    let a = A::Cycle(t, rail);
-                    if let Some(j) = idx {
-                        p.centered(&format!("{}", j + 1), col - 24, cy, 13, p.ink());
-                        p.button(
-                            I::Arrow,
-                            A::Shift(t, rail),
-                            col + 27,
-                            cy,
-                            row.min(24),
-                            16,
-                            p.muted(),
-                        )
-                    }
-                    p.button(
-                        if idx.is_some() { I::Checked } else { I::Plus },
-                        a,
-                        col,
-                        cy,
-                        row.min(24),
-                        16,
-                        p.accent(),
-                    );
-                }
-            }
-            chip(
-                p,
-                "Appearance",
-                x,
-                y + n - 45,
-                135,
-                30,
-                A::Panel(Look),
-                false,
-            );
-            p.text(
-                "→  Move one position",
-                right - 222,
-                y + n - 30,
-                13,
-                p.muted(),
-            )
-        }
         Add => {
             p.rect(x, y + 67, width - 56, 42, 16, p.highlight());
             edit(p, b, x + 14, y + 88, width - 84, 15);
@@ -532,7 +364,7 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
                 !b.text.trim().is_empty(),
             )
         }
-        _ => {
+        History | Bookmarks | Tabs => {
             let len = if panel == Tabs {
                 b.tabs.len()
             } else {

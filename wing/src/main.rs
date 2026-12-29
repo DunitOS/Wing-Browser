@@ -14,7 +14,7 @@ use model::{Action as A, Browser, Panel, Settings, Tool as T, DEFAULTS};
 use paint::{target, Icons, Paint};
 use theme::Appearance;
 
-const CONFIG: &str = "/persist/config/dusurf.toml";
+const CONFIG: &str = "/persist/config/wing.toml";
 fn load() -> Option<Settings> {
     let bytes = fs::read_bounded(CONFIG, 64 * 1024).ok()?;
     Settings::parse(core::str::from_utf8(&bytes).ok()?)
@@ -49,7 +49,6 @@ fn key(b: &mut Browser, i: Input) -> bool {
         (true, _, 0x23) => A::Tool(T::History),
         (true, _, 0x30) => A::Tool(T::Bookmarks),
         (true, _, 0x20) => A::Tool(T::Star),
-        (true, _, 0x33) => A::Tool(T::Settings),
         (true, _, 0x0f) => A::Select((b.current + 1) % b.tabs.len()),
         (_, true, 0x4b) => A::Tool(T::Back),
         (_, true, 0x4d) => A::Tool(T::Forward),
@@ -71,7 +70,7 @@ fn apply(b: &mut Browser, a: A) {
         if let Some(s) = load() {
             b.settings = s
         } else if fs::metadata(CONFIG).is_ok() {
-            b.message = "Check dusurf.toml"
+            b.message = "Check wing.toml"
         }
     }
     if b.dirty {
@@ -138,7 +137,7 @@ fn main() -> dunit::Result<()> {
                 view::draw(&mut p, &b, &mut web)
             })?;
             if first {
-                dunit::println!("dusurf: SDK window ready {}x{}", win.size().0, win.size().1)?;
+                dunit::println!("wing: SDK window ready {}x{}", win.size().0, win.size().1)?;
                 first = false
             }
             dirty = false;

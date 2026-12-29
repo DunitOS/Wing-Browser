@@ -1,15 +1,13 @@
 [package]
-name = "dusurf"
+name = "wing-tests"
 version = "0.1.0"
 edition = "2021"
 publish = false
 
-# tools/build.sh stages this crate under DUNIT_OS/build/dusurf.
+[lib]
+path = "suite.rs"
+
 [dependencies]
-dunit = { path = "../../runtime/dunit", features = ["gui"] }
-dunit_svg = { path = "../../runtime/dunit-svg" }
-dwm_settings = { path = "../../userspace/dwm_settings" }
-libm = "0.2"
 serde = { version = "=1.0.228", default-features = false, features = ["derive", "alloc"] }
 toml = { version = "=0.9.8", default-features = false, features = ["parse", "serde", "display"] }
 miniz_oxide = { version = "0.8.9", default-features = false, features = ["with-alloc"] }

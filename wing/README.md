@@ -1,7 +1,7 @@
-# Wing Browser (dusurf)
+# Wing
 
-A native browser shell for DunitOS x86_64. The current crate, application ID and
-binary are named `dusurf`. It uses Rust nightly, `no_std + alloc`, the Dunit
+A native browser shell for DunitOS x86_64. The crate, application ID and
+binary are named `wing`. It uses Rust nightly, `no_std + alloc`, the Dunit
 Rust SDK, an ARGB window managed by Dunit-WM, the system font and
 `dunit_svg`. The guest application requires Dunit-WM; it does not depend on
 Qt, GTK or Wayland in the guest.
@@ -29,7 +29,7 @@ respectively.
 ## Running the host engine
 
 On Linux with WPE WebKit 2.0 installed, run the following in separate
-terminals from the `dusurf` directory:
+terminals from the `wing` directory:
 
 ```sh
 # Debian 13
@@ -62,7 +62,7 @@ smooth video playback and file downloads are not supported.
 ## Live images and verification
 
 The demo builds separate dark and light Live ISOs for QEMU BIOS and ordinary
-VGA, using Dunit-WM system profiles with Iris wallpaper. It adds dusurf to
+VGA, using Dunit-WM system profiles with Iris wallpaper. It adds Wing to
 the application list, autostarts it and pins it in the dock alongside system
 applications. The Terminal window is sized for the two-column dufetch
 display. The distribution and its existing `gui_browser` are unchanged.
@@ -73,16 +73,16 @@ engine, a bounded GUI startup smoke can be run with:
 
 ```sh
 python3 "$DUNIT_OS/tools/qemu_test.py" \
-  --iso "$DUNIT_OS/build/dusurf/dusurf-dark.iso" \
+  --iso "$DUNIT_OS/build/wing/wing-dark.iso" \
   --accel tcg --cpus 2 --mem 1024M --qmp-transport stdio \
   --qemu-arg=-nic --qemu-arg=user,model=e1000 \
   --ready-marker "gui_server: desktop ready" \
-  --require-marker "dusurf: SDK window ready" \
+  --require-marker "wing: SDK window ready" \
   --forbid-marker "[PANIC]" --forbid-marker "[USER-FAULT]" \
   --boot-timeout 120 --timeout 220 --settle 4
 ```
 
-Use `dusurf-light.iso` for the light variant. The startup smoke proves only
+Use `wing-light.iso` for the light variant. The startup smoke proves only
 that the native shell opens; actual WebKit page navigation and input require
 their own guest test. The command above is a proposed verification
 invocation, not a new test result.
@@ -90,8 +90,10 @@ invocation, not a new test result.
 In `theme = "system"` mode, the application reads the active desktop profile
 and Dunit SDK colors. It refreshes the theme when focus returns or on F5.
 Set `theme = "dark"` or `theme = "light"` in
-`/persist/config/dusurf.toml`, or select a fixed theme in the appearance
-editor. Dunit-WM draws the wallpaper and window frame.
+`/persist/config/wing.toml`. The sidebar's theme switch remains available.
+Dunit-WM draws the wallpaper and window frame. The old native appearance
+and toolbar editor is removed; an internal WebKit settings page is not
+implemented yet. Edit the TOML configuration to customize appearance.
 
 ## Controls
 
@@ -102,15 +104,14 @@ editor. Dunit-WM draws the wallpaper and window frame.
   Ctrl+H opens history.
 - When quick access is enabled, the central plus adds a shortcut.
   The tab-strip plus opens a tab.
-- Ctrl+, or the button to the right of the address field opens appearance
-  settings. In the layout editor, plus adds a button, the check mark removes
-  it and the arrow moves it. Esc closes the editor.
 - F5 or Ctrl+R reloads the active page and rereads
-  `/persist/config/dusurf.toml`. The compact layout is in
+  `/persist/config/wing.toml`. The compact layout is in
   `assets/default.toml`; the sidebar and centered-search layout is in
   `assets/air.toml`. Copy the desired appearance fields to the profile while
-  retaining your shortcuts and bookmarks. UI changes are saved immediately.
-  TOML is serialized without comments. Invalid configuration is not
+  retaining your shortcuts and bookmarks. Bookmark, theme-switch, sidebar
+  and shortcut changes are saved immediately. Obsolete native-settings menu
+  entries in copied older profiles are discarded when parsing. TOML is
+  serialized without comments. Invalid configuration is not
   overwritten and leaves the current configuration active; at initial
   startup, a parse failure selects defaults. Without persistent storage,
   Live settings last only until reboot.
@@ -127,7 +128,7 @@ The original project documentation records verification with DunitOS
 dependencies, Rust nightly with rust-src, LLVM tools, NASM, LLD, GCC,
 xorriso, mtools, dosfstools and Python 3.
 
-From `dusurf/`:
+From `wing/`:
 
 ```sh
 git clone https://github.com/DunitOS/dunit-os.git ../dunit-os
@@ -141,10 +142,10 @@ tools/build.sh
 tools/demo.sh
 ```
 
-`tools/build.sh` stages the crate under `$DUNIT_OS/build/dusurf` to use the
+`tools/build.sh` stages the crate under `$DUNIT_OS/build/wing` to use the
 SDK from that OS checkout, builds `core,alloc` for the Dunit userspace
 target and verifies the ELF with `tools/check_userspace_elf.py`.
-The resulting application is `build/dusurf/overlay/app/dusurf`, relative to
-the OS root. `tools/demo.sh` produces `build/dusurf/dusurf-dark.iso`
-and `build/dusurf/dusurf-light.iso` without an installer, using the
+The resulting application is `build/wing/overlay/app/wing`, relative to
+the OS root. `tools/demo.sh` produces `build/wing/wing-dark.iso`
+and `build/wing/wing-light.iso` without an installer, using the
 already-built kernel and DWM applications.

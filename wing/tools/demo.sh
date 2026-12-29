@@ -5,32 +5,32 @@ src=$(cd "$(dirname "$0")"/.. && pwd)
 cd "${DUNIT_OS:?Set DUNIT_OS to the dunit-os checkout}"
 test -f build/kernel.elf || { echo "Run make iso-dwm in DUNIT_OS first" >&2; exit 1; }
 "$src/tools/build.sh"
-out=build/dusurf
+out=build/wing
 # Keep the distribution's shell, wallpaper, SDK colors and effects.
 # Isolate demo resources from any prior overlays in the OS workspace.
 for mode in dark light; do
 tree=$out/wpe-$mode/cd
 overlay=$out/wpe-$mode/overlay
-mkdir -p "$tree/boot/limine" "$overlay/system/share/dwm" "$overlay/assets/dusurf" "$overlay/app"
-cp "$out/overlay/app/dusurf" "$overlay/app/"
+mkdir -p "$tree/boot/limine" "$overlay/system/share/dwm" "$overlay/assets/wing" "$overlay/app"
+cp "$out/overlay/app/wing" "$overlay/app/"
 "$src/tools/engine.sh" "$overlay"
-cp "$src/assets/dusurf.svg" "$overlay/assets/dusurf/"
+cp "$src/assets/wing.svg" "$overlay/assets/wing/"
 profile="$overlay/system/share/dwm/default.toml"
 base=assets/dwm/night-desktop.toml
 if [[ "$mode" == light ]]; then base=assets/dwm/light-desktop.toml; fi
-sed -e '/^\[dock\]/,+1s/^entries = .*/entries = ["gui_files", "dusurf", "gui_editor", "gui_image", "gui_reader", "gui_calc", "gui_stat", "gui_terminal", "gui_settings"]/' \
-    -e '/^\[launcher\]/,/^$/s/^entries = \[/entries = ["dusurf", /' \
-    -e '/^\[startup\]/,+1s/^entries = \[\]/entries = ["dusurf"]/' \
+sed -e '/^\[dock\]/,+1s/^entries = .*/entries = ["gui_files", "wing", "gui_editor", "gui_image", "gui_reader", "gui_calc", "gui_stat", "gui_terminal", "gui_settings"]/' \
+    -e '/^\[launcher\]/,/^$/s/^entries = \[/entries = ["wing", /' \
+    -e '/^\[startup\]/,+1s/^entries = \[\]/entries = ["wing"]/' \
     "$base" > "$profile"
 cat >> "$profile" <<'TOML'
 
-[application.dusurf]
-name = "dusurf"
-label = "DS"
-icon = "/assets/dusurf/dusurf.svg"
+[application.wing]
+name = "Wing"
+label = "W"
+icon = "/assets/wing/wing.svg"
 
-[rules.dusurf]
-app = "dusurf"
+[rules.wing]
+app = "wing"
 x = 154
 y = 116
 width = 1132
@@ -58,6 +58,6 @@ python3 tools/pack_initrd.py --out "$tree/boot/root-archive.bin" --profile dwm \
 cp build/kernel.elf assets/boot/limine.png "$tree/boot/"
 cp limine/limine-bios{.sys,-cd.bin} "$tree/boot/limine/"
 xorriso -as mkisofs -b boot/limine/limine-bios-cd.bin -no-emul-boot \
-    -boot-load-size 4 -boot-info-table -o "$out/dusurf-$mode.iso" "$tree"
-limine/limine bios-install "$out/dusurf-$mode.iso"
+    -boot-load-size 4 -boot-info-table -o "$out/wing-$mode.iso" "$tree"
+limine/limine bios-install "$out/wing-$mode.iso"
 done

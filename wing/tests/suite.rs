@@ -16,9 +16,8 @@ fn type_in(b: &mut Browser, text: &str) {
 #[test]
 fn settings_round_trip() {
     let mut b = browser();
-    b.act(A::Toggle(0));
-    b.act(A::Cycle(T::History, false));
-    b.act(A::Shift(T::Address, false));
+    b.act(A::Tool(T::Night));
+    b.act(A::Tool(T::Sidebar));
     b.act(A::Panel(Panel::Add));
     type_in(&mut b, "doc.rust-lang.org");
     b.act(A::Go);
@@ -29,9 +28,9 @@ fn settings_round_trip() {
             .is_none()
     );
     assert!(Settings::parse(&DEFAULTS.replace("Back", "Forward")).is_none());
-    b.act(A::Defaults);
     assert_eq!(b.settings.shortcuts, ["doc.rust-lang.org"]);
-    assert_eq!(b.settings.theme, ThemeMode::System);
+    assert_eq!(b.settings.theme, ThemeMode::Dark);
+    assert!(b.settings.sidebar && b.dirty);
 }
 #[test]
 fn navigate_and_bookmark() {
@@ -73,11 +72,10 @@ fn layout_presets() {
         minimal.compact
             && !minimal.search
             && !minimal.sidebar
-            && !minimal.customize
             && !minimal.quick_access
     );
-    assert!(minimal.toolbar.contains(&T::Address) && minimal.toolbar.contains(&T::Settings));
-    assert!(air.search && air.sidebar && air.customize && air.quick_access);
+    assert!(minimal.toolbar.contains(&T::Address));
+    assert!(air.search && air.sidebar && air.quick_access);
 }
 
 #[test]
@@ -85,14 +83,39 @@ fn iris_profile_and_legacy_settings() {
     let old = DEFAULTS.replace("theme = \"system\"", "dark = true");
     let mut b = Browser::new(Settings::parse(&old).unwrap());
     assert_eq!(b.settings.theme, ThemeMode::Dark);
-    for mode in [ThemeMode::Light, ThemeMode::Dark, ThemeMode::System] {
-        b.act(A::Theme(mode));
+    for mode in [ThemeMode::Light, ThemeMode::System, ThemeMode::Dark] {
+        b.act(A::Tool(T::Night));
         assert_eq!(
             Settings::parse(&toml::to_string(&b.settings).unwrap())
                 .unwrap()
                 .theme,
             mode
         );
+    }
+}
+
+#[test]
+fn retired_settings_routes_are_not_restored_from_legacy_profiles() {
+    let old = DEFAULTS
+        .replace("toolbar = [", "customize = true\ntoolbar = [\"Settings\", ")
+        .replace("rail = [", "rail = [\"Settings\", ");
+    let old = format!("{old}\nbookmarks = [\"https://example.org\"]\nshortcuts = [\"example.org\"]");
+    let parsed = Settings::parse(&old).unwrap();
+    let baseline = Settings::parse(DEFAULTS).unwrap();
+    assert_eq!(parsed.toolbar, baseline.toolbar);
+    assert_eq!(parsed.rail, baseline.rail);
+    assert_eq!(parsed.theme, baseline.theme);
+    assert_eq!(parsed.bookmarks, ["https://example.org"]);
+    assert_eq!(parsed.shortcuts, ["example.org"]);
+    let saved = toml::to_string(&parsed).unwrap();
+    assert!(!saved.contains("Settings") && !saved.contains("customize"));
+    assert_eq!(Settings::parse(&saved), Some(parsed));
+    assert!(Settings::parse(&old.replace("customize = true", "customize = 1")).is_none());
+    assert!(Settings::parse(&old.replace("Settings", "UnknownTool")).is_none());
+    let mut b = browser();
+    for tool in baseline.toolbar.iter().chain(&baseline.rail) {
+        b.act(A::Tool(*tool));
+        assert!(matches!(b.panel, None | Some(Panel::Bookmarks | Panel::History | Panel::Tabs | Panel::Add)));
     }
 }
 

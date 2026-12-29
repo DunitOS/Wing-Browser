@@ -176,7 +176,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "dusurf"
+name = "wing"
 version = "0.1.0"
 dependencies = [
  "dunit",

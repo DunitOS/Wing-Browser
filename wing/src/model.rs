@@ -9,34 +9,12 @@ pub enum Tool {
     Address,
     Star,
     Sidebar,
-    Settings,
     Home,
     Bookmarks,
     History,
     Night,
 }
 use Tool::*;
-impl Tool {
-    pub fn label(self) -> &'static str {
-        match self {
-            Back => "Back",
-            Forward => "Forward",
-            Reload => "Reload",
-            Address => "Address bar",
-            Star => "Bookmark",
-            Sidebar => "Sidebar",
-            Settings => "Settings",
-            Home => "Home",
-            Bookmarks => "Bookmarks",
-            History => "History",
-            Night => "Switch theme",
-        }
-    }
-}
-pub const TOOLS: [Tool; 11] = [
-    Back, Forward, Reload, Address, Star, Sidebar, Settings, Home, Bookmarks, History, Night,
-];
-
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum ThemeMode {
@@ -70,7 +48,6 @@ pub struct Settings {
     pub compact: bool,
     pub wordmark: bool,
     pub search: bool,
-    pub customize: bool,
     pub quick_access: bool,
     pub tabs: bool,
     pub sidebar: bool,
@@ -84,7 +61,20 @@ pub struct Settings {
 pub const DEFAULTS: &str = include_str!("../assets/default.toml");
 impl Settings {
     pub fn parse(text: &str) -> Option<Self> {
-        let s: Self = toml::from_str(text).ok()?;
+        // Old profiles may contain only the retired native settings entry.
+        // Discard those known fields without weakening validation of other input.
+        let mut table: toml::Table = toml::from_str(text).ok()?;
+        if let Some(value) = table.remove("customize") {
+            if !value.is_bool() {
+                return None;
+            }
+        }
+        for field in ["toolbar", "rail"] {
+            if let Some(values) = table.get_mut(field).and_then(toml::Value::as_array_mut) {
+                values.retain(|v| v.as_str() != Some("Settings"));
+            }
+        }
+        let s: Self = table.try_into().ok()?;
         if s.glass > 100
             || s.rail.contains(&Address)
             || s.rail.len() > 6
@@ -107,8 +97,6 @@ impl Settings {
 }
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Panel {
-    Look,
-    Layout,
     Bookmarks,
     History,
     Add,
@@ -127,12 +115,6 @@ pub enum Action {
     Go,
     Pin(usize),
     RemovePin(usize),
-    Toggle(usize),
-    Theme(ThemeMode),
-    Glass(u8),
-    Cycle(Tool, bool),
-    Shift(Tool, bool),
-    Defaults,
     Visit(usize),
     Remove(usize),
     Clear,
@@ -422,9 +404,18 @@ impl Browser {
                     Reload => {}
                     Bookmarks => self.panel = Some(Panel::Bookmarks),
                     History => self.panel = Some(Panel::History),
-                    Settings => self.panel = Some(Panel::Look),
-                    Night => self.act(A::Toggle(0)),
-                    Sidebar => self.act(A::Toggle(1)),
+                    Night => {
+                        self.settings.theme = match self.settings.theme {
+                            ThemeMode::System => ThemeMode::Dark,
+                            ThemeMode::Dark => ThemeMode::Light,
+                            ThemeMode::Light => ThemeMode::System,
+                        };
+                        self.dirty = true;
+                    }
+                    Sidebar => {
+                        self.settings.sidebar = !self.settings.sidebar;
+                        self.dirty = true;
+                    }
                     Star => {
                         let u = String::from(self.tab().url());
                         if let Some(i) = self.settings.bookmarks.iter().position(|v| *v == u) {
@@ -457,76 +448,7 @@ impl Browser {
                 self.offset = 0
             }
             A::Scroll(d) => self.offset = self.offset.saturating_add_signed(d as isize),
-            A::Glass(v) => {
-                self.settings.glass = v;
-                self.dirty = true
-            }
-            A::Theme(mode) => {
-                self.settings.theme = mode;
-                self.dirty = true
-            }
-            A::Toggle(i) => {
-                let s = &mut self.settings;
-                match i {
-                    0 => {
-                        s.theme = match s.theme {
-                            ThemeMode::System => ThemeMode::Dark,
-                            ThemeMode::Dark => ThemeMode::Light,
-                            ThemeMode::Light => ThemeMode::System,
-                        }
-                    }
-                    1 => s.sidebar = !s.sidebar,
-                    2 => s.right = !s.right,
-                    3 => s.compact = !s.compact,
-                    4 => s.wordmark = !s.wordmark,
-                    5 => s.search = !s.search,
-                    6 => s.customize = !s.customize,
-                    7 => s.tabs = !s.tabs,
-                    9 => s.quick_access = !s.quick_access,
-                    8 => {
-                        s.glass = if s.glass >= 100 {
-                            0
-                        } else {
-                            (s.glass / 10 + 1) * 10
-                        }
-                    }
-                    _ => return,
-                }
-                self.dirty = true;
-            }
-            A::Cycle(t, rail) | A::Shift(t, rail) => {
-                let items = if rail {
-                    &mut self.settings.rail
-                } else {
-                    &mut self.settings.toolbar
-                };
-                if let Some(i) = items.iter().position(|v| *v == t) {
-                    if matches!(action, A::Shift(..)) {
-                        let n = items.len();
-                        items.swap(i, (i + 1) % n)
-                    } else {
-                        items.remove(i);
-                    }
-                } else if !rail || (items.len() < 6 && t != Address) {
-                    items.push(t)
-                } else {
-                    self.message = "Up to six buttons per panel";
-                    return;
-                }
-                self.dirty = true
-            }
-            A::Defaults => {
-                let s = &mut self.settings;
-                *s = Self::defaults_with_data(s);
-                self.dirty = true
-            }
         }
-    }
-    fn defaults_with_data(s: &mut Settings) -> Settings {
-        let mut base = Settings::parse(DEFAULTS).unwrap();
-        core::mem::swap(&mut base.bookmarks, &mut s.bookmarks);
-        core::mem::swap(&mut base.shortcuts, &mut s.shortcuts);
-        base
     }
     pub fn list(&self) -> &[String] {
         if self.panel == Some(Panel::Bookmarks) {

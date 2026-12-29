@@ -3,7 +3,7 @@
 set -euo pipefail
 out="$1"
 mkdir -p "$out/system/boot-services" "$out/system/libexec"
-target="${CARGO_TARGET_DIR:-$DUNIT_OS/build/dusurf/target}"
+target="${CARGO_TARGET_DIR:-$DUNIT_OS/build/wing/target}"
 (
     cd "$DUNIT_OS/userspace/system_apps/browser_netd"
     cargo build --release --target ../../../userspace/x86_64-unknown-none.json --target-dir "$target" \

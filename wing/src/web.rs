@@ -82,7 +82,7 @@ impl Web {
             url: "http://10.0.2.2:19761/view".into(),
             headers: vec![Header {
                 name: "Content-Type".into(),
-                value: "application/x-dusurf".into(),
+                value: "application/x-wing".into(),
             }],
             body: cmd.into_bytes(),
         };
@@ -93,7 +93,7 @@ impl Web {
                 frame::decode(&r.payload.body, self.id)
             }
             Ok(FetchOutcome::Remote(e)) => {
-                let _ = dunit::println!("dusurf: browser-netd {}", e);
+                let _ = dunit::println!("wing: browser-netd {}", e);
                 None
             }
             _ => None,
@@ -102,7 +102,7 @@ impl Web {
             self.failed = true;
             self.id = None;
             self.pixels.clear();
-            let _ = dunit::println!("dusurf: WPE frame unavailable");
+            let _ = dunit::println!("wing: WPE frame unavailable");
             return true;
         };
         self.failed = false;
@@ -119,7 +119,7 @@ impl Web {
         }
         if let Some(px) = page.pixels.take() {
             if change {
-                let _ = dunit::println!("dusurf: WPE frame {}x{}", WIDTH, HEIGHT);
+                let _ = dunit::println!("wing: WPE frame {}x{}", WIDTH, HEIGHT);
             }
             self.pixels = px;
             changed = true;

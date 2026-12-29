@@ -8,7 +8,7 @@ import unittest
 def request(command):
     conn = http.client.HTTPConnection('127.0.0.1',19761,timeout=10)
     try:
-        conn.request('POST','/view',command,{'Content-Type':'application/x-dusurf'})
+        conn.request('POST','/view',command,{'Content-Type':'application/x-wing'})
         r=conn.getresponse()
         data=r.read()
         if r.status!=200:

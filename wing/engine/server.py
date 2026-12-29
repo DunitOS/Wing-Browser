@@ -22,7 +22,7 @@ class Handler(BaseHTTPRequestHandler):
         size = int(self.headers.get('Content-Length', '0'))
         if (self.path != '/view' or not 1 <= size <= 540
                 or 'Origin' in self.headers or 'Sec-Fetch-Site' in self.headers
-                or self.headers.get('Content-Type') != 'application/x-dusurf'):
+                or self.headers.get('Content-Type') != 'application/x-wing'):
             return self.send_error(403)
         try:
             op, _, arg = self.rfile.read(size).decode().partition(' ')
@@ -53,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
             if op!='poll' or arg!=str(view.serial):
                 data+=view.packed
             self.send_response(200)
-            self.send_header('Content-Type','application/x-dusurf')
+            self.send_header('Content-Type','application/x-wing')
             self.send_header('Cache-Control','no-store')
             self.send_header('Content-Length',str(len(data)))
             self.end_headers()
@@ -66,7 +66,7 @@ if __name__=='__main__':
     view.packed_serial=-1
     with HTTPServer(('127.0.0.1',19761),Handler) as server:
         server.timeout=.01
-        print('dusurf WPE ready on loopback',flush=True)
+        print('wing WPE ready on loopback',flush=True)
         while True:
             view.wait(.004)
             server.handle_request()
