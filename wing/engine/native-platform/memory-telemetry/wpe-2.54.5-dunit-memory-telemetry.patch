@@ -1,0 +1,88 @@
+--- a/Source/WTF/wtf/AvailableMemory.h
++++ b/Source/WTF/wtf/AvailableMemory.h
+@@ -32,7 +32,7 @@
+ 
+ WTF_EXPORT_PRIVATE size_t availableMemory();
+ 
+-#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD)
++#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD) || OS(DUNIT)
+ struct MemoryStatus {
+     MemoryStatus(size_t memoryFootprint, double percentAvailableMemoryInUse)
+         : memoryFootprint(memoryFootprint)
+@@ -55,7 +55,7 @@
+ 
+ inline bool isUnderMemoryPressure()
+ {
+-#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD)
++#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD) || OS(DUNIT)
+     constexpr double memoryPressureThreshold = 0.75;
+     return percentAvailableMemoryInUse() > memoryPressureThreshold;
+ #else
+--- a/Source/WTF/wtf/AvailableMemory.cpp
++++ b/Source/WTF/wtf/AvailableMemory.cpp
+@@ -26,6 +26,13 @@
+ #include "config.h"
+ #include <wtf/AvailableMemory.h>
+ 
++#if OS(DUNIT)
++#include <dunit/process_memory.h>
++#include <dunit/syscall.h>
++#include <unistd.h>
++#include <wtf/Assertions.h>
++#endif
++
+ #include <array>
+ #include <mutex>
+ #include <wtf/PageBlock.h>
+@@ -58,7 +65,9 @@
+ 
+ namespace WTF {
+ 
++#if !OS(DUNIT)
+ static constexpr size_t availableMemoryGuess = 512 * MB;
++#endif
+ 
+ #if OS(DARWIN)
+ static size_t memorySizeAccordingToKernel()
+@@ -154,6 +163,13 @@
+     if (!sysinfo(&info))
+         return info.totalram * info.mem_unit;
+     return availableMemoryGuess;
++#elif OS(DUNIT)
++    // Existing native GetSystemStats ABI: exactly 29 little-endian u64 words.
++    // Word 7 is total usable PMM bytes, not a Linux sysinfo or a guessed cap.
++    std::array<uint64_t, 29> stats { };
++    RELEASE_ASSERT(!syscall(SYS_GET_SYSTEM_STATS, stats.data(), 0L, 0L, 0L, 0L, 0L));
++    RELEASE_ASSERT(stats[7] && stats[7] <= std::numeric_limits<size_t>::max());
++    return static_cast<size_t>(stats[7]);
+ #elif OS(UNIX) || OS(HAIKU)
+     long pages = sysconf(_SC_PHYS_PAGES);
+     long pageSize = sysconf(_SC_PAGE_SIZE);
+@@ -182,7 +198,7 @@
+     return availableMemory;
+ }
+ 
+-#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD)
++#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD) || OS(DUNIT)
+ MemoryStatus memoryStatus()
+ {
+ #if PLATFORM(IOS_FAMILY)
+@@ -195,6 +211,18 @@
+ #elif OS(LINUX)
+     auto& memory = LinuxMemory::singleton();
+     size_t memoryFootprint = memory.footprint();
++#elif OS(DUNIT)
++    // A conservative resident leaf-mapping count, not unique physical RSS.
++    // No PID, address, privilege or compatibility fallback is involved.
++    dunit_process_memory_v1 stats { };
++    static_assert(sizeof(stats) == DUNIT_PROCESS_MEMORY_BYTES_V1);
++    RELEASE_ASSERT(!syscall(SYS_PROCESS_MEMORY_STATS, &stats,
++        static_cast<long>(sizeof(stats)), static_cast<long>(DUNIT_PROCESS_MEMORY_VERSION_V1), 0L, 0L, 0L));
++    RELEASE_ASSERT(stats.version == DUNIT_PROCESS_MEMORY_VERSION_V1 && stats.size == sizeof(stats));
++    RELEASE_ASSERT(stats.borrowed_bytes <= std::numeric_limits<size_t>::max());
++    RELEASE_ASSERT(stats.owned_bytes <= std::numeric_limits<size_t>::max() - stats.borrowed_bytes);
++    size_t memoryFootprint = static_cast<size_t>(stats.owned_bytes + stats.borrowed_bytes);
++    RELEASE_ASSERT(stats.inaccessible_bytes <= memoryFootprint);
+ #elif OS(FREEBSD)
+     struct kinfo_proc info;
+     size_t infolen = sizeof(info);

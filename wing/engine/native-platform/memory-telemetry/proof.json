@@ -1,0 +1,18 @@
+{
+  "scope": "Actual upstream WTF AvailableMemory and MemoryFootprint native functional proof, not full JavaScriptCore",
+  "verdict": "PASS",
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_elf_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "available_memory_object_sha256": "46748148e5bf458466c2b12ca1a47969e8b93d129550d43ce0cf83a602c1fae3",
+  "memory_footprint_object_sha256": "1ad9668e65f1bcc55b048f08d76a2519f0a040617eab399e56301001283ad0f0",
+  "native_witness_elf_sha256": "fbfcc2543582c96e52588c0a27a47a5f9138f60746f44ca0cb076b61e8c5a819",
+  "iso_sha256": "fd061622285c1d6b08432238bc13b21c0520d13bed5257876ef20971ab547376",
+  "serial_sha256": "87ccf6e491544444943b1ec4ebd556d9502eae07575f80a3e440f939f69f913e",
+  "exit_code": 0,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "actual_owned_delta_bytes": 8192,
+  "released_to_baseline": true,
+  "native_pmm_total_matches": true,
+  "vfs_handles_clean": true
+}
