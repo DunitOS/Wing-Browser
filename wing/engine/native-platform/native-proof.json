@@ -1,0 +1,22 @@
+{
+  "scope": "Native SHM raster conversion and actual SDK GUI boundary only; no WebKit-produced pixels, no WPE GObject runtime",
+  "date": "2026-12-29",
+  "verdict": "PASS",
+  "kernel_sha256": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+  "qpa_archive_sha256": "980fede4310f47d640e2a8e054b6f3a67ee69cb8d657573dd2d6ffc9c7d22dd8",
+  "raster_witness_sha256": "a3bc87cfcc3c74bebd3ad10015223d7b96fa17b4c980ee04a8e65683920265ef",
+  "iso_sha256": "f91e85b795a2ca0fc3de748d5119a1ad4dc90cf0fa1aeee510764dfb5dfe2208",
+  "initrd_sha256": "3822cc432be258c78c972046950c5d016eeb483d2027c3e0e66d4e71f667a16e",
+  "qemu_result_sha256": "fd152e58d03aca7239ff884e3fe310387c0a46170f3e152fe00372c53c5e16fa",
+  "serial_sha256": "d9f1ce2897a5644adbefdb1eaf66be3891fc24fd6eddb21817cac9f62b5da7ae",
+  "required_missing": [],
+  "forbidden_hits": [],
+  "resize": "320x200 -> 1022x628",
+  "input": "physical QMP a -> HID 4 native key event",
+  "close_exit": "native close; exit 0; reaped client count 0",
+  "screenshots": [
+    {"phase":"present","sha256":"a4737271e0a515367a61643b7a4e373fb23d8b5c0472535193ef54a7d5169556","resolution":[1024,768],"rgb_33cc66":32000,"bounds_33cc66":[300,133,459,332],"rgb_dfbf97":32000,"bounds_dfbf97":[460,133,619,332]},
+    {"phase":"resized","sha256":"46b080081a6b794176f422d829bb26347f25992036d0892a6a36825b7acd71fb","resolution":[1024,768],"rgb_33cc66":320870,"bounds_33cc66":[1,59,511,686],"rgb_dfbf97":320870,"bounds_dfbf97":[512,59,1022,686]},
+    {"phase":"closed","sha256":"930de212ebd2a13db65a089517864e2501550b75cd7c7bed24070e49d45c3cd0","resolution":[1024,768],"rgb_33cc66":0,"rgb_dfbf97":0}
+  ]
+}

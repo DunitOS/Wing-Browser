@@ -1,0 +1,15 @@
+{
+  "scope": "Native pure content rectangle copy, not actual Wing or webpage rendering",
+  "date": "2026-12-29",
+  "verdict": "PASS",
+  "kernel_sha256": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+  "witness_sha256": "8ffe875099046a12ccfa573eb3a15b42b947967b9dfdd4ca191591699de9ed92",
+  "iso_sha256": "0032f025f3c2f1e590efb7133c16b191595f7e33e9f59c36dca04b2465bd6f24",
+  "qemu_result_sha256": "0c3575f4b328c080a634c88931136be9480ddded9eb62192450b878ec050219d",
+  "serial_sha256": "195d21014b0f45e7fdc9d59800d2dc2276c0b8d5a7213dceae0d7fcc56ba98f6",
+  "marker": "WING_CONTENT_BLIT_PASS viewport=2x2 chrome=28 untouched bounds=5 rejected alpha+stride exact",
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "exit_code": 0,
+  "VFS": "clean"
+}
