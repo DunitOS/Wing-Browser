@@ -1,0 +1,27 @@
+{
+  "scope": "Native musl C++ CRT plus sealed Rust SDK single-window owner and ordinary C++ content callback; no WPE API runtime or webpage claim",
+  "date": "2026-12-29",
+  "verdict": "PASS",
+  "os_source": "d5b2f9cc5ac157a24132929414e6e201c3fa940e",
+  "kernel_sha256": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+  "sealed_archive_sha256": "1c0dd034aeb11e9f49ae65b7439b82f92fcbf6fb9ac077616efd23ddcd858d3a",
+  "witness_sha256": "45a53ea5975e85698ff072f639665dae3c0e3d8d50d691ea4c12abb70ae502fe",
+  "iso_sha256": "da5b00d57ab2024df51ca32bc9d1b98138ebea53525b9ac207ecdb286023175c",
+  "initrd_sha256": "409b04dd915cbb0b3a53432d1ea0883c038ef03b16162ee0604221cd891e6ff5",
+  "result_sha256": "5a4af379d50a1f523aa8b9f8d4778d01f0e10b79005d9daef9a4c9a38a9153db",
+  "serial_sha256": "e3b7564c97adb963b60f1792f1523e43de23897de179a805d73068ca86bb4d8a",
+  "native_elf": {"load_segments":4,"entry":"musl _start","crt":"__libc_start_main","cxx_main":"main","rust_export":"wing_sdk_witness_run","rust_undefined_symbols":0},
+  "frame_callbacks":2,
+  "second_owner_refused": true,
+  "physical_input":"QMP a -> legacy SDK scancode 30",
+  "resize":"320x220 -> 1022x628",
+  "missing_markers":[],
+  "forbidden_hits":[],
+  "exit_code":0,
+  "gui_clients_after_close":0,
+  "screenshots":[
+    {"phase":"present","sha256":"4729f730cf99467ad0c89838abf2941eb3258b35b560f5016576ec2471bd1593","resolution":[1024,768],"chrome_442288":6400,"chrome_bounds":[300,133,619,152],"content_33cc66":32000,"bounds_33cc66":[300,153,459,352],"content_dfbf97":32000,"bounds_dfbf97":[460,153,619,352]},
+    {"phase":"resized","sha256":"3c598f15e55df376dc9b62f7d1d1ec4091129919bb983a603963d3d3386b92f6","resolution":[1024,768],"chrome_442288":20440,"chrome_bounds":[1,59,1022,78],"content_33cc66":310650,"bounds_33cc66":[1,79,511,686],"content_dfbf97":310650,"bounds_dfbf97":[512,79,1022,686]},
+    {"phase":"closed","sha256":"46c90b2152adfa96e2e9d2001b8fbb4aa3296d832a282617af40ba04038299bd","resolution":[1024,768],"chrome_442288":0,"content_33cc66":0,"content_dfbf97":0}
+  ]
+}

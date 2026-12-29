@@ -1,0 +1,11 @@
+[package]
+name = "wing_mixed_sdk_witness"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[lib]
+crate-type = ["staticlib"]
+# Staged under DUNIT_OS/build/wing-mixed-sdk-witness.
+[dependencies]
+dunit = { path = "../../runtime/dunit", features = ["gui"] }
+libdunit = { path = "../../userspace/libdunit" }
