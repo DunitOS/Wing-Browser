@@ -10,3 +10,4 @@ path = "suite.rs"
 [dependencies]
 serde = { version = "=1.0.228", default-features = false, features = ["derive", "alloc"] }
 toml = { version = "=0.9.8", default-features = false, features = ["parse", "serde", "display"] }
+miniz_oxide = { version = "0.8.9", default-features = false, features = ["with-alloc"] }

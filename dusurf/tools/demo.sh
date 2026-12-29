@@ -9,15 +9,16 @@ out=build/dusurf
 # Keep the distribution's shell, wallpaper, SDK colors and effects.
 # Isolate demo resources from any prior overlays in the OS workspace.
 for mode in dark light; do
-tree=$out/iris-$mode/cd
-overlay=$out/iris-$mode/overlay
+tree=$out/wpe-$mode/cd
+overlay=$out/wpe-$mode/overlay
 mkdir -p "$tree/boot/limine" "$overlay/system/share/dwm" "$overlay/assets/dusurf" "$overlay/app"
 cp "$out/overlay/app/dusurf" "$overlay/app/"
+"$src/tools/engine.sh" "$overlay"
 cp "$src/assets/dusurf.svg" "$overlay/assets/dusurf/"
 profile="$overlay/system/share/dwm/default.toml"
 base=assets/dwm/night-desktop.toml
 if [[ "$mode" == light ]]; then base=assets/dwm/light-desktop.toml; fi
-sed -e '/^\[dock\]/,+1s/^entries = .*/entries = ["dusurf"]/' \
+sed -e '/^\[dock\]/,+1s/^entries = .*/entries = ["gui_files", "dusurf", "gui_editor", "gui_image", "gui_reader", "gui_calc", "gui_stat", "gui_terminal", "gui_settings"]/' \
     -e '/^\[launcher\]/,/^$/s/^entries = \[/entries = ["dusurf", /' \
     -e '/^\[startup\]/,+1s/^entries = \[\]/entries = ["dusurf"]/' \
     "$base" > "$profile"

@@ -3,7 +3,7 @@ use crate::model::{Action as A, Browser, Focus, Panel, Tool as T, TOOLS};
 use crate::paint::{alpha, Icon as I, Paint};
 use alloc::format;
 
-pub fn draw(p: &mut Paint, b: &Browser) {
+pub fn draw(p: &mut Paint, b: &Browser, web: &mut crate::web::Web) {
     let (w, h) = (p.width, p.height);
     let s = &b.settings;
     let a = 255 - ((if p.palette.dark { 144 } else { 238 }) * s.glass as u32 / 100);
@@ -29,16 +29,18 @@ pub fn draw(p: &mut Paint, b: &Browser) {
     if top > 0 {
         p.rect(0, top, w, 1, 0, p.palette.line)
     }
+    web.top = top;
+    web.size = (w, h);
     let center = top + (h - top) * 43 / 100;
     if b.tab().url().is_empty() {
         start(p, b, w / 2, center)
-    } else {
+    } else if !web.draw(p.s.pixels) {
         let x = w / 2;
         let d = (w - 168).min(510);
         p.glass(x - d / 2, center - 86, d, 172, 26, alpha(p.sheet(), 242));
         p.centered("Page unavailable", x, center - 48, 20, p.ink());
         p.centered(
-            "This build does not include WPE WebKit",
+            "Check the WPE host and browser-netd",
             x,
             center - 11,
             14,

@@ -146,6 +146,7 @@ pub enum Focus {
 }
 #[derive(Default)]
 pub struct Tab {
+    pub page_title: String,
     entries: Vec<String>,
     cursor: usize,
 }
@@ -157,7 +158,9 @@ impl Tab {
             .unwrap_or("")
     }
     pub fn title(&self) -> &str {
-        if self.url().is_empty() {
+        if !self.page_title.is_empty() {
+            &self.page_title
+        } else if self.url().is_empty() {
             "New Tab"
         } else {
             self.url()
@@ -222,12 +225,13 @@ impl Browser {
     pub fn tab(&self) -> &Tab {
         &self.tabs[self.current]
     }
-    fn open(&mut self, url: String) {
+    pub fn open(&mut self, url: String) {
         if !url.is_empty() {
             self.history.retain(|v| *v != url);
             self.history.insert(0, url.clone());
             self.history.truncate(128);
         }
+        self.tabs[self.current].page_title.clear();
         self.tabs[self.current].visit(url);
         self.dismiss()
     }
@@ -363,7 +367,11 @@ impl Browser {
                     }
                     self.dismiss()
                 } else if self.focus.is_some() {
-                    let url = if q.contains(' ') || !q.contains('.') {
+                    let url = if !q.contains(' ')
+                        && (q.starts_with("https://") || q.starts_with("http://"))
+                    {
+                        String::from(q)
+                    } else if q.contains(' ') || !q.contains('.') {
                         let mut url = String::from("https://duckduckgo.com/?q=");
                         for b in q.bytes() {
                             if b.is_ascii_alphanumeric() {
@@ -374,7 +382,8 @@ impl Browser {
                         }
                         url
                     } else if q.contains("://") {
-                        String::from(q)
+                        self.message = "Enter an HTTP or HTTPS address";
+                        return;
                     } else {
                         format!("https://{q}")
                     };
@@ -400,15 +409,17 @@ impl Browser {
                 }
                 self.dismiss();
                 match t {
-                    Back => self.tabs[self.current].cursor -= 1,
-                    Forward => self.tabs[self.current].cursor += 1,
+                    Back => {
+                        self.tabs[self.current].cursor -= 1;
+                        self.tabs[self.current].page_title.clear()
+                    }
+                    Forward => {
+                        self.tabs[self.current].cursor += 1;
+                        self.tabs[self.current].page_title.clear()
+                    }
                     Home => self.open(String::new()),
                     Address => self.edit(Focus::Address),
-                    Reload => {
-                        if !self.tab().url().is_empty() {
-                            self.message = "WPE WebKit is unavailable"
-                        }
-                    }
+                    Reload => {}
                     Bookmarks => self.panel = Some(Panel::Bookmarks),
                     History => self.panel = Some(Panel::History),
                     Settings => self.panel = Some(Panel::Look),

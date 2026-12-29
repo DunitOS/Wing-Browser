@@ -1,11 +1,13 @@
 #![no_std]
 #![no_main]
 extern crate alloc;
+mod frame;
 mod model;
 mod paint;
 mod theme;
 mod view;
-use alloc::vec::Vec;
+mod web;
+use alloc::{format, vec::Vec};
 use dunit::{canvas::Surface, fs, time::Duration, window::*};
 use model::ThemeMode;
 use model::{Action as A, Browser, Panel, Settings, Tool as T, DEFAULTS};
@@ -97,12 +99,19 @@ fn main() -> dunit::Result<()> {
     let mut style = Appearance::load(b.settings.theme)
         .or_else(|| Appearance::load(ThemeMode::Dark))
         .ok_or(dunit::Error(dunit::errno::EINVAL))?;
+    let mut web = web::Web::default();
     let mut refresh = false;
+    let mut reload = false;
     let mut hits = Vec::new();
     let mut icons = Icons::default();
     let mut dirty = true;
     let mut first = true;
     loop {
+        if reload {
+            reload = false;
+            web.url.clear();
+        }
+        dirty |= web.update(&mut b, false);
         if dirty {
             if style.mode != b.settings.theme || refresh {
                 if let Some(new) = Appearance::load(b.settings.theme) {
@@ -126,7 +135,7 @@ fn main() -> dunit::Result<()> {
                     width: w as i32,
                     height: h as i32,
                 };
-                view::draw(&mut p, &b)
+                view::draw(&mut p, &b, &mut web)
             })?;
             if first {
                 dunit::println!("dusurf: SDK window ready {}x{}", win.size().0, win.size().1)?;
@@ -134,7 +143,12 @@ fn main() -> dunit::Result<()> {
             }
             dirty = false;
         }
-        match win.next_event(Duration::from_millis(500))? {
+        let delay = if b.tab().url().is_empty() || web.failed {
+            500
+        } else {
+            90
+        };
+        match win.next_event(Duration::from_millis(delay))? {
             Some(WindowEvent::CloseRequested) => break,
             Some(WindowEvent::Resized { .. }) => dirty = true,
             Some(WindowEvent::Input(i)) => match i.kind {
@@ -152,14 +166,43 @@ fn main() -> dunit::Result<()> {
                 }
                 IN_DOWN if i.pointer_button() == 0 => {
                     let a = target(&hits, i.x, i.y);
+                    if a == A::Idle && b.panel.is_none() && web.click(i.x, i.y) {
+                        b.dismiss();
+                        continue;
+                    }
                     refresh = a == A::Tool(T::Reload);
+                    reload = refresh;
                     apply(&mut b, a);
                     b.hover = A::Idle;
                     dirty = true
                 }
                 IN_KEY => {
                     refresh = i.x == 0x3f || (i.x == 0x13 && i.y as u8 & KEYMOD_CTRL != 0);
-                    dirty = key(&mut b, i)
+                    reload = refresh;
+                    if !b.tab().url().is_empty()
+                        && b.focus.is_none()
+                        && b.panel.is_none()
+                        && i.y as u8 & (KEYMOD_CTRL | KEYMOD_ALT) == 0
+                        && !refresh
+                        && !web.failed
+                    {
+                        let sym = match i.x {
+                            0x1c => 0xff0d,
+                            0x0e => 0xff08,
+                            0x0f => 0xff09,
+                            1 => 0xff1b,
+                            0x48 => 0xff52,
+                            0x50 => 0xff54,
+                            0x4b => 0xff51,
+                            0x4d => 0xff53,
+                            _ => i.value,
+                        };
+                        if sym != 0 {
+                            web.pending = Some(format!("key {} {}", sym, i.x + 8));
+                        }
+                    } else {
+                        dirty = key(&mut b, i)
+                    }
                 }
                 IN_FOCUS_IN if b.settings.theme == ThemeMode::System => {
                     refresh = true;
@@ -180,6 +223,9 @@ fn main() -> dunit::Result<()> {
                     b.offset = b.offset.min(len.saturating_sub(1));
                     dirty = true
                 }
+                IN_SCROLL if b.panel.is_none() && !b.tab().url().is_empty() && !web.failed => {
+                    web.pending = Some(format!("scroll {} 0", i.x.signum() * 105))
+                }
                 IN_FOCUS_OUT => {
                     b.dismiss();
                     b.hover = A::Idle;
@@ -187,6 +233,9 @@ fn main() -> dunit::Result<()> {
                 }
                 _ => {}
             },
+            None if b.focus.is_none() && b.panel.is_none() => {
+                dirty |= web.update(&mut b, true);
+            }
             _ => {}
         }
     }

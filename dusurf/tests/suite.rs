@@ -95,3 +95,37 @@ fn iris_profile_and_legacy_settings() {
         );
     }
 }
+
+#[path = "../src/frame.rs"]
+mod frame;
+
+#[test]
+fn bounded_webkit_frames() {
+    let url = "https://example.org/";
+    let mut body = b"DSW1".to_vec();
+    body.extend(42u32.to_le_bytes());
+    body.extend((url.len() as u16).to_le_bytes());
+    body.extend(5u16.to_le_bytes());
+    body.extend(url.as_bytes());
+    body.extend(b"Orbit");
+    for i in 0..body.len() {
+        assert!(frame::decode(&body[..i], Some(42)).is_none());
+    }
+    assert!(frame::decode(&body, None).is_none());
+    let unchanged = frame::decode(&body, Some(42)).unwrap();
+    assert_eq!(unchanged.id, 42);
+    assert_eq!(unchanged.title, "Orbit");
+    assert_eq!(unchanged.url, url);
+    assert!(unchanged.pixels.is_none());
+    let size = frame::WIDTH * frame::HEIGHT * 4;
+    for len in [8, size, size + 1] {
+        let mut frame = body.clone();
+        frame.extend(miniz_oxide::deflate::compress_to_vec_zlib(
+            &vec![128; len],
+            1,
+        ));
+        assert_eq!(frame::decode(&frame, None).is_some(), len == size);
+    }
+    body[12] = b'\n';
+    assert!(frame::decode(&body, Some(42)).is_none());
+}
