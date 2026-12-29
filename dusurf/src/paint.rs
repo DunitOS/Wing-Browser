@@ -19,8 +19,7 @@ pub enum Icon {
     Arrow,
     Search,
     Brand,
-    Shield,
-    Grid,
+    Globe,
     Checked,
     Down,
     Up,
@@ -45,8 +44,7 @@ fn path(key: Icon) -> &'static str {
         Icon::Search|Button(Address)=>"M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15.5 15.5l5 5",
         Icon::Plus=>"M12 4v16M4 12h16",
         Icon::Close=>"M5 5l14 14m0-14L5 19",
-        Icon::Shield=>"M12 2.5 20 6v5q0 6-8 10.5Q4 17 4 11V6Z",
-        Icon::Grid=>"M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z",
+        Icon::Globe=>"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3C7 8 7 16 12 21C17 16 17 8 12 3",
         Icon::Checked=>"M4 12l5 5L20 6",
         Icon::Down=>"M5 9l7 7 7-7", Icon::Up=>"M5 15l7-7 7 7",
         Icon::Brand=>"",
@@ -80,7 +78,7 @@ pub struct Paint<'a, 'b> {
     pub icons: &'b mut Icons,
     pub hits: &'b mut Vec<Hit>,
     pub hover: Action,
-    pub dark: bool,
+    pub palette: crate::theme::Palette,
     pub width: i32,
     pub height: i32,
 }
@@ -104,30 +102,23 @@ fn over(dst: &mut u32, src: u32, a: u32) {
     *dst = ((a + b) << 24) | (mix(16) << 16) | (mix(8) << 8) | mix(0)
 }
 impl Paint<'_, '_> {
-    pub fn tone(&self, l: u32, d: u32) -> u32 {
-        if self.dark {
-            d
-        } else {
-            l
-        }
-    }
     pub fn ink(&self) -> u32 {
-        self.tone(0x193754, 0xf3faff)
+        self.palette.text
     }
     pub fn muted(&self) -> u32 {
-        self.tone(0x4c657d, 0xc0d5ed)
+        self.palette.muted
     }
     pub fn accent(&self) -> u32 {
-        self.tone(0x126baa, 0x6fdaff)
+        self.palette.accent
     }
     pub fn sheet(&self) -> u32 {
-        self.tone(0xffffff, 0x172b43)
+        self.palette.surface
     }
     pub fn pill(&self) -> u32 {
-        self.tone(0xd0ffffff, 0xdc1c344f)
+        alpha(self.sheet(), 222)
     }
     pub fn highlight(&self) -> u32 {
-        self.tone(0xc0d8edff, 0xa040688a)
+        self.palette.selection
     }
     pub fn hit(&mut self, x: i32, y: i32, w: i32, h: i32, a: Action) {
         self.hits.push(Hit(x, y, w, h, a))
@@ -154,7 +145,7 @@ impl Paint<'_, '_> {
         for i in 1..=7 {
             self.rect(x - i, y + 3 - i, w + 2 * i, h + 2 * i, r + i, 0x020f3760)
         }
-        self.rect(x, y, w, h, r, self.tone(0x70ffffff, 0x7d96b2ce));
+        self.rect(x, y, w, h, r, alpha(self.palette.line, 140));
         self.rect(x + 1, y + 1, w - 2, h - 2, r - 1, c)
     }
     pub fn icon(&mut self, k: Icon, cx: i32, cy: i32, n: i32, c: u32) {

@@ -1,0 +1,12 @@
+theme = "system"
+glass = 86
+right = false
+compact = false
+wordmark = true
+search = true
+customize = true
+quick_access = true
+tabs = true
+toolbar = ["Back", "Forward", "Reload", "Address", "Star", "Sidebar", "Settings"]
+rail = ["Home", "Bookmarks", "History", "Night"]
+sidebar = true

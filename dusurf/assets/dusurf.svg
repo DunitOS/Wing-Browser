@@ -1,8 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
- <defs>
-  <linearGradient id="top" x1="0%" y1="0%" x2="95%" y2="50%"><stop stop-color="#57ead7"/><stop offset="1" stop-color="#0b8ae2"/></linearGradient>
-  <linearGradient id="sea" x1="0%" y1="0%" x2="80%" y2="90%"><stop stop-color="#29cace"/><stop offset="1" stop-color="#164bba"/></linearGradient>
- </defs>
- <path fill="url(#top)" d="M3 36C1 16 17 2 33 3c12 0 21 7 26 17-11-8-22-5-31 6C20 36 11 39 3 36Z"/>
- <path fill="url(#sea)" d="M4 41c10 3 20-1 29-12 9-11 20-10 27-3 5 21-14 40-35 34 14 0 24-9 24-20-10 22-38 21-45 1Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="110 688 430 430">
+  <defs>
+    <linearGradient id="rise" gradientUnits="userSpaceOnUse" x1="248" y1="842" x2="312" y2="961">
+      <stop offset="0" stop-color="#652AD0"/>
+      <stop offset=".23" stop-color="#915FE5"/>
+      <stop offset=".67" stop-color="#C99AF9"/>
+      <stop offset="1" stop-color="#E9D1FF"/>
+    </linearGradient>
+    <linearGradient id="crown" gradientUnits="userSpaceOnUse" x1="224" y1="804" x2="301" y2="861">
+      <stop offset="0" stop-color="#9B6BF8"/>
+      <stop offset=".33" stop-color="#DEBEFF"/>
+      <stop offset=".64" stop-color="#C299F7"/>
+      <stop offset="1" stop-color="#8745E7"/>
+    </linearGradient>
+    <linearGradient id="fall" gradientUnits="userSpaceOnUse" x1="343" y1="730" x2="437" y2="1016">
+      <stop offset="0" stop-color="#BA83FA"/>
+      <stop offset=".19" stop-color="#D5AEFF"/>
+      <stop offset=".42" stop-color="#E4C6FF"/>
+      <stop offset=".69" stop-color="#AE7BF2"/>
+      <stop offset="1" stop-color="#6024CF"/>
+    </linearGradient>
+    <linearGradient id="return" gradientUnits="userSpaceOnUse" x1="209" y1="1018" x2="418" y2="1114">
+      <stop offset="0" stop-color="#5118B9"/>
+      <stop offset=".42" stop-color="#8752EB"/>
+      <stop offset="1" stop-color="#C799FE"/>
+    </linearGradient>
+    <linearGradient id="tip" gradientUnits="userSpaceOnUse" x1="422" y1="1066" x2="481" y2="964">
+      <stop offset="0" stop-color="#F0DBFF"/>
+      <stop offset=".34" stop-color="#CCA5FF"/>
+      <stop offset=".74" stop-color="#AF72FC"/>
+      <stop offset="1" stop-color="#8940ED"/>
+    </linearGradient>
+    <linearGradient id="turn" gradientUnits="userSpaceOnUse" x1="127" y1="1030" x2="203" y2="1014">
+      <stop offset="0" stop-color="#B080F4"/>
+      <stop offset=".7" stop-color="#F1DAFF"/>
+      <stop offset="1" stop-color="#BB8FF6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Underside of the descending fold, behind the rising ribbon. -->
+  <path fill="url(#crown)" d="M296 729Q327 714 368 749L397 979L333 866L179 919Z"/>
+  <path fill="url(#return)" d="M188 1080L253 977H396L466 1064L450 1083H211Q198 1083 188 1080Z"/>
+  <path fill="url(#rise)" d="M193 1081C166 1076 125 1025 140 979L178 917L339 784L357 829L254 978C209 1043 193 1068 193 1081Z"/>
+  <path fill="url(#turn)" d="M162 941C149 970 162 1018 193 1081C170 1077 128 1034 130 1006Q130 992 141 977Z"/>
+  <path fill="url(#crown)" d="M162 941L276 751Q293 722 315 725L378 794L353 805C275 841 201 884 168 931Z"/>
+  <path fill="url(#fall)" d="M296 729C331 715 348 776 364 848C376 906 380 952 395 979L517 1000Q523 990 516 977L508 961L381 745Q365 719 324 723Q307 723 296 729Z"/>
+  <path fill="url(#tip)" d="M254 977C348 975 408 975 474 991C511 1000 520 996 516 977C531 1001 503 1040 486 1063Q472 1082 450 1083C378 1058 290 1014 254 977Z"/>
+
+  <g fill="none" stroke="#FCF4FF" stroke-linecap="round">
+    <path stroke-width="2.4" d="M168 931C201 884 275 841 353 805"/>
+    <path stroke-width="2" d="M297 729C331 715 348 776 364 848C376 906 380 952 395 977"/>
+    <path stroke-width="1.8" d="M258 977C348 975 408 975 474 991C508 999 519 996 517 984"/>
+  </g>
 </svg>

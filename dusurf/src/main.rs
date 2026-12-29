@@ -3,16 +3,14 @@
 extern crate alloc;
 mod model;
 mod paint;
+mod theme;
 mod view;
 use alloc::vec::Vec;
-use dunit::{
-    canvas::{Font, Surface},
-    fs,
-    time::Duration,
-    window::*,
-};
+use dunit::{canvas::Surface, fs, time::Duration, window::*};
+use model::ThemeMode;
 use model::{Action as A, Browser, Panel, Settings, Tool as T, DEFAULTS};
 use paint::{target, Icons, Paint};
+use theme::Appearance;
 
 const CONFIG: &str = "/persist/config/dusurf.toml";
 fn load() -> Option<Settings> {
@@ -71,13 +69,13 @@ fn apply(b: &mut Browser, a: A) {
         if let Some(s) = load() {
             b.settings = s
         } else if fs::metadata(CONFIG).is_ok() {
-            b.message = "Проверьте dusurf.toml"
+            b.message = "Check dusurf.toml"
         }
     }
     if b.dirty {
         b.dirty = false;
         if !save(&b.settings) {
-            b.message = "Настройки действуют до выхода"
+            b.message = "Changes apply until you quit"
         }
     }
 }
@@ -94,24 +92,37 @@ fn main() -> dunit::Result<()> {
         })
         .unwrap_or((960, 560));
     let mut win = connection.create(w, h)?;
-    let font = Font::load(&["/assets/fonts/DejaVuSans.ttf"])?;
+
     let mut b = Browser::new(load().unwrap_or_else(|| Settings::parse(DEFAULTS).unwrap()));
+    let mut style = Appearance::load(b.settings.theme)
+        .or_else(|| Appearance::load(ThemeMode::Dark))
+        .ok_or(dunit::Error(dunit::errno::EINVAL))?;
+    let mut refresh = false;
     let mut hits = Vec::new();
     let mut icons = Icons::default();
     let mut dirty = true;
     let mut first = true;
     loop {
         if dirty {
+            if style.mode != b.settings.theme || refresh {
+                if let Some(new) = Appearance::load(b.settings.theme) {
+                    style = new
+                } else {
+                    b.settings.theme = style.mode;
+                    b.message = "Unable to load the DunitOS theme"
+                }
+                refresh = false;
+            }
             win.draw(|frame| {
                 let (w, h) = frame.size();
                 hits.clear();
                 let mut p = Paint {
                     s: Surface::new(frame.pixels_mut(), w as usize, h as usize),
-                    font: &font,
+                    font: &style.font,
                     icons: &mut icons,
                     hits: &mut hits,
                     hover: b.hover,
-                    dark: b.settings.dark,
+                    palette: style.palette,
                     width: w as i32,
                     height: h as i32,
                 };
@@ -141,11 +152,19 @@ fn main() -> dunit::Result<()> {
                 }
                 IN_DOWN if i.pointer_button() == 0 => {
                     let a = target(&hits, i.x, i.y);
+                    refresh = a == A::Tool(T::Reload);
                     apply(&mut b, a);
                     b.hover = A::Idle;
                     dirty = true
                 }
-                IN_KEY => dirty = key(&mut b, i),
+                IN_KEY => {
+                    refresh = i.x == 0x3f || (i.x == 0x13 && i.y as u8 & KEYMOD_CTRL != 0);
+                    dirty = key(&mut b, i)
+                }
+                IN_FOCUS_IN if b.settings.theme == ThemeMode::System => {
+                    refresh = true;
+                    dirty = true
+                }
                 IN_SCROLL
                     if matches!(
                         b.panel,

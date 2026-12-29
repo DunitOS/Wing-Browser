@@ -6,18 +6,21 @@ cd "${DUNIT_OS:?Set DUNIT_OS to the dunit-os checkout}"
 test -f build/kernel.elf || { echo "Run make iso-dwm in DUNIT_OS first" >&2; exit 1; }
 "$src/tools/build.sh"
 out=build/dusurf
-tree=$out/cd
-overlay=$out/overlay
-mkdir -p "$tree/boot/limine" "$overlay/system/share/dwm" "$overlay/assets/dusurf"
-cp "$src"/assets/{alpine.jpg,dusurf.svg} "$overlay/assets/dusurf/"
+# Keep the distribution's shell, wallpaper, SDK colors and effects.
+# Isolate demo resources from any prior overlays in the OS workspace.
+for mode in dark light; do
+tree=$out/iris-$mode/cd
+overlay=$out/iris-$mode/overlay
+mkdir -p "$tree/boot/limine" "$overlay/system/share/dwm" "$overlay/assets/dusurf" "$overlay/app"
+cp "$out/overlay/app/dusurf" "$overlay/app/"
+cp "$src/assets/dusurf.svg" "$overlay/assets/dusurf/"
 profile="$overlay/system/share/dwm/default.toml"
-sed -e 's@/assets/wallpapers/iris-light.jpg@/assets/dusurf/alpine.jpg@' \
-    -e 's/^blur = true/blur = false\nround_window_content = true/' \
-    -e 's/^title_focused = .*/title_focused = "#DBEBFA"/' \
-    -e 's/^border_focused = .*/border_focused = "#E8F7FF"/' \
-    -e 's/^entries = \["gui_demo"/entries = ["dusurf", "gui_demo"/' \
+base=assets/dwm/night-desktop.toml
+if [[ "$mode" == light ]]; then base=assets/dwm/light-desktop.toml; fi
+sed -e '/^\[dock\]/,+1s/^entries = .*/entries = ["dusurf"]/' \
+    -e '/^\[launcher\]/,/^$/s/^entries = \[/entries = ["dusurf", /' \
     -e '/^\[startup\]/,+1s/^entries = \[\]/entries = ["dusurf"]/' \
-    assets/dwm/light-desktop.toml > "$profile"
+    "$base" > "$profile"
 cat >> "$profile" <<'TOML'
 
 [application.dusurf]
@@ -33,6 +36,14 @@ width = 1132
 height = 646
 min_width = 580
 min_height = 360
+
+# Space for the full stock dufetch logo and two columns of system data.
+[rules.terminal]
+app = "gui_terminal"
+x = 323
+y = 190
+width = 794
+height = 500
 TOML
 sed -e 's/1920x1080/1440x900/g' -e '/module_path: .*installer-/d' limine_dwm.conf > "$tree/boot/limine/limine.conf"
 # Pack a separate archive. Neither the distribution ISO nor its boot config changes.
@@ -46,5 +57,6 @@ python3 tools/pack_initrd.py --out "$tree/boot/root-archive.bin" --profile dwm \
 cp build/kernel.elf assets/boot/limine.png "$tree/boot/"
 cp limine/limine-bios{.sys,-cd.bin} "$tree/boot/limine/"
 xorriso -as mkisofs -b boot/limine/limine-bios-cd.bin -no-emul-boot \
-    -boot-load-size 4 -boot-info-table -o "$out/dusurf.iso" "$tree"
-limine/limine bios-install "$out/dusurf.iso"
+    -boot-load-size 4 -boot-info-table -o "$out/dusurf-$mode.iso" "$tree"
+limine/limine bios-install "$out/dusurf-$mode.iso"
+done

@@ -8,6 +8,7 @@ publish = false
 [dependencies]
 dunit = { path = "../../runtime/dunit", features = ["gui"] }
 dunit_svg = { path = "../../runtime/dunit-svg" }
+dwm_settings = { path = "../../userspace/dwm_settings" }
 libm = "0.2"
 serde = { version = "=1.0.228", default-features = false, features = ["derive", "alloc"] }
 toml = { version = "=0.9.8", default-features = false, features = ["parse", "serde", "display"] }

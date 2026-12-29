@@ -1,3 +1,4 @@
+use crate::model::ThemeMode;
 use crate::model::{Action as A, Browser, Focus, Panel, Tool as T, TOOLS};
 use crate::paint::{alpha, Icon as I, Paint};
 use alloc::format;
@@ -5,25 +6,28 @@ use alloc::format;
 pub fn draw(p: &mut Paint, b: &Browser) {
     let (w, h) = (p.width, p.height);
     let s = &b.settings;
-    let a = 255 - ((if s.dark { 144 } else { 238 }) * s.glass as u32 / 100);
-    p.s.pixels.fill(alpha(p.tone(0xebf8ff, 0x0b1c34), a));
-    let row = if s.compact { 36 } else { 44 };
-    let tab_h = if s.tabs { row } else { 0 };
-    let top = tab_h + if s.toolbar.is_empty() { 0 } else { row + 4 };
-    p.rect(
-        0,
-        0,
-        w,
-        top,
-        0,
-        alpha(p.tone(0xe4f3ff, 0x0c2036), 255 - (s.glass as u32 * 15 / 10)),
-    );
-    p.rect(0, top, w, 1, 0, p.tone(0x49ffffff, 0x37a7d8ff));
+    let a = 255 - ((if p.palette.dark { 144 } else { 238 }) * s.glass as u32 / 100);
+    p.s.pixels.fill(alpha(p.palette.bg, a));
+    let row = if s.compact { 38 } else { 46 };
+    let tab_h = if !s.tabs {
+        0
+    } else if s.compact {
+        32
+    } else {
+        40
+    };
+    let top = tab_h + if s.toolbar.is_empty() { 0 } else { row };
+    let bar = p.palette.title;
     if s.tabs {
-        tabs(p, b, row)
+        p.rect(0, 0, w, tab_h, 0, p.palette.tabstrip);
+        tabs(p, b, tab_h, bar)
     }
     if !s.toolbar.is_empty() {
+        p.rect(0, tab_h, w, row, 0, bar);
         toolbar(p, b, tab_h + row / 2, row)
+    }
+    if top > 0 {
+        p.rect(0, top, w, 1, 0, p.palette.line)
     }
     let center = top + (h - top) * 43 / 100;
     if b.tab().url().is_empty() {
@@ -32,11 +36,17 @@ pub fn draw(p: &mut Paint, b: &Browser) {
         let x = w / 2;
         let d = (w - 168).min(510);
         p.glass(x - d / 2, center - 86, d, 172, 26, alpha(p.sheet(), 242));
-        p.centered("Страница недоступна", x, center - 48, 20, p.ink());
-        p.centered("WPE WebKit ещё не подключён", x, center - 11, 14, p.muted());
+        p.centered("Page unavailable", x, center - 48, 20, p.ink());
+        p.centered(
+            "This build does not include WPE WebKit",
+            x,
+            center - 11,
+            14,
+            p.muted(),
+        );
         chip(
             p,
-            "На главную",
+            "Home",
             x - 67,
             center + 22,
             134,
@@ -50,14 +60,7 @@ pub fn draw(p: &mut Paint, b: &Browser) {
         let n = s.rail.len() as i32;
         let step = row.min((h - top - 88) / n).max(28);
         let y = top + (h - top - step * n) / 2;
-        p.glass(
-            x - 23,
-            y - 5,
-            46,
-            n * step + 10,
-            23,
-            p.tone(0x81f9fdff, 0xdc18293d),
-        );
+        p.glass(x - 23, y - 5, 46, n * step + 10, 23, p.pill());
         for (i, t) in s.rail.iter().enumerate() {
             tool(p, b, *t, x, y + step * i as i32 + step / 2, step.min(36))
         }
@@ -81,48 +84,72 @@ pub fn draw(p: &mut Paint, b: &Browser) {
         p.centered(b.message, w / 2, h - 37, 14, 0xffffff)
     }
 }
-fn tabs(p: &mut Paint, b: &Browser, row: i32) {
-    let y = row / 2;
-    let w = p.width;
-    p.button(I::Brand, A::Tool(T::Home), 26, y, 34, 27, p.ink());
+fn tabs(p: &mut Paint, b: &Browser, row: i32, bar: u32) {
+    let y = row / 2 + 2;
     let count = b.tabs.len() as i32;
-    let visible = count.min(((w - 144) / 126).max(1));
-    let width = ((w - 144) / visible).min(210);
+    let available = (p.width - 80).max(100);
+    let visible = count.min((available / 118).max(1));
+    let width = (available / visible).min(if b.settings.compact { 196 } else { 212 });
     let first = (b.current as i32 + 1 - visible).max(0);
     for j in 0..visible {
         let i = (first + j) as usize;
-        let x = 51 + j * width;
-        let sel = b.current == i;
+        let x = 6 + j * width;
+        let active = b.current == i;
         let act = A::Select(i);
-        if sel || p.hover == act {
-            p.rect(
-                x,
-                5,
-                width - 5,
-                row - 10,
-                (row - 10) / 2,
-                if sel { p.pill() } else { p.highlight() },
-            )
+        if active {
+            // The active tab and the toolbar form a continuous surface.
+            p.rect(x, 4, width - 2, row - 4, 6, bar);
+            p.rect(x, row - 6, width - 2, 6, 0, bar);
+        } else if p.hover == act {
+            p.rect(x, 4, width - 2, row - 6, 5, p.highlight())
+        } else if i + 1 != b.current && j + 1 < visible {
+            p.rect(x + width - 1, y - 7, 1, 14, 0, p.palette.line)
         }
-        p.hit(x, 4, width - 5, row - 8, act);
+        p.hit(x, 4, width - 2, row - 4, act);
+        let blank = b.tabs[i].url().is_empty();
         p.icon(
-            I::Grid,
-            x + 21,
+            if blank { I::Brand } else { I::Globe },
+            x + 18,
             y,
-            16,
-            if sel { p.accent() } else { p.muted() },
+            if blank { 19 } else { 16 },
+            p.muted(),
         );
-        p.fit(b.tabs[i].title(), x + 38, y, 13, p.ink(), width - 80);
-        p.button(I::Close, A::Close(i), x + width - 24, y, 23, 13, p.muted())
+        p.fit(
+            b.tabs[i].title(),
+            x + 34,
+            y,
+            13,
+            if active { p.ink() } else { p.muted() },
+            width - 68,
+        );
+        p.button(I::Close, A::Close(i), x + width - 18, y, 22, 13, p.muted())
     }
-    p.button(I::Plus, A::New, 68 + visible * width, y, 30, 19, p.ink());
-    p.button(I::Down, A::Panel(Panel::Tabs), w - 27, y, 30, 18, p.ink());
+    p.button(
+        I::Plus,
+        A::New,
+        22 + visible * width,
+        y - 1,
+        26,
+        17,
+        p.ink(),
+    );
+    if visible < count {
+        p.button(
+            I::Down,
+            A::Panel(Panel::Tabs),
+            p.width - 20,
+            y,
+            26,
+            16,
+            p.ink(),
+        )
+    }
 }
 fn tool(p: &mut Paint, b: &Browser, t: T, x: i32, y: i32, d: i32) {
     let active = t == T::Star && b.settings.bookmarks.iter().any(|u| u == b.tab().url());
     let enabled = b.tab().enabled(t);
     let c = if !enabled {
-        p.tone(0x8ca4bc, 0x7990a9)
+        p.palette.line
     } else if active {
         p.accent()
     } else {
@@ -134,40 +161,61 @@ fn tool(p: &mut Paint, b: &Browser, t: T, x: i32, y: i32, d: i32) {
         x,
         y,
         d,
-        20,
+        if b.settings.compact { 18 } else { 20 },
         c,
     )
 }
 fn toolbar(p: &mut Paint, b: &Browser, y: i32, row: i32) {
-    let mut x = 10;
+    let mut x = 5;
     let items = &b.settings.toolbar;
-    let step = row.min(38);
-    let field = p.width - 20 - (items.len() as i32 - 1) * step;
-    for t in items {
+    let step = if b.settings.compact { 31 } else { 38 };
+    let field = p.width - 10 - (items.len() as i32 - 1) * step;
+    for (i, t) in items.iter().enumerate() {
         if *t == T::Address {
-            let d = field - 14;
-            let h = row - 9;
-            p.hit(x + 7, y - h / 2, d, h, A::Tool(T::Address));
-            p.rect(
-                x + 7,
-                y - h / 2,
-                d,
-                h,
-                h / 2,
-                p.tone(0x9bffffff, 0xb41b344c),
-            );
-            p.icon(I::Shield, x + 28, y, 17, p.muted());
-            if b.focus == Some(Focus::Address) {
-                edit(p, b, x + 46, y, d - 55, 14)
-            } else if b.tab().url().is_empty() {
-                p.fit("Поиск или адрес сайта", x + 46, y, 13, p.muted(), d - 55)
+            let star = items.get(i + 1) == Some(&T::Star);
+            let d = field - 10 + if star { step } else { 0 };
+            let h = row - 10;
+            let focused = b.focus == Some(Focus::Address);
+            let edge = if focused {
+                alpha(p.accent(), 255)
             } else {
-                p.fit(b.tab().url(), x + 46, y, 14, p.ink(), d - 55)
+                p.palette.line
+            };
+            p.hit(x + 5, y - h / 2, d, h, A::Tool(T::Address));
+            p.rect(x + 5, y - h / 2, d, h, 6, edge);
+            p.rect(x + 6, y - h / 2 + 1, d - 2, h - 2, 5, p.sheet());
+            let blank = b.tab().url().is_empty();
+            p.icon(
+                if blank { I::Search } else { I::Globe },
+                x + 22,
+                y,
+                16,
+                p.muted(),
+            );
+            let text_width = field - 54;
+            if focused {
+                edit(p, b, x + 38, y, text_width, 13)
+            } else if blank {
+                p.fit(
+                    "Search or enter an address",
+                    x + 38,
+                    y,
+                    13,
+                    p.muted(),
+                    text_width,
+                )
+            } else {
+                p.fit(b.tab().url(), x + 38, y, 13, p.ink(), text_width)
             }
             x += field;
         } else {
-            tool(p, b, *t, x + step / 2, y, step - 4);
-            x += step
+            let inset = *t == T::Star && i > 0 && items[i - 1] == T::Address;
+            if inset {
+                tool(p, b, *t, x + step - 22, y, 24)
+            } else {
+                tool(p, b, *t, x + step / 2, y, step - 4)
+            }
+            x += step;
         }
     }
 }
@@ -196,22 +244,28 @@ fn start(p: &mut Paint, b: &Browser, x: i32, y: i32) {
     let s = &b.settings;
     if s.wordmark {
         let cy = if s.search { y - 72 } else { y };
-        let size = if p.height < 480 { 30 } else { 40 };
+        let size = if p.height < 480 {
+            26
+        } else if s.compact {
+            32
+        } else {
+            40
+        };
         let left = x - (p.tw("dusurf", size) + size + 16) / 2;
-        p.icon(I::Brand, left + size / 2, cy, size + 5, 0);
+        p.icon(I::Brand, left + size / 2, cy - 1, size + 10, 0);
         p.text("dusurf", left + size + 14, cy, size, p.ink())
     }
     let d = (p.width - 202).min(540);
     let left = x - d / 2;
     if s.search {
-        p.glass(left, y - 29, d, 58, 29, p.tone(0xb7ffffff, 0xef1b344c));
+        p.glass(left, y - 29, d, 58, 29, p.pill());
         p.hit(left, y - 29, d, 58, A::Search);
         p.icon(I::Search, left + 29, y, 23, p.accent());
         if b.focus == Some(Focus::Search) {
             edit(p, b, left + 54, y, d - 121, 16)
         } else {
             p.fit(
-                "Поиск или адрес сайта",
+                "Search or enter an address",
                 left + 54,
                 y,
                 16,
@@ -257,18 +311,18 @@ fn start(p: &mut Paint, b: &Browser, x: i32, y: i32) {
         px += step
     }
     if add {
-        p.glass(px, cy - 19, 38, 38, 19, p.tone(0x94ffffff, 0xdc18293d));
+        p.glass(px, cy - 19, 38, 38, 19, p.pill());
         p.button(I::Plus, A::Panel(Panel::Add), px + 19, cy, 36, 20, p.ink())
     }
 }
 fn chip(p: &mut Paint, t: &str, x: i32, y: i32, w: i32, h: i32, a: A, active: bool) {
     p.hit(x, y, w, h, a);
     let c = if active {
-        0xff19699f
+        p.accent()
     } else if p.hover == a {
         p.highlight()
     } else {
-        p.tone(0xaddef0ff, 0xc9324e69)
+        alpha(p.palette.selection, 160)
     };
     p.rect(x, y, w, h, h / 2, c);
     p.centered(
@@ -276,7 +330,7 @@ fn chip(p: &mut Paint, t: &str, x: i32, y: i32, w: i32, h: i32, a: A, active: bo
         x + w / 2,
         y + h / 2,
         13,
-        if active { 0xffffff } else { p.ink() },
+        if active { p.palette.bg } else { p.ink() },
     )
 }
 fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
@@ -293,12 +347,12 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
     p.glass(left, y, width, n, 26, alpha(p.sheet(), 249));
     p.hit(left, y, width, n, A::Scroll(0));
     let title = match panel {
-        Look => "Оформление",
-        Layout => "Панели",
-        History => "История",
-        Bookmarks => "Закладки",
-        Add => "Быстрый доступ",
-        Tabs => "Вкладки",
+        Look => "Appearance",
+        Layout => "Toolbars",
+        History => "History",
+        Bookmarks => "Bookmarks",
+        Add => "Shortcuts",
+        Tabs => "Tabs",
     };
     p.text(title, x, y + 35, 21, p.ink());
     p.button(I::Close, A::Dismiss, right - 3, y + 35, 30, 17, p.ink());
@@ -306,20 +360,44 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
     match panel {
         Look => {
             let opts = [
-                ("Тёмная тема", s.dark),
-                ("Боковая панель", s.sidebar),
-                ("Панель справа", s.right),
-                ("Компактный режим", s.compact),
-                ("Логотип", s.wordmark),
-                ("Поиск по центру", s.search),
-                ("Кнопка оформления", s.customize),
-                ("Строка вкладок", s.tabs),
-                ("Прозрачность", false),
-                ("Быстрый доступ", s.quick_access),
+                ("Theme", false),
+                ("Sidebar", s.sidebar),
+                ("Sidebar on the right", s.right),
+                ("Compact mode", s.compact),
+                ("Logo", s.wordmark),
+                ("Center search", s.search),
+                ("Customize button", s.customize),
+                ("Tab bar", s.tabs),
+                ("Transparency", false),
+                ("Shortcuts", s.quick_access),
             ];
             let row = (n - 120) / opts.len() as i32;
             for (i, (name, on)) in opts.iter().enumerate() {
                 let cy = y + 58 + row / 2 + i as i32 * row;
+                if i == 0 {
+                    p.text(name, x, cy, 14, p.ink());
+                    let height = (row - 2).min(28);
+                    for (j, (mode, label)) in [
+                        (ThemeMode::System, "System"),
+                        (ThemeMode::Light, "Light"),
+                        (ThemeMode::Dark, "Dark"),
+                    ]
+                    .into_iter()
+                    .enumerate()
+                    {
+                        chip(
+                            p,
+                            label,
+                            right - 303 + 103 * j as i32,
+                            cy - height / 2,
+                            97,
+                            height,
+                            A::Theme(mode),
+                            s.theme == mode,
+                        );
+                    }
+                    continue;
+                }
                 let a = A::Toggle(i);
                 p.hit(x - 6, cy - row / 2, width - 44, row, a);
                 if p.hover == a {
@@ -329,9 +407,9 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
                 if i == 8 {
                     let start = right - 184;
                     let fill = 120 * s.glass as i32 / 100;
-                    p.rect(start, cy - 2, 120, 4, 2, 0xffa4bacd);
-                    p.rect(start, cy - 2, fill, 4, 2, 0xff1984bc);
-                    p.rect(start + fill - 7, cy - 7, 14, 14, 7, 0xff1984bc);
+                    p.rect(start, cy - 2, 120, 4, 2, p.palette.line);
+                    p.rect(start, cy - 2, fill, 4, 2, alpha(p.accent(), 255));
+                    p.rect(start + fill - 7, cy - 7, 14, 14, 7, alpha(p.accent(), 255));
                     for i in 0..=20 {
                         p.hit(start + 6 * i - 3, cy - 10, 6, 20, A::Glass((i * 5) as u8))
                     }
@@ -344,7 +422,11 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
                     36,
                     20,
                     10,
-                    if *on { 0xff1984bc } else { 0xff96a9b8 },
+                    if *on {
+                        alpha(p.accent(), 255)
+                    } else {
+                        p.muted()
+                    },
                 );
                 p.rect(
                     right - if *on { 19 } else { 33 },
@@ -357,7 +439,7 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
             }
             chip(
                 p,
-                "Сбросить вид",
+                "Reset layout",
                 x,
                 y + n - 48,
                 136,
@@ -367,7 +449,7 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
             );
             chip(
                 p,
-                "Настроить панели",
+                "Edit toolbars",
                 right - 166,
                 y + n - 48,
                 166,
@@ -378,8 +460,8 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
         }
         Layout => {
             let row = (n - 136) / TOOLS.len() as i32;
-            p.text("Сверху", right - 200, y + 65, 13, p.muted());
-            p.text("Сбоку", right - 81, y + 65, 13, p.muted());
+            p.text("Top", right - 200, y + 65, 13, p.muted());
+            p.text("Side", right - 81, y + 65, 13, p.muted());
             for (i, &t) in TOOLS.iter().enumerate() {
                 let cy = y + 79 + i as i32 * row + row / 2;
                 p.icon(I::Tool(t), x + 8, cy, 16, p.accent());
@@ -417,7 +499,7 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
             }
             chip(
                 p,
-                "Оформление",
+                "Appearance",
                 x,
                 y + n - 45,
                 135,
@@ -426,7 +508,7 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
                 false,
             );
             p.text(
-                "→  Сдвинуть на одну позицию",
+                "→  Move one position",
                 right - 222,
                 y + n - 30,
                 13,
@@ -436,10 +518,10 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
         Add => {
             p.rect(x, y + 67, width - 56, 42, 16, p.highlight());
             edit(p, b, x + 14, y + 88, width - 84, 15);
-            p.text("Адрес сайта", x, y + 141, 13, p.muted());
+            p.text("Web address", x, y + 141, 13, p.muted());
             chip(
                 p,
-                "Добавить",
+                "Add",
                 right - 112,
                 y + 124,
                 112,
@@ -458,9 +540,9 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
             if len == 0 {
                 p.centered(
                     if panel == History {
-                        "Здесь появятся введённые адреса"
+                        "Addresses you enter will appear here"
                     } else {
-                        "Пока нет закладок"
+                        "No bookmarks yet"
                     },
                     w / 2,
                     h / 2,
@@ -483,10 +565,10 @@ fn overlay(p: &mut Paint, b: &Browser, panel: Panel) {
                 p.button(I::Close, remove, right - 5, cy, 30, 15, p.muted())
             }
             if panel == History && len > 0 {
-                chip(p, "Очистить", x, y + n - 50, 110, 32, A::Clear, false)
+                chip(p, "Clear", x, y + n - 50, 110, 32, A::Clear, false)
             }
             if panel == Tabs {
-                chip(p, "Новая вкладка", x, y + n - 50, 148, 32, A::New, true)
+                chip(p, "New Tab", x, y + n - 50, 148, 32, A::New, true)
             }
             if b.offset > 0 {
                 p.button(

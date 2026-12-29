@@ -3,7 +3,7 @@
 extern crate alloc;
 #[path = "../src/model.rs"]
 mod model;
-use model::{Action as A, Browser, Panel, Settings, Tool as T, DEFAULTS};
+use model::{Action as A, Browser, Panel, Settings, ThemeMode, Tool as T, DEFAULTS};
 
 fn browser() -> Browser {
     Browser::new(Settings::parse(DEFAULTS).unwrap())
@@ -24,11 +24,14 @@ fn settings_round_trip() {
     b.act(A::Go);
     let s = toml::to_string(&b.settings).unwrap();
     assert_eq!(Settings::parse(&s), Some(b.settings.clone()));
-    assert!(Settings::parse(&s.replace("86", "103")).is_none());
+    assert!(
+        Settings::parse(&s.replace(&format!("glass = {}", b.settings.glass), "glass = 103"))
+            .is_none()
+    );
     assert!(Settings::parse(&DEFAULTS.replace("Back", "Forward")).is_none());
     b.act(A::Defaults);
     assert_eq!(b.settings.shortcuts, ["doc.rust-lang.org"]);
-    assert!(!b.settings.dark);
+    assert_eq!(b.settings.theme, ThemeMode::System);
 }
 #[test]
 fn navigate_and_bookmark() {
@@ -60,4 +63,35 @@ fn unicode_edit_and_query() {
     assert_eq!(b.text, "я?");
     b.act(A::Go);
     assert!(b.tab().url().ends_with("%D1%8F%3F"));
+}
+
+#[test]
+fn layout_presets() {
+    let minimal = Settings::parse(DEFAULTS).unwrap();
+    let air = Settings::parse(include_str!("../assets/air.toml")).unwrap();
+    assert!(
+        minimal.compact
+            && !minimal.search
+            && !minimal.sidebar
+            && !minimal.customize
+            && !minimal.quick_access
+    );
+    assert!(minimal.toolbar.contains(&T::Address) && minimal.toolbar.contains(&T::Settings));
+    assert!(air.search && air.sidebar && air.customize && air.quick_access);
+}
+
+#[test]
+fn iris_profile_and_legacy_settings() {
+    let old = DEFAULTS.replace("theme = \"system\"", "dark = true");
+    let mut b = Browser::new(Settings::parse(&old).unwrap());
+    assert_eq!(b.settings.theme, ThemeMode::Dark);
+    for mode in [ThemeMode::Light, ThemeMode::Dark, ThemeMode::System] {
+        b.act(A::Theme(mode));
+        assert_eq!(
+            Settings::parse(&toml::to_string(&b.settings).unwrap())
+                .unwrap()
+                .theme,
+            mode
+        );
+    }
 }

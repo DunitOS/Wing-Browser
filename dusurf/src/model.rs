@@ -19,17 +19,17 @@ use Tool::*;
 impl Tool {
     pub fn label(self) -> &'static str {
         match self {
-            Back => "Назад",
-            Forward => "Вперёд",
-            Reload => "Обновить",
-            Address => "Адресная строка",
-            Star => "Добавить в закладки",
-            Sidebar => "Боковая панель",
-            Settings => "Настройки",
-            Home => "Начальная страница",
-            Bookmarks => "Закладки",
-            History => "История",
-            Night => "Тёмная тема",
+            Back => "Back",
+            Forward => "Forward",
+            Reload => "Reload",
+            Address => "Address bar",
+            Star => "Bookmark",
+            Sidebar => "Sidebar",
+            Settings => "Settings",
+            Home => "Home",
+            Bookmarks => "Bookmarks",
+            History => "History",
+            Night => "Switch theme",
         }
     }
 }
@@ -37,10 +37,34 @@ pub const TOOLS: [Tool; 11] = [
     Back, Forward, Reload, Address, Star, Sidebar, Settings, Home, Bookmarks, History, Night,
 ];
 
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum ThemeMode {
+    System,
+    Dark,
+    Light,
+}
+
+// Accept the original dark = true/false format on upgrade.
+fn read_mode<'de, D: serde::Deserializer<'de>>(d: D) -> Result<ThemeMode, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Value {
+        Legacy(bool),
+        Mode(ThemeMode),
+    }
+    Ok(match Value::deserialize(d)? {
+        Value::Legacy(true) => ThemeMode::Dark,
+        Value::Legacy(false) => ThemeMode::Light,
+        Value::Mode(mode) => mode,
+    })
+}
+
 #[derive(Clone, Serialize, Deserialize, PartialEq, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct Settings {
-    pub dark: bool,
+    #[serde(alias = "dark", deserialize_with = "read_mode")]
+    pub theme: ThemeMode,
     pub glass: u8,
     pub right: bool,
     pub compact: bool,
@@ -104,6 +128,7 @@ pub enum Action {
     Pin(usize),
     RemovePin(usize),
     Toggle(usize),
+    Theme(ThemeMode),
     Glass(u8),
     Cycle(Tool, bool),
     Shift(Tool, bool),
@@ -133,7 +158,7 @@ impl Tab {
     }
     pub fn title(&self) -> &str {
         if self.url().is_empty() {
-            "Новая вкладка"
+            "New Tab"
         } else {
             self.url()
         }
@@ -294,7 +319,7 @@ impl Browser {
                     self.current = self.tabs.len() - 1;
                     self.dismiss()
                 } else {
-                    self.message = "Открыто 24 вкладки"
+                    self.message = "Tab limit reached (24)"
                 }
             }
             A::Select(i) => {
@@ -356,7 +381,7 @@ impl Browser {
                     if url.len() <= 512 {
                         self.open(url)
                     } else {
-                        self.message = "Слишком длинный адрес"
+                        self.message = "Address too long"
                     }
                 }
             }
@@ -381,7 +406,7 @@ impl Browser {
                     Address => self.edit(Focus::Address),
                     Reload => {
                         if !self.tab().url().is_empty() {
-                            self.message = "WPE WebKit не подключён"
+                            self.message = "WPE WebKit is unavailable"
                         }
                     }
                     Bookmarks => self.panel = Some(Panel::Bookmarks),
@@ -396,7 +421,7 @@ impl Browser {
                         } else if self.settings.bookmarks.len() < 32 {
                             self.settings.bookmarks.insert(0, u)
                         } else {
-                            self.message = "В закладках уже 32 адреса";
+                            self.message = "Bookmark limit reached (32)";
                             return;
                         }
                         self.dirty = true;
@@ -425,10 +450,20 @@ impl Browser {
                 self.settings.glass = v;
                 self.dirty = true
             }
+            A::Theme(mode) => {
+                self.settings.theme = mode;
+                self.dirty = true
+            }
             A::Toggle(i) => {
                 let s = &mut self.settings;
                 match i {
-                    0 => s.dark = !s.dark,
+                    0 => {
+                        s.theme = match s.theme {
+                            ThemeMode::System => ThemeMode::Dark,
+                            ThemeMode::Dark => ThemeMode::Light,
+                            ThemeMode::Light => ThemeMode::System,
+                        }
+                    }
                     1 => s.sidebar = !s.sidebar,
                     2 => s.right = !s.right,
                     3 => s.compact = !s.compact,
@@ -464,7 +499,7 @@ impl Browser {
                 } else if !rail || (items.len() < 6 && t != Address) {
                     items.push(t)
                 } else {
-                    self.message = "На панели до шести кнопок";
+                    self.message = "Up to six buttons per panel";
                     return;
                 }
                 self.dirty = true

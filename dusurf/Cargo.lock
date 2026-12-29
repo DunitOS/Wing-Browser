@@ -175,6 +175,7 @@ version = "0.1.0"
 dependencies = [
  "dunit",
  "dunit_svg",
+ "dwm_settings",
  "libm",
  "serde",
  "toml",
