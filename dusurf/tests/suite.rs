@@ -1,0 +1,63 @@
+#![cfg(test)]
+#![allow(dead_code)]
+extern crate alloc;
+#[path = "../src/model.rs"]
+mod model;
+use model::{Action as A, Browser, Panel, Settings, Tool as T, DEFAULTS};
+
+fn browser() -> Browser {
+    Browser::new(Settings::parse(DEFAULTS).unwrap())
+}
+fn type_in(b: &mut Browser, text: &str) {
+    for c in text.chars() {
+        b.input(0, c as u32)
+    }
+}
+#[test]
+fn settings_round_trip() {
+    let mut b = browser();
+    b.act(A::Toggle(0));
+    b.act(A::Cycle(T::History, false));
+    b.act(A::Shift(T::Address, false));
+    b.act(A::Panel(Panel::Add));
+    type_in(&mut b, "doc.rust-lang.org");
+    b.act(A::Go);
+    let s = toml::to_string(&b.settings).unwrap();
+    assert_eq!(Settings::parse(&s), Some(b.settings.clone()));
+    assert!(Settings::parse(&s.replace("86", "103")).is_none());
+    assert!(Settings::parse(&DEFAULTS.replace("Back", "Forward")).is_none());
+    b.act(A::Defaults);
+    assert_eq!(b.settings.shortcuts, ["doc.rust-lang.org"]);
+    assert!(!b.settings.dark);
+}
+#[test]
+fn navigate_and_bookmark() {
+    let mut b = browser();
+    b.act(A::Search);
+    type_in(&mut b, "dunit.org");
+    b.act(A::Go);
+    assert_eq!(b.tab().url(), "https://dunit.org");
+    b.act(A::Tool(T::Star));
+    b.act(A::Tool(T::Back));
+    assert!(b.tab().url().is_empty());
+    b.act(A::Tool(T::Forward));
+    b.act(A::New);
+    b.act(A::Panel(Panel::Bookmarks));
+    b.act(A::Visit(0));
+    assert_eq!(b.tab().url(), "https://dunit.org");
+    b.act(A::Close(0));
+    assert_eq!(b.current, 0);
+    b.act(A::Close(0));
+    assert_eq!(b.tabs.len(), 1);
+}
+#[test]
+fn unicode_edit_and_query() {
+    let mut b = browser();
+    b.act(A::Search);
+    type_in(&mut b, "я ?");
+    b.input(0x4b, 0);
+    b.input(0xe, 0);
+    assert_eq!(b.text, "я?");
+    b.act(A::Go);
+    assert!(b.tab().url().ends_with("%D1%8F%3F"));
+}

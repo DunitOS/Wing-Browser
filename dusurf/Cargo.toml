@@ -1,0 +1,13 @@
+[package]
+name = "dusurf"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# tools/build.sh stages this crate under DUNIT_OS/build/dusurf.
+[dependencies]
+dunit = { path = "../../runtime/dunit", features = ["gui"] }
+dunit_svg = { path = "../../runtime/dunit-svg" }
+libm = "0.2"
+serde = { version = "=1.0.228", default-features = false, features = ["derive", "alloc"] }
+toml = { version = "=0.9.8", default-features = false, features = ["parse", "serde", "display"] }
