@@ -1,0 +1,81 @@
+{
+  "scope": "real native GIO process launch/wait and existing local descriptor transfer, plus opt-in POSIX signal semantics",
+  "target": "x86_64-unknown-dunit",
+  "kernel_commit": "b93248e15e3b149d25a5007014456dba4a25c33f",
+  "os_main_with_musl_pin": "b216ed4f7fb248a82aa1cec0d346cd5b85b1fef4",
+  "musl_commit": "a0c0fa69359b2efe5645224dbc29f6781f160cea",
+  "kernel_sha256": "426c01a01c0ce7dd261d2808088061cf9bc4d625d9cf482f8778556e5262ade5",
+  "spawn_object_sha256": "43c35b549dd9f1ae5200328c5473c8595748f2e3b9544c556d997bd23cc48640",
+  "guest": {
+    "ram_mib": 256,
+    "mode": "BIOS q35 TCG",
+    "nic": "none"
+  },
+  "cases": [
+    {
+      "parent": "signal-parent",
+      "parent_elf_sha256": "d59cbf5a0a2e59960eb82b547ed2e48f973188788674b53d5644df8b4b6ec548",
+      "child": "signal-child",
+      "child_elf_sha256": "3bfa152872fc979db1e910c224a10bd7dab209a4a8f0115d66e76a4876ca5286",
+      "ok": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "vfs_handles_clean": true,
+      "serial_excerpt": [
+        "[STDOUT] WING_CHILD_SIGNAL_STATE_PASS legacy",
+        "[WAIT] pid=3 kind=0 code=0",
+        "[STDOUT] WING_CHILD_SIGNAL_STATE_PASS defaults",
+        "[WAIT] pid=4 kind=0 code=0",
+        "[STDOUT] WING_CHILD_SIGNAL_STATE_PASS mask",
+        "[WAIT] pid=5 kind=0 code=0",
+        "[STDOUT] WING_CHILD_SIGNAL_STATE_PASS thread",
+        "[WAIT] pid=7 kind=0 code=0",
+        "[STDOUT] WING_PARENT_UNCHANGED_UNSUPPORTED_ATTR_DENIED_PASS",
+        "[EXEC] /app/signal-parent returned code=0",
+        "[PROCESS-RUN] VFS handles clean"
+      ]
+    },
+    {
+      "parent": "gio-launcher-webkit",
+      "parent_elf_sha256": "e3725702324aefb97d8aa9d7c4641f621de24bbf53e269b5b1232e7875da4813",
+      "child": "gio-child",
+      "child_elf_sha256": "74942e1d298da35f465bf5df4942975cb095699032b4e405dfcaa3dd039a2454",
+      "ok": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "vfs_handles_clean": true,
+      "serial_excerpt": [
+        "[STDOUT] WING_CHILD_STDOUT",
+        "[STDERR] WING_CHILD_STDERR",
+        "[WAIT] pid=3 kind=0 code=0",
+        "[STDOUT] WING_WEBKIT_GIO_SPAWN_PASS",
+        "[STDOUT] WING_WEBKIT_GIO_LAUNCH_WAIT_PASS",
+        "[EXEC] /app/gio-launcher-webkit returned code=0",
+        "[PROCESS-RUN] VFS handles clean"
+      ]
+    },
+    {
+      "parent": "gio-fd-parent",
+      "parent_elf_sha256": "0e9cc3f8777ee2cb953613ba82688d70ca4273f80e57ded5576f5291da99b1d2",
+      "child": "gio-fd-child",
+      "child_elf_sha256": "d8f668179ac47e28aed5f0f3560073ce44c7280a77c3294286a63f3ca6f4c9d3",
+      "ok": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "vfs_handles_clean": true,
+      "serial_excerpt": [
+        "[STDOUT] WING_GIO_FD_CHILD_PASS",
+        "[WAIT] pid=3 kind=0 code=0",
+        "[STDOUT] WING_GIO_FD_EXPLICIT_LOCAL_PIPE_PASS",
+        "[EXEC] /app/gio-fd-parent returned code=0",
+        "[PROCESS-RUN] VFS handles clean"
+      ]
+    }
+  ],
+  "observations": [
+    "Compatibility-only AT_RANDOM",
+    "legacy syscall probes 1145307140 and 1145307272",
+    "Actual GIO spawn and wait succeed; GSubprocessLauncher take_fd passes only selected owned pipe endpoint, read endpoint CLOEXEC enforced",
+    "No full WebKit process, Unix socketpair, SCM_RIGHTS, generic network or real page claim"
+  ]
+}

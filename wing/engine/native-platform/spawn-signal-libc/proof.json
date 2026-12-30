@@ -1,0 +1,88 @@
+{
+  "scope": "Native Dunit x86-64 child-only POSIX spawn signal defaults/mask; no network, grants or authority changes",
+  "musl_base": "cd16d84424a4ee360659853b979c895868b6ecfe",
+  "kernel_base": "734d401529847a450d260bd95e20eb71a627680f",
+  "source": {
+    "posix_spawn.c": {
+      "base_git_blob": "a67cd12489461da85a368fabc283f2fcd3712b8e",
+      "sha256": "cecb79a428bbcafaf95babcff5b2889674185537d82f6f28b9f41ab1a870dd70"
+    }
+  },
+  "object": {
+    "bytes": 3088,
+    "sha256": "43c35b549dd9f1ae5200328c5473c8595748f2e3b9544c556d997bd23cc48640",
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "libc_candidate": {
+    "old_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+    "sha256": "773f0df1ea5903e966282083407398e75a8c958ec2bde227ddd39753099dce6f",
+    "member_count": 1355,
+    "unchanged_members": 1354,
+    "replaced_member": "posix_spawn.lo",
+    "old_member_sha256": "65567e82ef7ef442c8e2c06e06fb3d08320fe86b208bb0f820ee3462d86efc89"
+  },
+  "elf": {
+    "bytes": 36296,
+    "sha256": "694306338c7e3ae0de467c5b66f030c1003343ad7fbec17eef7ec30db3e0d745",
+    "static": true
+  },
+  "kernel_sha256": "426c01a01c0ce7dd261d2808088061cf9bc4d625d9cf482f8778556e5262ade5",
+  "guest": {
+    "ram_mib": 256,
+    "mode": "BIOS q35 TCG",
+    "nic": "none",
+    "booted": true,
+    "ok": true,
+    "exit_code": 0,
+    "missing_markers": [],
+    "forbidden_hits": [],
+    "children_clean_exit_and_wait": 4,
+    "legacy_no_attr_fresh_signal_state": "PASS",
+    "defaults_only": "PASS",
+    "mask_only": "PASS",
+    "both": "PASS",
+    "unrequested_ignored_preserved": "PASS",
+    "caught_handler_reset": "PASS",
+    "high_bit_signal_64": "PASS",
+    "unmaskable_kill_stop_stripped": "PASS",
+    "parent_unchanged": "PASS",
+    "unsupported_flags_and_record_budget_rejected_without_child": "PASS",
+    "vfs_handles_clean": true
+  },
+  "observations": {
+    "first_attempt": "all child and parent checks passed with exit0, but dynamic printf child markers split across Dunit STDOUT frames; reran identical behavior with single constant puts markers",
+    "first_attempt_missing_markers": [
+      "SPAWN_SIGNALS_CHILD_legacy_PASS",
+      "SPAWN_SIGNALS_CHILD_defaults_PASS",
+      "SPAWN_SIGNALS_CHILD_mask_PASS",
+      "SPAWN_SIGNALS_CHILD_both_PASS"
+    ],
+    "compatibility_only_at_random": true,
+    "unsupported_legacy_syscall_numbers": [
+      1145307140
+    ],
+    "claims_excluded": [
+      "other unsupported spawn attributes",
+      "WebCore",
+      "GIO launch",
+      "network grants",
+      "external sites",
+      "ARM"
+    ]
+  },
+  "serial_excerpt": [
+    "[STDOUT] SPAWN_SIGNALS_CHILD_legacy_PASS",
+    "[WAIT] pid=3 kind=0 code=0",
+    "[STDOUT] SPAWN_SIGNALS_CHILD_defaults_PASS",
+    "[WAIT] pid=4 kind=0 code=0",
+    "[STDOUT] SPAWN_SIGNALS_CHILD_mask_PASS",
+    "[WAIT] pid=5 kind=0 code=0",
+    "[STDOUT] SPAWN_SIGNALS_CHILD_both_PASS",
+    "[WAIT] pid=6 kind=0 code=0",
+    "[STDOUT] SPAWN_SIGNALS_PARENT_UNCHANGED_PASS",
+    "[STDOUT] SPAWN_SIGNALS_UNSUPPORTED_AND_BUDGET_FAIL_CLOSED_PASS",
+    "[EXEC] /app/spawn-signals-witness returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ]
+}
