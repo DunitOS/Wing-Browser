@@ -1,0 +1,34 @@
+{
+  "scope": "native WebCore HTMLTokenizer with original parser defaults; not DOM/page renderer",
+  "upstream": "WPE WebKit 2.54.5",
+  "source_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "elf_sha256": "02b4e19037eef19de4f5def619467996f5a7d65542eda6df25348c3fde551d2d",
+  "elf_bytes": 607104,
+  "generated_names_sha256": "b40c9d0ba625d946034a604b7bd246d62041d8759bad14a4dcb96ec9d634885f",
+  "generated_entity_table_sha256": "719b71fe737976eeb8f5653788a8d13aaa292e039a059614d2d47a8f1c11da3c",
+  "isolated_options_sha256": "7ddebe02266d975a7eb4660381bb68c41b663dda8561b79273f207f05357ef94",
+  "native_objects": {
+    "SegmentedString.o": "5bdbb01a0f496faced045f6e73b72b04eea9cdb0406670d717a991a14f4dfb05",
+    "tokenizer-witness.o": "2ef7547ea8ea555e43cdc9d5f62beef82d66fe4fd477e48ce24a99ff5059478e",
+    "HTMLEntityParser.o": "9a1cbd2298c7ecda88bc0e7a862e50594d3035a5b7cc2d7856f0461df862dd00",
+    "HTMLEntityTable.o": "72c77c0a10500971b79e8be486108c77a24b5be4eb1a6703383be0d66bce36d6",
+    "HTMLEntitySearch.o": "e7c8f08c68f38529aefdd763b71a40ca53fa65ad17bc89f873dbf7e2e86a756e",
+    "HTMLTokenizer.o": "ec8eb59ea1e3cc6386fbaf5f75c441b75269dae15fcc1d671d3ad0bf200421bc"
+  },
+  "qemu_ram_mib": 256,
+  "network_interface": "none",
+  "ok": true,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "serial": "\n[EXEC] loading /app/tokenizer-witness\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] WEBCORE_TOKENIZER_DOCTYPE_TAG_ATTRIBUTE_PASS\n[STDOUT] \n[STDOUT] WEBCORE_TOKENIZER_TEXT_COMMENT_EOF_PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/tokenizer-witness returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+  "not_qualified": [
+    "DOM tree builder",
+    "CSS",
+    "layout",
+    "full WPE",
+    "HTTPS",
+    "real sites"
+  ]
+}
