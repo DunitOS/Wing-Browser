@@ -1,0 +1,36 @@
+{
+  "version": "WPE WebKit 2.54.5",
+  "archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "profile": {
+    "ENABLE_WPE_PLATFORM": true,
+    "ENABLE_MEDIA_STREAM": false,
+    "ENABLE_WPE_LEGACY_API": false,
+    "type": "isolated declared input generation, not configured WPE build"
+  },
+  "message_input_count": 192,
+  "generated_output_count": 390,
+  "repeat_generation": "all 390 file content hashes and input hashes identical",
+  "manifest_sha256": "521eab9fee135f747ae47122211f4826de49ba3fb17740c38b9f754ca73ffffa",
+  "MessageNames_h_sha256": "23e800ef14adf927f73a7d232912c88dccfb52dfe0d2c4d1b9943bcc1da4ede4",
+  "MessageNames_cpp_sha256": "2ba9aed974ea5c63fa5e85a1cac4bec646678d7cdf0d00840e517e8369afcc2c",
+  "compile_profile": "existing actual native JSC probe cmakeconfig.h (not a complete WPE feature configuration)",
+  "native_table_count": 3357,
+  "tested_metadata": [
+    "background color",
+    "page progress",
+    "document load completion"
+  ],
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_release_elf_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "object_sha256": "de9c52a31e0bd938ce1ddae4e837f08ad69ba55f63c29219e761be8550f973da",
+  "witness_sha256": "5885025fe23fe60ba8e9aec18317a92360f54ac7320760983c2c2c6f7ed28120",
+  "result": {
+    "ok": true,
+    "exit_code": 0,
+    "missing_markers": [],
+    "forbidden_hits": [],
+    "serial": "\n[EXEC] loading /app/message-names-witness\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[STDOUT] WPE_GENERATED_MESSAGE_NAMES_NATIVE_PASS\n[STDOUT] \n[STDOUT] WPE_GENERATED_MESSAGE_TABLE_COUNT 3357\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/message-names-witness returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+    "duration_s": 2.67
+  },
+  "limitations": "MessageNames metadata only, ordinary local test; actual GeneratedSerializers.h depends on genuine HTTPHeaderNames and Ruby-generated SharedPreferencesForWebProcess; no serialization, IPC dispatch, native full WPE build, or page rendering claim."
+}
