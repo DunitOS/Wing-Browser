@@ -1,0 +1,72 @@
+{
+  "scope": "Native Dunit existing POSIX socket facade + libsoup3.8.2/GIO; no-grant fail-closed, not a network request",
+  "target": "x86_64-unknown-dunit",
+  "facade_source": {
+    "socket.c": "bcac6ffa9897ce557a39f610dae0c23a4d276af23de16d6783b59aa79bf25779",
+    "dns_transaction.h": "3ba998ac23780ba5387042bb4f571a6231b22e231b990c62b4bc058f9514c1be",
+    "numeric_ipv6.h": "0348e1c25f682db1ccf8c41e87c7f4a01abe9506356b23a8957e79c12aecbed8",
+    "include/dunit/posix-sockets.h": "470170ca7882cb31eb63775994136c231009fb01a3b01a3427a16245487fb938"
+  },
+  "dependency_archives": {
+    "libsoup-3.0.a": "0ae7b2e6952d3d6a1d5e0e789aa9b705de3761e90fd962ed03e6e767b0601772",
+    "libgio-2.0.a": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+    "libglib-2.0.a": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+    "libgobject-2.0.a": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+    "libnghttp2.a": "f997391d598dfbf3bf3b8464d3a2879ad15267e6b7ce328f1f9f3a52ef5290a3",
+    "libpsl.a": "ce84096c418657b1054badecca66df9a75dd17f33da5970a56b3abb92c5f97c6"
+  },
+  "facade_archive": {
+    "bytes": 26882,
+    "sha256": "f2cba3d0cb63b265de68454a3b4d4feb1716b434ee5ce4675369a31d5235c361"
+  },
+  "elf": {
+    "bytes": 4844448,
+    "sha256": "063ec2b10e5c0917f7276b4f4a11c7075e2202f98902431059dd27d6e94ca534",
+    "static": true,
+    "link_map_facade_object": "libdunit_posix_sockets.a(socket.o):(.text)",
+    "symbols": [
+      "socket",
+      "dunit_socket_use_grant",
+      "bind",
+      "listen",
+      "getaddrinfo"
+    ]
+  },
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "guest": {
+    "mode": "QEMU BIOS q35 TCG",
+    "memory_mib": 256,
+    "nic": "none",
+    "booted": true,
+    "ok": true,
+    "exit_code": 0,
+    "missing_markers": [],
+    "forbidden_hits": [],
+    "network_test": null,
+    "selected_grant": 0,
+    "direct_socket": "IPv4 and IPv6 EACCES",
+    "gio_socket": "G_IO_ERROR_PERMISSION_DENIED",
+    "libsoup_local_listener": "G_IO_ERROR_PERMISSION_DENIED",
+    "vfs_handles_clean": true
+  },
+  "observations": {
+    "compatibility_only_at_random": true,
+    "unsupported_legacy_syscall_numbers": [
+      1145307140
+    ],
+    "claims_excluded": [
+      "authorized HTTP",
+      "DNS",
+      "TLS",
+      "WebKit NetworkProcess",
+      "external websites"
+    ]
+  },
+  "serial_excerpt": [
+    "[STDOUT] SOUP_FACADE_DIRECT_DENIAL_PASS",
+    "[STDOUT] SOUP_FACADE_GIO_DENIAL_PASS",
+    "[STDOUT] SOUP_FACADE_LIBSOUP_DENIAL_PASS",
+    "[EXEC] /app/soup-adapter-no-grant returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ]
+}
