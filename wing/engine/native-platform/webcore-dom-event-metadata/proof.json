@@ -1,0 +1,59 @@
+{
+  "abi": "Release WTF, NDEBUG, 16-byte StringView",
+  "active_event_types": 334,
+  "blocked_compiles": {
+    "HTMLParserOptions": "actual WPE ResourceError/platform config required",
+    "ThreadGlobalData": "FontPlatformSerializedData/graphics platform config required"
+  },
+  "build_replay": {
+    "all_five_objects_byte_identical": true,
+    "event_generated_files_byte_identical": true,
+    "hashes": {
+      "CommonAtomStrings.o": "1c9f1c25ca3c72f4571bde65421296ab0fbad3fdf671cca346f8c5d693d281fe",
+      "EventNames.o": "cdcaba46044dca405c4c470ac265de9f48c1476075f705a85e9af0819b50a8c4",
+      "NameValidation.o": "5c88b05ebffd218d676af36ab1cca758c1b4e4023616752f1830d9b2a9a07674",
+      "QualifiedName.o": "5a4013512694ab62f975b2c4f35fda81efb9218c040f20189af0cef18f320107",
+      "QualifiedNameCache.o": "92e3fb209e3a8b2a2ef726b3e212521dcb8d020ce4eb7739f4bdae7415fb31e1",
+      "dom-event-native": "c55cb33fb639edfa80b935f22f91d8c949b30fdc07886436a46dfbcf77dbacf1",
+      "generated/EventNames.cpp": "5253341aa3647cf97261239eabc10c6d046dc08f1a03db0a26344ba4e20c1545",
+      "generated/EventNames.h": "948694f173517f72d6940786795332905889f0a087b53c4286e6dc7b4ea2b62f",
+      "witness.o": "dc1512cfaa835e8a6cec4f1fe750e5bbfa6d422569121ee642fdcd7e2e107226"
+    },
+    "witness_object_and_elf_byte_identical": true
+  },
+  "checks": 1028,
+  "generated_array_slots": 335,
+  "guest_memory_mib": 256,
+  "initial": "Witness iterated all 335 slots despite disabled Apple Pay coupon event; fault occurred on null AtomString. Final witness checks active bound and null padding explicitly. No upstream lookup change.",
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "linked_runtime": [
+    "EventNames",
+    "NameValidation"
+  ],
+  "native_objects": [
+    "EventNames",
+    "NameValidation",
+    "QualifiedName",
+    "QualifiedNameCache",
+    "CommonAtomStrings"
+  ],
+  "nic": "none",
+  "qemu": {
+    "exit_code": 0,
+    "forbidden_hits": [],
+    "missing_markers": [],
+    "ok": true,
+    "reason": "completed"
+  },
+  "scope": "upstream EventNames and NameValidation runtime witness; other three DOM objects compiled only",
+  "sha256": {
+    "dom-event-native": "c55cb33fb639edfa80b935f22f91d8c949b30fdc07886436a46dfbcf77dbacf1",
+    "generated/EventNames.cpp": "5253341aa3647cf97261239eabc10c6d046dc08f1a03db0a26344ba4e20c1545",
+    "generated/EventNames.h": "948694f173517f72d6940786795332905889f0a087b53c4286e6dc7b4ea2b62f",
+    "replay-result.json": "67f5673b348a6e7fa3fd129afb82f0da31e0c0e801e55bb63ad1010ad9101a76",
+    "result.json": "f74ce1a1223e976d438a6208f56053597b81a2e65f8d11a2c306110b8e3b50a8"
+  },
+  "source_archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "version": "WPE WebKit 2.54.5"
+}
