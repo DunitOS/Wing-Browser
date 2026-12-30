@@ -1,0 +1,33 @@
+{
+  "checks": 12,
+  "guest_memory_mib": 256,
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "nic": "none",
+  "profile": "WPE 2.54.5 minimal --defines empty, JSC-only native probe config",
+  "qemu": {
+    "exit_code": 0,
+    "forbidden_hits": [],
+    "missing_markers": [],
+    "ok": true,
+    "reason": "completed"
+  },
+  "scope": "complete generated CSSPropertyParsing.cpp compilation and keyword fast-path eligibility only",
+  "script_replay": {
+    "binary_identical": false,
+    "binary_sha256": "51a287fdb606687a8870dcc52a0e1004ced70e1bcb95eb3badb6d6b58b303119",
+    "exit_code": 0,
+    "forbidden_hits": [],
+    "missing_markers": [],
+    "note": "Complete generated parser object is byte-identical across builds; witness executable has different source file name and both QEMU runs passed.",
+    "object_sha256": "de9a86db0d3cc68d145c1e5d878ce13d65039570ad7e3e6ba9a79b989c4ec061",
+    "ok": true,
+    "result_sha256": "9596e845157de9494a059e931b1b956fc7a891cfefafe4c1870d850df20dd2a8"
+  },
+  "sha256": {
+    "css-fast-result.json": "08c6f63c28e71b552d8ae7fd1ede96248f4f0056ac5862091f3e6583a5d225e0",
+    "css-generated/CSSPropertyParsing.cpp": "ecfe927aebf628fe8f0549816f737f527679634242f20f3bd60988cbb410a283",
+    "css-parser-fast-native": "23969b18de0a76412345eb28ce81c1fda7057e0b683bb122215e41dcc8790a8e",
+    "css-property-parsing.o": "de9a86db0d3cc68d145c1e5d878ce13d65039570ad7e3e6ba9a79b989c4ec061"
+  }
+}
