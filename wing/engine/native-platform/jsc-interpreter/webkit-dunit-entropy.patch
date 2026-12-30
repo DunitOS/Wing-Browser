@@ -1,0 +1,69 @@
+--- a/Source/WTF/wtf/RandomDevice.cpp
++++ b/Source/WTF/wtf/RandomDevice.cpp
+@@ -27,6 +27,7 @@
+ #include "config.h"
+ #include <wtf/RandomDevice.h>
+ 
++#include <algorithm>
+ #include <stdlib.h>
+ 
+ #if !OS(DARWIN) && !OS(FUCHSIA) && OS(UNIX)
+@@ -51,7 +52,7 @@
+ 
+ namespace WTF {
+ 
+-#if !OS(DARWIN) && !OS(FUCHSIA) && OS(UNIX)
++#if !OS(DARWIN) && !OS(FUCHSIA) && !OS(DUNIT) && OS(UNIX)
+ NEVER_INLINE NO_RETURN_DUE_TO_CRASH static void crashUnableToOpenURandom()
+ {
+     CRASH();
+@@ -63,7 +64,9 @@
+ }
+ #endif
+ 
+-#if !OS(DARWIN) && !OS(FUCHSIA) && !OS(WINDOWS)
++#if OS(DUNIT)
++RandomDevice::RandomDevice() = default;
++#elif !OS(DARWIN) && !OS(FUCHSIA) && !OS(WINDOWS)
+ RandomDevice::RandomDevice()
+ {
+     int ret = 0;
+@@ -76,7 +79,9 @@
+ }
+ #endif
+ 
+-#if !OS(DARWIN) && !OS(FUCHSIA) && !OS(WINDOWS)
++#if OS(DUNIT)
++RandomDevice::~RandomDevice() = default;
++#elif !OS(DARWIN) && !OS(FUCHSIA) && !OS(WINDOWS)
+ RandomDevice::~RandomDevice()
+ {
+     close(m_fd);
+@@ -91,6 +96,15 @@
+     RELEASE_ASSERT(!CCRandomGenerateBytes(buffer.data(), buffer.size()));
+ #elif OS(FUCHSIA)
+     zx_cprng_draw(buffer.data(), buffer.size());
++#elif OS(DUNIT)
++    // Native Dunit getentropy only. It delegates to the trusted getrandom
++    // contract and fails closed if no cryptographic entropy is available.
++    while (!buffer.empty()) {
++        constexpr size_t maximumRequest = 256;
++        auto count = std::min(buffer.size(), maximumRequest);
++        RELEASE_ASSERT(!getentropy(buffer.data(), count));
++        buffer = buffer.subspan(count);
++    }
+ #elif OS(UNIX)
+     ssize_t amountRead = 0;
+     while (static_cast<size_t>(amountRead) < buffer.size()) {
+--- a/Source/bmalloc/bmalloc/CryptoRandom.cpp
++++ b/Source/bmalloc/bmalloc/CryptoRandom.cpp
+@@ -116,6 +116,9 @@
+ #elif BOS(WINDOWS)
+     // TODO Generate random bytes - this appears to be unused when running libpas
+     BCRASH();
++#elif defined(__DUNIT__)
++    // Native strict entropy provider; no device or compatibility fallback.
++    RELEASE_BASSERT(!getentropy(randomness, length));
+ #else
+     static std::once_flag onceFlag;
+     static int fd;

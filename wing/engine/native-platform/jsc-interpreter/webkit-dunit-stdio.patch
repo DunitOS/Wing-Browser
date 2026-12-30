@@ -1,0 +1,10 @@
+--- a/Source/WTF/wtf/PrintStream.cpp
++++ b/Source/WTF/wtf/PrintStream.cpp
+@@ -27,6 +27,7 @@
+ #include <wtf/PrintStream.h>
+ 
+ #include <inttypes.h>
++#include <wchar.h>
+ #include <wtf/text/AtomString.h>
+ #include <wtf/text/CString.h>
+ #include <wtf/text/MakeString.h>

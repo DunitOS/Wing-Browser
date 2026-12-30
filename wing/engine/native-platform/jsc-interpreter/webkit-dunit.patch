@@ -1,0 +1,37 @@
+--- a/Source/cmake/WebKitCommon.cmake
++++ b/Source/cmake/WebKitCommon.cmake
+@@ -197,7 +197,11 @@
+     # -----------------------------------------------------------------------------
+     # Determine the operating system
+     # -----------------------------------------------------------------------------
+-    if (UNIX)
++    if (CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++        set(WTF_OS_DUNIT 1)
++        # Use the POSIX source-portability paths, not the Linux ABI.
++        set(WTF_OS_UNIX 1)
++    elseif (UNIX)
+         if (APPLE)
+             set(WTF_OS_MACOS 1)
+         elseif (CMAKE_SYSTEM_NAME MATCHES "Linux")
+--- a/Source/WTF/wtf/PlatformOS.h
++++ b/Source/WTF/wtf/PlatformOS.h
+@@ -107,6 +107,11 @@
+ #define WTF_OS_HURD 1
+ #endif
+ 
++/* OS(DUNIT) - DunitOS */
++#if defined(__DUNIT__)
++#define WTF_OS_DUNIT 1
++#endif
++
+ /* OS(LINUX) - Linux */
+ #if defined(__linux__)
+ #define WTF_OS_LINUX 1
+@@ -135,6 +140,7 @@
+ /* OS(UNIX) - Any Unix-like system */
+ #if    OS(AIX)              \
+     || OS(DARWIN)           \
++    || OS(DUNIT)            \
+     || OS(FREEBSD)          \
+     || OS(FUCHSIA)          \
+     || OS(HAIKU)            \

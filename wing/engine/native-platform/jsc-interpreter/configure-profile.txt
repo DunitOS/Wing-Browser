@@ -1,0 +1,26 @@
+Actual native source build config (Dunit x86-64, no JIT/Wasm), upstream WPE WebKit release source 2.54.5:
+
+PORT=JSCOnly
+CMAKE_BUILD_TYPE=Release
+CMAKE_SYSTEM_NAME=Dunit
+CMAKE_SYSTEM_PROCESSOR=x86_64
+CMAKE_C_COMPILER_TARGET=x86_64-unknown-dunit
+CMAKE_CXX_COMPILER_TARGET=x86_64-unknown-dunit
+CMAKE_TRY_COMPILE_TARGET_TYPE=EXECUTABLE
+ENABLE_STATIC_JSC=ON
+ENABLE_JIT=OFF
+ENABLE_DFG_JIT=OFF
+ENABLE_FTL_JIT=OFF
+ENABLE_C_LOOP=ON
+ENABLE_WEBASSEMBLY=OFF
+ENABLE_SAMPLING_PROFILER=OFF
+USE_SYSTEM_MALLOC=ON
+USE_HEADER_MAPS=OFF
+USE_LIBBACKTRACE=OFF
+ENABLE_JSC_GLIB_API=OFF
+EVENT_LOOP_TYPE=Generic
+ENABLE_REMOTE_INSPECTOR=OFF
+Actual native ICU 79.1 include/common/i18n/data build inputs pinned in dependency recipes; native compiler-rt libatomic archive selected by explicit target -L path.
+
+Host generators: Perl 5.40.1, Python 3.12.16, Ruby 3.3.14. Host tools only, no guest execution or host browser rendering.
+First configure stopped on upstream C-loop/sampling-profiler conflict; second on absent optional release hmaptool. Legitimate upstream options resolved those without changing target security or ABI. Successful configure and Ninja generation in configure-jsc-native, then cmake --build configure-jsc-native --target WTF.

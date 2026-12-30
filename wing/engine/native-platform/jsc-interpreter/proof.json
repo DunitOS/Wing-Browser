@@ -1,0 +1,77 @@
+{
+  "source_version": "2.54.5",
+  "target": "x86_64-unknown-dunit",
+  "port": "JSCOnly",
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "artifacts": {
+    "source": {
+      "sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+      "bytes": 49598020
+    },
+    "jsc_archive": {
+      "sha256": "56dd13cdf1bbb6b4359093a95f901490be9040653652eaff37a96f55458089ae",
+      "bytes": 2005066
+    },
+    "wtf_archive": {
+      "sha256": "cb8661e8cdd2420c7acad908a5477a0b3e6adf95e8e4c7bd858f511268b175e5",
+      "bytes": 261154
+    },
+    "bmalloc_archive": {
+      "sha256": "9747830ef522cbc8f92588c46db2f39ffc527c5208e083c818329c3ae0214427",
+      "bytes": 29152
+    },
+    "test_icu_archive": {
+      "sha256": "a31798d7615934d1f0ecbbd3b9a3c33d996266d6c728382f86002157a9aa4293",
+      "bytes": 2958452
+    },
+    "elf": {
+      "sha256": "8a11da20229319229c2e7629f8b79614a5ca747e1eb8b5a86773afef087ed796",
+      "bytes": 19424984
+    },
+    "kernel": {
+      "sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+      "bytes": 4953728
+    },
+    "iso": {
+      "sha256": "3cac2fb6ee168b329c01804232975950cce2f8c08911c1d28ecc8802d087361e",
+      "bytes": 25171968
+    }
+  },
+  "interpreter_object_count": 53,
+  "jit": false,
+  "wasm": false,
+  "runs": [
+    {
+      "ram_mib": 512,
+      "trusted_virtio_entropy": true,
+      "ok": true,
+      "exit_code": 0,
+      "markers": [
+        "JSC_NATIVE_ARITHMETIC_PASS",
+        "JSC_NATIVE_ARRAY_JSON_PASS",
+        "JSC_NATIVE_REGEXP_PASS",
+        "JSC_NATIVE_CLOSURE_PASS",
+        "[EXEC] /app/jsc-witness-size returned code=0",
+        "[PROCESS-RUN] VFS handles clean"
+      ],
+      "missing_markers": [],
+      "forbidden_hits": []
+    },
+    {
+      "ram_mib": 256,
+      "trusted_virtio_entropy": true,
+      "ok": true,
+      "exit_code": 0,
+      "markers": [
+        "JSC_NATIVE_ARITHMETIC_PASS",
+        "JSC_NATIVE_ARRAY_JSON_PASS",
+        "JSC_NATIVE_REGEXP_PASS",
+        "JSC_NATIVE_CLOSURE_PASS",
+        "[EXEC] /app/jsc-witness-size returned code=0",
+        "[PROCESS-RUN] VFS handles clean"
+      ],
+      "missing_markers": [],
+      "forbidden_hits": []
+    }
+  ]
+}
