@@ -1,0 +1,31 @@
+{
+  "scope": "native WebCore HTML character reference parser only",
+  "upstream": "WPE WebKit 2.54.5",
+  "source_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "elf_sha256": "606e415ea07d70383f44e944798c4432fb8bf65f3cdde3204a0b3cef4c8c225d",
+  "elf_bytes": 441152,
+  "generated_table_sha256": "719b71fe737976eeb8f5653788a8d13aaa292e039a059614d2d47a8f1c11da3c",
+  "native_objects": {
+    "SegmentedString.o": "5bdbb01a0f496faced045f6e73b72b04eea9cdb0406670d717a991a14f4dfb05",
+    "HTMLEntityParser.o": "9a1cbd2298c7ecda88bc0e7a862e50594d3035a5b7cc2d7856f0461df862dd00",
+    "HTMLEntityTable.o": "72c77c0a10500971b79e8be486108c77a24b5be4eb1a6703383be0d66bce36d6",
+    "HTMLEntitySearch.o": "e7c8f08c68f38529aefdd763b71a40ca53fa65ad17bc89f873dbf7e2e86a756e",
+    "entity-witness.o": "43825f7a3cf1ce394138991715f3c8b44bb1c1d28f89b5ab6b1d714587ea4ff8"
+  },
+  "qemu_ram_mib": 256,
+  "network_interface": "none",
+  "ok": true,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "serial": "\n[EXEC] loading /app/entity-witness\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[STDOUT] WEBCORE_HTML_NAMED_ENTITIES_PASS\n[STDOUT] \n[STDOUT] WEBCORE_HTML_NUMERIC_ENTITIES_PASS\nWEBCORE_HTML_UTF16_SUFFIX_PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/entity-witness returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+  "not_qualified": [
+    "full HTML parser",
+    "DOM",
+    "layout",
+    "full WPE",
+    "HTTPS",
+    "real sites"
+  ]
+}
