@@ -1,0 +1,29 @@
+{
+  "scope": "Native local-only libsoup transport witness; runtime blocked before client request",
+  "verdict": "BLOCKED",
+  "archive_sha256": "0ae7b2e6952d3d6a1d5e0e789aa9b705de3761e90fd962ed03e6e767b0601772",
+  "witness_sha256": "96d940244bbaff7d8dfa348109f2d048e8f61caf98e976034924e2ed634cd546",
+  "elf_bytes": 4842376,
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "iso_sha256": "53bcb771b20738435b69a1f68c9f2ca4ba6268b72f48fb71b0a2b84bd34d661e",
+  "root_archive_sha256": "d17087c754862be47a8142166d5d6079c3e12952085e7d1bf9ce79ec82b2814d",
+  "result_sha256": "0207013e451502982eb5a568f1cf8b2080cf235032923c373e6fe8c8fa8e8085",
+  "serial_sha256": "916046874979736fdf54dd1b76aaea750e329abc34e09810606be6f3719123d4",
+  "ram_mib": 256,
+  "network_interface": "none",
+  "elf_check": "native static x86-64, 4 load segments",
+  "result": "soup_server_listen_local returned false: Unable to create socket: Function not implemented",
+  "gio_error_domain": "g-io-error-quark",
+  "gio_error_code": 15,
+  "unsupported_socket_sentinel": 1145307165,
+  "process_exit": 2,
+  "vfs_handles_clean": true,
+  "client_requests": 0,
+  "harness_observation_pass": true,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "notes": [
+    "No changes to system ABI or authority; no alternative attempted.",
+    "The harness only captures the exact ordinary blocker and clean exit; no functional HTTP qualification."
+  ]
+}
