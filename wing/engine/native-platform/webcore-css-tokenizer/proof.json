@@ -1,0 +1,32 @@
+{
+  "scope": "native WebCore CSS lexical tokenizer, not property grammar or layout",
+  "upstream": "WPE WebKit 2.54.5",
+  "source_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "elf_sha256": "c0d312142219e098bbed674c76f092f0ef6636f01e587d117000b9c3bfdcad31",
+  "elf_bytes": 579992,
+  "native_objects": {
+    "CSSTokenizerInputStream.o": "82192d140aa881dac8878b1bbcc46758dbd65083e8e825db44311594f69a0c04",
+    "CSSUnits.o": "3bf889c4c9cdef8632877820fdc24fb6cb8d2807b3a9aca8780de23329866c4e",
+    "css-tokenizer-witness.o": "61a817f11912f7f008aa3aaa16b8cde3e30eeb8dc1a22aa4187158216607ccb4",
+    "CSSParserToken.o": "a93e0f8cb87215cf2ae3abefbe29258c6d550f40faf32cc51efa8fd627a0542a",
+    "CSSTokenizer.o": "d8bd354262f4f100fd59de55055880884bfc5053ae86b84f2cfa2f65e430d67c"
+  },
+  "semantic_methods_preserved_sha256": "95fb040dbe94bc0417500198fc48675c9257f3e1dc2bf1756e2bf8a5462b3388",
+  "qemu_ram_mib": 256,
+  "network_interface": "none",
+  "ok": true,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "serial": "\n[EXEC] loading /app/css-tokenizer-witness\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] CSS_NATIVE_21_TOKEN_KINDS_PASS\n[STDOUT] \n[STDOUT] CSS_NATIVE_NAMES_UNITS_NUMBERS_BLOCKS_PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/css-tokenizer-witness returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+  "not_qualified": [
+    "CSS property grammar",
+    "CSSOM",
+    "style resolution",
+    "DOM",
+    "layout",
+    "full WPE",
+    "real sites"
+  ]
+}

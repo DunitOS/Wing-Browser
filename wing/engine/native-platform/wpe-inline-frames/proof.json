@@ -1,0 +1,35 @@
+{
+  "scope": "real upstream WPE MessageInfo inline framing helper with actual GSocket; full ConnectionGLib patch not built",
+  "upstream": "WPE WebKit 2.54.5, GLib 2.90.3",
+  "source_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "kernel_commit": "083a64a2ab6be2a2fb428a10d27e84cacd823de5",
+  "kernel_sha256": "fc5b5728bd3b41fc8e505c96d54d888325adecc0bfbed73ea5fcedc558472568",
+  "musl_commit": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+  "elf_sha256": "c489b1fd9e7dc834bc61d58c7ea7815772c25ffc0cca20500d843588ac9dd3ef",
+  "elf_bytes": 3357024,
+  "upstream_messageinfo_sha256": "2bd01023f797195eb77013b1197dfc15478a3a8bee5911159b6b57e16299c664",
+  "native_musl_objects": {
+    "getpeername.lo": "ff4342c96e74edccaa287899917fde2200df74d63a2631c7504e37e8bd953ecb",
+    "recvfrom.lo": "049007dcb35ad579579f881b8edafee60fcbf1517d04f49826b3ae2ea84c5f26",
+    "getsockname.lo": "7516f243c76076ffea4a2873688b0335b5ee40797b87b5c7a7d336c4c40e0140",
+    "recvmsg.lo": "97fa8d6531c7d5eb649b87388607eac74021b841274b67441f93902c4294b79d",
+    "socketpair.lo": "e2e0b4d6af9553d6f9ae2e175de6bacdb71191c9a1ffe6af46601df41ec67d1d",
+    "sendmsg.lo": "61514252c8c12b37568148c144c295cdca3192fab73657314396cab6ec68d6d0",
+    "getsockopt.lo": "d615c07ae155958d729f147a542da81ea3ee5596b728f49916933711557a5841",
+    "sendto.lo": "ce1912862890649b84d61b398c6b90744a8cbfb837938b76d4cf4d9de33bde15"
+  },
+  "qemu_ram_mib": 256,
+  "network_interface": "none",
+  "ok": true,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "serial": "\n[EXEC] loading /app/inline-frame-witness\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] WPE_MESSAGEINFO_INLINE_FRAMING_PASS\n[STDOUT] \n[STDOUT] WPE_MESSAGEINFO_ATTACHMENT_REFUSED_EOF_PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/inline-frame-witness returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+  "not_qualified": [
+    "full ConnectionGLib integration",
+    "decoder and dispatch",
+    "shared-memory transfer",
+    "SCM_RIGHTS",
+    "full WebKit",
+    "real sites"
+  ]
+}

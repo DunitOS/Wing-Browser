@@ -1,0 +1,149 @@
+--- a/Source/WebKit/Platform/IPC/unix/UnixMessage.h
++++ b/Source/WebKit/Platform/IPC/unix/UnixMessage.h
+@@ -29,6 +29,7 @@
+ 
+ #include "Attachment.h"
+ #include "Encoder.h"
++#include "MessageInfo.h"
+ #include <WebCore/SharedMemory.h>
+ #include <wtf/StdLibExtras.h>
+ #include <wtf/TZoneMallocInlines.h>
+@@ -36,64 +37,6 @@
+ 
+ namespace IPC {
+ 
+-class MessageInfo {
+-public:
+-    MessageInfo()
+-    {
+-        // The entire MessageInfo is passed to write(), so we have to zero our
+-        // padding bytes to avoid writing uninitialized memory.
+-        zeroBytes(*this);
+-    }
+-
+-#if OS(ANDROID)
+-    MessageInfo(size_t bodySize, size_t initialAttachmentCount, size_t hardwareBufferCount)
+-        : MessageInfo()
+-    {
+-        m_bodySize = bodySize;
+-        m_attachmentCount = initialAttachmentCount;
+-        m_hardwareBufferCount = hardwareBufferCount;
+-    }
+-
+-    size_t hardwareBufferCount() const { return m_hardwareBufferCount; }
+-#else
+-    MessageInfo(size_t bodySize, size_t initialAttachmentCount)
+-        : MessageInfo()
+-    {
+-        m_bodySize = bodySize;
+-        m_attachmentCount = initialAttachmentCount;
+-    }
+-#endif
+-
+-    MessageInfo(const MessageInfo& info)
+-        : MessageInfo()
+-    {
+-        *this = info;
+-    }
+-
+-    MessageInfo& operator=(const MessageInfo&) = default;
+-
+-    void setBodyOutOfLine()
+-    {
+-        ASSERT(!isBodyOutOfLine());
+-
+-        m_isBodyOutOfLine = true;
+-        m_attachmentCount++;
+-    }
+-
+-    bool isBodyOutOfLine() const { return m_isBodyOutOfLine; }
+-    size_t bodySize() const { return m_bodySize; }
+-    size_t attachmentCount() const { return m_attachmentCount; }
+-
+-private:
+-    // The MessageInfo will be copied using memcpy, so all members must be trivially copyable.
+-    size_t m_bodySize;
+-    size_t m_attachmentCount;
+-#if OS(ANDROID)
+-    size_t m_hardwareBufferCount;
+-#endif
+-    bool m_isBodyOutOfLine;
+-};
+-
+ class UnixMessage {
+     WTF_MAKE_TZONE_ALLOCATED_INLINE(UnixMessage);
+ public:
+--- a/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp
++++ b/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp
+@@ -30,6 +30,9 @@
+ #include "IPCUtilities.h"
+ #include "Logging.h"
+ #include "UnixMessage.h"
++#if OS(DUNIT)
++#include "DunitInlineMessage.h"
++#endif
+ #include <gio/gio.h>
+ #include <gio/gunixconnection.h>
+ #include <gio/gunixfdmessage.h>
+@@ -247,6 +250,14 @@
+ IGNORE_CLANG_WARNINGS_BEGIN("unsafe-buffer-usage")
+ static ssize_t readBytesFromSocket(GSocket* socket, Vector<uint8_t>& buffer, Vector<UnixFileDescriptor>& fileDescriptors, GCancellable* cancellable, GError** error)
+ {
++#if OS(DUNIT)
++    if (!fileDescriptors.isEmpty())
++        return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Unexpected existing IPC attachments");
++    auto read = receiveDunitInlineMessage(socket, buffer.mutableSpan(), cancellable, error);
++    if (read > 0)
++        buffer.shrink(read);
++    return read;
++#else
+     GUniqueOutPtr<GSocketControlMessage*> messages;
+     gint messagesCount = 0;
+     gint flags = 0;
+@@ -280,6 +291,7 @@
+     }
+ 
+     return bytesRead;
++#endif
+ }
+ IGNORE_CLANG_WARNINGS_END
+ 
+@@ -393,12 +405,17 @@
+         return false;
+     }
+ 
++#if OS(DUNIT)
++    if (!outputMessage.attachments().isEmpty() || outputMessage.bodySize() > dunitInlineMessageMaxSize - sizeof(MessageInfo))
++        return false;
++#else
+     size_t messageSizeWithBodyInline = sizeof(MessageInfo) + (outputMessage.attachments().size() * sizeof(AttachmentInfo)) + outputMessage.bodySize();
+     if (messageSizeWithBodyInline > s_messageMaxSize && outputMessage.bodySize()) {
+         if (!outputMessage.setBodyOutOfLine())
+             return false;
+     }
+ 
++#endif
+     return sendOutputMessage(WTF::move(outputMessage));
+ }
+ 
+@@ -413,6 +430,12 @@
+ 
+     auto& messageInfo = outputMessage.messageInfo();
+     const auto& attachments = outputMessage.attachments();
++#if OS(DUNIT)
++    if (!attachments.isEmpty())
++        return false;
++    GUniqueOutPtr<GError> error;
++    auto bytesWritten = sendDunitInlineMessage(m_socket.get(), messageInfo, outputMessage.body(), m_cancellable.get(), &error.outPtr());
++#else
+     GOutputVector outputVector[3];
+     int outputVectorLength = 0;
+ 
+@@ -470,6 +493,7 @@
+         // File descriptors are owned by UnixMessage, so steal them from the control message to avoid a double close.
+         g_free(g_unix_fd_message_steal_fds(G_UNIX_FD_MESSAGE(controlMessage.get()), nullptr));
+     }
++#endif
+     if (bytesWritten >= 0) {
+ #if OS(ANDROID)
+         RELEASE_ASSERT(m_outgoingHardwareBuffers.isEmpty());
