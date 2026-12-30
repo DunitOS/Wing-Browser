@@ -1,0 +1,100 @@
+{
+  "scope": "Native Skia raster into borrowed SDK ARGB content rectangle, not WebKit or webpage rendering",
+  "date": "2026-12-30",
+  "verdict": "PASS",
+  "guest_ram_mib": 256,
+  "guest_arch": "x86_64",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "skia_archive_sha256": "52b00308d31421d4547b1d78912caf8eeb0a8fa233186d76a35a87f3c4a372a7",
+  "sdk_archive_sha256": "1c0dd034aeb11e9f49ae65b7439b82f92fcbf6fb9ac077616efd23ddcd858d3a",
+  "witness_sha256": "e14c9c8bc44bcca1ebfc3c9c0dea680ad43cc6680efcaeaa83cb67ffb5f7e7d4",
+  "elf_bytes": 3383560,
+  "iso_sha256": "f12f2dbcddba3ec569e858bea1ecc4dd9869d5d2e5ec4b90edb94901e0b0a6e6",
+  "result_sha256": "05e1789a40871f22c867af3c47de8dbb4ee33dcb5a6f9f9625ee0b2d8558ab5b",
+  "draw_dimensions": [
+    [
+      320,
+      200
+    ],
+    [
+      1022,
+      608
+    ]
+  ],
+  "exact_unpublished_content_pixels": [
+    64000,
+    621376
+  ],
+  "exact_chrome_pixels": [
+    6400,
+    20440
+  ],
+  "physical_key": "A scancode 30",
+  "callbacks": 2,
+  "exit_code": 0,
+  "gui_clients_after_close": 0,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "screenshots": {
+    "present": {
+      "resolution": [
+        1024,
+        768
+      ],
+      "colors": [
+        6400,
+        24000,
+        24000,
+        16000
+      ],
+      "bounds": [
+        300,
+        133,
+        320,
+        220
+      ],
+      "shaded_compositor_pixels": 0,
+      "sha256": "e9af89c0ab2d70c6b6462fbd6a6996be032834d9620141aa80155b2ef1738a0e"
+    },
+    "resized": {
+      "resolution": [
+        1024,
+        768
+      ],
+      "colors": [
+        20440,
+        233133,
+        232826,
+        155344
+      ],
+      "bounds": [
+        1,
+        59,
+        1022,
+        628
+      ],
+      "shaded_compositor_pixels": 73,
+      "sha256": "9f721382d72f12dbd36cfc490d2a7f5c70dd15b4b9f43320fb9eac690ded4463"
+    },
+    "closed": {
+      "resolution": [
+        1024,
+        768
+      ],
+      "colors": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bounds": null,
+      "shaded_compositor_pixels": 0,
+      "sha256": "b29d8c59da2bfdd682d50a37f58eadd65c47fa30aae5f2e8f66b6ba33b98a462"
+    }
+  },
+  "notes": [
+    "Initial run used default terminal-ready marker and timed out despite correct first draw. Correct GUI ready marker used in passing run.",
+    "Resized captured screen contains 73 darkened pixels at the bottom two rows, consistent with the separate dock decoration; all other content and chrome pixels match, and the complete unpublished buffer matches exactly.",
+    "Known unsupported legacy syscall probes observed, no claim of qualification."
+  ]
+}

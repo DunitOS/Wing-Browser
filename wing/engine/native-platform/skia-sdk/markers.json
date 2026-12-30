@@ -1,0 +1,127 @@
+{
+  "run": {
+    "actions": [
+      {
+        "wait_marker": "WING_MIXED_NATIVE_DRAW_PASS 320x220 chrome=20",
+        "timeout": 90
+      },
+      {
+        "delay_ms": 1200
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "present.ppm"
+        }
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "a"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "wait_marker": "WING_MIXED_NATIVE_KEY_PASS scancode=30",
+        "timeout": 20
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "meta_l"
+            },
+            {
+              "type": "qcode",
+              "data": "m"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "wait_marker": "WING_MIXED_NATIVE_RESIZE_PASS",
+        "timeout": 20
+      },
+      {
+        "delay_ms": 750
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "resized.ppm"
+        }
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "meta_l"
+            },
+            {
+              "type": "qcode",
+              "data": "q"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "wait_marker": "WING_MIXED_RUST_SDK_CLOSE_PASS",
+        "timeout": 20
+      },
+      {
+        "wait_marker": "WING_SKIA_MUSL_MAIN_PASS",
+        "timeout": 20
+      },
+      {
+        "wait_marker": "WING_SKIA_CXX_DTOR_PASS",
+        "timeout": 20
+      },
+      {
+        "wait_marker": "gui_server: reaped client pid=",
+        "timeout": 20
+      },
+      {
+        "delay_ms": 750
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "closed.ppm"
+        }
+      }
+    ]
+  },
+  "required": [
+    "[GUI] launching /app/init",
+    "gui_server: desktop ready",
+    "WING_SKIA_CXX_CRT_CTOR_PASS",
+    "WING_MIXED_NATIVE_DRAW_PASS 320x220 chrome=20",
+    "WING_MIXED_NATIVE_KEY_PASS scancode=30",
+    "WING_MIXED_NATIVE_RESIZE_PASS",
+    "WING_MIXED_RUST_SDK_CLOSE_PASS",
+    "WING_SKIA_MUSL_MAIN_PASS",
+    "WING_SKIA_CXX_DTOR_PASS",
+    "[GUI-EXIT] app=wing_skia_witness kind=0 code=0",
+    "gui_server: reaped client pid=",
+    "WING_SKIA_DIRECT_PIXELS_PASS 320x200",
+    "WING_SKIA_DIRECT_PIXELS_PASS 1022x608"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "gui_server: FAIL",
+    "WING_MIXED_RUST_FAIL",
+    "WING_SKIA_MAIN_FAIL"
+  ]
+}
