@@ -1,0 +1,23 @@
+{
+  "scope": "native ordinary private two-pipe packet framing; not WebKit IPC or socketpair",
+  "kernel_source_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "elf_sha256": "91cc4b3cb9ac5c1fff9b3e6423a6e0ee70835677354c1aae653ce6fd107e51ff",
+  "elf_bytes": 46504,
+  "fixture_iso_sha256": "00202ab318ccbf1dfb2aedbedaefab78546fdfadc00f5a65222fa433dde0c0b4",
+  "qemu_ram_mib": 256,
+  "network_interface": "none",
+  "markers_checked": true,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "exit_code": 0,
+  "ok": true,
+  "serial": "\n[EXEC] loading /app/private-pipe-ipc\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] [PIPE-IPC] child packet order and EOF PASS\n[STDOUT] \n[PROCESS-RUN] exited pid=3 code=0\n[WAIT] pid=3 kind=0 code=0\n[STDOUT] [PIPE-IPC] parent round-trip sizes 1,255,256,257,4096,17 PASS\n[STDOUT] \n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/private-pipe-ipc returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+  "not_qualified": [
+    "socketpair",
+    "SCM_RIGHTS",
+    "shared memory transfer",
+    "WebKit Connection integration",
+    "real web pages"
+  ]
+}
