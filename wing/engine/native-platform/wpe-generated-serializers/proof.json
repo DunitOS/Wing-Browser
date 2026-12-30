@@ -1,0 +1,44 @@
+{
+  "all_outputs_identical": true,
+  "clean_runs": 2,
+  "first_run": "Guest exited 0; harness missed one marker because the kernel split the success line into two stdout records.",
+  "gperf_make_check": "passed",
+  "gperf_source_sha256": "fd87e0aba7e43ae054837afd6cd4db03a3f2693deb3619085e6ed9d8d9604ad8",
+  "gperf_version": "3.3",
+  "guest_memory_mib": 256,
+  "hashes": {
+    "SHA256SUMS": "7f640a64d70ae398ea06e8a7cdad01804ac5429dd6d6f2d73f339cc14cb78a05",
+    "http-names-native": "6c3fe961a3d5da1ecb0ba3a5605c317b3af3625cb2fa481d255464e73c8de62f",
+    "http-qemu-replay-result.json": "c8350d6ab7515ea50b539b3bf67beda7b006d2abba99237cbd91816d88dec5fe",
+    "manifest.json": "d441aed2975a052847ffda9deda85edf498530c9adcf9338007fb79163be70b9",
+    "replay-a/http/HTTPHeaderNames.cpp": "da87d962116c29244e84532913176e1fbcef6bfbe4b7550717ffd3c459ceff9c",
+    "replay-a/http/HTTPHeaderNames.h": "cdf592c184de95b6642e46930ce4c23eb1024ef033447cd0e9c4eebd01c0bbac",
+    "replay-a/http/HTTPHeaderNames.serialization.in": "6e24c90f2281cb6e2138a87077d9dde21c59bbcb1d9e1ffb212034c7dcc9e5f4",
+    "replay-a/serializers/GeneratedSerializers.h": "a1e13c770ae07de104dbc790691c87871cfd1fc48338b88d781b00bc0e2ba85f"
+  },
+  "http_roundtrips": {
+    "canonical": 100,
+    "lowercase": 100,
+    "utf16": 100
+  },
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "libruby_deb_sha256": "1972313bb4cc74e2c6d0cc02e6a6cfe28ef8071b4962009893531c65e9d79502",
+  "native_serializer_header_syntax": "passed in native JSC-only probe configuration",
+  "nic": "none",
+  "output_manifest_count": 52,
+  "replay": {
+    "exit_code": 0,
+    "forbidden_hits": [],
+    "missing_markers": [],
+    "ok": true,
+    "reason": "completed"
+  },
+  "ruby_deb_sha256": "ff29df9e790253a86f724146e89bdfe6dfaa137238e53f8c9e7678ee29837d20",
+  "ruby_version": "3.3.14",
+  "scope": "host generation and Dunit HTTP header name witness only",
+  "serializer_input_count": 313,
+  "serializer_output_count": 20,
+  "upstream_archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "upstream_version": "2.54.5"
+}

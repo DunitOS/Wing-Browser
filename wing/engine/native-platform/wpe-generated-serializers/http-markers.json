@@ -1,0 +1,30 @@
+{
+  "description": "Native generated upstream WPE HTTP header name roundtrips, no network",
+  "run": {
+    "cmd": [
+      "exec /app/http-names-native"
+    ],
+    "command_actions": {
+      "exec /app/http-names-native": [
+        {
+          "wait_marker": "[EXEC] /app/http-names-native returned code=",
+          "timeout": 30
+        },
+        {
+          "wait_marker": "[PROCESS-RUN] VFS handles clean",
+          "timeout": 10
+        }
+      ]
+    }
+  },
+  "required": [
+    "[HTTP-NAMES] generated upstream native roundtrips=100",
+    "[STDOUT]  case=lower utf16=PASS",
+    "[EXEC] /app/http-names-native returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[HTTP-NAMES] FAIL"
+  ]
+}
