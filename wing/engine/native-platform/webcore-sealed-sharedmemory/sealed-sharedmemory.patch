@@ -1,0 +1,78 @@
+--- a/Source/WebCore/platform/SharedMemory.cpp
++++ b/Source/WebCore/platform/SharedMemory.cpp
+@@ -43,6 +43,7 @@
+     return result;
+ }
+ 
++#if !OS(DUNIT)
+ SharedMemoryHandle::SharedMemoryHandle(SharedMemoryHandle::Type&& handle, uint64_t size)
+     : m_handle(WTF::move(handle))
+     , m_size(size)
+@@ -50,6 +51,8 @@
+     RELEASE_ASSERT(!!m_handle);
+ }
+ 
++#endif
++
+ RefPtr<SharedMemory> SharedMemory::copyBuffer(const FragmentedSharedBuffer& buffer)
+ {
+     if (buffer.isEmpty())
+@@ -97,6 +100,7 @@
+ }
+ #endif
+ 
++#if !OS(DUNIT)
+ std::optional<SharedMemoryHandle> SharedMemoryHandle::createCopy(std::span<const uint8_t> data, SharedMemoryProtection protection)
+ {
+     if (data.empty())
+@@ -111,4 +115,6 @@
+     return handle;
+ }
+ 
++#endif
++
+ } // namespace WebCore
+--- a/Source/WebCore/platform/unix/SharedMemoryUnix.cpp
++++ b/Source/WebCore/platform/unix/SharedMemoryUnix.cpp
+@@ -52,6 +52,27 @@
+ 
+ namespace WebCore {
+ 
++#if OS(DUNIT)
++SharedMemoryHandle::SharedMemoryHandle(SharedMemoryHandle::Type&& handle, uint64_t size)
++    : m_handle(WTF::move(handle))
++    , m_size(size)
++{
++    RELEASE_ASSERT(!!m_handle);
++}
++
++std::optional<SharedMemoryHandle> SharedMemoryHandle::createCopy(std::span<const uint8_t> data, SharedMemoryProtection protection)
++{
++    if (protection != SharedMemoryProtection::ReadOnly || data.empty() || data.size() > 64 * 1024)
++        return std::nullopt;
++    // The Dunit kernel copies before publishing a private sealed descriptor.
++    long fd = syscall(123, 0ul, data.data(), data.size(), 0ul, 0ul, 0ul);
++    if (fd < 0)
++        return std::nullopt;
++    return SharedMemoryHandle { UnixFileDescriptor { static_cast<int>(fd), UnixFileDescriptor::Adopt }, data.size() };
++}
++#endif
++
++
+ SharedMemoryHandle::SharedMemoryHandle(const SharedMemoryHandle& handle)
+ {
+     m_handle = handle.m_handle.duplicate();
+@@ -145,6 +166,13 @@
+ 
+ RefPtr<SharedMemory> SharedMemory::map(Handle&& handle, Protection protection, CopyOnWrite copyOnWrite)
+ {
++#if OS(DUNIT)
++    if (copyOnWrite != CopyOnWrite::No || protection != Protection::ReadOnly || !handle.size())
++        return nullptr;
++    long logicalSize = syscall(123, 1ul, handle.m_handle.value(), 0ul, 0ul, 0ul, 0ul);
++    if (logicalSize < 0 || static_cast<size_t>(logicalSize) != handle.size())
++        return nullptr;
++#endif
+     // Copy-on-write is not supported on this platform.
+     // FIXME: https://bugs.webkit.org/show_bug.cgi?id=305633
+     ASSERT_UNUSED(copyOnWrite, copyOnWrite == CopyOnWrite::No);

@@ -1,0 +1,27 @@
+{
+  "scope": "real upstream SharedMemoryUnix native Dunit createCopy/map/destructor narrow RO sealed descriptor, no transfer",
+  "upstream": "WPE WebKit 2.54.5",
+  "source_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "kernel_commit": "469c8aa9a904cb7948b17e384c04eeb37e7c73ae",
+  "kernel_sha256": "e2738d067529861d7afad1b39445a9885d6d3b68d7526db03c7e65f04f242285",
+  "musl_commit": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+  "elf_sha256": "b193ded866b8fb8e48fdd7867a91c703e6359a1ed7965b23599bb7a5cfedcaf8",
+  "elf_bytes": 408720,
+  "upstream_platform_object_sha256": "172cf569b684b552719fcc82ffbc711827a1d6e4dcce29e5c1c27a7989c47c4a",
+  "qemu_ram_mib": 256,
+  "network_interface": "none",
+  "ok": true,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "serial": "\n[EXEC] loading /app/sealed-webcore-witness\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] WPE_SEALED_SHAREDMEMORY_REAL_CREATE_MAP_CLOSE_PASS\n[STDOUT] \n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/sealed-webcore-witness returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+  "not_qualified": [
+    "generic SharedMemory allocate",
+    "writable handles",
+    "SCM_RIGHTS",
+    "shared memory transfer",
+    "full ConnectionGLib",
+    "full WPE",
+    "HTTPS",
+    "real sites"
+  ]
+}
