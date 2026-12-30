@@ -1,0 +1,75 @@
+{
+  "source_version": "WPE WebKit 2.54.5 bundled Skia",
+  "target": "x86_64-unknown-dunit",
+  "profile": "standalone CPU portable size-opt, no Ganesh/Graphite/PDF",
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "archive_members": 510,
+  "artifacts": {
+    "source": {
+      "bytes": 49598020,
+      "sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c"
+    },
+    "archive": {
+      "bytes": 13609080,
+      "sha256": "52b00308d31421d4547b1d78912caf8eeb0a8fa233186d76a35a87f3c4a372a7"
+    },
+    "elf": {
+      "bytes": 2339120,
+      "sha256": "1c45177d2c912cdb84bf6029ff5d6c58d248d4f1501034354eccadf0cfedcec2"
+    },
+    "kernel": {
+      "bytes": 4953728,
+      "sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd"
+    },
+    "iso": {
+      "bytes": 8085504,
+      "sha256": "1cf4db1b52aa737194803a16b5c715c1bc4fdfca5770c9bc716969a221d5e4a3"
+    }
+  },
+  "runs": [
+    {
+      "ram_mib": 256,
+      "trusted_virtio_entropy": true,
+      "ok": true,
+      "exit_code": 0,
+      "markers": [
+        "SKIA_NATIVE_RASTER_64_PIXELS_PASS",
+        "[EXEC] /app/raster-witness returned code=0",
+        "[PROCESS-RUN] VFS handles clean"
+      ],
+      "expected_pixels": {
+        "background": 37,
+        "red": 18,
+        "green": 9
+      },
+      "unsupported_syscall_probe_counts": {
+        "1145307140": 2,
+        "1145307301": 5
+      },
+      "missing_markers": [],
+      "forbidden_hits": []
+    },
+    {
+      "ram_mib": 512,
+      "trusted_virtio_entropy": true,
+      "ok": true,
+      "exit_code": 0,
+      "markers": [
+        "SKIA_NATIVE_RASTER_64_PIXELS_PASS",
+        "[EXEC] /app/raster-witness returned code=0",
+        "[PROCESS-RUN] VFS handles clean"
+      ],
+      "expected_pixels": {
+        "background": 37,
+        "red": 18,
+        "green": 9
+      },
+      "unsupported_syscall_probe_counts": {
+        "1145307140": 2,
+        "1145307301": 5
+      },
+      "missing_markers": [],
+      "forbidden_hits": []
+    }
+  ]
+}
