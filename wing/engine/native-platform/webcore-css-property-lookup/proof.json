@@ -1,0 +1,23 @@
+{
+  "version": "WPE WebKit 2.54.5",
+  "css_profile": "empty --defines; minimal optional features, not full WPE configuration",
+  "gperf": "GNU gperf 3.3 genuine host source/check PASS",
+  "dunit_main": "11dba33a6b84521d70632439bb29e1238e294103",
+  "kernel_sha256": "752981ede85732d4a1bfbb79ed68de74878317561032587000fe10c47981a5fb",
+  "generated_original_sha256": "1826d1ad93b723f9b0790aab1d4406c56b582b5a5c80beba838db0008401060a",
+  "generated_header_sha256": "892d1e945863a4c7a67e5a8d779418f09942734c5f756a0a9cc122521522dc3e",
+  "isolated_lookup_source_sha256": "1a8095d4e71c0f2ce349437b9224525fb9219b79eb84907c0d60883ba209ec01",
+  "retained_semantic_tail_sha256": "0ba4bc2cb97bbb0fcedbeb233a87e0f0d8867070ac7a63cc66b72141151d642a",
+  "witness_sha256": "03983498a0748d5b2fef8917ee59d28e13a7ccad9fa744a86e1e37f34f2970ea",
+  "object_sha256": "8542a7018bf056d76cd10441d228ab3047b619e78637b71e72baeb7fbbe96357",
+  "native_verified": "605 canonical property-ID roundtrips, eight familiar CSS properties, existing -webkit-transform alias; local QEMU with NIC disabled",
+  "result": {
+    "ok": true,
+    "exit_code": 0,
+    "missing_markers": [],
+    "forbidden_hits": [],
+    "serial": "\n[EXEC] loading /app/property-lookup-witness\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[STDOUT] CSS_NATIVE_PROPERTY_ROUNDTRIP 605\n[STDOUT] \n[STDOUT] CSS_NATIVE_PROPERTY_NAMES_AND_ALIAS_PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/property-lookup-witness returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+    "duration_s": 2.69
+  },
+  "scope": "No Settings-dependent semantic definition compiled or stubbed. No CSS grammar, DOM, layout, WPE or browser/page proof."
+}
