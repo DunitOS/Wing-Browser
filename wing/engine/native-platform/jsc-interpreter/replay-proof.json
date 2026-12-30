@@ -1,0 +1,69 @@
+{
+  "scope": "Source-only local replay, not an independent clean compile or WebKit page rendering.",
+  "source_tarball_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "native_inputs_sha256": {
+    "icu_i18n": "ba9f8a5c00b3b3564cdc875ca9f3a694b34058994fbaabdc748e62680969521b",
+    "icu_common": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435",
+    "icu_full_data_configure_only": "0fb30f9583288c3e7bffd06e945f840fdfa3b3f41139bc6b8b2c0cac369beac9",
+    "icu_reduced_test_data": "a31798d7615934d1f0ecbbd3b9a3c33d996266d6c728382f86002157a9aa4293",
+    "atomic": "a3ab0057d29984b8411360781fb80940c20131b8a56370906bfd3122959db491"
+  },
+  "link": {
+    "sha256": "8a11da20229319229c2e7629f8b79614a5ca747e1eb8b5a86773afef087ed796",
+    "size": 19424984,
+    "byte_identical_to_prior_qualified_elf": true,
+    "static_x86_64_elf": true
+  },
+  "build_existing_tree": "ninja: no work to do.",
+  "reject_test": "Unexpected effective configuration: #define ENABLE_JIT 0",
+  "qemu": [
+    {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "markers_checked": true,
+      "ram_mib": 256,
+      "note": "Guest harness completed successfully; shell wrapper was edited while running and returned parse error after harness completed."
+    },
+    {
+      "ok": false,
+      "reason": "error: command action marker not seen: 'JSC_NATIVE_ARITHMETIC_PASS'; marker budget failed: 6 missing, 0 forbidden",
+      "booted": true,
+      "exit_code": 0,
+      "missing_markers": [
+        "JSC_NATIVE_ARITHMETIC_PASS",
+        "JSC_NATIVE_ARRAY_JSON_PASS",
+        "JSC_NATIVE_REGEXP_PASS",
+        "JSC_NATIVE_CLOSURE_PASS",
+        "[EXEC] /app/jsc-witness-size returned code=0",
+        "[PROCESS-RUN] VFS handles clean"
+      ],
+      "forbidden_hits": [],
+      "markers_checked": true,
+      "ram_mib": 256,
+      "note": "Final immutable replay returned failure before first arithmetic marker; no forbidden markers. Do not treat this attempt as a successful run."
+    }
+  ],
+  "clean_configure": {
+    "source_digest_verified": true,
+    "four_patches_applied_without_fuzz": true,
+    "cmake_generation_completed": true,
+    "target_name": "Dunit",
+    "processor": "x86_64",
+    "effective_feature_macros": [
+      "#define ENABLE_C_LOOP 1",
+      "#define ENABLE_DFG_JIT 0",
+      "#define ENABLE_FTL_JIT 0",
+      "#define ENABLE_JIT 0",
+      "#define ENABLE_SAMPLING_PROFILER 0",
+      "#define ENABLE_WEBASSEMBLY 0",
+      "#define ENABLE_WEBASSEMBLY_BBQJIT 0",
+      "#define ENABLE_WEBASSEMBLY_OMGJIT 0",
+      "#define USE_SYSTEM_MALLOC 1"
+    ],
+    "clean_compile_performed": false
+  }
+}
