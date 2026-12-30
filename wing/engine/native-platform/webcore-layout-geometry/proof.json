@@ -1,0 +1,78 @@
+{
+  "build_replay": {
+    "all_18_objects_byte_identical": true,
+    "object_hashes": {
+      "AffineTransform": "36efb1cff1d177b44693f722d531c28518b2445df4beb68588dbd390239e5338",
+      "DoublePoint": "9c8aade6c6ccaa11d08e67792220e133d1dc53b4cfd9cbf3ff439fa74120db2a",
+      "DoubleSize": "99c090e68931246cf7c4228a4c08e4d189e46c0225b943103e56325d4d87951e",
+      "FloatPoint": "1e2ea0858158a42afeb186879e98a2ca66a53366dd733bb6182637e40ab7d821",
+      "FloatPoint3D": "97e23b8391e7d0f65bb73a832069e21a8aa93fb5d7cb1d221fd6174fc2008286",
+      "FloatQuad": "18b5c0570079f710c80e4543acdaefa80e9a604c62076516061783275fb034b0",
+      "FloatRect": "879670060131a096e1676a3125c28327929075df8bd30bb98fa051e92e66c39d",
+      "FloatSize": "2622c6ffad8c0a5b9a0e56d7c039f4051584d190f047411915cfd1cac40555bf",
+      "GeometryUtilities": "11370d552f7fb7a164c70a55e1136d5db3683f8aa59ed03219be233c5e07dd78",
+      "IntPoint": "f915a56c48c55589daa62e51efe92c53581771aede299889ab73ac36db5470b4",
+      "IntRect": "d88aced88f8af7002d99a7209a28fc84eb6309495425a6291c654820c0ba814f",
+      "IntSize": "cf4a2b7c13ba9fccbbc99622c7bb2640cb4396f756d137c56e56271759265335",
+      "LayoutPoint": "73e92a624b982e2de91be915b9c19865cbe08f4bc66019f570e34698acf3913e",
+      "LayoutRect": "5c1369a016b30d7d4e08af3496770ce261edb6e0955dda92a54ddcc2ebaecf44",
+      "LayoutSize": "8149eb93b898df1163cffbd54d45c605d937d4158e1c9dc99859c44371b73dfd",
+      "LayoutUnit": "942ddf8637934b3d4a95ec509a0bd77d19506069bf639e91017e46e27895000c",
+      "Region": "5d1524d847c984e4ecb97e477178b896a1e4886ca49041e2d54191d447e105c7",
+      "TransformationMatrix": "3e9a4ef8ba05495a4e2c27339b6fccda6dd9a879f5abb5ae5f19963e36b7e082",
+      "witness": "4bc785510ecbf97e8f4f0f240a52d4c096c3917f73428ee64d97a47ea619b81e"
+    },
+    "witness_elf_byte_identical": true,
+    "witness_object_byte_identical": true,
+    "witness_sha256": "52bd800712629a045906a77bf49c2bde7fbefacad8acb660f32bc096c4a91713"
+  },
+  "checks": 27,
+  "coverage": [
+    "fixed-point and device rounding",
+    "layout, float and integer rectangle clipping",
+    "quad containment",
+    "affine map and inverse",
+    "3D map and inverse",
+    "90-degree rotation",
+    "region subtract and intersect"
+  ],
+  "guest_memory_mib": 256,
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "native_objects": [
+    "AffineTransform",
+    "DoublePoint",
+    "DoubleSize",
+    "FloatPoint",
+    "FloatPoint3D",
+    "FloatQuad",
+    "FloatRect",
+    "FloatSize",
+    "GeometryUtilities",
+    "IntPoint",
+    "IntRect",
+    "IntSize",
+    "LayoutPoint",
+    "LayoutRect",
+    "LayoutSize",
+    "LayoutUnit",
+    "Region",
+    "TransformationMatrix"
+  ],
+  "nic": "none",
+  "qemu": {
+    "exit_code": 0,
+    "forbidden_hits": [],
+    "missing_markers": [],
+    "ok": true,
+    "reason": "completed"
+  },
+  "runtime_note": "Two unsupported SYS_brk (1145307140) calls logged. Native musl mallocng source has mmap fallback; all checks passed and process exited zero. No brk support claim.",
+  "scope": "complete platform geometry source compiles and local native geometry witness",
+  "sha256": {
+    "geometry-native-first": "52bd800712629a045906a77bf49c2bde7fbefacad8acb660f32bc096c4a91713",
+    "result.json": "8b0ea9e3371717213a23d53de97725318d161be7b87d878b059bf20916b6df14"
+  },
+  "source_archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "version": "WPE WebKit 2.54.5"
+}
