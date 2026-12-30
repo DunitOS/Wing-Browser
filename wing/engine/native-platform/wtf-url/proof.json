@@ -1,0 +1,27 @@
+{
+  "scope": "Actual upstream WTF URL parser and ICU ordinary IDNA local strings only; no external network, WebCore, TLS or webpage claim",
+  "verdict": "PASS",
+  "date": "2026-12-30",
+  "guest_ram_mib": 256,
+  "guest_arch": "x86_64",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "wtf_archive_sha256": "cb8661e8cdd2420c7acad908a5477a0b3e6adf95e8e4c7bd858f511268b175e5",
+  "witness_sha256": "00e0a9a85f2d01beb38f6d06ba3c7cb536fd9aa1e90038757e272fe63c6822b4",
+  "elf_bytes": 4474416,
+  "iso_sha256": "f27762edab07be68cacfa573fd03835417564006178737d619d5e08b7506f15a",
+  "result_sha256": "01ac5770bfee992b4d71af20a541ecded261fc773fc03ce94906e5d2b2061df3",
+  "required_markers": [
+    "WTF_URL_RELATIVE_AND_COMPONENTS_PASS",
+    "WTF_URL_PORT_AND_IDNA_PASS",
+    "[EXEC] /app/wtf-url-witness returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "exit_code": 0,
+  "vfs_handles_clean": true,
+  "notes": [
+    "Actual upstream code, no substitute parser. Reserved names passed as strings only.",
+    "Legacy unsupported syscall probes observed; not qualified."
+  ]
+}
