@@ -1,0 +1,71 @@
+{
+  "abi_flags": [
+    "NDEBUG",
+    "_LIBCPP_HARDENING_MODE_EXTENSIVE",
+    "-fno-exceptions",
+    "-fno-rtti"
+  ],
+  "build_replay": {
+    "all_five_objects_byte_identical": true,
+    "icu_data_object_byte_identical": true,
+    "object_hashes": {
+      "BidiContext": "2b0acdfc07e83baf4f99f984875d09be5dccfbff84e9e62b773ea5ba4f8f6242",
+      "LocaleToScriptMapping": "08ad9385ae1afaf9b6d5cf5c1d1cd4328424fe4b770ae3111cc2b69e7e6ea2bb",
+      "TextBoundaries": "2105d2813f01009e85e9662ee3d209d9939c3d779e5a7ab1d6216f6b94bdec54",
+      "UnicodeBidi": "5ed5f78f7fe082221ce0f70ccf000090ebc5c00e40ee3f49d14b848bfcac1f66",
+      "UnicodeHelpers": "1d8f8888d4d3a02797e0cf2790e0801617ee25c834f96bd55c31de65d8830a91",
+      "witness": "5a49066135e238670e14a4beeafd13fb53c1ba24e3cd2e4ddd98d9f21f5ef1af"
+    },
+    "qemu": {
+      "exit_code": 0,
+      "forbidden_hits": [],
+      "missing_markers": [],
+      "ok": true,
+      "reason": "completed"
+    },
+    "result_sha256": "6d8bfec734f2bf829f1cf24e54dd25c8c080aad4fb1e85335c536d26152c7e2b",
+    "witness_differs": "Static assertion added; failure-line constants changed. Rebuilt ELF independently passed the same 32 QEMU checks.",
+    "witness_sha256": "12d4852c5df0e90a87e3d0c61471aef0c16b77ab55f1ee6d9d244479d237c5eb"
+  },
+  "checks": 32,
+  "guest_memory_mib": 256,
+  "icu_profile": {
+    "base_subset_sha256": "c2788bf8e8d07fb1869367bb92e79b11e22143f5499f935e7b90ff661e35b5c3",
+    "dependency_checks": "enabled",
+    "full_input_sha256": "208a8392975e81a351fd9e3759f7a2c7a5659c97ef258c7a7435e2d9c31a61ce",
+    "items": 71,
+    "profile_sha256": "6295f67d9855a87606f4070c7af454aed8c1271f86637e310cb8b6dc58c35fab",
+    "version": "79.1"
+  },
+  "initial": "Mixed debug/release StringView ABI caused page fault. Direct ICU root/en/C word iterator opens succeeded; checked WTF wrapper returned null. Release mode aligned flags restored actual calls.",
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "native_objects": [
+    "TextBoundaries",
+    "UnicodeHelpers",
+    "LocaleToScriptMapping",
+    "BidiContext",
+    "UnicodeBidi"
+  ],
+  "nic": "none",
+  "qemu": {
+    "exit_code": 0,
+    "forbidden_hits": [],
+    "missing_markers": [],
+    "ok": true,
+    "reason": "completed"
+  },
+  "runtime_note": "Root ICU word rules opened; en/C used default fallback. Unsupported brk/gettid recorded; exit zero, VFS clean; no universal thread identity claim.",
+  "scope": "five upstream text translation units, real native word/grapheme/line/bidi witness",
+  "sha256": {
+    "diagnostic-result.json": "ef53e728b25edb349090d526572a90bf28b77f1561f340099c1f87c926c8005a",
+    "profile-items.txt": "13cf9cb05df4dd498053e83869fb8e6e8f0766f84d8491811dea39bf5a711ceb",
+    "profile/icudt79l.dat": "6295f67d9855a87606f4070c7af454aed8c1271f86637e310cb8b6dc58c35fab",
+    "release-result.json": "cc60151858ad851b68dcd64a6120c74193640457dba1b9188af19e22ea779b59",
+    "result.json": "a836fe7f71bdb665064622d4d5f0dc8715d1e23677ecfe11547e7572cb62d873",
+    "text-boundaries-first": "db9c56002c8505bb74c019c6f5c8173599c664b5afb2614f259b862becd0aabe"
+  },
+  "source_archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "text_spacing": "Not compiled, needs real graphics configuration.",
+  "version": "WPE WebKit 2.54.5"
+}
