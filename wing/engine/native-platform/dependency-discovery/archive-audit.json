@@ -1,0 +1,226 @@
+{
+  "glib-2.0": {
+    "bytes": 2393502,
+    "sha256": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+    "members": 96,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "gio-2.0": {
+    "bytes": 4553700,
+    "sha256": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+    "members": 242,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "gmodule-2.0": {
+    "bytes": 17446,
+    "sha256": "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b",
+    "members": 2,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "gobject-2.0": {
+    "bytes": 767232,
+    "sha256": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+    "members": 21,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "gthread-2.0": {
+    "bytes": 2374,
+    "sha256": "54b71fb8ac9386384de778f9be4feafbfb20af06514bc4d3b8cd1bad13ef52a8",
+    "members": 1,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "harfbuzz": {
+    "bytes": 2962058,
+    "sha256": "46620cda5a60ec3b3a33d9616d7c37478e366ba9fa30b816694d4417f5cd161d",
+    "members": 1,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "harfbuzz-icu": {
+    "bytes": 6486,
+    "sha256": "309cebf7a8b54c2d978cefb41da86a42fd14a257ee6b5f11e8debf5df2cc03ca",
+    "members": 1,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "icudata": {
+    "bytes": 33558868,
+    "sha256": "0fb30f9583288c3e7bffd06e945f840fdfa3b3f41139bc6b8b2c0cac369beac9",
+    "members": 1,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "icuuc": {
+    "bytes": 3786992,
+    "sha256": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435",
+    "members": 202,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "icui18n": {
+    "bytes": 7549344,
+    "sha256": "ba9f8a5c00b3b3564cdc875ca9f3a694b34058994fbaabdc748e62680969521b",
+    "members": 254,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "jpeg": {
+    "bytes": 792734,
+    "sha256": "3c6500057bc0f6532a1667235f81e721b136ecb2bdebcbae57ac833ce9f898ae",
+    "members": 101,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "epoxy": {
+    "bytes": 1654850,
+    "sha256": "a5f59aa1a3cf058a13a91b44603541fd103ee24ec0da946075952cd946ade60e",
+    "members": 4,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "gcrypt": {
+    "bytes": 9368642,
+    "sha256": "2e7c3cd798d71b70b40000d4291e4fea3cb55e4d44f49fabedf7ca82220d321b",
+    "members": 127,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "gpg-error": {
+    "bytes": 1209464,
+    "sha256": "9ca210a8c403aa209b6e4aceba66aa63aad6e6d611e615fe491e0aa22128e4c7",
+    "members": 21,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "soup-3.0": {
+    "bytes": 3785130,
+    "sha256": "0ae7b2e6952d3d6a1d5e0e789aa9b705de3761e90fd962ed03e6e767b0601772",
+    "members": 81,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "xkbcommon": {
+    "bytes": 608834,
+    "sha256": "11a371f9b98fdbfebf145a992ba701c39483ef1f1b389558028eb4b4ab6447c7",
+    "members": 37,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "xml2": {
+    "bytes": 2163556,
+    "sha256": "da7492aeaa196df20037efb28c1ed9526ef8894e6260d79762797b4f879bb738",
+    "members": 36,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "png": {
+    "bytes": 390878,
+    "sha256": "057ffcbf162bb958365f519392acea03c0211120fa7699f346cbb2b1caf90572",
+    "members": 15,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "sqlite3": {
+    "bytes": 1856990,
+    "sha256": "12f48dd58e6c5097bfea49a0710cdaad50a5e18f1183d1c104da5e988364d1ac",
+    "members": 1,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "webp": {
+    "bytes": 663506,
+    "sha256": "6cc28e96b0e8b3f2f9240ccd8d0d618e2cefe1dbf3c6f98b6f71efcbb6023f88",
+    "members": 112,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "webpdemux": {
+    "bytes": 22634,
+    "sha256": "3aa86a9c64bf8167c60b474f8636a8f6dc26edf92c1e41f9f5d128649eed0a4f",
+    "members": 2,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "webpmux": {
+    "bytes": 90216,
+    "sha256": "2b1c1c30ed6a099a9975c29620b27b1dc41f2bc3c47140000c3f680c8dc256e1",
+    "members": 4,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "sharpyuv": {
+    "bytes": 37648,
+    "sha256": "7c45184581370ee5ec40ee86dfbfc4fbf8cb8c603e48eaf095b38e001f95789f",
+    "members": 7,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "z": {
+    "bytes": 143430,
+    "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+    "members": 15,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "freetype": {
+    "bytes": 1239748,
+    "sha256": "918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806",
+    "members": 44,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "fontconfig": {
+    "bytes": 782538,
+    "sha256": "038eaca53db91bd2bea5e33ef178d06f9050e5b781a0b888e3299dde5f6ba912",
+    "members": 31,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "expat": {
+    "bytes": 400858,
+    "sha256": "d44cdaa6a46f52c626b8252d8d0e1883af84c536a2de2019123135253fe0ad9d",
+    "members": 6,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "nghttp2": {
+    "bytes": 368036,
+    "sha256": "f997391d598dfbf3bf3b8464d3a2879ad15267e6b7ce328f1f9f3a52ef5290a3",
+    "members": 26,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "psl": {
+    "bytes": 80244,
+    "sha256": "ce84096c418657b1054badecca66df9a75dd17f33da5970a56b3abb92c5f97c6",
+    "members": 2,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "crypto": {
+    "bytes": 9733294,
+    "sha256": "8a22a633c0ad6c3ba590aace251ee4171e14e9d4b08a79e921546b77b3e0beb2",
+    "members": 989,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "ssl": {
+    "bytes": 1948968,
+    "sha256": "c7db36f6da732915685b45d3dac396b06d9b64df94529bd5b119eade5e111b1b",
+    "members": 94,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  },
+  "pcre2-8": {
+    "bytes": 585834,
+    "sha256": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+    "members": 31,
+    "machine": "EM_X86_64",
+    "type": "ET_REL"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "scope": "Native bounded mixed-direction ICU bidi and Arabic HarfBuzz shaping into bundled Skia CPU rendering; direct FreeType monochrome mask",
+  "target": "x86_64-unknown-dunit",
+  "webkit_source_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "skia_native_objects": 510,
+  "archives_sha256": {
+    "libSkiaCPU.a": "52b00308d31421d4547b1d78912caf8eeb0a8fa233186d76a35a87f3c4a372a7",
+    "libfontconfig.a": "038eaca53db91bd2bea5e33ef178d06f9050e5b781a0b888e3299dde5f6ba912",
+    "libfreetype.a": "918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806",
+    "libharfbuzz.a": "46620cda5a60ec3b3a33d9616d7c37478e366ba9fa30b816694d4417f5cd161d",
+    "libharfbuzz-icu.a": "309cebf7a8b54c2d978cefb41da86a42fd14a257ee6b5f11e8debf5df2cc03ca",
+    "libicui18n.a": "ba9f8a5c00b3b3564cdc875ca9f3a694b34058994fbaabdc748e62680969521b",
+    "libicuuc.a": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435",
+    "libicudata.a": "a31798d7615934d1f0ecbbd3b9a3c33d996266d6c728382f86002157a9aa4293",
+    "libjpeg.a": "3c6500057bc0f6532a1667235f81e721b136ecb2bdebcbae57ac833ce9f898ae",
+    "libpng.a": "057ffcbf162bb958365f519392acea03c0211120fa7699f346cbb2b1caf90572",
+    "libexpat.a": "d44cdaa6a46f52c626b8252d8d0e1883af84c536a2de2019123135253fe0ad9d",
+    "libz.a": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+    "libatomic.a": "a3ab0057d29984b8411360781fb80940c20131b8a56370906bfd3122959db491"
+  },
+  "font": {
+    "name": "DejaVu Sans Mono",
+    "bytes": 343140,
+    "sha256": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8"
+  },
+  "elf": {
+    "bytes": 8978544,
+    "sha256": "8b0fe32ea7c5cf4d9e10ca5d575238ddf3a5c6967a61c1a84865e8ddf50b3233"
+  },
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "guest": {
+    "ram_mib": 256,
+    "mode": "BIOS q35 TCG",
+    "nic": "none",
+    "booted": true,
+    "ok": true,
+    "exit_code": 0,
+    "missing_markers": [],
+    "forbidden_hits": [],
+    "icu_version": "79.1",
+    "icu_data": "Previously qualified reduced witness-only profile",
+    "harfbuzz_version": "15.2.0",
+    "visual_runs": [
+      {
+        "direction": "LTR",
+        "start": 0,
+        "length": 2
+      },
+      {
+        "direction": "RTL",
+        "start": 2,
+        "length": 4
+      },
+      {
+        "direction": "LTR",
+        "start": 6,
+        "length": 2
+      }
+    ],
+    "shaped_runs": 1,
+    "glyph_ids": [
+      1142,
+      3255,
+      3182
+    ],
+    "clusters_utf16": [
+      5,
+      3,
+      2
+    ],
+    "x_advances_26_6": [
+      771,
+      771,
+      771
+    ],
+    "canvas": [
+      128,
+      48
+    ],
+    "black_pixels": 141,
+    "pixels_compared": 6144,
+    "mismatches": 0,
+    "vfs_handles_clean": true
+  },
+  "observations": {
+    "compatibility_only_at_random": true,
+    "unsupported_legacy_syscall_numbers": [
+      1145307140,
+      1145307301
+    ],
+    "claims_not_made": [
+      "WebCore",
+      "WPE browser page",
+      "GPU",
+      "general multilingual layout",
+      "font discovery",
+      "external network"
+    ]
+  },
+  "guest_serial_excerpt": [
+    "[STDOUT] WING_TEXT_ICU_BIDI_PASS",
+    "[STDOUT] WING_TEXT_HB_SHAPING_PASS version=15.2.0 glyphs=3 advance=2313",
+    "WING_TEXT_SKIA black=141 mismatch=0 total=6144",
+    "WING_TEXT_STACK_EXACT_PIXELS_PASS",
+    "[EXEC] /app/shape-witness returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ]
+}

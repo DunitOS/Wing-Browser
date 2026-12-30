@@ -1,0 +1,6 @@
+include("${CMAKE_CURRENT_LIST_DIR}/../../webkit-native-work/target-strict-link.cmake")
+get_filename_component(_overlay "${CMAKE_CURRENT_LIST_DIR}/../discovery-stage" ABSOLUTE)
+list(PREPEND CMAKE_FIND_ROOT_PATH "${_overlay}")
+set(ENV{PKG_CONFIG_SYSROOT_DIR} "${_overlay}")
+set(ENV{PKG_CONFIG_LIBDIR} "${_overlay}/system/lib/pkgconfig")
+set(ENV{PKG_CONFIG_PATH} "")

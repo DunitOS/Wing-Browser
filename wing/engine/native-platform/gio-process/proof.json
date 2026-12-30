@@ -1,0 +1,66 @@
+{
+  "scope": "GIO launcher compatibility diagnostics and native POSIX spawn signal-default refusal",
+  "target": "x86_64-unknown-dunit",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "guest_ram_mib": 256,
+  "child_sha256": "640f6a3eea1a7002feb52fc62d19245638a142749f4d50021a539911a6493ab9",
+  "cases": [
+    {
+      "application": "gio-launcher",
+      "elf_sha256": "b7ace7896c2b73778e91f4e954ac67d5c30871220b3d4b1abedd44e77819f0e5",
+      "bytes": 2087800,
+      "nic": "default",
+      "diagnostic_completed": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "vfs_handles_clean": true,
+      "observed": [
+        "[STDOUT] WING_GIO_LAUNCH_BLOCKED domain=g-exec-error-quark code=0 detail=Failed to fork (Function not implemented)",
+        "[EXEC] /app/gio-launcher returned code=2",
+        "[PROCESS-RUN] VFS handles clean"
+      ]
+    },
+    {
+      "application": "gio-launcher-webkit",
+      "elf_sha256": "216f425eddbc447084dbc93ba7dd1bd4fcfcf99484def964bd2ddee65db961cf",
+      "bytes": 2087456,
+      "nic": "none",
+      "diagnostic_completed": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "vfs_handles_clean": true,
+      "observed": [
+        "[STDOUT] WING_WEBKIT_GIO_LAUNCH_BLOCKED domain=g-exec-error-quark code=19 detail=Failed to spawn child process â/app/gio-childâ (Function not implemented)",
+        "[EXEC] /app/gio-launcher-webkit returned code=2",
+        "[PROCESS-RUN] VFS handles clean"
+      ]
+    },
+    {
+      "application": "spawn-attr-witness",
+      "elf_sha256": "1e8881ea5abe5725112f7cb99c55005248d2057de6f9d7877442fefa845e1cd4",
+      "bytes": 32424,
+      "nic": "none",
+      "diagnostic_completed": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "vfs_handles_clean": true,
+      "observed": [
+        "[STDOUT] WING_CHILD_STDOUT",
+        "[STDERR] WING_CHILD_STDERR",
+        "[STDOUT] WING_POSIX_SPAWN_NO_ATTR=0",
+        "[WAIT] pid=3 kind=0 code=0",
+        "[STDOUT] WING_POSIX_SPAWN_NO_ATTR_PASS",
+        "WING_POSIX_SPAWN_SETSIGDEF=38",
+        "WING_POSIX_SPAWN_ATTR_UNSUPPORTED_FAIL_CLOSED",
+        "[EXEC] /app/spawn-attr-witness returned code=0",
+        "[PROCESS-RUN] VFS handles clean"
+      ]
+    }
+  ],
+  "status": "BLOCKED_GIO_NATIVE_PROCESS_LAUNCH",
+  "notes": [
+    "The GIO launchers exited 2. QEMU harness success means diagnostics ran, not successful GIO launch.",
+    "Native musl rejects nonzero spawn attributes; do not skip signal semantics.",
+    "No network rights, descriptor policy, kernel or libc changes."
+  ]
+}
