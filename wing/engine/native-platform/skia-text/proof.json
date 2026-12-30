@@ -1,0 +1,63 @@
+{
+  "scope": "Bundled WPE WebKit 2.54.5 Skia CPU text, pinned DejaVu Sans Mono, monochrome glyph rasterization only",
+  "target": "x86_64-unknown-dunit",
+  "source_archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "skia_archive_sha256": "52b00308d31421d4547b1d78912caf8eeb0a8fa233186d76a35a87f3c4a372a7",
+  "skia_native_objects": 510,
+  "font": {
+    "name": "DejaVu Sans Mono",
+    "bytes": 343140,
+    "sha256": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8"
+  },
+  "elf": {
+    "bytes": 3411920,
+    "sha256": "d4f1882cb4861cf4835442c1cbe6698651ed68fb377612403d60795110f87200"
+  },
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "guest": {
+    "ram_mib": 256,
+    "mode": "BIOS q35 TCG",
+    "booted": true,
+    "ok": true,
+    "exit_code": 0,
+    "missing_markers": [],
+    "forbidden_hits": [],
+    "glyph_ids": [
+      36,
+      36,
+      37,
+      759
+    ],
+    "canvas": [
+      160,
+      40
+    ],
+    "black_pixels": 287,
+    "pixels_compared": 6400,
+    "mismatches": 0,
+    "vfs_handles_clean": true
+  },
+  "observations": {
+    "first_attempt": "QEMU did not boot because ISO path was relative; retried with absolute path",
+    "compatibility_only_at_random": true,
+    "unsupported_legacy_syscall_numbers": [
+      1145307140,
+      1145307301
+    ],
+    "claims_not_made": [
+      "WebCore",
+      "WPE browser page",
+      "GPU",
+      "complex text shaping",
+      "font discovery",
+      "external network"
+    ]
+  },
+  "guest_serial_excerpt": [
+    "[STDOUT] SKIA_NATIVE_TEXT_CMAP_PASS",
+    "[STDOUT] SKIA_NATIVE_TEXT black=287 mismatch=0 total=6400",
+    "SKIA_NATIVE_TEXT_EXACT_PIXELS_PASS",
+    "[EXEC] /app/text-witness returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ]
+}
