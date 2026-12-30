@@ -1,0 +1,24 @@
+{
+  "scope": "native GSubprocessLauncher explicit private local sequenced packet endpoint; byte transport only",
+  "kernel_commit": "ff6c1908a5ad69076616ced9347ddf322cc22382",
+  "kernel_sha256": "5f905231421a596fa271fac2a9f5feb75a76c77fdf6b5c673b1c8e131ae0d543",
+  "musl_commit": "cc0df27dd31116d032ea85ba985156f83cda8694",
+  "socketpair_object_sha256": "e2e0b4d6af9553d6f9ae2e175de6bacdb71191c9a1ffe6af46601df41ec67d1d",
+  "posix_spawn_object_sha256": "43c35b549dd9f1ae5200328c5473c8595748f2e3b9544c556d997bd23cc48640",
+  "parent_sha256": "979d390efd17386f6afed52e9431b4d92875c1a3ca136fffe4f58eaadcfd0ad2",
+  "child_sha256": "f22913e2ebdf9a0a177e8d4a57a4553b8ebafdf082a21629cb893a90f4782aaf",
+  "qemu_ram_mib": 256,
+  "network_interface": "none",
+  "ok": true,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "serial": "\n[EXEC] loading /app/gio-packet-parent\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] WING_GIO_PRIVATE_SEQPACKET_EXPLICIT_FD_PASS\n[STDOUT] \n[PROCESS-RUN] exited pid=3 code=0\n[PROCESS-RUN] cleaned fds=1\n[THREAD] ready tid=4 pid=2\n[SYSCALL] invalid syscall number: 1145307272\n[WAIT] pid=3 kind=0 code=0\n[THREAD] ready tid=5 pid=2\n[SYSCALL] invalid syscall number: 1145307272\n[STDOUT] WING_GIO_PRIVATE_SEQPACKET_ROUNDTRIP_PASS\n[STDOUT] \n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/gio-packet-parent returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+  "not_qualified": [
+    "general Unix sockets",
+    "GSocket adoption",
+    "descriptor attachments",
+    "shared-memory transfer",
+    "WebKit Connection integration",
+    "real sites"
+  ]
+}
