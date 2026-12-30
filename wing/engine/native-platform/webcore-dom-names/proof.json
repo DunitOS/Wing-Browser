@@ -1,0 +1,56 @@
+{
+  "build_replay": {
+    "all_nine_objects_byte_identical": true,
+    "object_hashes": {
+      "HTMLNames": "7013e85fc3ebedbd3398667d090d6f12705a45fe891d63ddc8e82477c295ca4e",
+      "MathMLNames": "452da7b31dd40ffd2d9938140c31db4f0edbbc30cc7fda60c25136d8bb430eff",
+      "Namespace": "756d184bbafc66e61133603ebb1acb81fbcb2c1526437b135df0b1bf2d6bfc51",
+      "NodeName": "6772ef4ef9a2e3be356f1c8b5f3319cde68700e1e813e7e10d91172c80943b4b",
+      "SVGNames": "739b48c33d69f295c1da5cad6d66798a56411d360aad74824fe4e8ef22818190",
+      "TagName": "05408800c0282ee06b097a1ff64212d034d6da5612f0e1859db676863d1cd0d4",
+      "XLinkNames": "4373829b88d646bae7fa4eaf73225c8fbb062b2ee1615a4ef5c15153c2166d68",
+      "XMLNSNames": "1db89ea8b42dc7d5720db30e7eab21376c4f57a7e3946589066dc949491ace2a",
+      "XMLNames": "08164a33c4d19d076b369ff62a0f6820864bb75eb7856f8e8ffe4a3f021e505d",
+      "witness": "f854dfdeaae4c5b7925f77f5de08e88d9552168599fcf5e8c91cd2a35c8b376f"
+    },
+    "witness_elf_byte_identical": true,
+    "witness_sha256": "0dc171ca1b87a5a15123b60b249e311af3f3f33b852e8c19001d69bd90db5669"
+  },
+  "first_run": "Guest pass and exit 0; harness missed the split logging marker. Changed only witness output to two short lines.",
+  "generator_clean_runs": 2,
+  "guest_memory_mib": 256,
+  "identical_files": 36,
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "lookup_checks": 26,
+  "native_objects": [
+    "TagName",
+    "NodeName",
+    "Namespace",
+    "HTMLNames",
+    "MathMLNames",
+    "SVGNames",
+    "XMLNames",
+    "XMLNSNames",
+    "XLinkNames"
+  ],
+  "nic": "none",
+  "qemu": {
+    "exit_code": 0,
+    "forbidden_hits": [],
+    "missing_markers": [],
+    "ok": true,
+    "reason": "completed"
+  },
+  "runtime_note": "Two unsupported SYS_brk (1145307140) calls logged; native musl mallocng source has mmap fallback. All checks passed and process exited zero. No brk support claim.",
+  "scope": "upstream DOM name generation, nine translation-unit compiles, local TagName/NodeName lookup",
+  "sha256": {
+    "a/NodeName.cpp": "a6c17cc2ad5f88042977507ebbd08018d1de2b9001b9938796f239add46f6155",
+    "a/SHA256SUMS": "04c3b80d678f57b9b8507e81e5d043bab000fb4798fac4c1fb3c769ac44998d4",
+    "a/TagName.cpp": "e1e870e3b3aceb0cf64c55905bfefc7740b5ed96dec39417a0693821eec4b538",
+    "dom-names-first": "0dc171ca1b87a5a15123b60b249e311af3f3f33b852e8c19001d69bd90db5669",
+    "replay-result.json": "4acf9a00a493cfc9087ee9c842a6fbadb6ca30cde6b7877574d80f239a32f96d"
+  },
+  "source_archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "version": "WPE WebKit 2.54.5"
+}

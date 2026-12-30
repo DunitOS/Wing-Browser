@@ -1,0 +1,30 @@
+{
+  "description": "Actual generated DOM tag and node lookup, local synthetic HTML/SVG/MathML names",
+  "run": {
+    "cmd": [
+      "exec /app/dom-names-native"
+    ],
+    "command_actions": {
+      "exec /app/dom-names-native": [
+        {
+          "wait_marker": "[EXEC] /app/dom-names-native returned code=",
+          "timeout": 30
+        },
+        {
+          "wait_marker": "[PROCESS-RUN] VFS handles clean",
+          "timeout": 10
+        }
+      ]
+    }
+  },
+  "required": [
+    "[DOM-NAMES] checks=26",
+    "[DOM-NAMES] lookup PASS",
+    "[EXEC] /app/dom-names-native returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[DOM-NAMES] FAIL"
+  ]
+}
