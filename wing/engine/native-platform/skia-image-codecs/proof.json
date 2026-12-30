@@ -1,0 +1,29 @@
+{
+  "scope": "native bundled Skia direct PNG and JPEG codec paths only",
+  "upstream": "WPE WebKit 2.54.5",
+  "source_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "skia_cpu_archive_sha256": "52b00308d31421d4547b1d78912caf8eeb0a8fa233186d76a35a87f3c4a372a7",
+  "skia_archive_rebuilt_against_previous_digest": true,
+  "native_codec_deps": {
+    "libjpeg.a": "3c6500057bc0f6532a1667235f81e721b136ecb2bdebcbae57ac833ce9f898ae",
+    "libpng.a": "057ffcbf162bb958365f519392acea03c0211120fa7699f346cbb2b1caf90572",
+    "libz.a": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
+  },
+  "elf_sha256": "15b565ea2ddd8f9382bc6672994f5fdbcaed43dfe21cdca1d9e3668e2568cde3",
+  "elf_bytes": 1175304,
+  "fixture_header_sha256": "c35da43aca68c04706082c248fcd41773b2218060ed85c24c9d2a45b425212ec",
+  "qemu_ram_mib": 256,
+  "network_interface": "none",
+  "ok": true,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "serial": "\n[EXEC] loading /app/codec-witness\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] SKIA_PNG_RGBA_140_BYTES_PASS\n[STDOUT] \n[STDOUT] SKIA_JPEG_GRAY_256_PIXELS_PASS\nSKIA_IMAGE_CODECS_NATIVE_PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/codec-witness returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+  "not_qualified": [
+    "WebCore ImageDecoder integration",
+    "full WebKit",
+    "arbitrary web input",
+    "real sites"
+  ]
+}
