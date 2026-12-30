@@ -13,7 +13,7 @@ The 19,424,984-byte ELF was accepted by the **existing ordinary application laun
 
 ## Scope
 
-This qualifies arithmetic, array mapping/JSON, regular expression and closure execution through actual native JavaScriptCore C API. The reduced ICU data is only a local test fixture; it is not complete browser locale data. There is no native WebCore/WPE page rendering, public HTTPS, JIT, WebAssembly, GPU or media qualification. Full WPE configuration remains blocked by its mandatory libtasn1 dependency. Wing's existing host-engine bridge has not been removed or presented as native.
+This qualifies arithmetic, array mapping/JSON, regular expression and closure execution through actual native JavaScriptCore C API. The reduced ICU data is only a local test fixture; it is not complete browser locale data. There is no native WebCore/WPE page rendering, public HTTPS, JIT, WebAssembly, GPU or media qualification. At the time of this witness, full WPE configuration stopped at mandatory libtasn1 discovery. The separate [Tasn1 integration witness](../tasn1-integration/README.md) now qualifies target-only finder and linkage; full WPE configuration and execution remain unqualified. Wing's existing host-engine bridge has not been removed or presented as native.
 
 ## Local replay entry point
 
