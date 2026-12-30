@@ -1,0 +1,115 @@
+{
+  "run": {
+    "actions": [
+      {
+        "wait_marker": "WING_CONTENT_API_PRESENT 320x200",
+        "timeout": 90
+      },
+      {
+        "delay_ms": 1200
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "present-v2.ppm"
+        }
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "a"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "wait_marker": "WING_CONTENT_API_KEY_a",
+        "timeout": 20
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "meta_l"
+            },
+            {
+              "type": "qcode",
+              "data": "m"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "wait_marker": "WING_CONTENT_API_PRESENT 1022x608",
+        "timeout": 20
+      },
+      {
+        "delay_ms": 750
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "resized-v2.ppm"
+        }
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "meta_l"
+            },
+            {
+              "type": "qcode",
+              "data": "q"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "wait_marker": "WING_CONTENT_API_WITNESS_PASS",
+        "timeout": 20
+      },
+      {
+        "wait_marker": "gui_server: reaped client pid=",
+        "timeout": 20
+      },
+      {
+        "delay_ms": 750
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "closed-v2.ppm"
+        }
+      }
+    ],
+    "trusted_entropy": true
+  },
+  "required": [
+    "[GUI] launching /app/init",
+    "gui_server: desktop ready",
+    "WING_CONTENT_API_PRESENT 320x200",
+    "WING_CONTENT_API_KEY_a",
+    "WING_CONTENT_API_PRESENT 1022x608",
+    "WING_CONTENT_API_WITNESS_PASS",
+    "[GUI-EXIT] app=content_api_witness kind=0 code=0",
+    "gui_server: reaped client pid="
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "gui_server: FAIL",
+    "WING_CONTENT_API_RENDER_ERROR",
+    "WING_CONTENT_API_DISPLAY_ERROR"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "upstream_version": "2.54.5",
+  "source_archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "target": "x86_64-unknown-dunit",
+  "profile": "standalone WPEPlatform, 2022 GLib API, software SHM only, no DRM, Wayland, headless implementation, WebCore or WebKitWebView",
+  "platform_objects": 32,
+  "archive": {
+    "sha256": "6cd1696c5e375bdc6b47d1a9c6385c2cc097c14bf8896cc17af1316de30d3e42",
+    "bytes": 647004
+  },
+  "witness": {
+    "sha256": "ad1b511afcb0bf5ece5ddb271d2eaac4c5f7c223170cb1c46a6268e375c0071a",
+    "bytes": 4333056
+  },
+  "kernel": {
+    "sha256": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+    "fixture": "existing native graphical release fixture"
+  },
+  "ram_mib": 256,
+  "entropy": "trusted VirtIO, local fixture only",
+  "test": {
+    "ok": true,
+    "reason": "completed",
+    "required": [
+      "[GUI] launching /app/init",
+      "gui_server: desktop ready",
+      "WING_CONTENT_API_PRESENT 320x200",
+      "WING_CONTENT_API_KEY_a",
+      "WING_CONTENT_API_PRESENT 1022x608",
+      "WING_CONTENT_API_WITNESS_PASS",
+      "[GUI-EXIT] app=content_api_witness kind=0 code=0",
+      "gui_server: reaped client pid="
+    ],
+    "missing": [],
+    "forbidden_hits": [],
+    "ordinary_gui_exit": 0,
+    "reaped_clients": 0,
+    "rendered_at_least": 2,
+    "released_at_least": 2
+  },
+  "screen_readback": {
+    "present": {
+      "sha256": "ece07c4942fd1780ff6d060e606c78a5083a62f7cda0774cd8ab0e1aad2e0904",
+      "size": [
+        1024,
+        768
+      ],
+      "chrome_rgb": [
+        68,
+        34,
+        136
+      ],
+      "chrome_matched": 6400,
+      "content_rgb": [
+        51,
+        204,
+        102
+      ],
+      "content_matched": 64000,
+      "content_expected": 64000
+    },
+    "resize": {
+      "sha256": "370a83c79917e6079f8b6fcda7efc21477db70601282f2d7b8b32a8d367f8622",
+      "size": [
+        1024,
+        768
+      ],
+      "chrome_matched": 20440,
+      "content_matched": 621300,
+      "content_expected": 621376,
+      "nonmatching_content_pixels": 76,
+      "nonmatching_bbox": [
+        491,
+        685,
+        532,
+        686
+      ],
+      "note": "all differing pixels confined to bottom two rows with shell dock shadow"
+    },
+    "closed": {
+      "sha256": "1050d54c035abea9e438e0451984fcb0030253e3a0eeccd734b1d3e323ab751d",
+      "chrome_matched": 0,
+      "content_matched": 0
+    }
+  },
+  "limitations": [
+    "real native WPEPlatform object types and SHM presentation, not actual web page rendering",
+    "three unsupported legacy syscall probes observed but test completed; no qualification of those calls",
+    "first GUI run reached real SHM present but used wrong terminal ready marker; replay with GUI ready marker passed",
+    "no ARM, GPU, DMA-BUF, external website, network or full browser claim"
+  ],
+  "replay_script": "source-only generalized build script syntax checked; actual local exact profile used build-profile.sh and link-witness.sh"
+}
