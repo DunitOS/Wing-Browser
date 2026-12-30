@@ -1,0 +1,18 @@
+--- a/Source/WebKit/Platform/IPC/unix/IPCUtilitiesUnix.cpp
++++ b/Source/WebKit/Platform/IPC/unix/IPCUtilitiesUnix.cpp
+@@ -35,7 +35,14 @@
+ {
+     std::array<int, 2> sockets;
+ 
+-#if OS(LINUX)
++#if OS(DUNIT)
++    // Dunit endpoints never leak through ambient inheritance. GLib's
++    // explicit launcher take_fd is the only supported child handoff.
++    RELEASE_ASSERT(socketType == SOCK_SEQPACKET);
++    RELEASE_ASSERT(options == (SetCloexecOnClient | SetCloexecOnServer));
++    RELEASE_ASSERT(socketpair(AF_UNIX, socketType | SOCK_CLOEXEC | SOCK_NONBLOCK, 0, sockets.data()) != -1);
++    return { { sockets[0], UnixFileDescriptor::Adopt }, { sockets[1], UnixFileDescriptor::Adopt } };
++#elif OS(LINUX)
+     if ((options & SetCloexecOnServer) || (options & SetCloexecOnClient)) {
+         RELEASE_ASSERT(socketpair(AF_UNIX, socketType | SOCK_CLOEXEC, 0, sockets.data()) != -1);
+ 
