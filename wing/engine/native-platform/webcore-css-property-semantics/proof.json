@@ -1,0 +1,41 @@
+{
+  "canonical_names": 605,
+  "checks": [
+    "inherited property classification",
+    "margin/padding classification",
+    "cascade alias",
+    "CSSPropertySettings exposure gate",
+    "display keyword table"
+  ],
+  "guest_memory_mib": 256,
+  "hashes": {
+    "css-full-result.json": "f690c5652e3b35a27ea7d90f1c189917d08a8b0fc23972ef6c1a893c65579552",
+    "css-generated/CSSPropertyNames.cpp": "1826d1ad93b723f9b0790aab1d4406c56b582b5a5c80beba838db0008401060a",
+    "css-generated/CSSPropertyNames.h": "892d1e945863a4c7a67e5a8d779418f09942734c5f756a0a9cc122521522dc3e",
+    "css-generated/WebKitFontFamilyNames.h": "d0e92bc5ef680378a321caa56a3d8328b056fb486918c86900416e8214f81c24",
+    "css-semantics-native": "efac6724a4709354338d72d2d79a52f4c0c042ba41e16d18a6708f61580725f1",
+    "replay-a/settings/Settings.h": "0e72eb0590af46873a2bd3dbe68efcadbd2b2eeed75671d0585782b1294507c2"
+  },
+  "kernel_commit": "734d401529847a450d260bd95e20eb71a627680f",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "nic": "none",
+  "profile": "WPE 2.54.5; empty --defines; native JSC-only probe config",
+  "replay": {
+    "exit_code": 0,
+    "forbidden_hits": [],
+    "missing_markers": [],
+    "ok": true,
+    "reason": "completed"
+  },
+  "scope": "full generated CSSPropertyNames.cpp compilation; narrow local semantic witness",
+  "script_replay": {
+    "binary_identical": false,
+    "binary_sha256": "684c9b98993ed2931107a985ddcfc8f9d4a7217e3753f1f6eaada3af9eb4d19b",
+    "exit_code": 0,
+    "forbidden_hits": [],
+    "missing_markers": [],
+    "note": "Replay witness source filename differs from the original compile; binary not byte-identical; both pass same QEMU markers.",
+    "ok": true,
+    "result_sha256": "ec601f230aaa90356543ca4898ae02eb986733be57d79f575caa2be29a082494"
+  }
+}
