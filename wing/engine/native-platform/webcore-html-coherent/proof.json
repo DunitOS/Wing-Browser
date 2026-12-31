@@ -1,0 +1,102 @@
+{
+  "coherent_profile": "GLib WTF/GLib event loop, genuine GLib JSC private headers, native AT-SPI, native Soup and HarfBuzz, generated upstream IDL and JS builtins, native libxml2 and libxslt, Release C++23",
+  "coherent_profile_sha256": "9d4a7e0fb974187c2521a4eaad1840e9ed9c076566e85f4ed59d5ec09898981c",
+  "compile_complete": true,
+  "libxslt_header_sha256": "ec96c58c7720a1381e4b0b380ce175fdbb018779d8fb3a4065d049686c9061ba",
+  "native_objects_failed": 0,
+  "native_objects_passed": 10,
+  "objects": {
+    "HTMLBodyElement": {
+      "bytes": 59672,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "57a4daf6f5a88a2450b6fd811dbf2c4f208b90eab295102b6c35f951e6876861",
+      "source": "html/HTMLBodyElement.cpp",
+      "source_sha256": "1407df3ad99a7fa6d6d67ab2bb6006e040071bbc0b781a66620bce2ea53aa5a7"
+    },
+    "HTMLConstructionSite": {
+      "bytes": 86128,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "9cb4376bcab94c25994b1120834341a87ce22864192ed2c91ed6e1b296887cca",
+      "source": "html/parser/HTMLConstructionSite.cpp",
+      "source_sha256": "fa02bb6a828dabaf355547ecdffbb1a60e2cd1b64aef388820dba6c39740df55"
+    },
+    "HTMLDocumentParser": {
+      "bytes": 73632,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "a733b8f56c9f05637836011f0924a61c9e4ea79aa71a47026448a28f0417f87f",
+      "source": "html/parser/HTMLDocumentParser.cpp",
+      "source_sha256": "8a938e97e36e94672f4bf5131aad0edc10b3e33668f53fa288c747bbf460c726"
+    },
+    "HTMLDocumentParserFastPath": {
+      "bytes": 288112,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "3d8c948b187a6a99939325dd175829ea61bdd71b8036fae4a35f212e0f79b9da",
+      "source": "html/parser/HTMLDocumentParserFastPath.cpp",
+      "source_sha256": "e58d0b6d6ab63c27db3c0b8cd931698ecb5d9122745aa8d2bfbbe9518c89bce6"
+    },
+    "HTMLElementStack": {
+      "bytes": 58720,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "b223b642c3c7e18233aa6f05fa6e5819652acf0965e3e7912520cfeade8bc23d",
+      "source": "html/parser/HTMLElementStack.cpp",
+      "source_sha256": "01e67ec0a04d1d0d4bd77466ca1c484941c3fc770e5632a11d078516e932cb8f"
+    },
+    "HTMLFormattingElementList": {
+      "bytes": 19336,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "eaf132dc0fdeb6f06a8e80973f879f96e4964ab0d57c5394645c775f4c019628",
+      "source": "html/parser/HTMLFormattingElementList.cpp",
+      "source_sha256": "bad16616452dfe3e21ffa320eeab7735e7409d534cba8729b421fb12ed710340"
+    },
+    "HTMLHeadElement": {
+      "bytes": 35520,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "e33a18e583bd7b15b2ed5750a90bdff0354243fbce684f4499b00e4e766a90de",
+      "source": "html/HTMLHeadElement.cpp",
+      "source_sha256": "1e5537e0dc582a02446b2dac41a93389bc0cf80a2c3d865edbba6fd93c8e9023"
+    },
+    "HTMLHtmlElement": {
+      "bytes": 35920,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "11af52bf23d32582658601d754d14e290b8dec40e7a27f84ef565306ed1258b5",
+      "source": "html/HTMLHtmlElement.cpp",
+      "source_sha256": "32445eb377a587b9dc8eed103b03ed422aa3a0b47e429a650e8d7e4e90f7b140"
+    },
+    "HTMLMetaCharsetParser": {
+      "bytes": 11016,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "dec79efc1e932468969389894e211ce2f1ebdaca7f5be7c934fda20162e7be25",
+      "source": "html/parser/HTMLMetaCharsetParser.cpp",
+      "source_sha256": "c8cccbeb4f78d7a08772ac26fc6f2c747faf5c15882ed864fd44e8d07206fc91"
+    },
+    "HTMLTreeBuilder": {
+      "bytes": 225720,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "ecdc916aeef088d95037b9ddaef9b11aafd7e2c0e9fa384aa19d90a340c11358",
+      "source": "html/parser/HTMLTreeBuilder.cpp",
+      "source_sha256": "65ff3e4b617629dcd53d5b6f18757d23a9a501718e1ddf82ec1a887e6fe7bbae"
+    }
+  },
+  "runtime_tested": false,
+  "scope": "real upstream WPE WebKit 2.54.5 HTML parser/tree/element compilation only; no linked DOM or rendered page claim"
+}
