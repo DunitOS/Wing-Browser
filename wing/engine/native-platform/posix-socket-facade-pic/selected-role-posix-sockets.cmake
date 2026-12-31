@@ -1,0 +1,30 @@
+# Additive candidate gate only. Include only from the actual selected native
+# role build; the historical primary dependency prefix remains untouched.
+function(dunit_import_selected_posix_sockets ROOT)
+    if (NOT IS_ABSOLUTE "${ROOT}" OR NOT IS_DIRECTORY "${ROOT}")
+        message(FATAL_ERROR "Require explicit separately qualified Dunit PIC facade system prefix")
+    endif ()
+    file(REAL_PATH "${ROOT}" _root)
+    set(_archive "${_root}/lib/libdunit_posix_sockets.a")
+    set(_header "${_root}/include/dunit/posix-sockets.h")
+    foreach (_file IN ITEMS "${_archive}" "${_header}")
+        if (NOT EXISTS "${_file}")
+            message(FATAL_ERROR "Missing actual selected native facade input: ${_file}")
+        endif ()
+        file(REAL_PATH "${_file}" _resolved)
+        cmake_path(IS_PREFIX _root "${_resolved}" NORMALIZE _inside)
+        if (NOT _inside)
+            message(FATAL_ERROR "Native facade input escapes exact prefix: ${_resolved}")
+        endif ()
+    endforeach ()
+    file(SHA256 "${_archive}" _a)
+    file(SHA256 "${_header}" _h)
+    if (NOT _a STREQUAL "d084a83b287e9150adede7ef4a42ea5063c04cdd9c07194d5adccaaf2a6155a5"
+        OR NOT _h STREQUAL "470170ca7882cb31eb63775994136c231009fb01a3b01a3427a16245487fb938")
+        message(FATAL_ERROR "Selected Dunit native PIC facade exact digest mismatch")
+    endif ()
+    add_library(DunitSelectedPosixSockets STATIC IMPORTED GLOBAL)
+    set_target_properties(DunitSelectedPosixSockets PROPERTIES
+        IMPORTED_LOCATION "${_archive}"
+        INTERFACE_INCLUDE_DIRECTORIES "${_root}/include")
+endfunction()

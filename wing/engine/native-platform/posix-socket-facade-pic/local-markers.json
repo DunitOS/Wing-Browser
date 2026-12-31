@@ -1,0 +1,31 @@
+{
+  "description": "Exact current native Clang PIC opt-in socket facade, static and actual DSO native linking; no NIC or IP grant",
+  "run": {
+    "cmd": ["exec /app/net_socket_coexistence_pic", "exec /app/scoped_pic_static", "exec /app/scoped_pic_dynamic"],
+    "command_actions": {
+      "exec /app/net_socket_coexistence_pic": [
+        {"wait_marker": "SOCKET_COEX_PASS native AF_UNIX metadata framing EOF; IPv4/IPv6 grant denied", "timeout": 60},
+        {"wait_marker": "[EXEC] /app/net_socket_coexistence_pic returned code=0", "timeout": 30}
+      ],
+      "exec /app/scoped_pic_static": [
+        {"wait_marker": "DUNIT_POSIX_PIC_SCOPED_PASS no grant; real local packet vectors", "timeout": 60},
+        {"wait_marker": "[EXEC] /app/scoped_pic_static returned code=0", "timeout": 30}
+      ],
+      "exec /app/scoped_pic_dynamic": [
+        {"wait_marker": "DUNIT_POSIX_PIC_SHARED_PASS no grant; real local packet vectors", "timeout": 60},
+        {"wait_marker": "[EXEC] /app/scoped_pic_dynamic returned code=0", "timeout": 30}
+      ]
+    }
+  },
+  "required": [
+    "[TERM-007] Starting main loop",
+    "SOCKET_COEX_PASS native AF_UNIX metadata framing EOF; IPv4/IPv6 grant denied",
+    "[EXEC] /app/net_socket_coexistence_pic returned code=0",
+    "DUNIT_POSIX_PIC_SCOPED_PASS no grant; real local packet vectors",
+    "[EXEC] /app/scoped_pic_static returned code=0",
+    "DUNIT_POSIX_PIC_SHARED_PASS no grant; real local packet vectors",
+    "[EXEC] /app/scoped_pic_dynamic returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": ["[PANIC]", "[USER-FAULT]", "SOCKET_COEX_FAIL", "[PROCESS-RUN] VFS handles leaked"]
+}
