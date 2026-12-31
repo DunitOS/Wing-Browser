@@ -1,0 +1,10 @@
+--- a/Source/WebCore/dom/ScriptDisallowedScope.h
++++ b/Source/WebCore/dom/ScriptDisallowedScope.h
+@@ -174 +174 @@
+-    WEBCORE_EXPORT static thread_local unsigned s_count;
++    WEBCORE_EXPORT static thread_local constinit unsigned s_count;
+--- a/Source/WebCore/dom/ContainerNode.cpp
++++ b/Source/WebCore/dom/ContainerNode.cpp
+@@ -92 +92 @@
+-thread_local unsigned ScriptDisallowedScope::s_count = 0;
++thread_local constinit unsigned ScriptDisallowedScope::s_count = 0;

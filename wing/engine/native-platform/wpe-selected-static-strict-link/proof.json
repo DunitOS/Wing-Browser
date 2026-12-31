@@ -1,0 +1,247 @@
+{
+  "constinit_actual": {
+    "actual_common_object_scan_count": 1587,
+    "actual_common_owner_actions": 63,
+    "actual_common_owner_exit": 0,
+    "actual_common_owner_log_sha256": "3cd13cd1bcb66d8598f36ae95aa8ee0b3fb42ea0f598508f4ba336dfb612fd3d",
+    "actual_definition_tls_bytes": 4,
+    "actual_direct_s_count_ref_object_lines": 30,
+    "actual_symbol_scan_sha256": "8d6841638b251c961c1c85543b1dae6a526ecaf53b54a11d9ff10a516d2be153",
+    "actual_targeted_actions": 3,
+    "actual_targeted_exit": 0,
+    "actual_targeted_log_sha256": "c0aa3c1037ebc5c92f0c5590123d2c1a690bd401f009d5a980cb8efb3542b720",
+    "actual_weak_tls_initializer_undefined_count": 0,
+    "prior_weak_consumer_objects": 30
+  },
+  "exact_source_pre_post": {
+    "ContainerNode.cpp": {
+      "post": "5bbcb085c0307ed02e5bb98b7e4f13a0196196dc4d9c928bc2ad4295493f784a",
+      "pre": "ab5354414aff03858a0705606c195e242abbf5d6c5789d0f50269d4fa2900743"
+    },
+    "DunitStaticRoleAggregate.cmake": {
+      "post": "752f6074660c487917063b3fa247e2bfa0d2c0fa6fe3fd7f87e7cc587fcba627",
+      "pre": "9c76dbc9da147fad60e0537bd3b24975a92abb1a263adb2c0842b1d4e4adeeae"
+    },
+    "ScriptDisallowedScope.h": {
+      "post": "226b6262918819106bfdaede71b66a90b18c4d7fed4e50227098760597351ee4",
+      "pre": "258ce5effd85f12a4c681d4d9ccf65b9ca80ca873da8998d22007a10e807f9a6"
+    },
+    "xdgmimecache.h": {
+      "post": "a4e05905845127b8326bfb2eea6c8fea72fd1bd8dbc5ef4f375e234d0842b5a3",
+      "pre": "1ff0b96720696b9059e4202fd0c627bf08f2013b747d51512dd554d87fd551bc"
+    },
+    "xdgmimeint.h": {
+      "post": "62d997a5b9bc5041dd0b03333a34b39069d37cce09964d554bff54c9323dedc7",
+      "pre": "f5f765b8a5388cc1e7fcd446b20f894233e6ad873bf54cc3f07f6b551bc1d26b"
+    }
+  },
+  "final_actual_host_gates": {
+    "actual_elf_loads": 4,
+    "actual_elf_metadata_sha256": "a4d242c030a8dade2c7671d079665395395f7c3c47e0ec2818bdeb23738dc946",
+    "actual_elf_symbols": {
+      "Network": 240468,
+      "Web": 260499,
+      "Wing": 263112
+    },
+    "actual_final_relink_log_sha256": "099dff6c72cfd59221fdebc298d076542a553268ef7532113c4371b7ad843ef6",
+    "actual_final_relink_resources_sha256": "8dcd29f3fd4543bddc164ce5feaf9c8fbbd3398137dd508f09ee9e04da99bccd",
+    "actual_native_mutex_definitions_sha256": "b922fa6e42fece9f9af574ce9f75210535f831a2b0e0326bc89a78ee1ca4e62b",
+    "actual_relink_actions": 4,
+    "actual_relink_exit": 0,
+    "actual_role_artifact_manifest_sha256": "e4156c5168af7215f454eead5d3a54cce964bde07e684f167b04c6ea8c63b306",
+    "actual_selected_note_main_stack_bytes": 1048576,
+    "stack_note_checker_exit": 0,
+    "stack_note_checker_log_sha256": "a75240a2eda00072df92ae183af0637d9bb70e453fc489b121debadeeac4f9d8",
+    "stock_elf_checker_exit": 0,
+    "stock_elf_checker_log_sha256": "2ec20ff0996c1f7beed9f027d69c09f2d1dd72759b7647683f3d452519bca5c6"
+  },
+  "first_linked_but_rejected": {
+    "actual_link_exit": 0,
+    "no_guest_launch": true,
+    "original_rejected_elf_sha256": [
+      "e24bee2879fc80e84f2b7bea5b90b1bb95b1f9cd7d7fe061aaa01afe5268246b",
+      "d757553c18bba84ac7bad983d8c57fffda4ba36c8c7e876e6c2557ab21da74a4",
+      "56ad28a8c6cbc263bc0bdde3027f336cea83ad0d460c81a8cf93b60e318e83ec"
+    ],
+    "stock_checker_exit": 1,
+    "stock_checker_log_sha256": "076f2ee8192f080fff22f8c28178cc35e642be04ca6fda1bb9971c78308f510f",
+    "undefined_weak_symbols": [
+      "_ZTHN7WebCore21ScriptDisallowedScope7s_countE",
+      "pthread_cancel"
+    ]
+  },
+  "normalized_nested_patch_verification": "All five exact source preimage files independently replayed to exact postimages and reverse-replayed byte-for-byte, with GNU patch --batch --fuzz=0, no offsets/fuzz. Raw executed patch hashes retained separate from zero-context publication representation.",
+  "published_nested_zero_context_patches": {
+    "script-disallowed-scope-constinit.patch": {
+      "normalized_zero_context_patch_sha256": "f44bb103c928c900110c7d5a804fed7d4b0f377443dbd861eebb27502aba8fc3",
+      "raw_executed_patch_sha256": "dacc4eb6626d4c65077b6d4a94eadcf596047a7c310280f8ee9f195f2810facd",
+      "source_pre_post": {
+        "Source/WebCore/dom/ContainerNode.cpp": {
+          "post": "5bbcb085c0307ed02e5bb98b7e4f13a0196196dc4d9c928bc2ad4295493f784a",
+          "pre": "ab5354414aff03858a0705606c195e242abbf5d6c5789d0f50269d4fa2900743"
+        },
+        "Source/WebCore/dom/ScriptDisallowedScope.h": {
+          "post": "226b6262918819106bfdaede71b66a90b18c4d7fed4e50227098760597351ee4",
+          "pre": "258ce5effd85f12a4c681d4d9ccf65b9ca80ca873da8998d22007a10e807f9a6"
+        }
+      }
+    },
+    "selected-native-static-strong-gpg-error-link.patch": {
+      "normalized_zero_context_patch_sha256": "1eac36da62fb116594d127bda53a519b190a356f471c83633f58bd816dfe490c",
+      "raw_executed_patch_sha256": "1001178d1e490a3068864840a64d97366ffcb64ad17b6557b6fd7125f6454aa7",
+      "source_pre_post": {
+        "Source/WebKit/DunitStaticRoleAggregate.cmake": {
+          "post": "752f6074660c487917063b3fa247e2bfa0d2c0fa6fe3fd7f87e7cc587fcba627",
+          "pre": "9c76dbc9da147fad60e0537bd3b24975a92abb1a263adb2c0842b1d4e4adeeae"
+        }
+      }
+    },
+    "xdgmime-private-prefix.patch": {
+      "normalized_zero_context_patch_sha256": "7d026ee8790eb8d2a4425c96842224db6f1d47cd9f79c5351166dbc09f2c16ad",
+      "raw_executed_patch_sha256": "899601c9fec9e1f4d2a9137d7f82236830d2ede949a05d692d0886f0b683e366",
+      "source_pre_post": {
+        "Source/ThirdParty/xdgmime/src/xdgmimecache.h": {
+          "post": "a4e05905845127b8326bfb2eea6c8fea72fd1bd8dbc5ef4f375e234d0842b5a3",
+          "pre": "1ff0b96720696b9059e4202fd0c627bf08f2013b747d51512dd554d87fd551bc"
+        },
+        "Source/ThirdParty/xdgmime/src/xdgmimeint.h": {
+          "post": "62d997a5b9bc5041dd0b03333a34b39069d37cce09964d554bff54c9323dedc7",
+          "pre": "f5f765b8a5388cc1e7fcd446b20f894233e6ad873bf54cc3f07f6b551bc1d26b"
+        }
+      }
+    }
+  },
+  "selected_strong_gpg_error_actual": {
+    "actual_cmake_repeated_same_corrected_archive_token_count": 2,
+    "actual_native_lock_contended_guest_witness": "separately independently qualified corrected archive; no cancellation or full browser runtime claim",
+    "actual_new_archive_sha256": "33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8",
+    "actual_selected_link_proof_sha256": "21777a4e85330d93411d9e54e10724edfed2d1274b8f1246203ecdddc8fe936c",
+    "explicit_upstream_static_ldflags": "-static",
+    "force_undefined_pthread_cancel": false,
+    "old_new_defined_global_set_count": 415,
+    "old_new_defined_global_set_difference": 0,
+    "public_header_sha256": "82c0258212edc703d0a93514bd611f96ede3965fb411cca9bf7db9dd241d88b4",
+    "public_pc_sha256": "c69860323972070ce70d023631de9fd723d369f6fd159e22c5e6a4adab37874f",
+    "selected_link_unique_provider_count": 1,
+    "upstream_release": "1.62"
+  },
+  "source_provenance": {
+    "LLVM_target": "x86_64-unknown-dunit LLVM 23.1.5 (target-only isolated wrapper)",
+    "actual_common_objects": 1587,
+    "actual_graph_sha256": {
+      "CMakeCache.txt": "f95ecf86b07f916ee7a556a312d467c41e3611b1e3deaec0631ff62d0509769e",
+      "CMakeFiles/rules.ninja": "a8a9294bfb5ed62576c07277329570a9ae53baefa5ca3d90f0bdae6e6ceb2cc3",
+      "DunitSelectedGpgError/libgpg-error.a": "33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8",
+      "Source/WebKit/DunitStaticRoleObjects-Release.rsp": "9e29b6dc477dcca8bc317011818a7ddf3ff90ae7257ddd4aba3aed8a0c31364a",
+      "build.ninja": "d0e2b68594df6c491374b8b7576b1a7b4030696e10444ba9ecad73d4e98225be",
+      "cmakeconfig.h": "ce9da6fa1377e2ca0a2e3f0647e79488b957e4f3a13af6c247e8dafbcdeec020",
+      "compile_commands.json": "eaffb3c7be052334ae6f4c89d4d0cd858532dcbde7f4f38c53c07440f9b659c2"
+    },
+    "actual_intermediate_log_sha256": {
+      "primary-final-corrected-three-role-relink-01.log": "099dff6c72cfd59221fdebc298d076542a553268ef7532113c4371b7ad843ef6",
+      "primary-final-corrected-three-role-relink-01.log.resources.tsv": "8dcd29f3fd4543bddc164ce5feaf9c8fbbd3398137dd508f09ee9e04da99bccd",
+      "primary-selected-strong-gpg-error-reconfigure.log": "e3c4488e1bf3aa2771c6cb7ed362c437d6d82f25279d9a2fbb21162b1651ffad",
+      "script-disallowed-scope-constinit-common-symbol-proof.txt": "8d6841638b251c961c1c85543b1dae6a526ecaf53b54a11d9ff10a516d2be153",
+      "script-disallowed-scope-constinit-owner-build.log": "3cd13cd1bcb66d8598f36ae95aa8ee0b3fb42ea0f598508f4ba336dfb612fd3d",
+      "xdgmime-private-prefix-build.log": "a5d4352106fdc7f801a31936af1f7398e9e79a4c5d007200bdb594b1f70ed1ea"
+    },
+    "actual_link_command": "ninja -C \"$PRIMARY_BUILD\" -j1 bin/WPENetworkProcess-dunit-static-candidate bin/WPEWebProcess-dunit-static-candidate bin/Wing-dunit-static-candidate",
+    "actual_link_exit": 0,
+    "actual_native_role_artifacts": [
+      {
+        "actual_gpg_error_provider": "DunitSelectedGpgError/libgpg-error.a",
+        "actual_posix_lock_map_lines": 2,
+        "elf_bytes": 149116392,
+        "elf_sha256": "6861b5b6b70a8c92349f9305382c505c82b14374b6844fbce10452b2bbe7379f",
+        "executable": "bin/WPENetworkProcess-dunit-static-candidate",
+        "gpg_error_sha256": "33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8",
+        "map": "DunitStaticNetworkProcess.map",
+        "map_bytes": 132483590,
+        "map_sha256": "b2286d4526938b16e46f48f78c7ac7f0424d1c461925d2a8cdaceb0ccf58aa9b",
+        "old_gpg_archive_absent": true,
+        "role": "Network"
+      },
+      {
+        "actual_gpg_error_provider": "DunitSelectedGpgError/libgpg-error.a",
+        "actual_posix_lock_map_lines": 2,
+        "elf_bytes": 157472752,
+        "elf_sha256": "64736fd8aaea238db0dc3f24a483b6e624f81de5fd579f1fb82fd2b382a551f4",
+        "executable": "bin/WPEWebProcess-dunit-static-candidate",
+        "gpg_error_sha256": "33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8",
+        "map": "DunitStaticWebProcess.map",
+        "map_bytes": 146787661,
+        "map_sha256": "ca5ddb3cef95d43d29abbb291a0f8ae62fa32245f2ee980aeb6d16bb3864f68d",
+        "old_gpg_archive_absent": true,
+        "role": "Web"
+      },
+      {
+        "actual_gpg_error_provider": "DunitSelectedGpgError/libgpg-error.a",
+        "actual_posix_lock_map_lines": 2,
+        "elf_bytes": 159466392,
+        "elf_sha256": "de0e6745c23df967d7ec874a623658052d6840559a7e26c3af02e3ca36a1bbce",
+        "executable": "bin/Wing-dunit-static-candidate",
+        "gpg_error_sha256": "33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8",
+        "map": "DunitStaticWingUI.map",
+        "map_bytes": 148143290,
+        "map_sha256": "5d5ebc070ca7dbf00c9b3e3478de5b8fcc1302ad57863b7ea2b0038002180516",
+        "old_gpg_archive_absent": true,
+        "role": "Wing"
+      }
+    ],
+    "actual_selected_dependency_prefix_verification": "PASS exact selected native candidate prefix: 1090 base / 1095 final regular files; recomputed base inventory and all five Tasn1 digests match",
+    "corrected_common_undefined_TLS_init_thunk_count": 0,
+    "current_real_libgpg_error_sha256": "33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8",
+    "current_sdk_libc_a_sha256": "eb29b923b8aa88ef19c141c26805a790a09a7e25929e4aa4237f76b35d2fcd53",
+    "current_sdk_musl_source": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+    "current_sdk_os_source": "11dba33a6b84521d70632439bb29e1238e294103",
+    "historical_prefix_libgpg_error_sha256": "e2d3e146ca0dbdaf707b913796ed784c8b9bf12bde52452065c7549fdb4cf4c4",
+    "host_checker_os_commit": "821d808d5701a4f0cd996497fe7c384cfc6aa225",
+    "host_checker_sha256": "e416bc169c1b650e076789590f82f992ef6fba445820d567ca37078bffb5d149",
+    "limitations": [
+      "Actual unstripped static role producer, no stripping/postlink mutation.",
+      "No JIT/WASM, no hardware acceleration/audio/video playback, modern visual WPEPlatform bounded feature profile.",
+      "Exact selected two-font profile and existing native main-stack request; standalone font/lock/network tests are separate from full browser runtime.",
+      "Native final guest must be paired with exact approved boot/runtime/role manifests; do not infer general large-file installation from developer overlay.",
+      "No screenshot, page load, public egress or stable site claim until actual selected guest test."
+    ],
+    "selected_1MiB_note_checker_exit": 0,
+    "source_patch_sha256": {
+      "primary-selected-migration.patch": "08245cd3499590bb688624188d7ab5201efa7cbb67ad29af0d222e0f2e3c2bbf",
+      "role-pch-generated-order.patch": "8c23cc7acc5141a6397159dbf0bb8837440ad9492b8e75d1d5605cee7c8e9db7",
+      "script-disallowed-scope-constinit.patch": "dacc4eb6626d4c65077b6d4a94eadcf596047a7c310280f8ee9f195f2810facd",
+      "selected-dwm-headless-final-sdk-serial-links.patch": "6c71bdc9225b59920c2160313bf7863acf64acc0d8899bb775ee9afb24e3d4e5",
+      "selected-native-font-stack-source.patch": "1bffac81470df6c764e593ce5a0ab934cbc1a849892b7aef73402f6c6381e430",
+      "selected-native-static-strong-gpg-error-link.patch": "1001178d1e490a3068864840a64d97366ffcb64ad17b6557b6fd7125f6454aa7",
+      "skia-dunit-unix-selection.patch": "4712db83e740e0d5f33e008c9daf53f1f40c39b5960a98514514a33fa5253242",
+      "sysprof-stdint-include.patch": "4df11ecd9977a9aca32391541029ced09d891a59a00325828b0ed497b0fc639e",
+      "wpe-settings-vector-include.patch": "996dcaf84cd82c9ca8bab33d1b71c5dafdea83a2f9dea2343bc7dda32b7e339f",
+      "wtf-dunit-os-selection.patch": "d7a8406024e3e20247fd50007d598c90e652f0b6cc5b0c419402b02fce07019f",
+      "xdgmime-private-prefix.patch": "899601c9fec9e1f4d2a9137d7f82236830d2ede949a05d692d0886f0b683e366"
+    },
+    "status": "Actual corrected three native static Dunit x86-64 role links, unchanged stock strict ELF checker and existing 1MiB selected stack note checker all passed. Independent full strict launch plan and actual guest page/screenshot still separate, no runtime claim.",
+    "stock_elf_checker_exit": 0,
+    "upstream": "wpewebkit-2.54.5",
+    "upstream_source_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c"
+  },
+  "status": "Actual selected native static 3-role link and stock strict ELF/1MiB stack-note host gates passed; not guest/browser/page/screenshot runtime.",
+  "xdgmime_namespace_actual": {
+    "actual_rebuild_actions": 9,
+    "actual_rebuild_exit": 0,
+    "actual_rebuild_log_sha256": "a5d4352106fdc7f801a31936af1f7398e9e79a4c5d007200bdb594b1f70ed1ea",
+    "actual_symbol_proof_sha256": "1c08d0b21b80c6c4d59e9a7aff36c56016df07736f41f06885e9dcb2eedde868",
+    "corrected_archive_sha256": "fdb4c8cec999ab92d52424411b16c064dffa0dc97a24128b72261d00d834e0fd",
+    "failed_first_link_log_sha256": "fa6499b61a732be0c4d9dba85f4f33dfe9e8152581330ff3517a4c9fc896f35d",
+    "failure": "duplicate symbol _caches / _xdg_binary_or_text_fallback",
+    "first_link_exit": 1,
+    "first_link_step": "621/623",
+    "intersection_after": [],
+    "intersection_before": [
+      "_caches",
+      "_xdg_binary_or_text_fallback"
+    ],
+    "original_archive_sha256": "2acc6972139854e9d9de7cbad7de04193f09bcd6cc956f8a7d546da78610a5aa",
+    "strong_symbols_libgio": 2839,
+    "strong_symbols_xdgmime": 77,
+    "unchanged_native_libgio_sha256": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a"
+  }
+}

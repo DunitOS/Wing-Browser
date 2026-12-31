@@ -1,0 +1,66 @@
+--- a/Source/WebKit/DunitStaticRoleAggregate.cmake
++++ b/Source/WebKit/DunitStaticRoleAggregate.cmake
+@@ -81,0 +82,46 @@
++# The selected static native roles must use real strong POSIX mutex calls.
++# Upstream libgpg-error's explicit static configure profile disables its
++# weak pthread-availability heuristic; ordinary shared/PIC inputs and the
++# existing compile-facing public headers remain unchanged.
++if (DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE)
++    set(DUNIT_SELECTED_GPG_ERROR_STAGE "" CACHE PATH "Exact native static strong-lock libgpg-error producer stage")
++    set(DUNIT_SELECTED_GPG_ERROR_ARCHIVE_SHA256 "" CACHE STRING "Exact native selected strong-lock archive SHA256")
++    set(_dunit_gpg_input "${DUNIT_SELECTED_GPG_ERROR_STAGE}/system/lib/libgpg-error.a")
++    if (NOT IS_ABSOLUTE "${DUNIT_SELECTED_GPG_ERROR_STAGE}" OR NOT EXISTS "${_dunit_gpg_input}" OR IS_SYMLINK "${_dunit_gpg_input}")
++        message(FATAL_ERROR "Require the explicitly verified native static strong-lock libgpg-error stage")
++    endif ()
++    if (NOT DUNIT_SELECTED_GPG_ERROR_ARCHIVE_SHA256 STREQUAL "33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8")
++        message(FATAL_ERROR "Use the exact qualified native static strong-lock libgpg-error archive identity")
++    endif ()
++    file(SHA256 "${_dunit_gpg_input}" _dunit_gpg_actual_sha256)
++    if (NOT _dunit_gpg_actual_sha256 STREQUAL DUNIT_SELECTED_GPG_ERROR_ARCHIVE_SHA256)
++        message(FATAL_ERROR "Selected native static strong-lock libgpg-error archive bytes changed")
++    endif ()
++    foreach (_gpg_header IN ITEMS gpg-error.h gpgrt.h)
++        set(_gpg_input_header "${DUNIT_SELECTED_GPG_ERROR_STAGE}/system/include/${_gpg_header}")
++        set(_gpg_existing_header "${_dunit_role_libdir}/../include/${_gpg_header}")
++        if (NOT EXISTS "${_gpg_input_header}" OR IS_SYMLINK "${_gpg_input_header}" OR NOT EXISTS "${_gpg_existing_header}")
++            message(FATAL_ERROR "Missing genuine native libgpg-error public header: ${_gpg_header}")
++        endif ()
++        file(SHA256 "${_gpg_input_header}" _gpg_new_header_sha)
++        file(SHA256 "${_gpg_existing_header}" _gpg_old_header_sha)
++        if (NOT _gpg_new_header_sha STREQUAL "82c0258212edc703d0a93514bd611f96ede3965fb411cca9bf7db9dd241d88b4"
++            OR NOT _gpg_new_header_sha STREQUAL _gpg_old_header_sha)
++            message(FATAL_ERROR "Native static libgpg-error public header differs from the selected compile-facing ABI")
++        endif ()
++    endforeach ()
++    # Copy exactly the verified link-only artifact into this active native
++    # build root. Never overwrite the original qualified selected prefix.
++    set(_dunit_gpg_root "${CMAKE_BINARY_DIR}/DunitSelectedGpgError")
++    set(_dunit_gpg_archive "${_dunit_gpg_root}/libgpg-error.a")
++    if (IS_SYMLINK "${_dunit_gpg_root}" OR IS_SYMLINK "${_dunit_gpg_archive}")
++        message(FATAL_ERROR "Selected static libgpg-error destination must be a real build-root path")
++    endif ()
++    file(MAKE_DIRECTORY "${_dunit_gpg_root}")
++    file(COPY_FILE "${_dunit_gpg_input}" "${_dunit_gpg_archive}" ONLY_IF_DIFFERENT)
++    file(SHA256 "${_dunit_gpg_archive}" _dunit_gpg_copy_sha256)
++    if (NOT _dunit_gpg_copy_sha256 STREQUAL DUNIT_SELECTED_GPG_ERROR_ARCHIVE_SHA256)
++        message(FATAL_ERROR "Selected native static libgpg-error archive copy changed")
++    endif ()
++    set(_dunit_gpg_selection_count 0)
++endif ()
+@@ -94 +140,8 @@
+-    set(_archive "${_dunit_role_libdir}/lib${_name}.a")
++    set(_archive_root "${_dunit_role_libdir}")
++    if (DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE AND _name STREQUAL "gpg-error")
++        set(_archive "${_dunit_gpg_archive}")
++        set(_archive_root "${_dunit_gpg_root}")
++        math(EXPR _dunit_gpg_selection_count "${_dunit_gpg_selection_count} + 1")
++    else ()
++        set(_archive "${_dunit_role_libdir}/lib${_name}.a")
++    endif ()
+@@ -99 +152 @@
+-    cmake_path(IS_PREFIX _dunit_role_libdir "${_resolved}" NORMALIZE _is_native)
++    cmake_path(IS_PREFIX _archive_root "${_resolved}" NORMALIZE _is_native)
+@@ -106,0 +160,3 @@
++if (DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE AND NOT _dunit_gpg_selection_count EQUAL 1)
++    message(FATAL_ERROR "Expected precisely one selected static libgpg-error dependency, never both archive providers")
++endif ()
