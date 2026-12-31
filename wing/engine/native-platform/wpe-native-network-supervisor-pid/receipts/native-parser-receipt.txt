@@ -1,0 +1,17 @@
+Exact production selected Network supervisor PID canonical metadata and one-shot pure identity helper control with actual native self GetPid. Synthetic state boundary, NOT actual authenticated kernel sender/grant or trusted Network ACK, no WebKit startup/page qualification.
+OS 821d808d5701a4f0cd996497fe7c384cfc6aa225
+ISO SHA256 95e2d2584335ff1e02c17b575793ee32d46c56d5d008cfb9862afd6b3a448980 bytes 76208128
+Live archive 223521 b4fc0ecea5a40fc45c01d108d25b002dfadbb9b981f23eb77898bcf91d100fc0 7 entries
+Kernel 4997728 77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af
+Actual config explicit limine_sdk_terminal.conf SHA 4bebe8ef990035a1ea0c396548109bdc11bcaa78e269269c57dbebc4ecb51264
+/app/wing_network_pid_control 50944 37c6e1cc912a3b294871faa6ee1f77a9b0adc8684b323f74a4cd6386a7b4215c EXACT MATCH
+Harness exit: 0 Serial SHA256 c2ed10b1632f6b80fb51ffaa7844c2f73dbd9fe0e78cb6f798621b27ba369c58 Missing [] Forbidden []
+Marker file SHA d49f2b7511edaed7f3eeedfc1d2b2f3442e52f2f05ddcf2a50e367c93ae0bb1f required 4 forbidden 4
+[EXEC] loading /app/wing_network_pid_control
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[STDOUT] WING_NET_SUPERVISOR_PID_PASS: canonical u32, non1, overflow, self, wrong sender, one-shot identity
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/wing_network_pid_control returned code=0
+[PROCESS-RUN] VFS handles clean
+37c6e1cc912a3b294871faa6ee1f77a9b0adc8684b323f74a4cd6386a7b4215c  DUNIT_WORKSPACE/.browser-work/qemu-wing-native-network-pid-control/overlay/app/wing_network_pid_control
+d49f2b7511edaed7f3eeedfc1d2b2f3442e52f2f05ddcf2a50e367c93ae0bb1f  DUNIT_WORKSPACE/.browser-work/qemu-wing-native-network-pid-control/markers.json

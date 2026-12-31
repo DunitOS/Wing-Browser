@@ -1,0 +1,16 @@
+{
+  "description": "Exact production selected Network supervisor PID canonical metadata and one-shot pure identity helper control with actual native self GetPid; no real grant or WebKit startup assertion.",
+  "run": {
+    "config": "limine_sdk_terminal.conf",
+    "cmd": ["exec /app/wing_network_pid_control"],
+    "command_actions": {
+      "exec /app/wing_network_pid_control": [
+        {"wait_marker":"WING_NET_SUPERVISOR_PID_PASS: canonical u32, non1, overflow, self, wrong sender, one-shot identity","timeout":60},
+        {"wait_marker":"[EXEC] /app/wing_network_pid_control returned code=0","timeout":60},
+        {"wait_marker":"[PROCESS-RUN] VFS handles clean","timeout":60}
+      ]
+    }
+  },
+  "required": ["[TERM-007] Starting main loop", "WING_NET_SUPERVISOR_PID_PASS: canonical u32, non1, overflow, self, wrong sender, one-shot identity", "[EXEC] /app/wing_network_pid_control returned code=0", "[PROCESS-RUN] VFS handles clean"],
+  "forbidden": ["[PANIC]", "WING_NET_SUPERVISOR_PID_FAIL", {"marker":"[PAGEFAULT]", "after":"[TERM-007] Starting main loop"}, {"marker":"[USER-FAULT]", "after":"[TERM-007] Starting main loop"}]
+}

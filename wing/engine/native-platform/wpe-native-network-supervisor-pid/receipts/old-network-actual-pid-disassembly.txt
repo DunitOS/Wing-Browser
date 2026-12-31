@@ -1,0 +1,169 @@
+
+DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/build-modern-visual-bundled-sysprof-06/bin/WPENetworkProcess-dunit-static-candidate:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000060528c3 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x1f3>:
+ 60528c3:	0f b6 1d 86 f3 50 01 	movzbl 0x150f386(%rip),%ebx        # 7561c50 <Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole()::state>
+ 60528ca:	48 8d 3d f9 6a 22 fa 	lea    -0x5dd9507(%rip),%rdi        # 2793ca <sqlite3_str_vappendf.zOrd+0x6bafc>
+ 60528d1:	e8 b9 01 1c 01       	call   7212a8f <getenv>
+ 60528d6:	49 89 c4             	mov    %rax,%r12
+ 60528d9:	48 8d 3d 3d ba 26 fa 	lea    -0x5d945c3(%rip),%rdi        # 2be31d <sqlite3_str_vappendf.zOrd+0xb0a4f>
+ 60528e0:	e8 aa 01 1c 01       	call   7212a8f <getenv>
+ 60528e5:	49 89 c7             	mov    %rax,%r15
+ 60528e8:	48 8d 3d 52 33 1f fa 	lea    -0x5e0ccae(%rip),%rdi        # 245c41 <sqlite3_str_vappendf.zOrd+0x38373>
+ 60528ef:	e8 9b 01 1c 01       	call   7212a8f <getenv>
+ 60528f4:	80 fb 01             	cmp    $0x1,%bl
+ 60528f7:	0f 95 c1             	setne  %cl
+ 60528fa:	4d 85 e4             	test   %r12,%r12
+ 60528fd:	0f 94 c2             	sete   %dl
+ 6052900:	08 ca                	or     %cl,%dl
+ 6052902:	0f 85 2d 01 00 00    	jne    6052a35 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x365>
+ 6052908:	41 80 3c 24 31       	cmpb   $0x31,(%r12)
+ 605290d:	0f 85 22 01 00 00    	jne    6052a35 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x365>
+ 6052913:	4d 85 ff             	test   %r15,%r15
+ 6052916:	0f 84 19 01 00 00    	je     6052a35 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x365>
+ 605291c:	41 80 7c 24 01 00    	cmpb   $0x0,0x1(%r12)
+ 6052922:	0f 85 0d 01 00 00    	jne    6052a35 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x365>
+ 6052928:	41 80 3f 31          	cmpb   $0x31,(%r15)
+ 605292c:	0f 85 03 01 00 00    	jne    6052a35 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x365>
+ 6052932:	48 85 c0             	test   %rax,%rax
+ 6052935:	0f 84 fa 00 00 00    	je     6052a35 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x365>
+ 605293b:	41 80 7f 01 00       	cmpb   $0x0,0x1(%r15)
+ 6052940:	0f 85 ef 00 00 00    	jne    6052a35 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x365>
+ 6052946:	80 38 00             	cmpb   $0x0,(%rax)
+ 6052949:	0f 85 e6 00 00 00    	jne    6052a35 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x365>
+ 605294f:	83 3d ba 28 55 01 00 	cmpl   $0x0,0x15528ba(%rip)        # 75a5210 <WebKit::DunitPrivateNetworkStartup::singleton()::owner>
+ 6052956:	0f 85 d9 00 00 00    	jne    6052a35 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x365>
+ 605295c:	48 8d 3d b5 28 55 01 	lea    0x15528b5(%rip),%rdi        # 75a5218 <WebKit::DunitPrivateNetworkStartup::singleton()::owner+0x8>
+ 6052963:	e8 08 ad 0f 00       	call   614d670 <dunit_network_trust_prepare>
+ 6052968:	85 c0                	test   %eax,%eax
+ 605296a:	0f 84 c5 00 00 00    	je     6052a35 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x365>
+ 6052970:	48 8b 45 80          	mov    -0x80(%rbp),%rax
+ 6052974:	48 8d 7d 80          	lea    -0x80(%rbp),%rdi
+ 6052978:	ff 10                	call   *(%rax)
+ 605297a:	84 c0                	test   %al,%al
+
+DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/build-modern-visual-bundled-sysprof-06/bin/WPENetworkProcess-dunit-static-candidate:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000060529f8 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x328>:
+ 60529f8:	80 3d 51 f2 50 01 00 	cmpb   $0x0,0x150f251(%rip)        # 7561c50 <Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole()::state>
+ 60529ff:	74 07                	je     6052a08 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x338>
+ 6052a01:	c6 05 48 f2 50 01 03 	movb   $0x3,0x150f248(%rip)        # 7561c50 <Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole()::state>
+ 6052a08:	8b 3d 46 f2 50 01    	mov    0x150f246(%rip),%edi        # 7561c54 <Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole()::state+0x4>
+ 6052a0e:	85 ff                	test   %edi,%edi
+ 6052a10:	78 0f                	js     6052a21 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x351>
+ 6052a12:	c7 05 38 f2 50 01 ff 	movl   $0xffffffff,0x150f238(%rip)        # 7561c54 <Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole()::state+0x4>
+ 6052a19:	ff ff ff
+ 6052a1c:	e8 18 72 1e 01       	call   7239c39 <close>
+ 6052a21:	b8 01 00 00 00       	mov    $0x1,%eax
+ 6052a26:	48 83 c4 58          	add    $0x58,%rsp
+ 6052a2a:	5b                   	pop    %rbx
+ 6052a2b:	41 5c                	pop    %r12
+ 6052a2d:	41 5d                	pop    %r13
+ 6052a2f:	41 5e                	pop    %r14
+ 6052a31:	41 5f                	pop    %r15
+ 6052a33:	5d                   	pop    %rbp
+ 6052a34:	c3                   	ret
+ 6052a35:	80 3d 14 f2 50 01 00 	cmpb   $0x0,0x150f214(%rip)        # 7561c50 <Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole()::state>
+ 6052a3c:	74 07                	je     6052a45 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x375>
+ 6052a3e:	c6 05 0b f2 50 01 03 	movb   $0x3,0x150f20b(%rip)        # 7561c50 <Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole()::state>
+ 6052a45:	8b 3d 09 f2 50 01    	mov    0x150f209(%rip),%edi        # 7561c54 <Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole()::state+0x4>
+ 6052a4b:	b8 01 00 00 00       	mov    $0x1,%eax
+ 6052a50:	85 ff                	test   %edi,%edi
+ 6052a52:	79 be                	jns    6052a12 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x342>
+ 6052a54:	eb d0                	jmp    6052a26 <WebKit::NetworkProcessMainDunitSelected(int, char**)+0x356>
+ 6052a56:	0f 0b                	ud2
+ 6052a58:	48                   	rex.W
+ 6052a59:	8d                   	.byte 0x8d
+ 6052a5a:	3d                   	.byte 0x3d
+ 6052a5b:	19                   	.byte 0x19
+
+DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/build-modern-visual-bundled-sysprof-06/bin/WPENetworkProcess-dunit-static-candidate:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000006057f70 <WebKit::DunitPrivateNetworkStartup::installAndAcknowledge(Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint&)>:
+ 6057f70:	31 c0                	xor    %eax,%eax
+ 6057f72:	80 3e 01             	cmpb   $0x1,(%rsi)
+ 6057f75:	75 0d                	jne    6057f84 <WebKit::DunitPrivateNetworkStartup::installAndAcknowledge(Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint&)+0x14>
+ 6057f77:	83 3f 00             	cmpl   $0x0,(%rdi)
+ 6057f7a:	75 08                	jne    6057f84 <WebKit::DunitPrivateNetworkStartup::installAndAcknowledge(Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint&)+0x14>
+ 6057f7c:	80 7f 04 00          	cmpb   $0x0,0x4(%rdi)
+ 6057f80:	74 03                	je     6057f85 <WebKit::DunitPrivateNetworkStartup::installAndAcknowledge(Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint&)+0x15>
+ 6057f82:	31 c0                	xor    %eax,%eax
+ 6057f84:	c3                   	ret
+ 6057f85:	55                   	push   %rbp
+ 6057f86:	48 89 e5             	mov    %rsp,%rbp
+ 6057f89:	41 56                	push   %r14
+ 6057f8b:	53                   	push   %rbx
+ 6057f8c:	48 83 ec 20          	sub    $0x20,%rsp
+ 6057f90:	49 89 f6             	mov    %rsi,%r14
+ 6057f93:	48 89 fb             	mov    %rdi,%rbx
+ 6057f96:	48 83 c7 08          	add    $0x8,%rdi
+ 6057f9a:	e8 b1 5b 0f 00       	call   614db50 <dunit_network_trust_install>
+ 6057f9f:	85 c0                	test   %eax,%eax
+ 6057fa1:	74 65                	je     6058008 <WebKit::DunitPrivateNetworkStartup::installAndAcknowledge(Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint&)+0x98>
+ 6057fa3:	48 89 df             	mov    %rbx,%rdi
+ 6057fa6:	e8 75 00 00 00       	call   6058020 <WebKit::DunitPrivateNetworkStartup::receiveScopedGrant()>
+ 6057fab:	84 c0                	test   %al,%al
+ 6057fad:	74 59                	je     6058008 <WebKit::DunitPrivateNetworkStartup::installAndAcknowledge(Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint&)+0x98>
+ 6057faf:	48 89 df             	mov    %rbx,%rdi
+ 6057fb2:	e8 09 03 00 00       	call   60582c0 <WebKit::DunitPrivateNetworkStartup::awaitTCPReadiness()>
+ 6057fb7:	84 c0                	test   %al,%al
+ 6057fb9:	74 4d                	je     6058008 <WebKit::DunitPrivateNetworkStartup::installAndAcknowledge(Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint&)+0x98>
+ 6057fbb:	48 b8 57 4e 47 4e 01 	movabs $0x100014e474e57,%rax
+ 6057fc2:	00 01 00
+ 6057fc5:	48 89 45 e0          	mov    %rax,-0x20(%rbp)
+ 6057fc9:	49 8b 46 08          	mov    0x8(%r14),%rax
+ 6057fcd:	48 89 45 e8          	mov    %rax,-0x18(%rbp)
+ 6057fd1:	48 c7 04 24 00 00 00 	movq   $0x0,(%rsp)
+ 6057fd8:	00
+ 6057fd9:	48 8d 55 e0          	lea    -0x20(%rbp),%rdx
+ 6057fdd:	bf 08 00 00 00       	mov    $0x8,%edi
+ 6057fe2:	be 01 00 00 00       	mov    $0x1,%esi
+ 6057fe7:	b9 10 00 00 00       	mov    $0x10,%ecx
+ 6057fec:	45 31 c0             	xor    %r8d,%r8d
+ 6057fef:	45 31 c9             	xor    %r9d,%r9d
+ 6057ff2:	31 c0                	xor    %eax,%eax
+ 6057ff4:	e8 eb 83 1c 01       	call   72203e4 <syscall>
+ 6057ff9:	48 83 f8 10          	cmp    $0x10,%rax
+ 6057ffd:	0f 94 c0             	sete   %al
+ 6058000:	75 08                	jne    605800a <WebKit::DunitPrivateNetworkStartup::installAndAcknowledge(Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint&)+0x9a>
+ 6058002:	c6 43 04 01          	movb   $0x1,0x4(%rbx)
+ 6058006:	eb 02                	jmp    605800a <WebKit::DunitPrivateNetworkStartup::installAndAcknowledge(Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint&)+0x9a>
+ 6058008:	31 c0                	xor    %eax,%eax
+ 605800a:	48 83 c4 20          	add    $0x20,%rsp
+ 605800e:	5b                   	pop    %rbx
+ 605800f:	41 5e                	pop    %r14
+ 6058011:	5d                   	pop    %rbp
+ 6058012:	c3                   	ret
+ 6058013:	cc                   	int3
+ 6058014:	cc                   	int3
+ 6058015:	cc                   	int3
+ 6058016:	cc                   	int3
+ 6058017:	cc                   	int3
+ 6058018:	cc                   	int3
+ 6058019:	cc                   	int3
+ 605801a:	cc                   	int3
+ 605801b:	cc                   	int3
+ 605801c:	cc                   	int3
+ 605801d:	cc                   	int3
+ 605801e:	cc                   	int3
+ 605801f:	cc                   	int3
+
+DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/build-modern-visual-bundled-sysprof-06/bin/WPENetworkProcess-dunit-static-candidate:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000060580c4 <WebKit::DunitPrivateNetworkStartup::receiveScopedGrant()+0xa4>:
+ 60580c4:	66 66 66 2e 0f 1f 84 	data16 data16 cs nopw 0x0(%rax,%rax,1)
+ 60580cb:	00 00 00 00 00
+ 60580d0:	83 7d d0 01          	cmpl   $0x1,-0x30(%rbp)
+ 60580d4:	0f 84 73 01 00 00    	je     605824d <WebKit::DunitPrivateNetworkStartup::receiveScopedGrant()+0x22d>

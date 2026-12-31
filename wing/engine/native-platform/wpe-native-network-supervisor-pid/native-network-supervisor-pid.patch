@@ -1,0 +1,166 @@
+--- a/Source/WebKit/NetworkProcess/soup/DunitPrivateNetworkStartup.h
++++ b/Source/WebKit/NetworkProcess/soup/DunitPrivateNetworkStartup.h
+@@ -6,0 +7 @@
++#include "DunitPrivateNetworkSupervisorIdentity.h"
+@@ -12,0 +14 @@
++#include <cstdio>
+@@ -34,3 +36,9 @@
+-        // PID1 is the only selected cohort supervisor in this profile. The
+-        // actual kernel-received sender and use_grant check are authoritative,
+-        // not these environment strings or numeric core identifiers.
++        // The logical boot supervisor is not necessarily numeric PID 1.
++        // Its exact sealed launch helper supplies its own actual kernel PID.
++        // Env is only the expected identity; actual received sender, native
++        // direct-child grant rights and use_grant remain authoritative.
++        if (!endpoint.available()) {
++            trace("WING-NET-INIT typed-endpoints rejected\n");
++            return false;
++        }
++        trace("WING-NET-INIT typed-endpoints ready\n");
+@@ -40 +48,2 @@
+-        if (!endpoint.available() || !supervisor || std::strcmp(supervisor, "1")
++        auto self = syscall(SYS_GET_PID, 0L, 0L, 0L, 0L, 0L, 0L);
++        if (self <= 0 || static_cast<uint64_t>(self) > UINT32_MAX
+@@ -42,4 +51,14 @@
+-            || !dunit_network_trust_prepare(&m_trust))
+-            return false;
+-        // The actual grant may already be queued from PID1; never select
+-        // or use it before the complete installed real trust database.
++            || !m_supervisor.captureExpected(supervisor, static_cast<uint32_t>(self))) {
++            trace("WING-NET-INIT expected-supervisor rejected\n");
++            return false;
++        }
++        std::fprintf(stdout, "WING-NET-INIT expected-supervisor pid=%u\n", m_supervisor.expected());
++        std::fflush(stdout);
++        trace("WING-NET-INIT trust-prepare begin\n");
++        if (!dunit_network_trust_prepare(&m_trust)) {
++            trace("WING-NET-INIT trust-prepare rejected\n");
++            return false;
++        }
++        trace("WING-NET-INIT trust-prepare ready\n");
++        // The actual grant may already be queued; never select or use it
++        // before the complete installed real trust database.
+@@ -53,5 +72,21 @@
+-        if (!endpoint.available() || m_grant || m_acknowledged
+-            || !dunit_network_trust_install(&m_trust))
+-            return false;
+-        if (!receiveScopedGrant() || !awaitTCPReadiness())
+-            return false;
++        trace("WING-NET-INIT webkit-initialize returned\n");
++        trace("WING-NET-INIT trust-install begin\n");
++        if (!endpoint.available() || !m_supervisor.expected() || m_supervisor.authenticated()
++            || m_grant || m_acknowledged || !dunit_network_trust_install(&m_trust)) {
++            trace("WING-NET-INIT trust-install rejected\n");
++            return false;
++        }
++        trace("WING-NET-INIT trust-install ready\n");
++        trace("WING-NET-INIT grant-receive begin\n");
++        if (!receiveScopedGrant()) {
++            trace("WING-NET-INIT grant-receive rejected\n");
++            return false;
++        }
++        std::fprintf(stdout, "WING-NET-INIT grant-authenticated sender=%u\n", m_supervisor.authenticated());
++        std::fflush(stdout);
++        trace("WING-NET-INIT tcp-readiness begin\n");
++        if (!awaitTCPReadiness()) {
++            trace("WING-NET-INIT tcp-readiness rejected\n");
++            return false;
++        }
++        trace("WING-NET-INIT tcp-readiness ready\n");
+@@ -63,2 +98,5 @@
+-        if (syscall(SYS_SEND_MESSAGE, 1L, reinterpret_cast<long>(packet.data()), static_cast<long>(packet.size()), 0L, 0L, 0L) != static_cast<long>(packet.size()))
+-            return false;
++        trace("WING-NET-INIT ack-send begin\n");
++        if (!m_supervisor.authenticated() || syscall(SYS_SEND_MESSAGE, static_cast<long>(m_supervisor.authenticated()), reinterpret_cast<long>(packet.data()), static_cast<long>(packet.size()), 0L, 0L, 0L) != static_cast<long>(packet.size())) {
++            trace("WING-NET-INIT ack-send rejected\n");
++            return false;
++        }
+@@ -65,0 +104 @@
++        trace("WING-NET-INIT ack-send accepted\n");
+@@ -71 +110,3 @@
+-        return m_acknowledged && dunit_network_trust_attach_session(&m_trust, session);
++        auto attached = m_acknowledged && dunit_network_trust_attach_session(&m_trust, session);
++        trace(attached ? "WING-NET-INIT actual-session-trust attached\n" : "WING-NET-INIT actual-session-trust rejected\n");
++        return attached;
+@@ -74,0 +116,6 @@
++    static void trace(const char* stage)
++    {
++        std::fputs(stage, stdout);
++        std::fflush(stdout);
++    }
++
+@@ -107 +154 @@
+-            if (sender != 1)
++            if (!m_supervisor.matchesExpected(sender))
+@@ -113 +160 @@
+-                || dunit_socket_use_grant(grant))
++                || dunit_socket_use_grant(grant) || !m_supervisor.bindAuthenticated(sender))
+@@ -146,0 +194 @@
++    Wing::NativeIPC::DunitPrivateNetworkSupervisorIdentity m_supervisor;
+--- /dev/null
++++ b/Source/WebKit/NetworkProcess/soup/DunitPrivateNetworkSupervisorIdentity.h
+@@ -0,0 +1,51 @@
++#pragma once
++
++#include <cstdint>
++
++namespace Wing::NativeIPC {
++
++// Expected PID is sealed launch metadata, not authority. Bind only the
++// kernel-authenticated sender after the actual exact scoped grant checks.
++// This object grants no rights, exports no handles and cannot be rebound.
++class DunitPrivateNetworkSupervisorIdentity final {
++public:
++    bool captureExpected(const char* text, uint32_t self)
++    {
++        if (m_attempted)
++            return false;
++        m_attempted = true;
++        if (!text || !self || *text < '1' || *text > '9')
++            return false;
++        uint32_t value = 0;
++        for (const char* p = text; *p; ++p) {
++            if (*p < '0' || *p > '9')
++                return false;
++            auto digit = static_cast<uint32_t>(*p - '0');
++            if (value > (UINT32_MAX - digit) / 10)
++                return false;
++            value = value * 10 + digit;
++        }
++        if (!value || value == self)
++            return false;
++        m_expected = value;
++        return true;
++    }
++
++    uint32_t expected() const { return m_expected; }
++    bool matchesExpected(uint32_t sender) const { return m_expected && sender == m_expected; }
++    bool bindAuthenticated(uint32_t sender)
++    {
++        if (!matchesExpected(sender) || m_authenticated)
++            return false;
++        m_authenticated = sender;
++        return true;
++    }
++    uint32_t authenticated() const { return m_authenticated; }
++
++private:
++    bool m_attempted { false };
++    uint32_t m_expected { 0 };
++    uint32_t m_authenticated { 0 };
++};
++
++} // namespace Wing::NativeIPC
+--- a/Source/WebKit/NetworkProcess/soup/NetworkProcessMainSoup.cpp
++++ b/Source/WebKit/NetworkProcess/soup/NetworkProcessMainSoup.cpp
+@@ -35,0 +36 @@
++#include <cstdio>
+@@ -73 +74,3 @@
+-    return main->runDunitSelected(argc, argv,
++    std::fputs("WING-NET-INIT selected-entry begin\n", stdout);
++    std::fflush(stdout);
++    int status = main->runDunitSelected(argc, argv,
+@@ -75,0 +79,3 @@
++    std::fprintf(stdout, "WING-NET-INIT selected-entry returned code=%d\n", status);
++    std::fflush(stdout);
++    return status;

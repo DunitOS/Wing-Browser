@@ -1,0 +1,447 @@
+{
+  "description": "Candidate real native Wing local navigation/present/cleanup acceptance; no stock host renderer",
+  "run": {
+    "ready_marker": "gui_server: desktop ready",
+    "trusted_entropy": true,
+    "actions": [
+      {
+        "wait_marker": "gui_server: desktop ready",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[INIT] WING-DWM-COHORT: authenticated DWM READY; awaits one selected launch",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[NETD] IPv4 static bound 192.0.2.12",
+        "occurrences": 1,
+        "timeout": 60
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "meta_l"
+            },
+            {
+              "type": "qcode",
+              "data": "spc"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "ret"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "wait_marker": "[WING-DWM-LEASE] spawned pid=",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[WING-DWM-LEASE] bootstrap pid=",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[INIT] WING-DWM-COHORT: authenticated actual DWM-owned UI child pid=",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[INIT] WING-DWM-COHORT: authenticated DWM Bootstrap sent and registered UI pid=",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[WING-SDK] connected expected DWM pid=",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[GUI-PRESENT] app=wing",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "WING-ACCEPT window-ready",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "WING-ACCEPT engine-mapped",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "/home/legend/.cache/dunit-native-paired.chyyct/ua-startup-v2-local-kvm-run-02/before.ppm"
+        }
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "ctrl"
+            },
+            {
+              "type": "qcode",
+              "data": "l"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "ctrl"
+            },
+            {
+              "type": "qcode",
+              "data": "a"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "type_text": "http://192.0.2.2/wing-local.html",
+        "key_interval_ms": 80,
+        "submit": true
+      },
+      {
+        "wait_marker": "[INIT] WING-COHORT: two actual auxiliary children started; scope=2 delivered only to NetworkProcess role",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[INIT] WING-COHORT: authentic Network role ACK; selected children ready",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "WING-ACCEPT load phase=committed uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+        "occurrences": 1,
+        "timeout": 140
+      },
+      {
+        "wait_marker": "WING-ACCEPT load phase=finished uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+        "occurrences": 1,
+        "timeout": 140
+      },
+      {
+        "wait_marker": "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f5245414459 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "/home/legend/.cache/dunit-native-paired.chyyct/ua-startup-v2-local-kvm-run-02/ready.ppm"
+        }
+      },
+      {
+        "relative_motion": {
+          "x": -127,
+          "y": -127,
+          "repeat": 24,
+          "interval": 0.01
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 127,
+          "repeat": 5,
+          "interval": 0.025
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 115,
+          "interval": 0.025
+        }
+      },
+      {
+        "relative_motion": {
+          "y": 127,
+          "repeat": 3,
+          "interval": 0.025
+        }
+      },
+      {
+        "relative_motion": {
+          "y": 74,
+          "interval": 0.025
+        }
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "button": "left",
+                "down": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "delay_ms": 200
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "button": "left",
+                "down": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "delay_ms": 200
+      },
+      {
+        "wait_marker": "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f434c49434b4544 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "/home/legend/.cache/dunit-native-paired.chyyct/ua-startup-v2-local-kvm-run-02/clicked.ppm"
+        }
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "a"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "wait_marker": "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f4b45595f41 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "/home/legend/.cache/dunit-native-paired.chyyct/ua-startup-v2-local-kvm-run-02/key.ppm"
+        }
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "f5"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "wait_marker": "WING-ACCEPT reload-request",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "WING-ACCEPT load phase=finished uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+        "occurrences": 2,
+        "timeout": 140
+      },
+      {
+        "wait_marker": "WING-ACCEPT load phase=committed uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+        "occurrences": 2,
+        "timeout": 140
+      },
+      {
+        "wait_marker": "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f5245414459 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+        "occurrences": 2,
+        "timeout": 140
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "/home/legend/.cache/dunit-native-paired.chyyct/ua-startup-v2-local-kvm-run-02/reload.ppm"
+        }
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "meta_l"
+            },
+            {
+              "type": "qcode",
+              "data": "q"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "wait_marker": "WING-ACCEPT clean-close",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[GUI-EXIT] app=wing kind=0 code=0",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[WING-DWM-LEASE] reaped pid=",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[INIT] WING-DWM-COHORT: authenticated actual DWM UI reap pid=",
+        "occurrences": 1,
+        "timeout": 90
+      },
+      {
+        "wait_marker": "[INIT] WING-COHORT: reaped actual roles=3; private endpoints closed (UI actual DWM reap report)",
+        "occurrences": 1,
+        "timeout": 60
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "/home/legend/.cache/dunit-native-paired.chyyct/ua-startup-v2-local-kvm-run-02/closed.ppm"
+        }
+      }
+    ]
+  },
+  "required": [
+    "[INIT] start: PID 1 userspace service manager",
+    "gui_server: desktop ready",
+    "[NETD] IPv4 static bound 192.0.2.12",
+    "[WING-DWM-LEASE] spawned pid=",
+    "[WING-DWM-LEASE] bootstrap pid=",
+    "[INIT] WING-DWM-COHORT: authenticated DWM READY; awaits one selected launch",
+    "[INIT] WING-DWM-COHORT: authenticated actual DWM-owned UI child pid=",
+    "[INIT] WING-DWM-COHORT: authenticated DWM Bootstrap sent and registered UI pid=",
+    "[WING-SDK] connected expected DWM pid=",
+    "[GUI-PRESENT] app=wing",
+    "WING-ACCEPT window-ready",
+    "WING-ACCEPT engine-mapped",
+    "[INIT] WING-COHORT: two actual auxiliary children started; scope=2 delivered only to NetworkProcess role",
+    "[INIT] WING-COHORT: authentic Network role ACK; selected children ready",
+    "WING-ACCEPT load phase=committed uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+    "WING-ACCEPT load phase=finished uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+    "WING-ACCEPT sdk-draw-ok",
+    "WING-ACCEPT present serial=",
+    "WING-ACCEPT reload-request",
+    "WING-ACCEPT clean-close",
+    "[GUI-EXIT] app=wing kind=0 code=0",
+    "[WING-DWM-LEASE] reaped pid=",
+    "[INIT] WING-DWM-COHORT: authenticated actual DWM UI reap pid=",
+    "[INIT] WING-COHORT: reaped role=Web kind=0 code=",
+    "[INIT] WING-COHORT: reaped role=Network kind=0 code=",
+    "[INIT] WING-COHORT: reaped actual roles=3; private endpoints closed (UI actual DWM reap report)",
+    "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f5245414459 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+    "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f434c49434b4544 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+    "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f4b45595f41 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c "
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[INIT] PANIC in init",
+    "[INIT] netd: faulted",
+    "[INIT] netd: restart",
+    "WING-ACCEPT failure",
+    "wing: native SDK failed",
+    "wing: native WPE",
+    "endpoint close failed; retaining owner",
+    "retirement deadline exceeded",
+    "static sealed role closure required; no launch or grant",
+    "partial launch or grant failure; retiring",
+    "WING_COHORT_FIXTURE",
+    "DYNAMIC_ROLE_MUST_NOT_RUN",
+    "WING-COHORT: reaped actual roles=1",
+    "[WING-DWM-LEASE] failure",
+    "UI reap unconfirmed",
+    "malformed, duplicate or wrong-owner report",
+    "WING_DWM_UI_FIXTURE",
+    "WING_DWM_WRONG_SENDER",
+    "[WING-DWM-LEASE-TEST]",
+    "WING_NATIVE_LOCAL_RESOURCE_FAILED"
+  ]
+}

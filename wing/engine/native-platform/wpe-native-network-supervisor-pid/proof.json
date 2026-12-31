@@ -1,0 +1,181 @@
+{
+  "actual_contextual_primary_patch_sha256": "00ef0c1e48d08279c706aaea44eee8757516353606d1a4c9666119c14ca16be2",
+  "exact_os_env_producer_sha256": "751870b232121fbc875f9c2eb670b8dae253f45c98aeee2849aa2a5eb958e392",
+  "exact_os_supervisor_sha256": "589a710b34453ba980dba60225733f02c0bc0abc5f6bb936cc4e06f02a8cad31",
+  "fresh_source_replay": {
+    "actual_common_unity_compile_exit": 0,
+    "actual_compile_warnings": "Five genuine existing Clang unsafe-pointer/libc-call diagnostics in exact real unity/header; no warning suppression or ABI waiver.",
+    "native_common_unity_byte_identical_isolated_ET_REL": true,
+    "native_parser_byte_identical_ELF": true,
+    "native_parser_object_byte_identical": true,
+    "original_output_log_sha256": "5a2751901d27d165b54a84accd1f39241d6d1ad5f8349e353a620379ebc53e90",
+    "stock_ELF_checker_exit": 0
+  },
+  "host_target": {
+    "actual_genuine_common_unity": "UnifiedSource-NetworkProcess-12.cpp",
+    "actual_primary_unity_object_sha256": "f63a2275a646ad5f57987795f9a183164d8f2235ed7c3b8f84b0ff8d98f1e7ec",
+    "host_test_exit": 0,
+    "isolated_unity_compile_exit": 0,
+    "isolated_unity_object_sha256": "29f4489f800ebe4cb6010e518c30de485fc987bcb49512f8ad26395a17c33cf1",
+    "main_stack_note": "PASS exact native existing 1MiB",
+    "native_parser_elf_sha256": "37c6e1cc912a3b294871faa6ee1f77a9b0adc8684b323f74a4cd6386a7b4215c",
+    "native_parser_elf_size": 50944,
+    "native_parser_object_sha256": "00b1c580569c4d2c4e2d44186dd34e2bdcc73b40e9591ff73c7f2dde38b85c26",
+    "pure_parser_source_sha256": "28c5aac44c63e9f868fa511509e5af8f0034ca26f9333f8faf4538a7b3ea87e4",
+    "strict_ELF": "PASS ET_EXEC, 4 LOAD, 216 symbols",
+    "unchanged_NetworkSessionSoup_preimage_sha256": "b76727bcc2169de784d5942b11fdc5ece4f707a16a0ce9ee12f1ab9e1bc85936"
+  },
+  "native_libc_sha256": "eb29b923b8aa88ef19c141c26805a790a09a7e25929e4aa4237f76b35d2fcd53",
+  "native_musl_commit": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+  "native_os_commit": "821d808d5701a4f0cd996497fe7c384cfc6aa225",
+  "native_parser_guest": {
+    "actual_guest_exit": 0,
+    "actual_self_GetPid": true,
+    "archive_sha256": "b4fc0ecea5a40fc45c01d108d25b002dfadbb9b981f23eb77898bcf91d100fc0",
+    "elf_sha256": "37c6e1cc912a3b294871faa6ee1f77a9b0adc8684b323f74a4cd6386a7b4215c",
+    "exact_extracted_app_matches_source": true,
+    "forbidden_count": 4,
+    "hits": [],
+    "iso_sha256": "95e2d2584335ff1e02c17b575793ee32d46c56d5d008cfb9862afd6b3a448980",
+    "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+    "markers_sha256": "d49f2b7511edaed7f3eeedfc1d2b2f3442e52f2f05ddcf2a50e367c93ae0bb1f",
+    "missing": [],
+    "normalized_serial_sha256": "c2ed10b1632f6b80fb51ffaa7844c2f73dbd9fe0e78cb6f798621b27ba369c58",
+    "official_harness_exit": 0,
+    "required_count": 4,
+    "synthetic_identity_state_only": "Not actual grant authentication or ACK; separate actual full KVM selected gate below.",
+    "vfs_clean": true
+  },
+  "official_source_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "official_wpe_source": "2.54.5",
+  "old_linked_disassembly_original_sha256": "3f0c9b67313acd8cc3128ee36b2c5c60f9ef49a6921e34056054bf19ab1fba76",
+  "old_linked_source_defect": "old actual Network ELF83f... compares expected env first byte to literal 0x31 at 0x6052908 before trust prepare call0x6052963, filters actual receive sender1, ACK destination1; actual boot supervisor numeric PID2 from real raw KVM; exact OS env producer actual GetPid decimal",
+  "postimages_manifest_sha256": "ff0bdd643c62f2a6b0759ac67bccf11b40fff5b90070df44fa5ea02e5e06c082",
+  "preimages_manifest_sha256": "514d6bb1c727a60ee097d40e9cadf2326f218b6618b3ba746efba784bd07bffe",
+  "raw_receipts": "All serial Base64 lossless verified; display texts normalized host paths/trailing whitespace and unrelated Library identifiers omitted. Original full harness markers retained. Whole local controlled browser gates both failed; raw observed selected Network gate is not page stability.",
+  "real_full_kvm": {
+    "after": {
+      "controlled_http_requests": {
+        "/favicon.ico": 0,
+        "/wing-local.html": 0,
+        "/wing-resource.txt": 0
+      },
+      "exact_identity": {
+        "ca_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+        "iso_sha256": "ebff3172b57e0411d68e9fcc742b1964050c400b7998f3fe6e1e66d76c25e47e",
+        "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+        "launcher_index": 0,
+        "roles": {
+          "dwm": {
+            "bytes": 2501264,
+            "path": "/system/libexec/wing-native-dwm",
+            "sha256": "fa570b00f4ad75af2b59b22d4d6b0ef3099a43552e5360036c2ab2a23749f197"
+          },
+          "init": {
+            "bytes": 137456,
+            "path": "/app/init",
+            "sha256": "88694103e715ee044ef51f803a659408973f4e17c2f36ccab3bc3ec4dd384055"
+          },
+          "network": {
+            "bytes": 149116688,
+            "path": "/system/libexec/wing-native-network",
+            "sha256": "a808c6d8aec52a043311efc84bdf5d9c7a79c7dee6b5768cdd827ea75c594fe1"
+          },
+          "ui": {
+            "bytes": 159465608,
+            "path": "/system/libexec/wing-native-ui",
+            "sha256": "14d2bcff8720af4e1e908950d1854de482b416986328f504494dfa35b2d97900"
+          },
+          "web": {
+            "bytes": 157472448,
+            "path": "/system/libexec/wing-native-web",
+            "sha256": "41bea3e95ea4873439f5ac97ba3e2dd8247c5b53fabeb4cfe4fc7de368efdee6"
+          }
+        },
+        "root_archive_sha256": "58fa62a72c9191cb450975b153bedb53e34a69e652d2760573db05bdac509c4e"
+      },
+      "normalized_serial_sha256": "1d318a795233db2105b885e5bcbf3271c454e258084b0760b36526eec46b82ca",
+      "observed_full_harness_result": "FAIL (later independent EGL blocker)",
+      "ordered_actual_lifecycle": [
+        "actual boot supervisor pid=2; native NET_CONTROL handle verified",
+        "WING-ACCEPT engine-mapped",
+        "two actual auxiliary children started; scope=2 delivered only to NetworkProcess role",
+        "WING-NET-INIT typed-endpoints ready",
+        "WING-NET-INIT expected-supervisor pid=2",
+        "WING-NET-INIT trust-prepare begin",
+        "WING-NET-INIT trust-prepare ready",
+        "WING-NET-INIT webkit-initialize returned",
+        "WING-NET-INIT trust-install ready",
+        "WING-NET-INIT grant-authenticated sender=2",
+        "WING-NET-INIT tcp-readiness ready",
+        "WING-NET-INIT ack-send accepted",
+        "authentic Network role ACK; selected children ready",
+        "WING-NET-INIT actual-session-trust attached",
+        "Couldn't open libEGL.so.1: Dynamic loading not supported",
+        "WING-NET-INIT selected-entry returned code=1",
+        "[WAIT] pid=11 kind=6 code=-6",
+        "reaped actual roles=3; private endpoints closed"
+      ],
+      "original_markers_sha256": "d8fb4a5431651052942f382a7bf33b530469bb3e8af8169481fa92009d01cb9b",
+      "original_raw_archive_sha256": "612227bac21642dc33c280c2f4310a3f6e18ba11839b726da313a77f8af3bda4",
+      "raw_serial_sha256": "86c1338402afcdb84ce36fd7b55a0a77a919cd202c2b5b5d8fd61594b5121120",
+      "whole_harness_exit": 1
+    },
+    "before": {
+      "controlled_http_requests": {
+        "/favicon.ico": 0,
+        "/wing-local.html": 0,
+        "/wing-resource.txt": 0
+      },
+      "exact_identity": {
+        "ca_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+        "iso_sha256": "e84c74559bdeaef21595c233a2a02b42b49d93339ecbf11f4a9f0db5fb1171cc",
+        "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+        "launcher_index": 0,
+        "roles": {
+          "dwm": {
+            "bytes": 2501264,
+            "path": "/system/libexec/wing-native-dwm",
+            "sha256": "fa570b00f4ad75af2b59b22d4d6b0ef3099a43552e5360036c2ab2a23749f197"
+          },
+          "init": {
+            "bytes": 137456,
+            "path": "/app/init",
+            "sha256": "88694103e715ee044ef51f803a659408973f4e17c2f36ccab3bc3ec4dd384055"
+          },
+          "network": {
+            "bytes": 149116392,
+            "path": "/system/libexec/wing-native-network",
+            "sha256": "83f8239e1ffcce1e861a9b716e04384b857ad8e9311ff18317287752685b64c1"
+          },
+          "ui": {
+            "bytes": 159465608,
+            "path": "/system/libexec/wing-native-ui",
+            "sha256": "c10036a74c2da5b5525510615fad4052c2da4363325d6c1b58e67eaada0b9110"
+          },
+          "web": {
+            "bytes": 157472448,
+            "path": "/system/libexec/wing-native-web",
+            "sha256": "d47f2890cd90b4dd1957f7811042a201128c4a4b08bfa6aea810c36904f27dfe"
+          }
+        },
+        "root_archive_sha256": "7016c6fa850c12bfbe69c25d0ac8a660539d5a416a8828b8f8395b4d9b3a366a"
+      },
+      "normalized_serial_sha256": "d0aa89ca7fe47a8bffe16dedd146d182207090525257d98c358bac16fe74ca84",
+      "observed_full_harness_result": "FAIL (Network exit1 before auth ACK)",
+      "ordered_actual_lifecycle": [
+        "actual boot supervisor pid=2; native NET_CONTROL handle verified",
+        "WING-ACCEPT engine-mapped",
+        "two actual auxiliary children started; scope=2 delivered only to NetworkProcess role",
+        "[PROCESS-RUN] exited pid=12 code=1",
+        "reaped actual roles=3; private endpoints closed"
+      ],
+      "original_markers_sha256": "fbb6b7c755265a6682fcb156ffec0def49488a0588b12a0f0bbbc8e40ac7527b",
+      "original_raw_archive_sha256": "d57e4e6b573fd4405031dfd5b117cd4d30a10ce6a89233cd51850f2b37861284",
+      "raw_serial_sha256": "5c9e5ba34df0742344325ff736ed974759ec2599c79a019d1e9c6f9d6fe53d10",
+      "whole_harness_exit": 1
+    }
+  },
+  "scope": "Selected native NetworkProcess actual supervisor PID identity, exact scoped sender and ACK; actual third guest progressed through original trust/install, actual authenticated sender2 and real supervisor ACK/session. Whole browser local page gate still FAIL on independent later EGL/Web abort. No public site or playback claim.",
+  "source_patch_sha256": "63b499466e10612d0a8963fc8344758c4238f33ab471c1dc9c5806310978a45f"
+}

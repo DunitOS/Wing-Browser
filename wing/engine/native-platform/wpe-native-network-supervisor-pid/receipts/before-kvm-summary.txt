@@ -1,0 +1,78 @@
+ACTUAL SECOND NATIVE UA v2 FULL UI KVM controlled lane strict FAIL; previous UI startup blocker progressed to engine mapped; actual Network exited1 before ACK. No WebKit page, no public site.
+ISO e84c74559bdeaef21595c233a2a02b42b49d93339ecbf11f4a9f0db5fb1171cc archive 7016c6fa850c12bfbe69c25d0ac8a660539d5a416a8828b8f8395b4d9b3a366a kernel 77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af
+Exact actual roles {'dwm': {'path': '/system/libexec/wing-native-dwm', 'sha256': 'fa570b00f4ad75af2b59b22d4d6b0ef3099a43552e5360036c2ab2a23749f197', 'bytes': 2501264}, 'init': {'path': '/app/init', 'sha256': '88694103e715ee044ef51f803a659408973f4e17c2f36ccab3bc3ec4dd384055', 'bytes': 137456}, 'network': {'path': '/system/libexec/wing-native-network', 'sha256': '83f8239e1ffcce1e861a9b716e04384b857ad8e9311ff18317287752685b64c1', 'bytes': 149116392}, 'ui': {'path': '/system/libexec/wing-native-ui', 'sha256': 'c10036a74c2da5b5525510615fad4052c2da4363325d6c1b58e67eaada0b9110', 'bytes': 159465608}, 'web': {'path': '/system/libexec/wing-native-web', 'sha256': 'd47f2890cd90b4dd1957f7811042a201128c4a4b08bfa6aea810c36904f27dfe', 'bytes': 157472448}}
+Harness ok False booted True harness exit 1 QEMU process exit 0 wrapper exit 1
+Reason: error: command action marker not seen: '[INIT] WING-COHORT: authentic Network role ACK; selected children ready'; network peer verification failed; marker budget failed: 11 missing, 1 forbidden
+Missing 11 forbidden 1 ['WING-ACCEPT failure']
+Actual private E1000 peer: {'ok': False, 'packets': 5, 'bytes': 300, 'responses': 0, 'errors': ['incomplete acknowledged page/resource responses'], 'transport': 'localhost-tcp-qemu-socket', 'stream_drained': True, 'requests': {'/wing-local.html': 0, '/wing-resource.txt': 0, '/favicon.ico': 0}, 'replies': {'/wing-local.html': 0, '/wing-resource.txt': 0, '/favicon.ico': 0}}
+Full serial SHA d0aa89ca7fe47a8bffe16dedd146d182207090525257d98c358bac16fe74ca84 marker SHA fbb6b7c755265a6682fcb156ffec0def49488a0588b12a0f0bbbc8e40ac7527b
+Actual UI startup/retirement lifecycle:
+[ OK ] Physical memory: 5161 MiB usable
+[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1 trusted=ready source=virtio
+[SMP-DISPATCH] dispatch_cpus=4
+[STDOUT] [INIT] WING-DWM-COHORT: actual boot supervisor pid=2; native NET_CONTROL handle verified
+[STDOUT] [INIT] WING-DWM-COHORT: actual sealed DWM child started pid=3; no network grant; awaiting authenticated READY
+[STDOUT] [WING-DWM-LEASE] ordinary startup exact fixed typed endpoints CLOEXEC
+[STDOUT] [WING-DWM-LEASE] ready actual desktop
+[STDOUT] [INIT] WING-DWM-COHORT: authenticated DWM READY; awaits one selected launch
+[STDOUT] [NETD] IPv4 static bound 192.0.2.12
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] [WING-DWM-LEASE] spawned pid=6 conn=1
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] [WING-DWM-LEASE] bootstrap pid=6 conn=1 bytes=8
+[STDOUT] [WING-SDK] connected expected DWM pid=3
+[STDOUT] [INIT] WING-DWM-COHORT: authenticated actual DWM-owned UI child pid=6
+[STDOUT] [GUI-PRESENT] app=wing
+[STDOUT] [INIT] WING-DWM-COHORT: authenticated DWM Bootstrap sent and registered UI pid=6; SELECT permitted only now
+[STDOUT] WING-ACCEPT window-ready pid=6 width=1440 height=841 content-top=70
+[STDOUT] WING-INIT native-session begin
+[STDOUT] WING-INIT font-install begin
+[STDOUT] WING-INIT font-install ready
+[STDOUT] WING-INIT webkit-initialize begin
+[STDOUT] WING-INIT webkit-initialize returned
+[STDOUT] WING-INIT private-session-factory begin
+[THREAD] ready tid=7 pid=6
+[THREAD] ready tid=8 pid=6
+[STDOUT] WING-INIT private-session-factory returned
+[THREAD] exited tid=8 pid=6 code=0
+[STDOUT] WING-INIT native-session ready
+[STDOUT] WING-INIT display-create begin
+[STDOUT] WING-INIT display-connect ready
+[STDOUT] WING-INIT display-primary returned
+[STDOUT] WING-INIT webview-create begin
+[THREAD] ready tid=9 pid=6
+[SYSCALL] invalid syscall number: 1145307272
+[THREAD] ready tid=10 pid=6
+[SYSCALL] invalid syscall number: 1145307272
+[SYSCALL] invalid syscall number: 1145307217
+[SYSCALL] invalid syscall number: 1145307217
+(process:6): GLib-WARNING **: 15:33:23.098: getpwuid_r(): failed due to unknown user id (4294967258)
+[SYSCALL] invalid syscall number: 1145307217
+(process:6): GLib-WARNING **: 15:33:23.100: Could not find home directory: $HOME is not set, and user database could not be read.
+[SYSCALL] invalid syscall number: 1145307204
+[STDOUT] WING-INIT webview-identity ready
+[STDOUT] WING-ACCEPT engine-mapped
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307217
+[SYSCALL] invalid syscall number: 1145307264
+[SYSCALL] invalid syscall number: 1145307222
+[THREAD] ready tid=13 pid=11
+[THREAD] ready tid=14 pid=11
+[THREAD] ready tid=15 pid=11
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] [INIT] WING-COHORT: two actual auxiliary children started; scope=2 delivered only to NetworkProcess role
+[SYSCALL] invalid syscall number: 1145307140
+[PROCESS-RUN] exited pid=12 code=1
+[WAIT] pid=12 kind=0 code=1
+[STDOUT] [INIT] WING-COHORT: reaped role=Network kind=0 code=1
+[WAIT] pid=11 kind=0 code=-9
+[STDOUT] [INIT] WING-COHORT: reaped role=Web kind=0 code=-9
+[STDOUT] WING-ACCEPT failure event=web-process-terminated serial=0 reason=0
+[STDOUT] [INIT] WING-DWM-COHORT: cancel sent to actual DWM owner
+[WAIT] pid=6 kind=0 code=-9
+[STDOUT] [GUI-EXIT] app=wing kind=0 code=-9
+[STDOUT] [WING-DWM-LEASE] reaped pid=6 kind=0 code=-9 report=1
+[STDOUT] [INIT] WING-DWM-COHORT: authenticated actual DWM UI reap pid=6 kind=0 code=-9; window and connection closed
+[STDOUT] [INIT] WING-COHORT: reaped actual roles=3; private endpoints closed (UI actual DWM reap report)
+Observed uname sentinel 1145307186 count 0 ; other invalid sentinels present, no causal attribution. Actual selected Network12 code1 pre-ACK; Web11 killed-9; actual DWM-owned UI6 killed-9, exact owner reap, all roles3/endpoints closed.

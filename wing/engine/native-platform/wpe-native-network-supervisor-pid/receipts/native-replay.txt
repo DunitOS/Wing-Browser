@@ -1,0 +1,32 @@
+WING_NET_SUPERVISOR_PID_PASS: canonical u32, non1, overflow, self, wrong sender, one-shot identity
+[ELF] OK DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/native-control loads=4 symbols=216
+Actual exact native parser replay: 37c6e1cc912a3b294871faa6ee1f77a9b0adc8684b323f74a4cd6386a7b4215c
+In file included from DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/UnifiedSource-NetworkProcess-12.cpp:5:
+In file included from DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/NetworkProcessMainSoup.cpp:35:
+In file included from DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/DunitPrivateNetworkStartup.h:7:
+DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/DunitPrivateNetworkSupervisorIdentity.h:20:42: warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+   20 |         for (const char* p = text; *p; ++p) {
+      |                                          ^
+DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/DunitPrivateNetworkSupervisorIdentity.h:20:42: note: pass -fsafe-buffer-usage-suggestions to receive code hardening suggestions
+In file included from DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/UnifiedSource-NetworkProcess-12.cpp:5:
+In file included from DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/NetworkProcessMainSoup.cpp:35:
+DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/DunitPrivateNetworkStartup.h:50:26: warning: function 'strcmp' is unsafe [-Wunsafe-buffer-usage-in-libc-call]
+   50 |             || !count || std::strcmp(count, "1") || !root || *root || m_grant
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~
+DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/DunitPrivateNetworkStartup.h:118:9: warning: function 'fputs' is unsafe [-Wunsafe-buffer-usage-in-libc-call]
+  118 |         std::fputs(stage, stdout);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/UnifiedSource-NetworkProcess-12.cpp:5:
+DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/NetworkProcessMainSoup.cpp:74:5: warning: function 'fputs' is unsafe [-Wunsafe-buffer-usage-in-libc-call]
+   74 |     std::fputs("WING-NET-INIT selected-entry begin\n", stdout);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/UnifiedSource-NetworkProcess-12.cpp:5:
+In file included from DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/NetworkProcessMainSoup.cpp:30:
+DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/source-candidate/Source/WebKit/Shared/AuxiliaryProcessMain.h:97:13: warning: function 'strcmp' is unsafe [-Wunsafe-buffer-usage-in-libc-call]
+   97 |         if (std::strcmp(args[2], "20") || !endpoint.adopt(own, peer))
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/NetworkProcessMainSoup.cpp:76:24: note: in instantiation of function template specialization 'WebKit::AuxiliaryProcessMainBase<WebKit::NetworkProcess, false>::runDunitSelected<(lambda at DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/NetworkProcessMainSoup.cpp:77:9), (lambda at DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/network-pid-control-replay-candidate/source/Source/WebKit/NetworkProcess/soup/NetworkProcessMainSoup.cpp:78:9)>' requested here
+   76 |     int status = main->runDunitSelected(argc, argv,
+      |                        ^
+5 warnings generated.
+Actual genuine native common NetworkProcess source compile PASS (isolated path may change assertion strings): 29f4489f800ebe4cb6010e518c30de485fc987bcb49512f8ad26395a17c33cf1

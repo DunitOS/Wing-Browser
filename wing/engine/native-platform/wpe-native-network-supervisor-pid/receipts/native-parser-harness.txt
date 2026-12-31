@@ -1,0 +1,96 @@
+[qemu_test] building ISO (LIMINE_CONFIG=limine_sdk_terminal.conf) ...
+python3 tools/gen_cpu_local.py --check
+mkdir -p build/userspace
+rm -f build/userspace/*
+[USERSPACE] building dsh
+    Finished `release` profile [optimized] target(s) in 0.65s
+[USERSPACE] building dufetch
+    Finished `release` profile [optimized] target(s) in 0.18s
+[USERSPACE] building calc
+    Finished `release` profile [optimized] target(s) in 0.13s
+[USERSPACE] building fsck_dunit
+    Finished `release` profile [optimized] target(s) in 0.13s
+python3 tools/check_userspace_elf.py build/userspace/*
+[ELF] OK build/userspace/calc loads=4 symbols=132
+[ELF] OK build/userspace/dsh loads=4 symbols=305
+[ELF] OK build/userspace/dufetch loads=4 symbols=147
+[ELF] OK build/userspace/fsck_dunit loads=4 symbols=126
+Userspace programs built in build/userspace/
+cd kernel && cargo build --release  -Z build-std=core,alloc,compiler_builtins -Z build-std-features=compiler-builtins-mem -Z json-target-spec
+    Finished `release` profile [optimized] target(s) in 0.47s
+cp kernel/target/x86_64-unknown-none/release/libkernel.a build/kernel.o
+ld.lld --gc-sections -T kernel/linker.ld -o build/kernel.elf build/kernel.o
+python3 tools/check_kernel_elf.py build/kernel.elf
+[KERNEL-ELF] {'file_bytes': 4997728, 'bss_bytes': 2560161, 'data_file_bytes': 602464, 'data_memory_bytes': 3166369}
+test -f limine_sdk_terminal.conf
+python3 tools/install_disk.py build/installer-esp.img --esp-image-only --no-build --config limine_sdk_terminal.conf --profile minimal --initrd-overlay "DUNIT_WORKSPACE/.browser-work/qemu-wing-native-network-pid-control/overlay" --yes-i-know-this-erases-the-disk
+[INITRD] packed 7 files -> DUNIT_WORKSPACE/dunit-os/build/initrd.img (223521 bytes)
+mkfs.fat 4.2 (2021-01-31)
+[INSTALL] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 DUNIT_WORKSPACE/dunit-os/tools/pack_initrd.py --out DUNIT_WORKSPACE/dunit-os/build/initrd.img --profile minimal --userspace-dir DUNIT_WORKSPACE/dunit-os/build/userspace --assets-dir DUNIT_WORKSPACE/dunit-os/assets --services-dir DUNIT_WORKSPACE/dunit-os/services --config DUNIT_WORKSPACE/dunit-os/limine_sdk_terminal.conf --sysroot-dir DUNIT_WORKSPACE/dunit-os/build/dunit-sysroot --tcc-dir DUNIT_WORKSPACE/dunit-os/toolchains/dunit-tcc --tcc-bin DUNIT_WORKSPACE/dunit-os/build/dunit-tcc --lua-bin DUNIT_WORKSPACE/dunit-os/build/dunit-lua --luac-bin DUNIT_WORKSPACE/dunit-os/build/dunit-luac --lua-dir DUNIT_WORKSPACE/dunit-os/third_party/lua/src --lua-config DUNIT_WORKSPACE/dunit-os/config/lua.h --lua-build-rsp DUNIT_WORKSPACE/dunit-os/build/lua-build.rsp --exclude gui/boot_blur.bmp --overlay-dir DUNIT_WORKSPACE/.browser-work/qemu-wing-native-network-pid-control/overlay
+[INSTALL] mkfs.fat -F 32 -n DUNITBOOT -I DUNIT_WORKSPACE/dunit-os/build/installer-esp.img 65536
+[INSTALL] mmd -i DUNIT_WORKSPACE/dunit-os/build/installer-esp.img ::/EFI
+[INSTALL] mmd -i DUNIT_WORKSPACE/dunit-os/build/installer-esp.img ::/EFI/BOOT
+[INSTALL] mmd -i DUNIT_WORKSPACE/dunit-os/build/installer-esp.img ::/boot
+[INSTALL] mmd -i DUNIT_WORKSPACE/dunit-os/build/installer-esp.img ::/boot/limine
+[INSTALL] mcopy -o -i DUNIT_WORKSPACE/dunit-os/build/installer-esp.img DUNIT_WORKSPACE/dunit-os/limine/BOOTX64.EFI ::/EFI/BOOT/BOOTX64.EFI
+[INSTALL] mcopy -o -i DUNIT_WORKSPACE/dunit-os/build/installer-esp.img DUNIT_WORKSPACE/dunit-os/build/kernel.elf ::/boot/kernel.elf
+[INSTALL] mcopy -o -i DUNIT_WORKSPACE/dunit-os/build/installer-esp.img DUNIT_WORKSPACE/dunit-os/build/initrd.img ::/boot/initrd.img
+[INSTALL] mcopy -o -i DUNIT_WORKSPACE/dunit-os/build/installer-esp.img DUNIT_WORKSPACE/dunit-os/build/installed-limine.conf ::/boot/limine/limine.conf
+[INSTALL] mcopy -o -i DUNIT_WORKSPACE/dunit-os/build/installer-esp.img DUNIT_WORKSPACE/dunit-os/limine/limine-bios.sys ::/boot/limine/limine-bios.sys
+[INSTALL] ESP payload ready: DUNIT_WORKSPACE/dunit-os/build/installer-esp.img
+rm -rf build/iso
+mkdir -p build/iso/boot/limine
+cp build/kernel.elf build/iso/boot/
+# The default Ventoy ISO mapping can corrupt the module named initrd.img.
+cp build/initrd.img build/iso/boot/root-archive.bin
+cp build/installer-esp.img build/iso/boot/
+cp build/installer-bios.bin build/iso/boot/
+sed '/^[[:space:]]*module_path:/s@boot():/boot/initrd\.img$@boot():/boot/root-archive.bin@' \
+	limine_sdk_terminal.conf > build/iso/boot/limine/limine.conf
+cp limine/limine-bios.sys build/iso/boot/limine/
+cp limine/limine-bios-cd.bin build/iso/boot/limine/
+cp limine/limine-uefi-cd.bin build/iso/boot/limine/
+mkdir -p build/iso/EFI/BOOT
+cp limine/BOOTX64.EFI build/iso/EFI/BOOT/
+xorriso -as mkisofs -b boot/limine/limine-bios-cd.bin \
+	-no-emul-boot -boot-load-size 4 -boot-info-table \
+	--efi-boot boot/limine/limine-uefi-cd.bin \
+	-efi-boot-part --efi-boot-image --protective-msdos-label \
+	build/iso -o build/microkernel.iso 2>/dev/null || \
+xorriso -as mkisofs -b boot/limine/limine-bios-cd.bin \
+	-no-emul-boot -boot-load-size 4 -boot-info-table \
+	--efi-boot boot/limine/limine-uefi-cd.bin \
+	-efi-boot-part --efi-boot-image --protective-msdos-label \
+	"$(pwd)/build/iso" -o "$(pwd)/build/microkernel.iso"
+./limine/limine bios-install build/microkernel.iso
+Physical block size of 512 bytes.
+Installing to GPT. Logical block size of 512 bytes.
+Secondary header at LBA 0x2456b.
+Secondary header valid.
+GPT partition NOT specified. Attempting GPT embedding.
+New maximum count of partition entries: 44.
+Stage 2 to be located at 0x1a00 and 0x48a7000.
+Reminder: Remember to copy the limine-bios.sys file in either
+          the root, /boot, /limine, or /boot/limine directories of
+          one of the partitions on the device, or boot will fail!
+Limine BIOS stages installed successfully!
+ISO created at build/microkernel.iso using limine_sdk_terminal.conf
+[qemu_test] launch: qemu-system-x86_64 -no-reboot -m 1G -display none -serial file:DUNIT_WORKSPACE/.browser-work/qemu-wing-native-network-pid-control/harness/qemu-serial.log -qmp stdio -vga std -global VGA.vgamem_mb=32 -cdrom DUNIT_WORKSPACE/dunit-os/build/microkernel.iso -boot d -machine q35,accel=tcg -L DUNIT_WORKSPACE/.cloud-tools/firmware -nic none -smp 2
+========================================================================
+ISO       : DUNIT_WORKSPACE/dunit-os/build/microkernel.iso
+Booted    : True
+Result    : OK (completed)
+Serial log: DUNIT_WORKSPACE/.browser-work/qemu-wing-native-network-pid-control/harness/qemu-serial.full.log (4654 bytes)
+Markers   : OK (marker budget satisfied)
+------------------------------------------------------------------------
+[1] $ exec /app/wing_network_pid_control  (5.13s)
+[EXEC] loading /app/wing_network_pid_control
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[ELF-TEST] userspace app started
+[STDOUT] WING_NET_SUPERVISOR_PID_PASS: canonical u32, non1, overflow, self, wrong sender, one-shot identity
+[STDOUT]
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/wing_network_pid_control returned code=0
+[PROCESS-RUN] VFS handles clean
+root@dunit:~#
+========================================================================
