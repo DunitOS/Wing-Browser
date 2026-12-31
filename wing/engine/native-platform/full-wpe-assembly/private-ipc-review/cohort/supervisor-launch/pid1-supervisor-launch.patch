@@ -1,0 +1,739 @@
+--- a/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
+@@ -216,7 +216,8 @@
+ {
+     RELEASE_ASSERT(isMainRunLoop());
+     RELEASE_ASSERT(!m_processLauncher && !m_connection);
+-    RELEASE_ASSERT(m_dunitCohortObservation.expired());
++    RELEASE_ASSERT(!m_dunitWasSelected && m_dunitCohortObservation.expired());
++    m_dunitWasSelected = true;
+     m_dunitCohortObservation = cohort;
+     m_dunitCohortRole = role;
+ }
+@@ -238,10 +239,11 @@
+ void AuxiliaryProcessProxy::connect()
+ {
+ #if OS(DUNIT) && USE(GLIB)
+-    bool dunitSelectedPrivateCohort = false;
++    bool dunitSelectedPrivateCohort = m_dunitWasSelected;
+     bool dunitSelectedLaunchPrepared = false;
++    std::shared_ptr<Wing::NativeIPC::DunitPrivateSupervisorClient> dunitSupervisor;
+     if (auto cohort = m_dunitCohortObservation.lock()) {
+-        dunitSelectedPrivateCohort = true;
++        dunitSupervisor = cohort->supervisor();
+         // Only record the ordinary selected proxy's actual launch attempt.
+         // Admission remains separate from this observation.
+         dunitSelectedLaunchPrepared = cohort->guard().beginLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64());
+@@ -256,6 +258,7 @@
+ #if OS(DUNIT) && USE(GLIB)
+     launchOptions.dunitSelectedPrivateCohort = dunitSelectedPrivateCohort;
+     launchOptions.dunitSelectedLaunchPrepared = dunitSelectedLaunchPrepared;
++    launchOptions.dunitSupervisor = WTF::move(dunitSupervisor);
+ #endif
+     m_processLauncher = ProcessLauncher::create(this, WTF::move(launchOptions));
+ }
+@@ -475,6 +478,22 @@
+         return;
+     }
+ 
++#if OS(DUNIT)
++    if (m_dunitWasSelected) {
++        auto cohort = m_dunitCohortObservation.lock();
++        // Confirm only the ordinary exact launcher's known PID1 completion.
++        // On refusal do not open the received endpoint or drain pending IPC.
++        if (!cohort || !launcher || launcher != m_processLauncher.get()
++            || !launcher->processID()
++            || !cohort->guard().confirmLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64())) {
++            retireDunitCohortObservation(false);
++            if (launcher && launcher == m_processLauncher.get())
++                launcher->terminateProcess();
++            return;
++        }
++    }
++#endif
++
+ #if PLATFORM(MAC) && USE(RUNNINGBOARD)
+     enum class LifetimeActivityState { None, Background, Foreground };
+     static LifetimeActivityState lifetimeActivityState = []() {
+@@ -509,15 +528,6 @@
+         });
+     });
+ 
+-#if OS(DUNIT)
+-    // The ordinary launcher callback must match this exact proxy and its
+-    // real control connection. No content message can report readiness.
+-    if (auto cohort = m_dunitCohortObservation.lock()) {
+-        if (!launcher || launcher != m_processLauncher.get() || m_connection.get() != connection.get()
+-            || !cohort->guard().confirmLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64()))
+-            retireDunitCohortObservation(false);
+-    }
+-#endif
+     drainPendingMessages(*connection);
+ 
+ #if USE(RUNNINGBOARD)
+--- a/Source/WebKit/UIProcess/AuxiliaryProcessProxy.h
++++ b/Source/WebKit/UIProcess/AuxiliaryProcessProxy.h
+@@ -272,6 +272,7 @@
+     void didFinishLaunching(ProcessLauncher*, IPC::Connection::Identifier&&) override;
+ #if OS(DUNIT)
+     void retireDunitCohortObservation(bool alreadyEnding = true);
++    bool isDunitSelectedCohortProxy() const { return m_dunitWasSelected; }
+ #endif
+ 
+     bool dispatchMessage(IPC::Connection&, IPC::Decoder&);
+@@ -320,6 +321,9 @@
+     // The weak observer owns no launch or IPC authority.
+     void observeDunitCohort(const std::shared_ptr<DunitPrivateCohortLifecycle>&, Wing::NativeIPC::Role);
+     std::weak_ptr<DunitPrivateCohortLifecycle> m_dunitCohortObservation;
++    // Sticky selection: a retired/expired observer cannot fall back to
++    // ordinary direct-spawn policy or be rebound to a new cohort.
++    bool m_dunitWasSelected { false };
+     Wing::NativeIPC::Role m_dunitCohortRole { Wing::NativeIPC::Role::Web };
+ #endif
+     virtual void connectionWillOpen(IPC::Connection&);
+--- a/Source/WebKit/UIProcess/DunitPrivateCohortLifecycle.h
++++ b/Source/WebKit/UIProcess/DunitPrivateCohortLifecycle.h
+@@ -3,6 +3,7 @@
+ #if OS(DUNIT)
+ 
+ #include "DunitPrivateCohort.h"
++#include "DunitPrivateSupervisorClient.h"
+ #include "DunitPrivateRetirementPlan.h"
+ #include "NetworkProcessProxy.h"
+ #include "ProcessTerminationReason.h"
+@@ -14,23 +15,28 @@
+ 
+ namespace WebKit {
+ 
+-// State for the two exact objects selected by the native UI. No generic
+-// process lookup, new termination API, descriptor or network authority.
++// State for the two exact objects selected by the native UI and their
++// explicit PID1 supervisor client. No generic process lookup, descriptor
++// registry, new termination API or network authority.
+ class DunitPrivateCohortLifecycle final : public std::enable_shared_from_this<DunitPrivateCohortLifecycle> {
+ public:
+-    DunitPrivateCohortLifecycle(WebProcessProxy& web, NetworkProcessProxy& network)
++    DunitPrivateCohortLifecycle(WebProcessProxy& web, NetworkProcessProxy& network, std::shared_ptr<Wing::NativeIPC::DunitPrivateSupervisorClient> supervisor)
+         : m_web(web)
+         , m_network(network)
++        , m_supervisor(WTF::move(supervisor))
+     {
+         RELEASE_ASSERT(RunLoop::isMain());
+     }
+ 
+     Wing::NativeIPC::PrivateCohort& guard() { return m_guard; }
++    const std::shared_ptr<Wing::NativeIPC::DunitPrivateSupervisorClient>& supervisor() const { return m_supervisor; }
+ 
+     void retire(std::optional<Wing::NativeIPC::Role> alreadyEnding = std::nullopt)
+     {
+         RELEASE_ASSERT(RunLoop::isMain());
+         m_guard.retire();
++        if (m_supervisor)
++            m_supervisor->retire();
+         if (alreadyEnding)
+             m_retirement.markEnding(*alreadyEnding);
+         if (!m_retirement.schedule())
+@@ -63,6 +69,7 @@
+ 
+     WeakPtr<WebProcessProxy> m_web;
+     WeakPtr<NetworkProcessProxy> m_network;
++    std::shared_ptr<Wing::NativeIPC::DunitPrivateSupervisorClient> m_supervisor;
+     Wing::NativeIPC::PrivateCohort m_guard;
+     Wing::NativeIPC::PrivateRetirementPlan m_retirement;
+ };
+--- a/Source/WebKit/UIProcess/DunitPrivateProxySelection.h
++++ b/Source/WebKit/UIProcess/DunitPrivateProxySelection.h
+@@ -13,35 +13,44 @@
+ 
+ // Selection only. This class bridges actual WebKit proxy identities to the
+ // approved pure state guard. It owns the exact data store and the two
+-// unlaunched proxy objects, never a global process/descriptor registry.
+-// No process or IPC endpoint is started or handed out by this code.
++// unlaunched proxy objects, with the explicit initial supervisor owner.
++// No global process/descriptor registry, process start or handle export.
+ class DunitPrivateProxySelection final {
+ public:
+-    static std::unique_ptr<DunitPrivateProxySelection> create(WebProcessPool& pool, WebsiteDataStore& store, WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity, WebCore::CrossOriginMode mode)
++    static std::unique_ptr<DunitPrivateProxySelection> create(WebProcessPool& pool, WebsiteDataStore& store, WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity, WebCore::CrossOriginMode mode, std::shared_ptr<Wing::NativeIPC::DunitPrivateSupervisorClient> supervisor)
+     {
+         RELEASE_ASSERT(RunLoop::isMain());
+         // The first native browser profile has one process-lifetime cohort.
+         // Old network processes, prewarmed WebProcesses, remote workers, etc.
+         // must never silently become members of this cohort.
+         static bool attempted = false;
+-        if (attempted)
++        if (!supervisor)
+             return nullptr;
++        if (attempted) {
++            supervisor->retire();
++            return nullptr;
++        }
+         attempted = true;
+         if (store.networkProcessIfExists() || NetworkProcessProxy::defaultNetworkProcess()
+-            || !NetworkProcessProxy::allNetworkProcesses().isEmpty())
++            || !NetworkProcessProxy::allNetworkProcesses().isEmpty()) {
++            supervisor->retire();
+             return nullptr;
++        }
+         for (auto& proxy : WebProcessProxy::allProcessMap().values()) {
+-            if (!proxy->isDummyProcessProxy())
++            if (!proxy->isDummyProcessProxy()) {
++                supervisor->retire();
+                 return nullptr;
++            }
+         }
+         auto candidate = std::unique_ptr<DunitPrivateProxySelection>(
+-            new DunitPrivateProxySelection(pool, store, lockdownMode, enhancedSecurity, mode));
++            new DunitPrivateProxySelection(pool, store, lockdownMode, enhancedSecurity, mode, WTF::move(supervisor)));
+         if (candidate->m_web->websiteDataStore() != candidate->m_store.ptr()
+             || candidate->m_web->processID() || candidate->m_network->processID()
+             || candidate->m_web->state() != AuxiliaryProcessProxy::State::Terminated
+             || candidate->m_network->state() != AuxiliaryProcessProxy::State::Terminated
+             || !candidate->m_state->guard().prepare(candidate->m_web->coreProcessIdentifier().toUInt64(),
+-                candidate->m_network->coreProcessIdentifier().toUInt64()))
++                candidate->m_network->coreProcessIdentifier().toUInt64())
++            || !candidate->m_state->supervisor()->prepare(candidate->m_web->coreProcessIdentifier().toUInt64(), candidate->m_network->coreProcessIdentifier().toUInt64()))
+             return nullptr;
+         candidate->m_web->observeDunitCohort(candidate->m_state, Wing::NativeIPC::Role::Web);
+         candidate->m_network->observeDunitCohort(candidate->m_state, Wing::NativeIPC::Role::Network);
+@@ -64,11 +73,11 @@
+ 
+     DunitPrivateProxySelection(WebProcessPool& pool, WebsiteDataStore& store,
+         WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity,
+-        WebCore::CrossOriginMode mode)
++        WebCore::CrossOriginMode mode, std::shared_ptr<Wing::NativeIPC::DunitPrivateSupervisorClient> supervisor)
+         : m_store(store)
+         , m_web(WebProcessProxy::createUnlaunchedForNativeCohort(pool, store, lockdownMode, enhancedSecurity, mode))
+         , m_network(NetworkProcessProxy::createUnlaunchedForNativeCohort())
+-        , m_state(std::make_shared<DunitPrivateCohortLifecycle>(m_web.get(), m_network.get()))
++        , m_state(std::make_shared<DunitPrivateCohortLifecycle>(m_web.get(), m_network.get(), WTF::move(supervisor)))
+     {
+     }
+ 
+--- /dev/null
++++ b/Source/WebKit/UIProcess/DunitPrivateSupervisorClient.h
+@@ -0,0 +1,233 @@
++#pragma once
++
++// Private UI side of the sealed PID1 cohort. It owns only the three initial
++// UI endpoints; the Web/Network data pair never appears in this process.
++// This is not a process lookup or a general launch/descriptor transfer API.
++#include "DunitPrivateSupervisorProtocol.h"
++#include <array>
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <stdint.h>
++#include <sys/socket.h>
++#include <sys/types.h>
++#include <unistd.h>
++
++namespace Wing::NativeIPC {
++
++class DunitPrivateSupervisorClient final {
++public:
++    enum class Role : uint8_t { Web, Network };
++    enum class Result : uint8_t { Pending, Ready, Failed };
++    struct Launch {
++        pid_t pid { 0 };
++        int endpoint { -1 }; // transfer only on Ready
++    };
++
++    DunitPrivateSupervisorClient() = default;
++    DunitPrivateSupervisorClient(const DunitPrivateSupervisorClient&) = delete;
++    DunitPrivateSupervisorClient& operator=(const DunitPrivateSupervisorClient&) = delete;
++    ~DunitPrivateSupervisorClient() { retire(); }
++
++    // Only the explicit, trusted supervised UI entrypoint may call this
++    // once, before creating WebKit processes. Type is not authentication:
++    // provenance is the sealed PID1 launch and its explicit initial Dup.
++    [[nodiscard]] bool adoptInitialEndpoints()
++    {
++        if (m_state != State::Fresh)
++            return reject();
++        m_control = WING_SUPERVISOR_FD;
++        m_members[0].endpoint = WING_UI_WEB_FD;
++        m_members[1].endpoint = WING_UI_NETWORK_FD;
++        if (!localPacket(m_control) || !localPacket(m_members[0].endpoint) || !localPacket(m_members[1].endpoint))
++            return reject();
++        m_state = State::Inherited;
++        return true;
++    }
++
++    [[nodiscard]] bool prepare(uint64_t webCore, uint64_t networkCore)
++    {
++        if (m_state != State::Inherited || !webCore || !networkCore || webCore >= UINT64_MAX - 1 || networkCore >= UINT64_MAX - 1 || webCore == networkCore)
++            return reject();
++        m_members[0].core = webCore;
++        m_members[1].core = networkCore;
++        m_state = State::Prepared;
++        return true;
++    }
++
++    [[nodiscard]] bool begin(Role role, uint64_t core)
++    {
++        auto* member = select(role);
++        if (m_state != State::Prepared || !member || core != member->core || member->begun)
++            return reject();
++        member->begun = true;
++        if (!m_members[0].begun || !m_members[1].begun)
++            return true;
++        // Only both exact actual proxy launch attempts trigger the one
++        // SELECT. The packet contains no paths, PIDs, descriptors or rights.
++        std::array<uint8_t, packetSize> packet { WING_COHORT_MAGIC[0], WING_COHORT_MAGIC[1], WING_COHORT_MAGIC[2], WING_COHORT_MAGIC[3], WING_COHORT_VERSION, 0, WING_COHORT_SELECT, 0 };
++        store64<WING_COHORT_WEB_CORE_OFFSET>(packet, m_members[0].core);
++        store64<WING_COHORT_NET_CORE_OFFSET>(packet, m_members[1].core);
++        if (send(m_control, packet.data(), packet.size(), MSG_DONTWAIT | MSG_NOSIGNAL) != packetSize)
++            return reject();
++        m_state = State::Waiting;
++        return true;
++    }
++
++    // Called only on the owner UI main loop. Drain a bounded number of
++    // supervisor packets, including a queued terminal report/duplicate
++    // after STARTED; no successful callback from a stale/invalid packet.
++    Result take(Role role, uint64_t core, Launch& launch)
++    {
++        launch = {};
++        auto* member = select(role);
++        if (!member || core != member->core || !member->begun || member->taken
++            || (m_state != State::Prepared && m_state != State::Waiting && m_state != State::Started)) {
++            retire();
++            return Result::Failed;
++        }
++        // Native local packets are nonblocking; oversize input either
++        // returns an error or exceeds packetSize in this larger buffer.
++        bool drained = false;
++        for (unsigned count = 0; count < 8; ++count) {
++            std::array<uint8_t, packetSize + 1> packet;
++            auto received = recv(m_control, packet.data(), packet.size(), MSG_DONTWAIT);
++            if (received < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
++                drained = true;
++                break;
++            }
++            if (received < 0 && errno == EINTR)
++                continue;
++            // All non-STARTED packets, EOF, wrong IDs, premature,
++            // malformed, second or failure messages permanently retire.
++            if (received != packetSize || !acceptStarted(packet)) {
++                retire();
++                return Result::Failed;
++            }
++        }
++        if (!drained) {
++            retire();
++            return Result::Failed;
++        }
++        if (m_state != State::Started)
++            return Result::Pending;
++        member->taken = true;
++        launch.pid = member->pid;
++        launch.endpoint = member->endpoint;
++        member->endpoint = -1;
++        return Result::Ready;
++    }
++
++    // Closure of the exact supervisor control endpoint requests retirement
++    // even if SELECT never completed. PID1 alone terminates/reaps its real
++    // Child objects. No actor-provided PID, signal, GSubprocess or FD lookup.
++    void retire()
++    {
++        if (m_state == State::Failed)
++            return;
++        m_state = State::Failed;
++        closeEndpoint(m_control);
++        closeEndpoint(m_members[0].endpoint);
++        closeEndpoint(m_members[1].endpoint);
++    }
++
++private:
++    static constexpr unsigned packetSize = WING_COHORT_PACKET_BYTES;
++    enum class State : uint8_t { Fresh, Inherited, Prepared, Waiting, Started, Failed };
++    struct Member {
++        uint64_t core { 0 };
++        pid_t pid { 0 };
++        int endpoint { -1 };
++        bool begun { false };
++        bool taken { false };
++    };
++
++    static void closeEndpoint(int& fd)
++    {
++        if (fd >= 0)
++            close(fd); // do not retry an ambiguous close on a reused integer
++        fd = -1;
++    }
++
++    static bool localPacket(int fd)
++    {
++        int value = 0;
++        socklen_t size = sizeof value;
++        if (getsockopt(fd, SOL_SOCKET, SO_TYPE, &value, &size) || size != sizeof value || value != SOCK_SEQPACKET)
++            return false;
++        size = sizeof value;
++        if (getsockopt(fd, SOL_SOCKET, SO_DOMAIN, &value, &size) || size != sizeof value || value != AF_UNIX)
++            return false;
++        auto flags = fcntl(fd, F_GETFD);
++        return flags != -1 && !fcntl(fd, F_SETFD, flags | FD_CLOEXEC);
++    }
++
++    template<size_t offset, size_t size>
++    static void store64(std::array<uint8_t, size>& out, uint64_t value)
++    {
++        static_assert(offset + 8 <= size);
++        for (unsigned i = 0; i < 8; ++i)
++            out[offset + i] = static_cast<uint8_t>(value >> (8 * i));
++    }
++
++    template<size_t offset, size_t size>
++    static uint32_t load32(const std::array<uint8_t, size>& in)
++    {
++        static_assert(offset + 4 <= size);
++        uint32_t value = 0;
++        for (unsigned i = 0; i < 4; ++i)
++            value |= static_cast<uint32_t>(in[offset + i]) << (8 * i);
++        return value;
++    }
++
++    template<size_t offset, size_t size>
++    static uint64_t load64(const std::array<uint8_t, size>& in)
++    {
++        static_assert(offset + 8 <= size);
++        uint64_t value = 0;
++        for (unsigned i = 0; i < 8; ++i)
++            value |= static_cast<uint64_t>(in[offset + i]) << (8 * i);
++        return value;
++    }
++
++    bool acceptStarted(const std::array<uint8_t, packetSize + 1>& packet)
++    {
++        if (m_state != State::Waiting || packet[0] != WING_COHORT_MAGIC[0] || packet[1] != WING_COHORT_MAGIC[1]
++            || packet[2] != WING_COHORT_MAGIC[2] || packet[3] != WING_COHORT_MAGIC[3] || packet[4] != WING_COHORT_VERSION
++            || packet[5] || packet[6] != WING_COHORT_STARTED || packet[7]
++            || load64<WING_COHORT_WEB_CORE_OFFSET>(packet) != m_members[0].core
++            || load64<WING_COHORT_NET_CORE_OFFSET>(packet) != m_members[1].core
++            || load32<WING_COHORT_STATUS_OFFSET>(packet) || load32<WING_COHORT_RESERVED_OFFSET>(packet))
++            return false;
++        auto webPID = load32<WING_COHORT_WEB_PID_OFFSET>(packet);
++        auto networkPID = load32<WING_COHORT_NET_PID_OFFSET>(packet);
++        if (webPID <= 1 || networkPID <= 1 || webPID == networkPID
++            || webPID > INT_MAX || networkPID > INT_MAX)
++            return false;
++        m_members[0].pid = static_cast<pid_t>(webPID);
++        m_members[1].pid = static_cast<pid_t>(networkPID);
++        m_state = State::Started;
++        return true;
++    }
++
++    Member* select(Role role)
++    {
++        switch (role) {
++        case Role::Web: return &m_members[0];
++        case Role::Network: return &m_members[1];
++        }
++        return nullptr;
++    }
++
++    bool reject()
++    {
++        retire();
++        return false;
++    }
++
++    State m_state { State::Fresh };
++    int m_control { -1 };
++    Member m_members[2];
++};
++
++} // namespace Wing::NativeIPC
+--- /dev/null
++++ b/Source/WebKit/UIProcess/DunitPrivateSupervisorProtocol.h
+@@ -0,0 +1,35 @@
++/* Private, initial-only supervised Wing profile. Not a public launch ABI.
++ * Encode/decode integers little-endian at the offsets below; no native struct
++ * layout, pointer, executable path, descriptor, grant or scope is serialized. */
++#ifndef DUNIT_WING_COHORT_PROTOCOL_H
++#define DUNIT_WING_COHORT_PROTOCOL_H
++#define WING_SUPERVISOR_FD 20
++#define WING_UI_WEB_FD 21
++#define WING_UI_NETWORK_FD 22
++#define WING_CHILD_UI_FD 20
++#define WING_CHILD_DATA_FD 21
++#define WING_COHORT_PACKET_BYTES 40
++#define WING_COHORT_MAGIC "WNGC"
++#define WING_COHORT_VERSION 1
++#define WING_COHORT_SELECT 1 /* UI->PID1, once */
++#define WING_COHORT_STARTED 2 /* PID1->UI, after authenticated network ACK */
++#define WING_COHORT_RETIRE 3 /* UI->PID1; zero all body fields */
++#define WING_COHORT_RETIRED 4 /* PID1->UI; both auxiliary children actually reaped; UI must retire */
++#define WING_COHORT_FAILED 5 /* PID1->UI; no valid connection */
++#define WING_COHORT_WEB_CORE_OFFSET 8
++#define WING_COHORT_NET_CORE_OFFSET 16
++#define WING_COHORT_WEB_PID_OFFSET 24
++#define WING_COHORT_NET_PID_OFFSET 28
++#define WING_COHORT_STATUS_OFFSET 32
++#define WING_COHORT_RESERVED_OFFSET 36
++#define WING_COHORT_STATUS_PROTOCOL 1
++#define WING_COHORT_STATUS_SPAWN 2
++#define WING_COHORT_STATUS_GRANT 3
++#define WING_COHORT_STATUS_TIMEOUT 4
++#define WING_COHORT_STATUS_MEMBER_EXIT 5
++/* Existing kernel IPC, authenticated sender must equal actual Network child.
++ * Magic/version/opcode/core ID; never contains grant or descriptor. */
++#define WING_NETWORK_ACK_BYTES 16
++#define WING_NETWORK_ACK_MAGIC "WNGN"
++#define WING_NETWORK_ACK_OP 1
++#endif
+--- a/Source/WebKit/UIProcess/Launcher/ProcessLauncher.h
++++ b/Source/WebKit/UIProcess/Launcher/ProcessLauncher.h
+@@ -55,8 +55,9 @@
+ #endif
+ 
+ #if OS(DUNIT) && USE(GLIB)
+-#include <gio/gio.h>
+-#include <wtf/glib/GRefPtr.h>
++#include <memory>
++#include <wtf/MonotonicTime.h>
++namespace Wing::NativeIPC { class DunitPrivateSupervisorClient; }
+ #endif
+ 
+ #if USE(GLIB) && OS(LINUX)
+@@ -100,6 +101,7 @@
+     // Set only by the UI's exact selected cohort observer, not by messages.
+     bool dunitSelectedPrivateCohort { false };
+     bool dunitSelectedLaunchPrepared { false };
++    std::shared_ptr<Wing::NativeIPC::DunitPrivateSupervisorClient> dunitSupervisor { };
+ #endif
+ 
+ #if PLATFORM(GTK) || PLATFORM(WPE)
+@@ -206,7 +208,7 @@
+ 
+ #if OS(DUNIT) && USE(GLIB)
+     void cancelDunitSelectedChild();
+-    GRefPtr<GSubprocess> m_dunitSelectedChild;
++    void finishDunitSelectedLaunch(MonotonicTime deadline);
+     bool m_dunitSelectedLaunchCancelled { false };
+ #endif
+ 
+--- a/Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp
++++ b/Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp
+@@ -27,6 +27,10 @@
+ #include "config.h"
+ #include "ProcessLauncher.h"
+ 
++#if OS(DUNIT)
++#include "DunitPrivateSupervisorClient.h"
++#endif
++
+ #include "BubblewrapLauncher.h"
+ #include "Connection.h"
+ #include "FlatpakLauncher.h"
+@@ -104,9 +108,44 @@
+ void ProcessLauncher::launchProcess()
+ {
+ #if OS(DUNIT)
+-    if (m_launchOptions.dunitSelectedPrivateCohort && !m_launchOptions.dunitSelectedLaunchPrepared) {
++    if (m_launchOptions.dunitSelectedPrivateCohort) {
++        RELEASE_ASSERT(RunLoop::isMain());
++        using Supervisor = Wing::NativeIPC::DunitPrivateSupervisorClient;
++        auto& supervisor = m_launchOptions.dunitSupervisor;
++        auto role = m_launchOptions.processType == ProcessType::Web ? Supervisor::Role::Web : Supervisor::Role::Network;
++        // The fixed selected PID1 launch must not silently discard a
++        // requested alternate process, development or unqualified policy.
++        auto& launchData = m_launchOptions.extraInitializationData;
++        bool unsupported = m_launchOptions.nonValidInjectedCodeAllowed
++            || m_launchOptions.shouldMakeProcessLaunchFailForTesting
++            || (m_client && m_client->shouldConfigureJSCForTesting())
++            || launchData.contains("inspector-process"_s)
++            || launchData.contains("is-prewarmed"_s)
++            || launchData.contains("service-worker-process"_s)
++            || launchData.contains("enable-lockdown-mode"_s)
++            || launchData.contains("enable-enhanced-security"_s)
++            || getenv("WEBKIT_INJECTED_BUNDLE_PATH");
++#if ENABLE(DEVELOPER_MODE)
++        unsupported |= !m_launchOptions.processCmdPrefix.isNull();
++#endif
++#if USE(SYSPROF_CAPTURE)
++        unsupported |= !!getenv("SYSPROF_CONTROL_FD");
++#endif
++#if ENABLE(BUBBLEWRAP_SANDBOX)
++        // Do not bypass an independently configured platform sandbox.
++        unsupported = true;
++#endif
++        // The selected route has no direct-spawn fallback. Only the exact
++        // PID1 owner can create, grant, observe and reap these children.
++        if (unsupported || !m_launchOptions.dunitSelectedLaunchPrepared || !supervisor
++            || (m_launchOptions.processType != ProcessType::Web && m_launchOptions.processType != ProcessType::Network)
++            || !supervisor->begin(role, m_launchOptions.processIdentifier.toUInt64()))
++            cancelDunitSelectedChild();
++
++        // Defer even an already available result: AuxiliaryProcessProxy
++        // must first store the real ProcessLauncher in its own member.
+         RunLoop::mainSingleton().dispatch([protectedThis = protect(*this), this] {
+-            didFinishLaunchingProcess(0, { });
++            finishDunitSelectedLaunch(MonotonicTime::now() + 30_s);
+         });
+         return;
+     }
+@@ -159,14 +198,6 @@
+ #endif
+ #if USE(LIBWPE) && !ENABLE(BUBBLEWRAP_SANDBOX)
+     if (ProcessProviderLibWPE::singleton().isEnabled()) {
+-#if OS(DUNIT)
+-        if (m_launchOptions.dunitSelectedPrivateCohort) {
+-            RunLoop::mainSingleton().dispatch([protectedThis = protect(*this), this] {
+-                didFinishLaunchingProcess(0, { });
+-            });
+-            return;
+-        }
+-#endif
+         std::array<char*, 3> argv = {
+             processIdentifier.get(),
+             webkitSocket.get(),
+@@ -283,23 +314,8 @@
+ #endif // OS(LINUX)
+         process = adoptGRef(g_subprocess_launcher_spawnv(launcher.get(), argv.span().data(), &error.outPtr()));
+ 
+-    if (!process.get()) {
+-#if OS(DUNIT)
+-        if (m_launchOptions.dunitSelectedPrivateCohort) {
+-            // Report the real failed spawn through the existing callback.
+-            RunLoop::mainSingleton().dispatch([protectedThis = protect(*this), this] {
+-                didFinishLaunchingProcess(0, { });
+-            });
+-            return;
+-        }
+-#endif
++    if (!process.get())
+         g_error("Unable to spawn a new child process: %s", error->message);
+-    }
+-
+-#if OS(DUNIT)
+-    if (m_launchOptions.dunitSelectedPrivateCohort)
+-        m_dunitSelectedChild = process;
+-#endif
+ 
+ #if OS(LINUX)
+     if (isInsideFlatpak() || (sandboxEnabled && shouldUseBubblewrap())) {
+@@ -330,46 +346,56 @@
+ #endif
+ 
+     const char* processIdStr = g_subprocess_get_identifier(process.get());
+-    if (!processIdStr) {
+-#if OS(DUNIT)
+-        if (m_launchOptions.dunitSelectedPrivateCohort) {
+-            m_dunitSelectedChild = nullptr;
+-            RunLoop::mainSingleton().dispatch([protectedThis = protect(*this), this] {
+-                didFinishLaunchingProcess(0, { });
+-            });
+-            return;
+-        }
+-#endif
++    if (!processIdStr)
+         g_error("Spawned process died immediately. This should not happen.");
+-    }
+ 
+     m_processID = g_ascii_strtoll(processIdStr, nullptr, 0);
+     RELEASE_ASSERT(m_processID);
+ 
+     RunLoop::mainSingleton().dispatch([protectedThis = protect(*this), this, serverSocket = WTF::move(webkitSocketPair.server)] mutable {
+-#if OS(DUNIT)
+-        if (m_dunitSelectedLaunchCancelled) {
+-            // The owned server endpoint is released on return. Do not
+-            // report a valid connection for a cancelled child.
+-            didFinishLaunchingProcess(0, { });
+-            return;
+-        }
+-#endif
+         didFinishLaunchingProcess(m_processID, IPC::Connection::Identifier { WTF::move(serverSocket) });
+     });
+ }
+ 
+ #if OS(DUNIT)
++void ProcessLauncher::finishDunitSelectedLaunch(MonotonicTime deadline)
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    if (!m_isLaunching)
++        return;
++    using Supervisor = Wing::NativeIPC::DunitPrivateSupervisorClient;
++    if (m_dunitSelectedLaunchCancelled || !m_launchOptions.dunitSupervisor || MonotonicTime::now() >= deadline) {
++        cancelDunitSelectedChild();
++        didFinishLaunchingProcess(0, { });
++        return;
++    }
++
++    auto role = m_launchOptions.processType == ProcessType::Web ? Supervisor::Role::Web : Supervisor::Role::Network;
++    Supervisor::Launch launch;
++    switch (m_launchOptions.dunitSupervisor->take(role, m_launchOptions.processIdentifier.toUInt64(), launch)) {
++    case Supervisor::Result::Pending:
++        RunLoop::mainSingleton().dispatchAfter(20_ms, [protectedThis = protect(*this), this, deadline] {
++            finishDunitSelectedLaunch(deadline);
++        });
++        return;
++    case Supervisor::Result::Ready:
++        // Authentic PID1 STARTED and the selected role's own initial
++        // endpoint. No wire descriptor nor fabricated child object.
++        didFinishLaunchingProcess(launch.pid, IPC::Connection::Identifier { UnixFileDescriptor { launch.endpoint, UnixFileDescriptor::Adopt } });
++        return;
++    case Supervisor::Result::Failed:
++        cancelDunitSelectedChild();
++        didFinishLaunchingProcess(0, { });
++        return;
++    }
++}
++
+ void ProcessLauncher::cancelDunitSelectedChild()
+ {
+-    if (!m_dunitSelectedChild)
+-        return;
+-    auto child = WTF::move(m_dunitSelectedChild);
+-    m_dunitSelectedChild = nullptr;
++    RELEASE_ASSERT(RunLoop::isMain());
+     m_dunitSelectedLaunchCancelled = true;
+-    // Existing GIO API on the exact owned direct subprocess. No lookup
+-    // by caller-provided PID, no broader signal or process authority.
+-    g_subprocess_force_exit(child.get());
++    if (m_launchOptions.dunitSupervisor)
++        m_launchOptions.dunitSupervisor->retire();
+     m_processID = 0;
+ }
+ #endif
+@@ -426,9 +452,9 @@
+ void ProcessLauncher::platformInvalidate()
+ {
+ #if OS(DUNIT)
+-    // A selected direct child may already exist even while its success
+-    // callback is still queued. Ordinary invalidate must not orphan it.
+-    if (m_isLaunching && m_launchOptions.dunitSelectedPrivateCohort)
++    // A PID1-supervised child may already exist even while its success
++    // callback is queued. Retire the exact owner, never signal a PID.
++    if (m_launchOptions.dunitSelectedPrivateCohort)
+         cancelDunitSelectedChild();
+ #endif
+ }
+--- a/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
+@@ -664,6 +664,10 @@
+     bool didTerminate = !connectionIdentifier;
+ 
+     AuxiliaryProcessProxy::didFinishLaunching(launcher, WTF::move(connectionIdentifier));
++#if OS(DUNIT)
++    if (isDunitSelectedCohortProxy())
++        didTerminate = !hasConnection();
++#endif
+ 
+     if (didTerminate)
+         networkProcessDidTerminate(ProcessTerminationReason::Crash);
+--- a/Source/WebKit/UIProcess/WebProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/WebProcessProxy.cpp
+@@ -1621,6 +1621,10 @@
+     Ref protectedThis { *this };
+     bool didTerminate = !connectionIdentifier;
+     AuxiliaryProcessProxy::didFinishLaunching(launcher, WTF::move(connectionIdentifier));
++#if OS(DUNIT)
++    if (isDunitSelectedCohortProxy())
++        didTerminate = !hasConnection();
++#endif
+ 
+     if (didTerminate) {
+         WEBPROCESSPROXY_RELEASE_LOG_ERROR(Process, "didFinishLaunching: Invalid connection identifier (web process failed to launch)");

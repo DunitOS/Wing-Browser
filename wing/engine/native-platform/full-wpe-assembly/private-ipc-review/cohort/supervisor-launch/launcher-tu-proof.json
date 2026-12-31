@@ -1,0 +1,81 @@
+{
+  "result": "All four changed actual upstream role launcher/proxy callback TUs: C++23 syntax and real native x86-64 ET_REL object compile exit 0. No link/runtime/full engine claim.",
+  "object_sha256": "96d463a72f0ff69d0536b0556346669be53b3de653c62b11b3e8e606a279c0a8",
+  "object_size": 28680,
+  "cmake_config_sha256": "cb89477e103096ed406188d04ddd3dffb73e6fe390e9c96aa4bf158d7d59696f",
+  "generated_MessageNames_sha256": "23e800ef14adf927f73a7d232912c88dccfb52dfe0d2c4d1b9943bcc1da4ede4",
+  "cmake_configure_log_sha256": "f73e16fae17d1db3d31bacf3f86ec562b2d6b5d02ad182babc2863f4eee50c7a",
+  "actual_selected_source_sha256": "8acf102ab915aba939378a89f2972651b92894651253ac614c1480e73537af8b",
+  "actual_source_gate": "individual actual source with configured C++23 flags, no unity/PCH layer, genuine source copy headers and upstream message generator; no actual shared link/runtime",
+  "fixture_v3_sha256": "3b6e9bd40724d6af1fe835c8aadeae316246c1de60aac91a4490190a41b366a4",
+  "fixture_v3_qemu_iso_sha256": "cadb7a7205532c8535cfb62a1f84d7ab22e3fafa50dccf47e1efa5bc1815532d",
+  "fixture_v3_qemu_serial_sha256": "87e91485fcbefdb1f5784f2bc8495ee16d45a15b771962519b15c30a53d6e549",
+  "verified_wing_patch_base": "dc5db535eb3fd37698c66704ff314fff92412b5d",
+  "upstream_patch_sha256": "b7c8f102798898b53d6f26b93ba8aa3805c02001da291ac2f1493ff63cb03d8c",
+  "upstream_preimages_sha256": "49672e91e564f242053f2cc15ddae280c4566f298ee05c29201329bb075aa29f",
+  "actual_tu_gate_log_sha256": "85a5ed8834106e3add2ad0d6c7a76b2da6fc2a4135dabfa808e756fd9f55cf33",
+  "actual_tu_gate_runner_sha256": "ec4f95b1f8c9b0ce78c8f36b96136371ec25e98031fca13f15c3a2682bf80cab",
+  "actual_tus": {
+    "ProcessLauncherGLib": {
+      "source": "Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp",
+      "source_sha256": "8acf102ab915aba939378a89f2972651b92894651253ac614c1480e73537af8b",
+      "object_size": 28680,
+      "object_sha256": "96d463a72f0ff69d0536b0556346669be53b3de653c62b11b3e8e606a279c0a8",
+      "elf": "ELF64 x86-64 ET_REL",
+      "syntax_exit": 0,
+      "compile_exit": 0,
+      "corrected_skia_compile_exit": 0,
+      "corrected_skia_object_sha256": "96d463a72f0ff69d0536b0556346669be53b3de653c62b11b3e8e606a279c0a8"
+    },
+    "AuxiliaryProcessProxy": {
+      "source": "Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp",
+      "source_sha256": "842448cfd58405d93ed7416dc9bcabb90972e56743d64dac930b3f56584f43dd",
+      "object_size": 141768,
+      "object_sha256": "1dd016cd12759794175ec3d9b5e64f9d2ccadce87cf049d7b4a59b1003bad0dc",
+      "elf": "ELF64 x86-64 ET_REL",
+      "syntax_exit": 0,
+      "compile_exit": 0,
+      "corrected_skia_compile_exit": 0,
+      "corrected_skia_object_sha256": "1dd016cd12759794175ec3d9b5e64f9d2ccadce87cf049d7b4a59b1003bad0dc"
+    },
+    "WebProcessProxy": {
+      "source": "Source/WebKit/UIProcess/WebProcessProxy.cpp",
+      "source_sha256": "1f3654b97276db7bf2aeb6e678adcb6f4cf732715b8078f62227c3ab1c012efa",
+      "object_size": 538912,
+      "object_sha256": "958840260d09a8eefc492c6fc11ccf907c2c87150aa8cab773443255ebb48ad5",
+      "elf": "ELF64 x86-64 ET_REL",
+      "syntax_exit": 0,
+      "compile_exit": 0,
+      "corrected_skia_compile_exit": 0,
+      "corrected_skia_object_sha256": "958840260d09a8eefc492c6fc11ccf907c2c87150aa8cab773443255ebb48ad5"
+    },
+    "NetworkProcessProxy": {
+      "source": "Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp",
+      "source_sha256": "ae867314ac81fbf80afb68717998f22cab4636607d73e0e0000571ea803e0054",
+      "object_size": 877680,
+      "object_sha256": "f15df149a5dc1de239408b5b36d89383b1546f25dfc7dba8592ea85e7ba064ac",
+      "elf": "ELF64 x86-64 ET_REL",
+      "syntax_exit": 0,
+      "compile_exit": 0,
+      "corrected_skia_compile_exit": 0,
+      "corrected_skia_object_sha256": "f15df149a5dc1de239408b5b36d89383b1546f25dfc7dba8592ea85e7ba064ac"
+    }
+  },
+  "warnings": "First isolated graph: pre-correction Skia transitive TARGET_IPHONE_SIMULATOR -Wundef and stock NetworkProcessProxy std::exchange nodiscard. Exact corrected Skia patch replay all four actual affected TUs exit0, no SkFeatures warning, byte-identical objects. Only stock NetworkProxy warning remains. Whole merged graph still requires actual compile/link with independent WTF/renderer/selected startup changes.",
+  "generated_headers": "Real configured WebKit/JSC/WTF/WPE headers and upstream graph custom commands; no fabricated headers. Exact actual source and flags minus unity/PCH acceleration for individual source checks.",
+  "fixture_v3_qemu_marker": "WING_SUPERVISOR_CLIENT_PASS: exact select, both orders, actual private pair ownership, malformed/duplicate/EOF/cancel rejected",
+  "fixture_v3_qemu_exit": 0,
+  "fixture_v3_qemu_vfs": "clean",
+  "limitations": "Individual actual TUs and isolated native client helper only, not actual selected PID1 real browser launch, merged link/runtime, WebKit UI startup, network registration/data endpoint, rendering, public HTTPS or media.",
+  "previous_wing_applycheck_base": "d2a694793f4198c6dd434370f47f690665d922c8",
+  "actual_tu_first_pass_log_sha256": "96cbf283c5be48f879b8a77bfb86585d534a0ae07644894cc92e0c3c3b65c9c3",
+  "corrected_skia_replay": {
+    "patch_sha256": "4712db83e740e0d5f33e008c9daf53f1f40c39b5960a98514514a33fa5253242",
+    "preimage_sha256": "d20d246f13400fe5a0e9f335611d825f936fa469e043e967849db673476196d1",
+    "actual_postimage_sha256": "0ae53d869416593407db5b321ecbdae1db21d61caf2985fce0fb8e2f4c75ef84",
+    "all_four_syntax_exit": 0,
+    "all_four_compile_exit": 0,
+    "all_four_object_bytes_identical_to_first_pass": true,
+    "warnings": "Skia TARGET_IPHONE_SIMULATOR warning eliminated; only unchanged NetworkProcessProxy std::exchange nodiscard warning remains."
+  }
+}
