@@ -1,0 +1,3 @@
+[ELF] OK $DUNIT_WORK_ROOT/.browser-work/sdk/webkit-native-work/build-modern-visual-bundled-sysprof-06/bin/WPENetworkProcess-dunit-static-candidate loads=4 symbols=240484
+[ELF] OK $DUNIT_WORK_ROOT/.browser-work/sdk/webkit-native-work/build-modern-visual-bundled-sysprof-06/bin/WPEWebProcess-dunit-static-candidate loads=4 symbols=260509
+[ELF] OK $DUNIT_WORK_ROOT/.browser-work/sdk/webkit-native-work/build-modern-visual-bundled-sysprof-06/bin/Wing-dunit-static-candidate loads=4 symbols=263140

@@ -1,0 +1,41 @@
+{
+  "scope": "exact selected DWM UI pin block host replay, full CMake integration/actual guest pending",
+  "aggregate_preimage_sha256": "23eba45ade29575adf2be6147f0d503f3aeeaf432014f1659ff18a9ef26e0d97",
+  "aggregate_postimage_sha256": "bae48f5f7fecee54a0a2cc123a2832d833389f00b414e8a7c3590aa1c137816b",
+  "aggregate_patch_sha256": "a7aa266a0a101d85c6147e5f79a7cf45e0b142c2053ed111a969f8df9b7f1f7a",
+  "new_stage_manifest_sha256": "f3e5216ae3330c0911ac4794dbb512a3f19a4bfa9e7a28240adef9e493b631ae",
+  "selected_rust_et_rel_sha256": "f0504109670486c4a017ecc4872023ee1f6bad078c6188fe2ffbee8ef98f694b",
+  "exact_changed_input_hashes": {
+    "embed/frontend/main.cpp": {
+      "before": "e2db3af3159cb92ace4b23e454f5e9dcef932fa01c99c2777095013edd1c699a",
+      "after": "c2af50623208e73f496f6aa50a238fd09204bafbb59f126e9f74fa09c65f2be0"
+    },
+    "embed/wing-native-engine.c": {
+      "before": "5632b740a4a26f2e53a9ba40b139029a07e5270b30b7f18983bcd178f17e5c23",
+      "after": "2eb1f1cc5d6aae9ef309718896fba57d4350db39c00fc98b0ea077cfa42b082c"
+    },
+    "wing-sdk.o": {
+      "before": "2874b736bc83d63e0638536cdfc014f6b8ec24845b94a2af3d64f2a378b89132",
+      "after": "f0504109670486c4a017ecc4872023ee1f6bad078c6188fe2ffbee8ef98f694b"
+    }
+  },
+  "all_11_exact": {
+    "blit.c": "40776ec5f16e6a5d0fb7b38a7fa0600cb4b1f57a0357373fb2060f9d617eb955",
+    "blit.h": "41fc4fe4f1724261b9447cac796cf11f680d1f21b0a88603a9fea966cff9352f",
+    "content.c": "e06a2d210c7ec57c2828795eb86435f808dff3a53c71c996810c78222a359f87",
+    "content.h": "9a87d4257ec44b15a9e3c852a204073687c297c398d1bb8e70e5e94e1597ea44",
+    "embed/frontend/main.cpp": "c2af50623208e73f496f6aa50a238fd09204bafbb59f126e9f74fa09c65f2be0",
+    "embed/native-load.h": "1d14a626ba3579c0a6b04772b673f3bc8735f925b260aaee6648db397d967583",
+    "embed/wing-native-engine.c": "2eb1f1cc5d6aae9ef309718896fba57d4350db39c00fc98b0ea077cfa42b082c",
+    "embed/wing-native-engine.h": "19be640cd16327286e1266c5818c08e81e664373a67126cd6491b19fbdfd54ef",
+    "keymap.c": "191f9e6ee131055c51acd64bd068edebd77068b49f96f971db9a0d5def09ba32",
+    "keymap.h": "bf5cb26c9a6a82f88cddbd82834aac0b5c64bb050173f726d58d5248614dd437",
+    "wing-sdk.o": "f0504109670486c4a017ecc4872023ee1f6bad078c6188fe2ffbee8ef98f694b"
+  },
+  "host_pin_controls": {
+    "new_stage": "PASS",
+    "old_stage": "REJECT",
+    "tampered_rust_copy": "REJECT"
+  },
+  "historical_non_acceptance_pin_unchanged": true
+}

@@ -1,0 +1,13 @@
+M	tools/fixtures/native_wing_cohort/cohort_protocol.h
+A	tools/fixtures/native_wing_cohort/graceful-role.c
+A	tools/fixtures/native_wing_cohort/graceful-ui/Cargo.lock
+A	tools/fixtures/native_wing_cohort/graceful-ui/Cargo.toml
+A	tools/fixtures/native_wing_cohort/graceful-ui/src/main.rs
+A	tools/fixtures/native_wing_dwm_cohort/GRACEFUL.md
+A	tools/fixtures/native_wing_dwm_cohort/graceful_policy_host.rs
+A	tools/fixtures/native_wing_dwm_cohort/proof-graceful-x86_64.json
+A	tools/fixtures/native_wing_dwm_cohort/stage_graceful.py
+A	tools/fixtures/native_wing_dwm_cohort/verify_graceful.py
+A	userspace/system_apps/init/src/cohort_graceful_policy.rs
+M	userspace/system_apps/init/src/cohort_supervisor.rs
+M	userspace/system_apps/init/src/main.rs

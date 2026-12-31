@@ -1,0 +1,207 @@
+{
+  "actual_QEMU_exit": 0,
+  "actual_forbidden_count": 38,
+  "actual_independent_wrapper_exit": 1,
+  "actual_required_count": 33,
+  "actual_strict_harness_exit": 1,
+  "exact_original_archive_sha256": "8d6772fb9906960552b4a59b88b39a31504f67d18a4a282d6a9db39574ffd108",
+  "exact_public_identity": {
+    "ca_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+    "iso_sha256": "0c768fe710fa0721851c82c6aef352e4a76dc3b08148ae41b8ded6386aa72301",
+    "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+    "launcher_index": 0,
+    "roles": {
+      "dwm": {
+        "bytes": 2501264,
+        "path": "/system/libexec/wing-native-dwm",
+        "sha256": "fa570b00f4ad75af2b59b22d4d6b0ef3099a43552e5360036c2ab2a23749f197"
+      },
+      "init": {
+        "bytes": 140928,
+        "path": "/app/init",
+        "sha256": "063c0acd4a519be1aed675dc28eb0b67735e7b6058d2da0600f56f57a5a60a3b"
+      },
+      "network": {
+        "bytes": 149122792,
+        "path": "/system/libexec/wing-native-network",
+        "sha256": "7957162e5fd26badc8d5990e6964981f759c9ffcc08a6609ccb00103cd9307a9"
+      },
+      "ui": {
+        "bytes": 159484488,
+        "path": "/system/libexec/wing-native-ui",
+        "sha256": "c8af947ee857d0379d25188ed5a1c29d068cf01edba022fcd48d597cff82a136"
+      },
+      "web": {
+        "bytes": 157478824,
+        "path": "/system/libexec/wing-native-web",
+        "sha256": "02b1a103148a95d22eb5ad3c36a7a8dc319db2f6131c827f17ae78e8e73cc450"
+      }
+    },
+    "root_archive_sha256": "6f8aa5878f343eb02112788d5e6dbb2d0a7a747dd4f505e204780f61d81e82c4"
+  },
+  "independent_actual_failure_and_visual_verification": {
+    "actual_teardown": {
+      "closure": "reaped actual roles=3; private endpoints closed (UI actual DWM reap report)",
+      "dwm_reap": "authenticated actual DWM UI reap pid=6 kind=0 code=-5; window and connection closed",
+      "grace_failure": "graceful retirement failed; canceling remaining actual roles",
+      "network_actual_exit": "[PROCESS-RUN] exited pid=12 code=0",
+      "network_actual_wait": "[WAIT] pid=12 kind=0 code=0",
+      "network_entry": "WING-NET-INIT selected-entry returned code=0",
+      "network_role": "WING-COHORT: reaped role=Network kind=0 code=0",
+      "ready": "authenticated graceful retirement admitted; actual children live; bounded READY sent",
+      "ui_actual_wait": "[WAIT] pid=6 kind=0 code=-5",
+      "ui_failure": "wing: selected native SDK failed EIO",
+      "web_actual_wait": "[WAIT] pid=11 kind=6 code=-6",
+      "web_role": "WING-COHORT: reaped role=Web kind=6 code=-6"
+    },
+    "actual_unsupported_syscall_sentinels": {
+      "1145307140": 6,
+      "1145307150": 1,
+      "1145307204": 2,
+      "1145307217": 10,
+      "1145307219": 2,
+      "1145307222": 4,
+      "1145307223": 2,
+      "1145307252": 1,
+      "1145307264": 2,
+      "1145307272": 13,
+      "1145307366": 1,
+      "1145307396": 940,
+      "1145307407": 2,
+      "1145307445": 3
+    },
+    "bounded_actual_navigation_only": {
+      "actual_reload_request": true,
+      "authenticated_network_scope_and_ACK": true,
+      "exact_uri": "https://www.google.com/",
+      "human_visual": "Both real raw QMP captures manually viewed as actual Google homepage rendered in DunitOS/Wing, Russian logo/search input/search buttons, URL https://www.google.com/, no error/consent/CAPTCHA-only. Sign-in unclicked. No visual result can override runtime failure.",
+      "native_DHCP_before_launch": true,
+      "nav_serials": {
+        "1": {
+          "actual_final_frames": [
+            "b867e330470fc971",
+            "b867e330470fc971"
+          ],
+          "committed": true,
+          "finished_title": "Google"
+        },
+        "2": {
+          "actual_final_frames": [
+            "b867e330470fc971"
+          ],
+          "committed": true,
+          "finished_title": "Google"
+        }
+      }
+    },
+    "captures": {
+      "page": {
+        "path": "$PRIVATE_KVM_CACHE/grace-only-actual-native-public-google-page.png",
+        "png_sha256": "9c694a1ea718cfc7edaa1de9870f92c6cf046510880b14e9fb96e1f63abfa334",
+        "raw_ppm_sha256": "a37c9b1c07ff8f474ff234827e0a9416fa118b928be03d3617b3375b4165c5c1",
+        "rgb_sha256": "85b0bbf368b014bfb133b0ef565075c9e73a1efbe6c96f2facf64b90ef2caa79",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "reload": {
+        "path": "$PRIVATE_KVM_CACHE/grace-only-actual-native-public-google-reload.png",
+        "png_sha256": "2a4de0f9b2d8d0ecc80de171206bc0c35d8a89c4569be2dbf2fcbcb49ede3e86",
+        "raw_ppm_sha256": "5f2a59884429a02b415ac7b65a73281300a741063dd1aa8c343aed14eed9938c",
+        "rgb_sha256": "9d0f8ae8093557ca343c3b6657d2a79514898d48b1e871126dd0725d61bb1bf4",
+        "size": [
+          1920,
+          1080
+        ]
+      }
+    },
+    "independent_acceptance": {
+      "full_original_capture_gate": {
+        "closed_capture": "not executed because clean-close action timed out",
+        "ok": false,
+        "reason": "missing or invalid QMP screendump"
+      },
+      "original_unmodified_serial": {
+        "ok": false,
+        "reason": "need exactly one actual SDK clean close, got 0"
+      },
+      "separate_actual_grace_serial_forbidden_only": {
+        "ok": false,
+        "previous_lifecycle": "not passed; empty, never inspected due to first actual forbidden marker",
+        "reason": "forbidden grace marker: graceful retirement failed; canceling remaining actual roles"
+      }
+    },
+    "no_abort_assertion_text": "Full actual serial and QEMU/harness/wrapper stderr inspected. No explicit ASSERT, abort callsite, symbol/PC/backtrace or exception stack at close. Only earlier GLib identity/HOME warnings and provisional discarded frame. Actual Web wait kind6/-6 proves abort signal; precise source cause not established. No diagnostic replay/instrumentation requested/executed after latest stop instruction.",
+    "normalized_full_serial_sha256": "79ea9c4189a4293629467c4728ae4473161ca498d0d3790b8977b1e18556ba81",
+    "original_marker_action_semantics_unchanged": true,
+    "qualification": "FAIL strict public graceful lifecycle; actual requested Google page+reload rendered; not stable full qualification",
+    "raw_serial_sha256": "3e8271f3a2f34e7a877adf0ea82dfa044ee1c032865ef090ea6625c657c9b2c5",
+    "strict_harness": {
+      "exit_code": 0,
+      "forbidden_hits": [
+        "graceful retirement failed; canceling remaining actual roles",
+        "wing: selected native SDK failed"
+      ],
+      "markers_checked": true,
+      "missing_markers": [
+        "WING-ACCEPT clean-close",
+        "[GUI-EXIT] app=wing kind=0 code=0",
+        "[INIT] WING-COHORT: reaped role=Web kind=0 code=",
+        "[INIT] WING-DWM-COHORT: graceful actual Web and Network reaps kind=0 code=0; authenticated RETIRED sent",
+        "[INIT] WING-COHORT: reaped role=Web kind=0 code=0"
+      ],
+      "ok": false,
+      "reason": "error: command action marker not seen: 'WING-ACCEPT clean-close'; marker budget failed: 5 missing, 2 forbidden"
+    },
+    "wrapper_exit_code": 1
+  },
+  "note": "Actual raw evidence independently verifies genuine Google rendering/reload on both serials, then Web SIGABRT kind6/-6, Network actual0, UI actual-5. No asserted causal PC/assertion/stack. Visual genuine but not clean; do not relabel as PASS. Original raw archive/screens retained, no images or raw binary in this source-only proof.",
+  "original_artifact_hashes": {
+    "actual-teardown-tail.txt": {
+      "bytes": 4696,
+      "sha256": "abce74f12042e085fc310628851b647b8790519c2087e62418a5cb218d022e8b"
+    },
+    "grace-only-actual-native-public-google-page.png": {
+      "bytes": 1362562,
+      "sha256": "9c694a1ea718cfc7edaa1de9870f92c6cf046510880b14e9fb96e1f63abfa334"
+    },
+    "grace-only-actual-native-public-google-reload.png": {
+      "bytes": 1362579,
+      "sha256": "2a4de0f9b2d8d0ecc80de171206bc0c35d8a89c4569be2dbf2fcbcb49ede3e86"
+    },
+    "harness/qemu-serial.full.log": {
+      "bytes": 60324,
+      "sha256": "79ea9c4189a4293629467c4728ae4473161ca498d0d3790b8977b1e18556ba81"
+    },
+    "harness/qemu-serial.log": {
+      "bytes": 61542,
+      "sha256": "3e8271f3a2f34e7a877adf0ea82dfa044ee1c032865ef090ea6625c657c9b2c5"
+    },
+    "independent-failure-and-visual-verification.json": {
+      "bytes": 5215,
+      "sha256": "4ba09c29ae493d6b8daea5ae2b261dabcdfac8e063f76f77f54413194c1922c8"
+    },
+    "markers.json": {
+      "bytes": 10384,
+      "sha256": "e881077ada16562b7a3afda1558088843db2411d91d6250fd3025f84c52496e4"
+    },
+    "page.ppm": {
+      "bytes": 6220817,
+      "sha256": "a37c9b1c07ff8f474ff234827e0a9416fa118b928be03d3617b3375b4165c5c1"
+    },
+    "preflight/identity-sealed.json": {
+      "bytes": 3746,
+      "sha256": "3da498f311e8baf7e07f2c8b47ac7da3659a3c650a5202add797dbd61097ce61"
+    },
+    "receipt.json": {
+      "bytes": 3811,
+      "sha256": "4799faeae6662ddbb439cb9bb43e8e1c04dcf608add0f26a21c77a392ddfa4bb"
+    },
+    "reload.ppm": {
+      "bytes": 6220817,
+      "sha256": "5f2a59884429a02b415ac7b65a73281300a741063dd1aa8c343aed14eed9938c"
+    }
+  },
+  "scope": "separate actual public Google requalification on same new grace role artifacts; explicit strict failure, not public stability"
+}

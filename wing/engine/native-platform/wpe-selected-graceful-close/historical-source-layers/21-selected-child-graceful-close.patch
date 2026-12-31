@@ -1,0 +1,315 @@
+--- a/Source/WebKit/NetworkProcess/NetworkConnectionToWebProcess.cpp
++++ b/Source/WebKit/NetworkProcess/NetworkConnectionToWebProcess.cpp
+@@ -30,0 +31 @@
++#include <wtf/WTFProcess.h>
+@@ -533 +534,5 @@
+-    networkProcess->removeNetworkConnectionToWebProcess(*this);
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    bool selected = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole().selected();
++    if (!selected)
++#endif
++        networkProcess->removeNetworkConnectionToWebProcess(*this);
+@@ -547,0 +553,4 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    if (selected)
++        networkProcess->removeNetworkConnectionToWebProcess(*this);
++#endif
+@@ -553,0 +563,7 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (endpoint.selected()) {
++        endpoint.retire();
++        WTF::exitProcess(EXIT_FAILURE);
++    }
++#endif
+--- a/Source/WebKit/NetworkProcess/NetworkProcess.cpp
++++ b/Source/WebKit/NetworkProcess/NetworkProcess.cpp
+@@ -136,0 +137,3 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++#include "DunitPrivateNetworkStartup.h"
++#endif
+@@ -241,0 +245,2 @@
++    for (auto& completionHandler : completionHandlers)
++        completionHandler();
+@@ -244 +249,5 @@
+-    if (endpoint.selected())
++    if (endpoint.selected()) {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++        if (!endpoint.networkDataCleaned(connection.webProcessIdentifier().toUInt64(), connection.connection().dunitObservedPeerEOF()))
++            endpoint.retire();
++#else
+@@ -247,7 +256,32 @@
+-    for (auto& completionHandler : completionHandlers)
+-        completionHandler();
+-#if OS(DUNIT)
+-    if (endpoint.selected())
+-        terminate(); // No replacement data connection for selected role.
+-#endif
+-}
++        if (endpoint.failed() || endpoint.readyForCleanExit())
++            terminate(); // Selected role has no replacement data connection.
++    }
++#endif
++}
++
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++void NetworkProcess::prepareDunitNormalClose(uint64_t ownCore, uint64_t peerCore, CompletionHandler<void(bool)>&& completionHandler)
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (!endpoint.selected()) {
++        completionHandler(false);
++        return;
++    }
++    bool prepared = false;
++    if (m_webProcessConnections.size() == 1 && m_networkSessions.size() == 1) {
++        auto& connection = m_webProcessConnections.begin()->value.get();
++        auto sessionID = connection.sessionID();
++        auto* session = networkSession(sessionID);
++        prepared = connection.webProcessIdentifier().toUInt64() == peerCore
++            && connection.connection().isValid() && sessionID.isEphemeral() && session
++            && DunitPrivateNetworkStartup::singleton().sessionTrustReady(static_cast<NetworkSessionSoup&>(*session).soupSession())
++            && endpoint.prepareNormalClose(ownCore, peerCore, true);
++    }
++    if (!prepared)
++        endpoint.retire();
++    completionHandler(prepared);
++    if (!prepared)
++        terminate();
++}
++#endif
+@@ -280,0 +315,5 @@
++#if OS(DUNIT)
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (endpoint.selected())
++        endpoint.retire(); // Parent EOF cannot authorize a clean close.
++#endif
+@@ -788 +827 @@
+-    if (endpoint.selected() && (!sessionID.isEphemeral()
++    if (endpoint.selected() && (endpoint.closing() || !sessionID.isEphemeral()
+--- a/Source/WebKit/NetworkProcess/NetworkProcess.h
++++ b/Source/WebKit/NetworkProcess/NetworkProcess.h
+@@ -573,0 +574,3 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    void prepareDunitNormalClose(uint64_t ownCore, uint64_t peerCore, CompletionHandler<void(bool)>&&);
++#endif
+--- a/Source/WebKit/NetworkProcess/NetworkProcess.messages.in
++++ b/Source/WebKit/NetworkProcess/NetworkProcess.messages.in
+@@ -33,0 +34,3 @@
++#endif
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    PrepareDunitNormalClose(uint64_t ownCore, uint64_t peerCore) -> (bool prepared)
+--- a/Source/WebKit/NetworkProcess/soup/DunitPrivateNetworkStartup.h
++++ b/Source/WebKit/NetworkProcess/soup/DunitPrivateNetworkStartup.h
+@@ -107,0 +108,7 @@
++    bool sessionTrustReady(SoupSession* session)
++    {
++        auto* database = dunit_network_trust_database(&m_trust);
++        return m_acknowledged && database && SOUP_IS_SESSION(session)
++            && soup_session_get_tls_database(session) == database;
++    }
++
+--- a/Source/WebKit/Platform/IPC/Connection.cpp
++++ b/Source/WebKit/Platform/IPC/Connection.cpp
+@@ -1320,0 +1321,8 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++bool Connection::dunitObservedPeerEOF() const
++{
++    Locker lock { m_incomingMessagesLock };
++    return m_dunitCloseObservation.load() == DunitCloseObservation::PeerEOF && m_incomingMessages.isEmpty();
++}
++#endif
++
+@@ -1322,0 +1331,4 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    if (m_dunitBodyTransportEnabled)
++        m_dunitCloseObservation.store(DunitCloseObservation::Invalid);
++#endif
+@@ -1474,0 +1487,4 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++            if (m_dunitBodyTransportEnabled)
++                m_dunitCloseObservation.store(DunitCloseObservation::Invalid);
++#endif
+@@ -1520,0 +1537,4 @@
++#endif
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    if (didReceiveInvalidMessage && m_dunitBodyTransportEnabled)
++        m_dunitCloseObservation.store(DunitCloseObservation::Invalid);
+--- a/Source/WebKit/Platform/IPC/Connection.h
++++ b/Source/WebKit/Platform/IPC/Connection.h
+@@ -393,0 +394 @@
++    bool dunitObservedPeerEOF() const;
+@@ -821,0 +823,2 @@
++    enum class DunitCloseObservation : uint8_t { None, PeerEOF, Invalid };
++    std::atomic<DunitCloseObservation> m_dunitCloseObservation { DunitCloseObservation::None };
+--- a/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp
++++ b/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp
+@@ -808,0 +809,8 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++            // Native nonempty packet contract: zero means closed peer with
++            // the actual incoming queue empty, not a synthetic HUP or error.
++            if (m_dunitBodyTransportEnabled && !m_dunitBodyReceiver.active()) {
++                auto expected = DunitCloseObservation::None;
++                m_dunitCloseObservation.compare_exchange_strong(expected, DunitCloseObservation::PeerEOF);
++            }
++#endif
+@@ -872,0 +881,12 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++            // POLLHUP may coexist with queued real data. Selected native
++            // endpoints drain that queue; errors/malformed packets never
++            // manufacture the exact read-EOF observation used by close.
++            if (protectedThis->m_dunitBodyTransportEnabled && (condition & G_IO_HUP)
++                && !(condition & (G_IO_ERR | G_IO_NVAL))) {
++                protectedThis->readyReadHandler();
++                if (protectedThis->m_isConnected)
++                    protectedThis->connectionDidClose();
++                return G_SOURCE_REMOVE;
++            }
++#endif
+--- a/Source/WebKit/Shared/AuxiliaryProcess.cpp
++++ b/Source/WebKit/Shared/AuxiliaryProcess.cpp
+@@ -78,0 +79,5 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (endpoint.selected())
++        endpoint.retire(); // Unexpected parent EOF is never a clean exit.
++#endif
+@@ -249,0 +255,6 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    bool selectedClean = endpoint.selected() && endpoint.readyForCleanExit();
++    if (endpoint.selected() && !selectedClean)
++        endpoint.retire();
++#endif
+@@ -252,0 +264,6 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    // The existing virtual stopRunLoop performed genuine role cleanup. Entry
++    // still runs platformFinalize before returning the actual exit status.
++    if (selectedClean && !endpoint.completeNormalClose())
++        endpoint.retire();
++#endif
+@@ -257,0 +275,5 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (endpoint.selected() && endpoint.authorizeNormalShutdown() && !endpoint.readyForCleanExit())
++        return; // Network waits for genuine admitted data-plane cleanup.
++#endif
+--- a/Source/WebKit/Shared/AuxiliaryProcessMain.h
++++ b/Source/WebKit/Shared/AuxiliaryProcessMain.h
+@@ -119 +119 @@
+-        return endpoint.failed() ? EXIT_FAILURE : EXIT_SUCCESS;
++        return endpoint.cleanComplete() ? EXIT_SUCCESS : EXIT_FAILURE;
+--- a/Source/WebKit/Shared/DunitPrivateAuxiliaryEndpoint.h
++++ b/Source/WebKit/Shared/DunitPrivateAuxiliaryEndpoint.h
+@@ -73,0 +74,52 @@
++    [[nodiscard]] bool prepareNormalClose(uint64_t ownCore, uint64_t peerCore, bool requiresDataCleanup)
++    {
++        if (m_state != State::Consumed || m_close != CloseState::Idle
++            || ownCore != m_own || peerCore != m_peer)
++            return reject();
++        m_close = requiresDataCleanup ? CloseState::NetworkPrepared : CloseState::WebPrepared;
++        return true;
++    }
++
++    [[nodiscard]] bool closing() const { return m_close != CloseState::Idle; }
++    [[nodiscard]] bool readyForCleanExit() const
++    {
++        return m_state == State::Consumed && (m_close == CloseState::WebShutdown || m_close == CloseState::NetworkReady);
++    }
++    [[nodiscard]] bool cleanComplete() const { return m_state == State::Consumed && m_close == CloseState::Complete; }
++
++    // Called only from the actual parent's existing ShutDown IPC after the
++    // role-specific authenticated Prepare, never from generic terminate/EOF.
++    [[nodiscard]] bool authorizeNormalShutdown()
++    {
++        if (m_state != State::Consumed)
++            return reject();
++        switch (m_close) {
++        case CloseState::WebPrepared: m_close = CloseState::WebShutdown; return true;
++        case CloseState::NetworkPrepared: m_close = CloseState::NetworkShutdown; return true;
++        case CloseState::NetworkDataCleaned: m_close = CloseState::NetworkReady; return true;
++        default: return reject();
++        }
++    }
++
++    // Only the actual NetworkConnectionToWebProcess cleanup owner calls this
++    // after its admitted peer's kernel read-EOF and genuine cleanup. No EOF
++    // without prior explicit preparation, and no completion solely from EOF.
++    [[nodiscard]] bool networkDataCleaned(uint64_t peerCore, bool observedPeerEOF)
++    {
++        if (m_state != State::Consumed || peerCore != m_peer || !observedPeerEOF)
++            return reject();
++        switch (m_close) {
++        case CloseState::NetworkPrepared: m_close = CloseState::NetworkDataCleaned; return true;
++        case CloseState::NetworkShutdown: m_close = CloseState::NetworkReady; return true;
++        default: return reject();
++        }
++    }
++
++    [[nodiscard]] bool completeNormalClose()
++    {
++        if (!readyForCleanExit())
++            return reject();
++        m_close = CloseState::Complete;
++        return true;
++    }
++
+@@ -83,0 +136 @@
++    enum class CloseState : uint8_t { Idle, WebPrepared, WebShutdown, NetworkPrepared, NetworkShutdown, NetworkDataCleaned, NetworkReady, Complete };
+@@ -99,0 +153 @@
++    CloseState m_close { CloseState::Idle };
+--- a/Source/WebKit/WebProcess/Network/NetworkProcessConnection.cpp
++++ b/Source/WebKit/WebProcess/Network/NetworkProcessConnection.cpp
+@@ -30,0 +31 @@
++#include <wtf/WTFProcess.h>
+@@ -246,0 +248,7 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (endpoint.selected()) {
++        endpoint.retire();
++        WTF::exitProcess(EXIT_FAILURE);
++    }
++#endif
+--- a/Source/WebKit/WebProcess/WebProcess.cpp
++++ b/Source/WebKit/WebProcess/WebProcess.cpp
+@@ -1080,0 +1081,7 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (endpoint.selected() && endpoint.closing()) {
++        endpoint.retire();
++        WTF::exitProcess(EXIT_FAILURE); // No new page while selected close is armed.
++    }
++#endif
+@@ -1145,0 +1153,20 @@
++
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++void WebProcess::prepareDunitNormalClose(uint64_t ownCore, uint64_t peerCore, CompletionHandler<void(bool)>&& completionHandler)
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (!endpoint.selected()) {
++        completionHandler(false);
++        return;
++    }
++    bool prepared = m_sessionID && m_sessionID->isEphemeral()
++        && m_networkProcessConnection && m_networkProcessConnection->connection().isValid()
++        && endpoint.prepareNormalClose(ownCore, peerCore, false);
++    if (!prepared)
++        endpoint.retire();
++    completionHandler(prepared);
++    if (!prepared)
++        terminate();
++}
++#endif
+--- a/Source/WebKit/WebProcess/WebProcess.h
++++ b/Source/WebKit/WebProcess/WebProcess.h
+@@ -562,0 +563,3 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    void prepareDunitNormalClose(uint64_t ownCore, uint64_t peerCore, CompletionHandler<void(bool)>&&);
++#endif
+--- a/Source/WebKit/WebProcess/WebProcess.messages.in
++++ b/Source/WebKit/WebProcess/WebProcess.messages.in
+@@ -29,0 +30,3 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    PrepareDunitNormalClose(uint64_t ownCore, uint64_t peerCore) -> (bool prepared)
++#endif

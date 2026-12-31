@@ -1,0 +1,470 @@
+{
+  "description": "Candidate real native Wing local navigation/present/cleanup acceptance; no stock host renderer",
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[INIT] PANIC in init",
+    "[INIT] netd: faulted",
+    "[INIT] netd: restart",
+    "WING-ACCEPT failure",
+    "wing: native SDK failed",
+    "wing: native WPE",
+    "endpoint close failed; retaining owner",
+    "retirement deadline exceeded",
+    "static sealed role closure required; no launch or grant",
+    "partial launch or grant failure; retiring",
+    "WING_COHORT_FIXTURE",
+    "DYNAMIC_ROLE_MUST_NOT_RUN",
+    "WING-COHORT: reaped actual roles=1",
+    "[WING-DWM-LEASE] failure",
+    "UI reap unconfirmed",
+    "malformed, duplicate or wrong-owner report",
+    "WING_DWM_UI_FIXTURE",
+    "WING_DWM_WRONG_SENDER",
+    "[WING-DWM-LEASE-TEST]",
+    "WING_NATIVE_LOCAL_RESOURCE_FAILED",
+    "premature or duplicate graceful retirement refused",
+    "graceful retirement admission refused; canceling actual roles",
+    "graceful READY delivery failed; canceling actual roles",
+    "graceful retirement failed; canceling remaining actual roles",
+    "clean RETIRED delivery failed; closing actual owners without success receipt",
+    "owner no longer live/admitted at grant gate",
+    "control cancellation or malformed packet queued at grant gate",
+    "phase deadline expired; selection permanently closed",
+    "late DWM READY during retirement; selection denied",
+    "late during retirement; selection denied",
+    "wing: selected native SDK failed",
+    "WING_GRACE_FIXTURE",
+    "WING_GRACE_FIXTURE_NEGATIVE_PASS",
+    "[PROCESS-RUN] VFS handles leaked",
+    "[INIT] WING-COHORT: reaped role=Web kind=0 code=-",
+    "[INIT] WING-COHORT: reaped role=Network kind=0 code=-"
+  ],
+  "required": [
+    "[INIT] start: PID 1 userspace service manager",
+    "gui_server: desktop ready",
+    "[NETD] IPv4 static bound 192.0.2.12",
+    "[WING-DWM-LEASE] spawned pid=",
+    "[WING-DWM-LEASE] bootstrap pid=",
+    "[INIT] WING-DWM-COHORT: authenticated DWM READY; awaits one selected launch",
+    "[INIT] WING-DWM-COHORT: authenticated actual DWM-owned UI child pid=",
+    "[INIT] WING-DWM-COHORT: authenticated DWM Bootstrap sent and registered UI pid=",
+    "[WING-SDK] connected expected DWM pid=",
+    "[GUI-PRESENT] app=wing",
+    "WING-ACCEPT window-ready",
+    "WING-ACCEPT engine-mapped",
+    "[INIT] WING-COHORT: two actual auxiliary children started; scope=2 delivered only to NetworkProcess role",
+    "[INIT] WING-COHORT: authentic Network role ACK; selected children ready",
+    "WING-ACCEPT load phase=committed uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+    "WING-ACCEPT load phase=finished uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+    "WING-ACCEPT sdk-draw-ok",
+    "WING-ACCEPT present serial=",
+    "WING-ACCEPT reload-request",
+    "WING-ACCEPT clean-close",
+    "[GUI-EXIT] app=wing kind=0 code=0",
+    "[WING-DWM-LEASE] reaped pid=",
+    "[INIT] WING-DWM-COHORT: authenticated actual DWM UI reap pid=",
+    "[INIT] WING-COHORT: reaped role=Web kind=0 code=",
+    "[INIT] WING-COHORT: reaped role=Network kind=0 code=",
+    "[INIT] WING-COHORT: reaped actual roles=3; private endpoints closed (UI actual DWM reap report)",
+    "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f5245414459 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+    "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f434c49434b4544 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+    "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f4b45595f41 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c ",
+    "[INIT] WING-DWM-COHORT: actual boot supervisor pid=",
+    "[INIT] WING-DWM-COHORT: actual sealed DWM child started pid=",
+    "[INIT] WING-DWM-COHORT: authenticated graceful retirement admitted; actual children live; bounded READY sent",
+    "[INIT] WING-DWM-COHORT: graceful actual Web and Network reaps kind=0 code=0; authenticated RETIRED sent",
+    "WING-NET-INIT selected-entry returned code=0",
+    "[INIT] WING-COHORT: reaped role=Web kind=0 code=0",
+    "[INIT] WING-COHORT: reaped role=Network kind=0 code=0"
+  ],
+  "run": {
+    "actions": [
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "gui_server: desktop ready"
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[INIT] WING-DWM-COHORT: authenticated DWM READY; awaits one selected launch"
+      },
+      {
+        "occurrences": 1,
+        "timeout": 60,
+        "wait_marker": "[NETD] IPv4 static bound 192.0.2.12"
+      },
+      {
+        "arguments": {
+          "hold-time": 80,
+          "keys": [
+            {
+              "data": "meta_l",
+              "type": "qcode"
+            },
+            {
+              "data": "spc",
+              "type": "qcode"
+            }
+          ]
+        },
+        "execute": "send-key"
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "arguments": {
+          "hold-time": 80,
+          "keys": [
+            {
+              "data": "ret",
+              "type": "qcode"
+            }
+          ]
+        },
+        "execute": "send-key"
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[WING-DWM-LEASE] spawned pid="
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[WING-DWM-LEASE] bootstrap pid="
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[INIT] WING-DWM-COHORT: authenticated actual DWM-owned UI child pid="
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[INIT] WING-DWM-COHORT: authenticated DWM Bootstrap sent and registered UI pid="
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[WING-SDK] connected expected DWM pid="
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[GUI-PRESENT] app=wing"
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "WING-ACCEPT window-ready"
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "WING-ACCEPT engine-mapped"
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "arguments": {
+          "filename": "$PRIVATE_KVM_CACHE/grace-only-local-kvm-run-01/before.ppm"
+        },
+        "execute": "screendump"
+      },
+      {
+        "arguments": {
+          "hold-time": 80,
+          "keys": [
+            {
+              "data": "ctrl",
+              "type": "qcode"
+            },
+            {
+              "data": "l",
+              "type": "qcode"
+            }
+          ]
+        },
+        "execute": "send-key"
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "arguments": {
+          "hold-time": 80,
+          "keys": [
+            {
+              "data": "ctrl",
+              "type": "qcode"
+            },
+            {
+              "data": "a",
+              "type": "qcode"
+            }
+          ]
+        },
+        "execute": "send-key"
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "key_interval_ms": 80,
+        "submit": true,
+        "type_text": "http://192.0.2.2/wing-local.html"
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[INIT] WING-COHORT: two actual auxiliary children started; scope=2 delivered only to NetworkProcess role"
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[INIT] WING-COHORT: authentic Network role ACK; selected children ready"
+      },
+      {
+        "occurrences": 1,
+        "timeout": 140,
+        "wait_marker": "WING-ACCEPT load phase=committed uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c "
+      },
+      {
+        "occurrences": 1,
+        "timeout": 140,
+        "wait_marker": "WING-ACCEPT load phase=finished uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c "
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f5245414459 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c "
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "arguments": {
+          "filename": "$PRIVATE_KVM_CACHE/grace-only-local-kvm-run-01/ready.ppm"
+        },
+        "execute": "screendump"
+      },
+      {
+        "relative_motion": {
+          "interval": 0.01,
+          "repeat": 24,
+          "x": -127,
+          "y": -127
+        }
+      },
+      {
+        "relative_motion": {
+          "interval": 0.025,
+          "repeat": 5,
+          "x": 127
+        }
+      },
+      {
+        "relative_motion": {
+          "interval": 0.025,
+          "x": 115
+        }
+      },
+      {
+        "relative_motion": {
+          "interval": 0.025,
+          "repeat": 3,
+          "y": 127
+        }
+      },
+      {
+        "relative_motion": {
+          "interval": 0.025,
+          "y": 74
+        }
+      },
+      {
+        "arguments": {
+          "events": [
+            {
+              "data": {
+                "button": "left",
+                "down": true
+              },
+              "type": "btn"
+            }
+          ]
+        },
+        "execute": "input-send-event"
+      },
+      {
+        "delay_ms": 200
+      },
+      {
+        "arguments": {
+          "events": [
+            {
+              "data": {
+                "button": "left",
+                "down": false
+              },
+              "type": "btn"
+            }
+          ]
+        },
+        "execute": "input-send-event"
+      },
+      {
+        "delay_ms": 200
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f434c49434b4544 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c "
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "arguments": {
+          "filename": "$PRIVATE_KVM_CACHE/grace-only-local-kvm-run-01/clicked.ppm"
+        },
+        "execute": "screendump"
+      },
+      {
+        "arguments": {
+          "hold-time": 80,
+          "keys": [
+            {
+              "data": "a",
+              "type": "qcode"
+            }
+          ]
+        },
+        "execute": "send-key"
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f4b45595f41 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c "
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "arguments": {
+          "filename": "$PRIVATE_KVM_CACHE/grace-only-local-kvm-run-01/key.ppm"
+        },
+        "execute": "screendump"
+      },
+      {
+        "arguments": {
+          "hold-time": 80,
+          "keys": [
+            {
+              "data": "f5",
+              "type": "qcode"
+            }
+          ]
+        },
+        "execute": "send-key"
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "WING-ACCEPT reload-request"
+      },
+      {
+        "occurrences": 2,
+        "timeout": 140,
+        "wait_marker": "WING-ACCEPT load phase=finished uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c "
+      },
+      {
+        "occurrences": 2,
+        "timeout": 140,
+        "wait_marker": "WING-ACCEPT load phase=committed uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c "
+      },
+      {
+        "occurrences": 2,
+        "timeout": 140,
+        "wait_marker": "WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f5245414459 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c "
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "arguments": {
+          "filename": "$PRIVATE_KVM_CACHE/grace-only-local-kvm-run-01/reload.ppm"
+        },
+        "execute": "screendump"
+      },
+      {
+        "arguments": {
+          "hold-time": 80,
+          "keys": [
+            {
+              "data": "meta_l",
+              "type": "qcode"
+            },
+            {
+              "data": "q",
+              "type": "qcode"
+            }
+          ]
+        },
+        "execute": "send-key"
+      },
+      {
+        "delay_ms": 180
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "WING-ACCEPT clean-close"
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[GUI-EXIT] app=wing kind=0 code=0"
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[WING-DWM-LEASE] reaped pid="
+      },
+      {
+        "occurrences": 1,
+        "timeout": 90,
+        "wait_marker": "[INIT] WING-DWM-COHORT: authenticated actual DWM UI reap pid="
+      },
+      {
+        "occurrences": 1,
+        "timeout": 60,
+        "wait_marker": "[INIT] WING-COHORT: reaped actual roles=3; private endpoints closed (UI actual DWM reap report)"
+      },
+      {
+        "delay_ms": 1500
+      },
+      {
+        "arguments": {
+          "filename": "$PRIVATE_KVM_CACHE/grace-only-local-kvm-run-01/closed.ppm"
+        },
+        "execute": "screendump"
+      }
+    ],
+    "ready_marker": "gui_server: desktop ready",
+    "trusted_entropy": true
+  }
+}

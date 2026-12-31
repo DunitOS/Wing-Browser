@@ -1,0 +1,41 @@
+[
+  {
+    "role": "Network",
+    "executable": "bin/WPENetworkProcess-dunit-static-candidate",
+    "elf_bytes": 149122792,
+    "elf_sha256": "7957162e5fd26badc8d5990e6964981f759c9ffcc08a6609ccb00103cd9307a9",
+    "map": "DunitStaticNetworkProcess.map",
+    "map_bytes": 132495439,
+    "map_sha256": "382f01968fa67c7095ad0aac584ee252772e3757dbd4107b4552a022f50f3cc3",
+    "actual_gpg_error_provider": "DunitSelectedGpgError/libgpg-error.a",
+    "gpg_error_sha256": "33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8",
+    "actual_posix_lock_map_lines": 2,
+    "old_gpg_archive_absent": true
+  },
+  {
+    "role": "Web",
+    "executable": "bin/WPEWebProcess-dunit-static-candidate",
+    "elf_bytes": 157478824,
+    "elf_sha256": "02b1a103148a95d22eb5ad3c36a7a8dc319db2f6131c827f17ae78e8e73cc450",
+    "map": "DunitStaticWebProcess.map",
+    "map_bytes": 146797124,
+    "map_sha256": "a79bc48048ae5b74b9dca6f22b724ec0c07cf031b81ff178f218647b890370ac",
+    "actual_gpg_error_provider": "DunitSelectedGpgError/libgpg-error.a",
+    "gpg_error_sha256": "33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8",
+    "actual_posix_lock_map_lines": 2,
+    "old_gpg_archive_absent": true
+  },
+  {
+    "role": "Wing",
+    "executable": "bin/Wing-dunit-static-candidate",
+    "elf_bytes": 159484488,
+    "elf_sha256": "c8af947ee857d0379d25188ed5a1c29d068cf01edba022fcd48d597cff82a136",
+    "map": "DunitStaticWingUI.map",
+    "map_bytes": 148170736,
+    "map_sha256": "c18f802b3c44e7e8293e2fdc17dbe429620e3cbbbe86bcff6b034e9bb6c36a26",
+    "actual_gpg_error_provider": "DunitSelectedGpgError/libgpg-error.a",
+    "gpg_error_sha256": "33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8",
+    "actual_posix_lock_map_lines": 2,
+    "old_gpg_archive_absent": true
+  }
+]

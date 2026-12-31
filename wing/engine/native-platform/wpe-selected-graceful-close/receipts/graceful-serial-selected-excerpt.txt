@@ -1,0 +1,88 @@
+[VFS] Calling vfs::init()...
+[VFS] init START
+[VFS] init OK
+[VFS] vfs::init() returned OK
+[STDOUT] [INIT] WING-DWM-COHORT: actual boot supervisor pid=2; native NET_CONTROL handle verified
+[STDOUT] [INIT] WING-DWM-COHORT: actual sealed DWM child started pid=3; no network grant; awaiting authenticated READY
+[PROCESS-RUN] exited pid=5 code=0
+[WAIT] pid=5 kind=0 code=0
+[STDOUT] [INIT] WING-DWM-COHORT: authenticated DWM READY; awaits one selected launch
+[STDOUT] [WING-SDK] connected expected DWM pid=3
+[STDOUT] [INIT] WING-DWM-COHORT: authenticated actual DWM-owned UI child pid=6
+[STDOUT] [INIT] WING-DWM-COHORT: authenticated DWM Bootstrap sent and registered UI pid=6; SELECT permitted only now
+[STDOUT] WING-ACCEPT window-ready pid=6 width=1440 height=841 content-top=70
+[STDOUT] WING-INIT native-session begin
+[STDOUT] WING-INIT font-install begin
+[STDOUT] WING-INIT font-install ready
+[STDOUT] WING-INIT webkit-initialize begin
+[STDOUT] WING-INIT webkit-initialize returned
+[STDOUT] WING-INIT private-session-factory begin
+[STDOUT] WING-INIT private-session-factory returned
+[STDOUT] WING-INIT native-session ready
+[STDOUT] WING-INIT display-create begin
+[STDOUT] WING-INIT display-connect ready
+[STDOUT] WING-INIT display-primary returned
+[STDOUT] WING-INIT webview-create begin
+[STDOUT] WING-INIT webview-identity ready
+[STDOUT] WING-ACCEPT engine-mapped
+[STDOUT] [INIT] WING-COHORT: two actual auxiliary children started; scope=2 delivered only to NetworkProcess role
+[STDOUT] WING-NET-INIT selected-entry begin
+[STDOUT] WING-NET-INIT typed-endpoints ready
+[STDOUT] WING-NET-INIT expected-supervisor pid=2
+[STDOUT] WING-NET-INIT trust-prepare begin
+[STDOUT] WING-NET-INIT trust-prepare ready
+[STDOUT] WING-NET-INIT webkit-initialize returned
+[STDOUT] WING-NET-INIT trust-install begin
+[STDOUT] WING-NET-INIT trust-install ready
+[STDOUT] WING-NET-INIT grant-receive begin
+[STDOUT] WING-NET-INIT grant-authenticated sender=2
+[STDOUT] WING-NET-INIT tcp-readiness begin
+[STDOUT] WING-NET-INIT tcp-readiness ready
+[STDOUT] WING-NET-INIT ack-send begin
+[STDOUT] WING-NET-INIT ack-send accepted
+[STDOUT] [INIT] WING-COHORT: authentic Network role ACK; selected children ready
+[STDOUT] WING-NET-INIT actual-session-trust attached
+[STDOUT] WING-ACCEPT load phase=started uri=- serial=1 title=-
+[STDOUT] WING-ACCEPT load phase=committed uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=1 title=-
+[STDOUT] WING-ACCEPT title value=- uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=1
+[STDOUT] WING-ACCEPT load phase=finished uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=1 title=-
+[STDOUT] WING-ACCEPT title value=- uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=1
+[STDOUT] WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f424f4f54 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=1
+[STDOUT] WING-ACCEPT sdk-draw-ok pid=6 width=1440 height=771
+[STDOUT] WING-ACCEPT present serial=1 frame=1 phase=3 width=1440 height=771 stride=5760 hash=713a8a6fe7f811a5
+[STDOUT] WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f5245414459 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=1
+[STDOUT] WING-ACCEPT sdk-draw-ok pid=6 width=1440 height=771
+[STDOUT] WING-ACCEPT present serial=1 frame=2 phase=3 width=1440 height=771 stride=5760 hash=27a7f5bdff977441
+[STDOUT] WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f434c49434b4544 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=1
+[STDOUT] WING-ACCEPT sdk-draw-ok pid=6 width=1440 height=771
+[STDOUT] WING-ACCEPT present serial=1 frame=3 phase=3 width=1440 height=771 stride=5760 hash=a7282883141211df
+[STDOUT] WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f4b45595f41 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=1
+[STDOUT] WING-ACCEPT sdk-draw-ok pid=6 width=1440 height=771
+[STDOUT] WING-ACCEPT present serial=1 frame=4 phase=3 width=1440 height=771 stride=5760 hash=d61e3d3e0927371a
+[STDOUT] WING-ACCEPT reload-request serial=1
+[STDOUT] WING-ACCEPT load phase=started uri=- serial=2 title=-
+[STDOUT] WING-ACCEPT load phase=committed uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=2 title=-
+[STDOUT] WING-ACCEPT title value=- uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=2
+[STDOUT] WING-ACCEPT load phase=finished uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=2 title=-
+[STDOUT] WING-ACCEPT title value=- uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=2
+[STDOUT] WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f424f4f54 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=2
+[STDOUT] WING-ACCEPT sdk-draw-ok pid=6 width=1440 height=771
+[STDOUT] WING-ACCEPT present serial=2 frame=5 phase=3 width=1440 height=771 stride=5760 hash=7e762a1b96c928be
+[STDOUT] WING-ACCEPT title value=57494e475f4e41544956455f4c4f43414c5f5245414459 uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=2
+[STDOUT] WING-ACCEPT sdk-draw-ok pid=6 width=1440 height=771
+[STDOUT] WING-ACCEPT present serial=2 frame=6 phase=3 width=1440 height=771 stride=5760 hash=27a7f5bdff977441
+[STDOUT] [INIT] WING-DWM-COHORT: authenticated graceful retirement admitted; actual children live; bounded READY sent
+[PROCESS-RUN] exited pid=11 code=0
+[STDOUT] WING-NET-INIT selected-entry returned code=0
+[PROCESS-RUN] exited pid=12 code=0
+[STDOUT] WING-ACCEPT title value=- uri=687474703a2f2f3139322e302e322e322f77696e672d6c6f63616c2e68746d6c serial=2
+[WAIT] pid=11 kind=0 code=0
+[STDOUT] [INIT] WING-COHORT: reaped role=Web kind=0 code=0
+[WAIT] pid=12 kind=0 code=0
+[STDOUT] [INIT] WING-COHORT: reaped role=Network kind=0 code=0
+[STDOUT] [INIT] WING-DWM-COHORT: graceful actual Web and Network reaps kind=0 code=0; authenticated RETIRED sent
+[STDOUT] WING-ACCEPT clean-close pid=6
+[PROCESS-RUN] exited pid=6 code=0
+[WAIT] pid=6 kind=0 code=0
+[STDOUT] [INIT] WING-DWM-COHORT: authenticated actual DWM UI reap pid=6 kind=0 code=0; window and connection closed
+[STDOUT] [INIT] WING-COHORT: reaped actual roles=3; private endpoints closed (UI actual DWM reap report)

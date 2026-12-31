@@ -1,0 +1,11 @@
+--- a/Source/WebKit/DunitStaticRoleAggregate.cmake
++++ b/Source/WebKit/DunitStaticRoleAggregate.cmake
+@@ -235 +235 @@
+-                "embed/frontend/main.cpp=e2db3af3159cb92ace4b23e454f5e9dcef932fa01c99c2777095013edd1c699a"
++                "embed/frontend/main.cpp=c2af50623208e73f496f6aa50a238fd09204bafbb59f126e9f74fa09c65f2be0"
+@@ -237 +237 @@
+-                "embed/wing-native-engine.c=5632b740a4a26f2e53a9ba40b139029a07e5270b30b7f18983bcd178f17e5c23"
++                "embed/wing-native-engine.c=2eb1f1cc5d6aae9ef309718896fba57d4350db39c00fc98b0ea077cfa42b082c"
+@@ -241 +241 @@
+-                "wing-sdk.o=2874b736bc83d63e0638536cdfc014f6b8ec24845b94a2af3d64f2a378b89132"
++                "wing-sdk.o=f0504109670486c4a017ecc4872023ee1f6bad078c6188fe2ffbee8ef98f694b"

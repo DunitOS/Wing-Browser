@@ -1,0 +1,100 @@
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[STDOUT] [INIT] WING-DWM-COHORT: authenticated graceful retirement admitted; actual children live; bounded READY sent
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[SYSCALL] invalid syscall number: 1145307396
+[STDOUT] WING-NET-INIT selected-entry returned code=0
+[PROCESS-RUN] exited pid=12 code=0
+[STDOUT] WING-ACCEPT title value=- uri=68747470733a2f2f7777772e676f6f676c652e636f6d2f serial=2
+[THREAD] exited tid=18 pid=6 code=0
+[THREAD] exited tid=17 pid=6 code=0
+[WAIT] pid=11 kind=6 code=-6
+[STDOUT] [INIT] WING-COHORT: reaped role=Web kind=6 code=-6
+[WAIT] pid=12 kind=0 code=0
+[STDOUT] [INIT] WING-COHORT: reaped role=Network kind=0 code=0
+[STDOUT] [INIT] WING-DWM-COHORT: graceful retirement failed; canceling remaining actual roles
+[STDOUT] wing: selected native SDK failed EIO
+[PROCESS-RUN] exited pid=6 code=-5
+[WAIT] pid=6 kind=0 code=-5
+[STDOUT] [GUI-EXIT] app=wing kind=0 code=-5
+[STDOUT]
+[STDOUT] gui_server: reaped client pid=6 clients=0 (spawn slot freed)
+[STDOUT]
+[STDOUT] [WING-DWM-LEASE] reaped pid=6 kind=0 code=-5 report=1
+[STDOUT]
+[STDOUT] [INIT] WING-DWM-COHORT: authenticated actual DWM UI reap pid=6 kind=0 code=-5; window and connection closed
+[STDOUT] [INIT] WING-COHORT: reaped actual roles=3; private endpoints closed (UI actual DWM reap report)

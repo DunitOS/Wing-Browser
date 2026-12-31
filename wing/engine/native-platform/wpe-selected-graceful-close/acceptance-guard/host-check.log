@@ -1,0 +1,22 @@
+test_every_original_marker_and_action_preserved (test_wing_graceful_gate.GraceMarkers.test_every_original_marker_and_action_preserved) ... ok
+test_deny_artifact_and_map_mismatch (test_wing_graceful_gate.GraceProducerBinding.test_deny_artifact_and_map_mismatch) ... ok
+test_deny_old_or_missing_effective_source_receipt (test_wing_graceful_gate.GraceProducerBinding.test_deny_old_or_missing_effective_source_receipt) ... ok
+test_exact_contract_shape (test_wing_graceful_gate.GraceProducerBinding.test_exact_contract_shape) ... ok
+test_deny_ambiguous_kernel_wait_or_role_identity (test_wing_graceful_gate.GraceSerial.test_deny_ambiguous_kernel_wait_or_role_identity) ... ok
+test_deny_any_forced_or_failed_grace_marker (test_wing_graceful_gate.GraceSerial.test_deny_any_forced_or_failed_grace_marker) ... ok
+test_deny_bad_role_status_or_nonzero_process_exit (test_wing_graceful_gate.GraceSerial.test_deny_bad_role_status_or_nonzero_process_exit) ... ok
+test_deny_missing_or_duplicate_protocol (test_wing_graceful_gate.GraceSerial.test_deny_missing_or_duplicate_protocol) ... ok
+test_deny_order_faults (test_wing_graceful_gate.GraceSerial.test_deny_order_faults) ... ok
+test_exact_native_phase_shape (test_wing_graceful_gate.GraceSerial.test_exact_native_phase_shape) ... ok
+test_real_send_log_can_race_with_peer (test_wing_graceful_gate.GraceSerial.test_real_send_log_can_race_with_peer) ... ok
+test_color_array_exact_alignment_only (test_wing_acceptance_host.Guards.test_color_array_exact_alignment_only) ... ok
+test_exact_local_or_public_input_without_proxy (test_wing_acceptance_host.Guards.test_exact_local_or_public_input_without_proxy) ... ok
+test_launcher_reject_autostart (test_wing_acceptance_host.Guards.test_launcher_reject_autostart) ... ok
+test_reject_old_generation_or_missing_real_sdk_callback (test_wing_acceptance_host.Guards.test_reject_old_generation_or_missing_real_sdk_callback) ... ok
+test_reject_wrong_ui_pid_wrong_geometry_or_bad_reap (test_wing_acceptance_host.Guards.test_reject_wrong_ui_pid_wrong_geometry_or_bad_reap) ... ok
+test_strict_serial_identity_and_reloaded_real_callback_vector (test_wing_acceptance_host.Guards.test_strict_serial_identity_and_reloaded_real_callback_vector) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.031s
+
+OK

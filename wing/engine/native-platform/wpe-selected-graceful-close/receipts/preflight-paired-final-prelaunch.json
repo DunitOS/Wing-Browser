@@ -1,0 +1,384 @@
+{
+  "budget": {
+    "archive_inventory_sha256": "7bd6764a4220b5669552b89c8ba4a881490ac22450625adff5192a4f84cf2c7a",
+    "boot_modules": {
+      "archive": {
+        "bytes": 478515166,
+        "offset": 545155072,
+        "path": "/boot/root-archive.bin",
+        "sha256": "625121fe414af9ad48085691f23e4953fdf85a430daaded67048806b1947a256"
+      },
+      "bios": {
+        "bytes": 21547,
+        "offset": 3043328,
+        "path": "/boot/installer-bios.bin",
+        "sha256": "db0d8ad663b0ad3ffbe5d8f1724160cdc9d06a1d720bd76660ed7a070912bce7"
+      },
+      "config": {
+        "bytes": 732,
+        "offset": 544935936,
+        "path": "/boot/limine/limine.conf",
+        "sha256": "5e80accba84e0c0127629be0e0d18fff2a6c2b50d17053298dd1ca54a4038b55"
+      },
+      "esp": {
+        "bytes": 536870912,
+        "offset": 3065856,
+        "path": "/boot/installer-esp.img",
+        "sha256": "38c5bd4b4e9556fba7b06dd633719e37e2ef8fd29d9d8d26508b28cb8b3bfcd1"
+      },
+      "kernel": {
+        "bytes": 4997728,
+        "offset": 539936768,
+        "path": "/boot/kernel.elf",
+        "sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af"
+      }
+    },
+    "catalog": {
+      "parsed": {
+        "dwm": "/system/libexec/wing-native-dwm",
+        "format": 1,
+        "network": "/system/libexec/wing-native-network",
+        "ui": "/system/libexec/wing-native-ui",
+        "web": "/system/libexec/wing-native-web"
+      },
+      "path": "/system/boot-services/native-wing-dwm-cohort.conf",
+      "sealed_dwm": {
+        "bytes": 2501264,
+        "path": "/system/libexec/wing-native-dwm",
+        "sha256": "fa570b00f4ad75af2b59b22d4d6b0ef3099a43552e5360036c2ab2a23749f197"
+      },
+      "sha256": "043f50bae26ceb67fc12c7f0f072d46e84212b23e769dd8ccda1e33c7492f41d"
+    },
+    "chosen_boot_role": "ui",
+    "chosen_roles": [
+      "ui",
+      "web",
+      "network"
+    ],
+    "conservative_guest_ram_no_reuse_bytes": 4154491101,
+    "disk_planning": {
+      "actual_final_iso_bytes": 1024260096,
+      "existing_sealer_free_temp_disk_required_bytes_greater_than": 2249846784,
+      "extra_full_role_copy_bytes_each": 466086104,
+      "new_iso_estimate_high_bytes": 1057814528,
+      "new_iso_estimate_low_bytes": 1024260096,
+      "new_root_archive_bytes": 478515166,
+      "official_builder_peak_estimate_bytes": 3232799868,
+      "regenerated_paired_esp_bytes": 536870912,
+      "scope": "official reduced Minimal developer paired ESP duplicates actual new root/kernel; builder retains archive, FAT, ISO staging and ISO; sealer separately extracts actual FAT/root; estimate, not release packaging"
+    },
+    "eager_role_load_stack_tls_bytes": 380112896,
+    "estimated_guest_ram_with_reuse_bytes": 3080749277,
+    "final_archive_entries": 122,
+    "fits_supplied_host_reserve": true,
+    "guest_runtime_and_other_reserve_bytes": 1073741824,
+    "host_available_mib_supplied": 12064,
+    "host_reserve_mib": 2048,
+    "installer_equality_evidence": {
+      "installer_archive_kernel_efi_match": true,
+      "scope": "reuse exact independently executed seal-native-visual-image.py receipt for actual FAT extraction equality; this verifier rechecks receipt and ISO module digests, not a second FAT extraction",
+      "seal_tool_sha256": "669f8a4e1744cc92db69264fa4928c1747306dac0e15a9f9f05a91758f91ea47",
+      "sealed_identity_sha256": "4dfa91c601b633adece6901edb1f3b386f2dc980fb6870eac38198b99ca55aa7"
+    },
+    "iso": "$PRIVATE_KVM_CACHE/grace-only-local-iso/wing-native-visual-dev.iso",
+    "iso_sha256": "8eb19b7bc503d1fa12f736b4752495e95f5e1d45d809f93dc3eca29eb8f90482",
+    "kernel_load_rounded_sum_bytes": 7188480,
+    "kernel_load_rounded_union_bytes": 7188480,
+    "kernel_load_span_bytes_budgeted": 7188480,
+    "largest_contiguous_heap_growth_approx_bytes": 268439552,
+    "limits": [
+      "estimate, not measured PMM/heap high-water or contiguous allocation guarantee",
+      "regenerated paired Minimal ESP duplicates actual root/kernel; no installed-system/release qualification",
+      "actual role ELF execution, trust, DWM, network, WebKit and screenshots not tested",
+      "desktop/other ordinary processes, page tables, framebuffer, boot metadata, allocator slack and runtime working set are covered by explicit reserve, not measured here"
+    ],
+    "minimal_base_pins": {
+      "/app/calc": {
+        "bytes": 19704,
+        "sha256": "030db9dc6d49658ba23f4f22d166ca1ba022c407ecd58dcb0491aa8ce5d4c1ee"
+      },
+      "/app/dsh": {
+        "bytes": 105552,
+        "sha256": "f6e361ae51c939a9c1a8557ee02d1a6bf475b250e08ec5979d0e6fa46df999ee"
+      },
+      "/app/dufetch": {
+        "bytes": 29672,
+        "sha256": "f97d8660922a5595733443f89f7bd2f22d05129f262b25f3a64e81d2c90d8ff8"
+      },
+      "/app/fsck_dunit": {
+        "bytes": 17232,
+        "sha256": "9b36edced76b2ece8d0f9fc9e5166328b381085e6331cae02c656818703bbc3d"
+      },
+      "/assets/exec-path": {
+        "bytes": 17,
+        "sha256": "0912ec3982593ce020bba53ceba58f7d99388c3bb809cd24ae563f92a44180b7"
+      },
+      "/system/share/dunit-image.json": {
+        "bytes": 212,
+        "sha256": "753de34ee029e86545d059bc898e60347ba6c7f697d1a4b0d377fb187e1e2fb7"
+      }
+    },
+    "mode": "actual final ISO metadata",
+    "omitted_stock_gui_service": false,
+    "overlay_manifest_sha256": "ca782e331fc712c81e54c700c5f385cb132d4262ae140493049a0e2ae6a2e6dd",
+    "pack_mode": "paired-minimal",
+    "pinned_module_and_kernel_budget_bytes": 1022596105,
+    "proposed_or_actual_archive_bytes": 478515166,
+    "proposed_or_actual_esp_bytes": 536870912,
+    "read_vec_heap_no_reuse_estimate_bytes": 1677721600,
+    "read_vec_heap_reuse_estimate_bytes": 603979776,
+    "read_vec_nominal_capacities_bytes": [
+      268435456,
+      268435456,
+      268435456
+    ],
+    "recommended_guest_ram_mib": 4096,
+    "role_files_total_bytes": 466086104,
+    "source_iso_bytes": 1024260096,
+    "staged_identity_sha256": "3c38023e75c0bfafb4ccae94926ffc0fc16d5d19835b07c1442f550804cc1583",
+    "verified_planning_receipt_sha256": "d54d8675de10e4f8424895296ff09e40246c13bf0dc4edeca08e54758579e385",
+    "writable_memfs_copy_payload_bytes": 318676
+  },
+  "format": 1,
+  "prelaunch_metadata_and_budget_pass": true,
+  "role_manifest_sha256": "7ef1308ad10f057c38d6fb4a07344fb57cdfd113cf7ed69b7a7c7c0fe908d793",
+  "roles": {
+    "network": {
+      "entry": 53702656,
+      "file_bytes": 149122792,
+      "host_checker": "[ELF] OK $PRIVATE_KVM_CACHE/grace-only-role-inputs/bin/WPENetworkProcess-dunit-static-candidate loads=4 symbols=240484",
+      "kernel_phdr_oracle": "KERNEL_DECODER_AUX_AND_IMAGE_PLAN_PASS mapped=Some(2097216) LOAD_bytes=121380864",
+      "link_map": {
+        "bytes": 132495439,
+        "path": "$PRIVATE_KVM_CACHE/grace-only-role-inputs/DunitStaticNetworkProcess.map",
+        "sha256": "382f01968fa67c7095ad0aac584ee252772e3757dbd4107b4552a022f50f3cc3"
+      },
+      "load_ranges": [
+        {
+          "alignment": 4096,
+          "filesz": 51605040,
+          "flags": 4,
+          "memsz": 51605040,
+          "offset": 0,
+          "page_end": 53702656,
+          "page_start": 2097152,
+          "vaddr": 2097152
+        },
+        {
+          "alignment": 4096,
+          "filesz": 66079702,
+          "flags": 5,
+          "memsz": 66079702,
+          "offset": 51605504,
+          "page_end": 119783424,
+          "page_start": 53702656,
+          "vaddr": 53702656
+        },
+        {
+          "alignment": 4096,
+          "filesz": 3168832,
+          "flags": 6,
+          "memsz": 3170304,
+          "offset": 117686272,
+          "page_end": 122953728,
+          "page_start": 119783424,
+          "vaddr": 119783424
+        },
+        {
+          "alignment": 4096,
+          "filesz": 270336,
+          "flags": 6,
+          "memsz": 521400,
+          "offset": 120856576,
+          "page_end": 123478016,
+          "page_start": 122953728,
+          "vaddr": 122953728
+        }
+      ],
+      "load_rounded_sum_bytes": 121380864,
+      "load_rounded_union_bytes": 121380864,
+      "load_span_bytes": 121380864,
+      "main_stack_mapped_bytes": 1048576,
+      "path": "$PRIVATE_KVM_CACHE/grace-only-role-inputs/bin/WPENetworkProcess-dunit-static-candidate",
+      "phnum": 10,
+      "phoff": 64,
+      "sha256": "7957162e5fd26badc8d5990e6964981f759c9ffcc08a6609ccb00103cd9307a9",
+      "stack_note_gate": "[DUNIT-SELECTED-STACK] PASS $PRIVATE_KVM_CACHE/grace-only-role-inputs/bin/WPENetworkProcess-dunit-static-candidate note_phdr=9 requested=1048576 sha256=7957162e5fd26badc8d5990e6964981f759c9ffcc08a6609ccb00103cd9307a9",
+      "stack_request_bytes": 1048576,
+      "strong_undefined_check": "stock static checker PASS; unstripped symbols required",
+      "tls": {
+        "alignment": 8,
+        "filesz": 16,
+        "mapped_bytes": 4096,
+        "memsz": 336,
+        "offset": 117686272
+      }
+    },
+    "ui": {
+      "entry": 54927360,
+      "file_bytes": 159484488,
+      "host_checker": "[ELF] OK $PRIVATE_KVM_CACHE/grace-only-role-inputs/bin/Wing-dunit-static-candidate loads=4 symbols=263140",
+      "kernel_phdr_oracle": "KERNEL_DECODER_AUX_AND_IMAGE_PLAN_PASS mapped=Some(2097216) LOAD_bytes=128528384",
+      "link_map": {
+        "bytes": 148170736,
+        "path": "$PRIVATE_KVM_CACHE/grace-only-role-inputs/DunitStaticWingUI.map",
+        "sha256": "c18f802b3c44e7e8293e2fdc17dbe429620e3cbbbe86bcff6b034e9bb6c36a26"
+      },
+      "load_ranges": [
+        {
+          "alignment": 4096,
+          "filesz": 52828560,
+          "flags": 4,
+          "memsz": 52828560,
+          "offset": 0,
+          "page_end": 54927360,
+          "page_start": 2097152,
+          "vaddr": 2097152
+        },
+        {
+          "alignment": 4096,
+          "filesz": 71846230,
+          "flags": 5,
+          "memsz": 71846230,
+          "offset": 52830208,
+          "page_end": 126775296,
+          "page_start": 54927360,
+          "vaddr": 54927360
+        },
+        {
+          "alignment": 4096,
+          "filesz": 3297088,
+          "flags": 6,
+          "memsz": 3297280,
+          "offset": 124678144,
+          "page_end": 130072576,
+          "page_start": 126775296,
+          "vaddr": 126775296
+        },
+        {
+          "alignment": 4096,
+          "filesz": 286720,
+          "flags": 6,
+          "memsz": 552824,
+          "offset": 127975424,
+          "page_end": 130625536,
+          "page_start": 130072576,
+          "vaddr": 130072576
+        }
+      ],
+      "load_rounded_sum_bytes": 128528384,
+      "load_rounded_union_bytes": 128528384,
+      "load_span_bytes": 128528384,
+      "main_stack_mapped_bytes": 1048576,
+      "path": "$PRIVATE_KVM_CACHE/grace-only-role-inputs/bin/Wing-dunit-static-candidate",
+      "phnum": 10,
+      "phoff": 64,
+      "sha256": "c8af947ee857d0379d25188ed5a1c29d068cf01edba022fcd48d597cff82a136",
+      "stack_note_gate": "[DUNIT-SELECTED-STACK] PASS $PRIVATE_KVM_CACHE/grace-only-role-inputs/bin/Wing-dunit-static-candidate note_phdr=9 requested=1048576 sha256=c8af947ee857d0379d25188ed5a1c29d068cf01edba022fcd48d597cff82a136",
+      "stack_request_bytes": 1048576,
+      "strong_undefined_check": "stock static checker PASS; unstripped symbols required",
+      "tls": {
+        "alignment": 8,
+        "filesz": 16,
+        "mapped_bytes": 4096,
+        "memsz": 336,
+        "offset": 124678144
+      }
+    },
+    "web": {
+      "entry": 54685696,
+      "file_bytes": 157478824,
+      "host_checker": "[ELF] OK $PRIVATE_KVM_CACHE/grace-only-role-inputs/bin/WPEWebProcess-dunit-static-candidate loads=4 symbols=260509",
+      "kernel_phdr_oracle": "KERNEL_DECODER_AUX_AND_IMAGE_PLAN_PASS mapped=Some(2097216) LOAD_bytes=127045632",
+      "link_map": {
+        "bytes": 146797124,
+        "path": "$PRIVATE_KVM_CACHE/grace-only-role-inputs/DunitStaticWebProcess.map",
+        "sha256": "a79bc48048ae5b74b9dca6f22b724ec0c07cf031b81ff178f218647b890370ac"
+      },
+      "load_ranges": [
+        {
+          "alignment": 4096,
+          "filesz": 52586448,
+          "flags": 4,
+          "memsz": 52586448,
+          "offset": 0,
+          "page_end": 54685696,
+          "page_start": 2097152,
+          "vaddr": 2097152
+        },
+        {
+          "alignment": 4096,
+          "filesz": 70628310,
+          "flags": 5,
+          "memsz": 70628310,
+          "offset": 52588544,
+          "page_end": 125317120,
+          "page_start": 54685696,
+          "vaddr": 54685696
+        },
+        {
+          "alignment": 4096,
+          "filesz": 3271824,
+          "flags": 6,
+          "memsz": 3272704,
+          "offset": 123219968,
+          "page_end": 128589824,
+          "page_start": 125317120,
+          "vaddr": 125317120
+        },
+        {
+          "alignment": 4096,
+          "filesz": 286720,
+          "flags": 6,
+          "memsz": 550488,
+          "offset": 126492672,
+          "page_end": 129142784,
+          "page_start": 128589824,
+          "vaddr": 128589824
+        }
+      ],
+      "load_rounded_sum_bytes": 127045632,
+      "load_rounded_union_bytes": 127045632,
+      "load_span_bytes": 127045632,
+      "main_stack_mapped_bytes": 1048576,
+      "path": "$PRIVATE_KVM_CACHE/grace-only-role-inputs/bin/WPEWebProcess-dunit-static-candidate",
+      "phnum": 10,
+      "phoff": 64,
+      "sha256": "02b1a103148a95d22eb5ad3c36a7a8dc319db2f6131c827f17ae78e8e73cc450",
+      "stack_note_gate": "[DUNIT-SELECTED-STACK] PASS $PRIVATE_KVM_CACHE/grace-only-role-inputs/bin/WPEWebProcess-dunit-static-candidate note_phdr=9 requested=1048576 sha256=02b1a103148a95d22eb5ad3c36a7a8dc319db2f6131c827f17ae78e8e73cc450",
+      "stack_request_bytes": 1048576,
+      "strong_undefined_check": "stock static checker PASS; unstripped symbols required",
+      "tls": {
+        "alignment": 8,
+        "filesz": 16,
+        "mapped_bytes": 4096,
+        "memsz": 336,
+        "offset": 123219968
+      }
+    }
+  },
+  "scope": "host static metadata prelaunch; never means guest/runtime PASS",
+  "tools": {
+    "os_source_sha256": {
+      "images/minimal/profile.json": "ff93dfb5df007665229ffa7b010b5587bc6a58d381a904cbe0ceb373841e7b99",
+      "kernel/src/command.rs": "1bef91bcee053efcebe77c6f8c7de4418fed09f46b1f584f53d2746aca4d6c73",
+      "kernel/src/elf/decoder.rs": "29d1d2e667ad87f29a80b1df8b29ec6e046dae8d82e1a08ec2b341e8cc7df93a",
+      "kernel/src/elf/mod.rs": "3fa8708bc2cb04a7149541c20d45f14018cc4962f2361f5ceeb74e834c3f113f",
+      "kernel/src/fs/memfs.rs": "26841f489f4dd406f3dd86618a163b9ba7d6d5481e0364187790f68be514a439",
+      "kernel/src/fs/root.rs": "4ab7db93481e526d85bdb563c2868e809f20ef40078979b6bd1e8420a190f653",
+      "kernel/src/process/lazy_vma.rs": "bbdff8ec152545d5f72bc2ad44cd213288b767c1a6848ca88c3d079549ecaf72",
+      "kernel/src/process/mod.rs": "6124cca4b144bebe03e2fc37e949d216a067dbc4dca74bc30ca0097926364647",
+      "kernel/src/process/static_tls.rs": "1f86866f559dcb6839024830bec228a2ffc0d379028ff3ad90638584e64ca797",
+      "limine_dwm.conf": "5e80accba84e0c0127629be0e0d18fff2a6c2b50d17053298dd1ca54a4038b55",
+      "tools/boot_image_validation.py": "af90a8c5b0fe5146ca7c279f215a0235e0a9052e1e7ce46e8e35da35c1a2e682",
+      "tools/check_userspace_elf.py": "e416bc169c1b650e076789590f82f992ef6fba445820d567ca37078bffb5d149",
+      "tools/install_disk.py": "a637d5bb215728db6e0d2f82dfcdd7fb7e47138428c94140212c32d3b62d2886",
+      "tools/test_elf_phdr_kernel_oracle.rs": "9f3a1a49d8da6b9e6f1285e2e10cc06063c62729673ecf7ed7406652438516fa"
+    },
+    "phdr_oracle_sha256": "a2a157c0734d9ddd642f5577e1c2dc1d29733bf10919b273575e38650a8b032d",
+    "rustc_version": "rustc 1.102.0-nightly (61893d563 2026-12-04)",
+    "selected_stack_verifier_sha256": "9a3cab53241233ed3534a658de14df74b950d73643dac0bb8247f58be115442b",
+    "stack_metadata_oracle_sha256": "5283a35c65964d67cfb0d8cd87410dc5331fbb68caa56bcaed62dad7129281c8",
+    "stack_metadata_source_sha256": "65d5611706281eb938880274c328b13fb79b09af33c636cd8927396a40835abe"
+  }
+}

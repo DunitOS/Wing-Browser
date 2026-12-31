@@ -1,0 +1,106 @@
+{
+  "exact_original_archive_sha256": "d0df54fd621a366eff0acddfe80a7714775c0bcf5b35ec8214e8aa6a2b629eac",
+  "invalid_syscall_diagnostics_retained": {
+    "1145307140": 6,
+    "1145307204": 2,
+    "1145307217": 8,
+    "1145307222": 2,
+    "1145307252": 1,
+    "1145307264": 2,
+    "1145307272": 8,
+    "1145307366": 1,
+    "1145307396": 847,
+    "1145307407": 2,
+    "1145307445": 3
+  },
+  "note": "JSON paths/Library identifiers sanitized for publication. Raw original receipt/serial/PPM/source-bound producer identities above remain authoritative; excerpt is explicitly selected, not full raw. Actual individual UI Prepare replies/READY-PID fields and data-close tuple are source-bound, not separately printed. Auxiliary kernel PIDs and named role statuses are not independently mapped.",
+  "original_artifact_hashes": {
+    "before.ppm": {
+      "bytes": 6220817,
+      "sha256": "cf54fdbaa2b4e3bd22e3f1937f92d6848c780fd706cc35ca191fa571ebef5a08"
+    },
+    "clicked.ppm": {
+      "bytes": 6220817,
+      "sha256": "46def4a9e771b7a0999fc14562673e55e0681fd7dc963f0848dddf0de773db6b"
+    },
+    "closed.ppm": {
+      "bytes": 6220817,
+      "sha256": "226801a8f8b358e1d537dee1b7a78397d736bbc73319e0d9c103a7603c005c15"
+    },
+    "command.json": {
+      "bytes": 975,
+      "sha256": "0941d2cad1698cc6132bbf3fa617aecbbd485bc845e4718252549e91273b3027"
+    },
+    "harness.stdout": {
+      "bytes": 10018,
+      "sha256": "07665b7aed3d44653cef7268330d53d5a8a64afdbe68508cbb6286606a82ad1a"
+    },
+    "harness/net-peer.json": {
+      "bytes": 552,
+      "sha256": "b77fa2e9db804019df47da2dc5b490edb925e0379f637c3b23e1552d67a22f53"
+    },
+    "harness/qemu-serial.full.log": {
+      "bytes": 56330,
+      "sha256": "e6706ee79c6bd03d7af919b449f3b1619c49228cdc64743d518fbb3eef9cef9e"
+    },
+    "harness/qemu-serial.log": {
+      "bytes": 57436,
+      "sha256": "685e37a75575d0e561f9db8a155922661ce863b15351de07a1ddd810e999dc73"
+    },
+    "key.ppm": {
+      "bytes": 6220817,
+      "sha256": "06a0bb0e20b1019e054812a86cb65466654468575dcfc43a3a8ec05f4e6fb0ad"
+    },
+    "markers.json": {
+      "bytes": 13740,
+      "sha256": "2d4947712e9453206bb40037738e320f8c1dfd89cc0526bc3c7135e52b0878d0"
+    },
+    "preflight/assembly.json": {
+      "bytes": 2091,
+      "sha256": "7f69039957b08022514277a07a4785776988384cac2cebc432577c03dc2b42a0"
+    },
+    "preflight/identity-sealed.json": {
+      "bytes": 3867,
+      "sha256": "4dfa91c601b633adece6901edb1f3b386f2dc980fb6870eac38198b99ca55aa7"
+    },
+    "preflight/paired-final-prelaunch.json": {
+      "bytes": 16249,
+      "sha256": "8bf42b2e4448ace78b39ae13239a4285fbec92125315b79c61fd6f8102016fbc"
+    },
+    "ready.ppm": {
+      "bytes": 6220817,
+      "sha256": "e1e525206056acaf3634bbb66f89198d24519007a7d7652d8de442c8ba4416af"
+    },
+    "receipt.json": {
+      "bytes": 9146,
+      "sha256": "dacd0618509e5ca527822aef19b0e03b2fb63765379f213c67c6032a753e94e7"
+    },
+    "reload.ppm": {
+      "bytes": 6220817,
+      "sha256": "5414165b709559968e6105847f4ca8a7f4989eb2e8386d076fc75837cbe7fb99"
+    },
+    "source-binding/SHA256SUMS": {
+      "bytes": 714,
+      "sha256": "24ac5cf0b2da96b78027d0e3f45da84f62d4a0a89a4c8568f16d3ca1b76908e3"
+    },
+    "source-binding/build-receipt-cloud.json": {
+      "bytes": 27000,
+      "sha256": "78804829379770bb6926183474ec34172121af692a702968c85d82dee5446545"
+    },
+    "source-binding/producer-provenance.json": {
+      "bytes": 32833,
+      "sha256": "ab8ae41b55cb3cfae4aba21a70ad0b9a4b2ee73c62f166b75f2177cb0682af70"
+    }
+  },
+  "scope": "actual exact integrated grace-only controlled native KVM page and genuine all-zero close; no public-site stability/media qualification",
+  "strict_harness": {
+    "command_actions": 63,
+    "exit": 0,
+    "forbidden": 38,
+    "forbidden_hits": 0,
+    "independent_wrapper_exit": 0,
+    "missing": 0,
+    "qemu_exit": 0,
+    "required": 36
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "actual_new_final_tree_sha256": "3b54d8e43dca1328c58b17c96ddd730b5d9a3979551339b502548484a5d766a2",
+  "actual_original_layers": [
+    "801b8d77369ab6688a84d991e77f7dad009dd735b5b1d187294e81e4608c8f51",
+    "25860e4952af3f763ab63035cd6b5d36c239ab619e78408e47d948f0916dda38",
+    "a7aa266a0a101d85c6147e5f79a7cf45e0b142c2053ed111a969f8df9b7f1f7a"
+  ],
+  "changed_paths": 23,
+  "files_and_symlinks": 39135,
+  "independent_historical_and_normalized_replay": "PASS",
+  "new_paths": 0,
+  "normalized_cumulative_patch_sha256": "7662094ce95a6ef97a5681cce8ce065c7d38dc00597a03da97a1f404700c2f6b",
+  "previous_pristine_members_needed": [
+    "Source/WebKit/Platform/IPC/Connection.cpp",
+    "Source/WebKit/WebProcess/WebProcess.h",
+    "Source/WebKit/WebProcess/WebProcess.messages.in"
+  ],
+  "previous_reconstructed_tree_sha256": "0cbfd736f315787eadb2c0ac28cdd1d810def8b6a6b3af7d3c551444d5092687",
+  "removed_paths": 0
+}

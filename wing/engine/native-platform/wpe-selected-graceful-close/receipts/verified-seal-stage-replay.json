@@ -1,0 +1,9 @@
+{
+  "actual_effective_OS": "4823dfa57f34622b99f161e6bfdd88cf4be26b46",
+  "actual_guard_host_replay_exit": 0,
+  "actual_guard_host_replay_tests": 17,
+  "actual_stage_replay_exit": 0,
+  "all_11_exact_UI_input_manifest_sha256": "f3e5216ae3330c0911ac4794dbb512a3f19a4bfa9e7a28240adef9e493b631ae",
+  "exact_native_historical_ET_REL": "f0504109670486c4a017ecc4872023ee1f6bad078c6188fe2ffbee8ef98f694b",
+  "explicit_verified_seal_only_not_new_Rust_compile": true
+}

@@ -1,0 +1,362 @@
+--- a/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
+@@ -29,0 +30,4 @@
++#if ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++#include "NetworkProcessMessages.h"
++#include "WebProcessMessages.h"
++#endif
+@@ -214,0 +219,138 @@
++#if ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++AuxiliaryProcessProxy* DunitPrivateCohortLifecycle::closeProxy(Wing::NativeIPC::Role role) const
++{
++    if (role == Wing::NativeIPC::Role::Web)
++        return m_web.get();
++    return m_network.get();
++}
++
++bool DunitPrivateCohortLifecycle::matchesCloseConnection(Wing::NativeIPC::Role role) const
++{
++    auto* proxy = closeProxy(role);
++    return proxy && proxy->hasConnection() && proxy->connection().isValid()
++        && proxy->connection().uniqueID().toUInt64() == closeMember(role).connectionID;
++}
++
++bool DunitPrivateCohortLifecycle::beginGracefulClose()
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    using Role = Wing::NativeIPC::Role;
++    RefPtr web = m_web.get();
++    RefPtr network = m_network.get();
++    if (m_closePhase != ClosePhase::Idle || m_guard.state() != Wing::NativeIPC::State::Admitted
++        || !web || !network || !web->hasConnection() || !network->hasConnection()
++        || !web->connection().isValid() || !network->connection().isValid()) {
++        failClose();
++        return false;
++    }
++    // A single absolute UI deadline bounds both actual typed replies and
++    // PID1's independently bounded graceful phase; no activity extends it.
++    m_closeDeadline = MonotonicTime::now() + 20_s;
++    m_closePhase = ClosePhase::Preparing;
++    closeMember(Role::Web).connectionID = web->connection().uniqueID().toUInt64();
++    closeMember(Role::Network).connectionID = network->connection().uniqueID().toUInt64();
++    auto webCore = web->coreProcessIdentifier().toUInt64();
++    auto networkCore = network->coreProcessIdentifier().toUInt64();
++    if (!web->sendWithAsyncReply(Messages::WebProcess::PrepareDunitNormalClose(webCore, networkCore),
++        [self = shared_from_this()](bool prepared) { self->didPrepareGracefulClose(Role::Web, prepared); })
++        || !network->sendWithAsyncReply(Messages::NetworkProcess::PrepareDunitNormalClose(networkCore, webCore),
++            [self = shared_from_this()](bool prepared) { self->didPrepareGracefulClose(Role::Network, prepared); })) {
++        failClose();
++        return false;
++    }
++    return true;
++}
++
++void DunitPrivateCohortLifecycle::didPrepareGracefulClose(Wing::NativeIPC::Role role, bool prepared)
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    auto& member = closeMember(role);
++    if (m_closePhase != ClosePhase::Preparing || !prepared || member.prepared || !matchesCloseConnection(role)
++        || MonotonicTime::now() >= m_closeDeadline) {
++        failClose();
++        return;
++    }
++    member.prepared = true;
++    if (!m_closingMembers[0].prepared || !m_closingMembers[1].prepared)
++        return;
++    if (!matchesCloseConnection(Wing::NativeIPC::Role::Web) || !matchesCloseConnection(Wing::NativeIPC::Role::Network)
++        || !m_supervisor->beginGracefulRetirement()) {
++        failClose();
++        return;
++    }
++    m_closePhase = ClosePhase::WaitingReady;
++}
++
++DunitPrivateCohortLifecycle::CloseResult DunitPrivateCohortLifecycle::pollGracefulClose()
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    using Role = Wing::NativeIPC::Role;
++    using SupervisorResult = Wing::NativeIPC::DunitPrivateSupervisorClient::CloseResult;
++    if (m_closePhase == ClosePhase::Complete)
++        return CloseResult::Complete;
++    if (m_closePhase == ClosePhase::Failed || m_closePhase == ClosePhase::Idle || MonotonicTime::now() >= m_closeDeadline)
++        return failClose();
++    if (m_closePhase == ClosePhase::Preparing)
++        return CloseResult::Pending;
++    auto receipt = m_supervisor->pollGracefulRetirement();
++    if (receipt == SupervisorResult::Failed)
++        return failClose();
++    if (receipt == SupervisorResult::Ready) {
++        if (m_closePhase != ClosePhase::WaitingReady || !matchesCloseConnection(Role::Web) || !matchesCloseConnection(Role::Network))
++            return failClose();
++        // Genuine existing per-role ShutDown over the exact selected
++        // connections. Do not use shutDownProcess/terminate here: those
++        // invalidate the control or cancel PID1 before the actual wait.
++        m_closePhase = ClosePhase::AwaitingReaps;
++        for (auto role : { Role::Web, Role::Network }) {
++            if (!matchesCloseConnection(role) || !closeProxy(role)->send(Messages::AuxiliaryProcess::ShutDown(), 0))
++                return failClose();
++            closeMember(role).shutdownSent = true;
++        }
++    } else if (receipt == SupervisorResult::Retired) {
++        if (m_closePhase != ClosePhase::AwaitingReaps || !m_closingMembers[0].shutdownSent || !m_closingMembers[1].shutdownSent)
++            return failClose();
++        m_actualReapsConfirmed = true;
++    }
++    // A cached terminal receipt is not enough if this poll was interrupted.
++    // Require a quiet terminal observation in this iteration and recheck
++    // the same absolute deadline before completing local selected cleanup.
++    if (receipt != SupervisorResult::Retired || !m_actualReapsConfirmed
++        || !m_closingMembers[0].cleanupComplete || !m_closingMembers[1].cleanupComplete)
++        return CloseResult::Pending;
++    if (MonotonicTime::now() >= m_closeDeadline)
++        return failClose();
++    m_closePhase = ClosePhase::Complete;
++    m_guard.retire();
++    return CloseResult::Complete;
++}
++
++bool DunitPrivateCohortLifecycle::beginExpectedClose(AuxiliaryProcessProxy& proxy, IPC::Connection& connection, Wing::NativeIPC::Role role)
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    auto& member = closeMember(role);
++    // An ordinary invalidation, decode error, send error or synthetic close
++    // is not EOF. Even actual peer EOF remains only an expected cleanup
++    // observation, never evidence of a zero process exit.
++    if (m_closePhase != ClosePhase::AwaitingReaps || !member.shutdownSent || member.inCleanup || member.cleanupComplete
++        || closeProxy(role) != &proxy || !proxy.hasConnection(connection) || connection.uniqueID().toUInt64() != member.connectionID
++        || !connection.dunitObservedPeerEOF()) {
++        failClose();
++        return false;
++    }
++    member.inCleanup = true;
++    return true;
++}
++
++void DunitPrivateCohortLifecycle::endExpectedClose(Wing::NativeIPC::Role role)
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    auto& member = closeMember(role);
++    RELEASE_ASSERT(member.inCleanup);
++    member.inCleanup = false;
++    if (m_closePhase == ClosePhase::AwaitingReaps)
++        member.cleanupComplete = true;
++}
++
++#endif // ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++
+@@ -231,3 +373,6 @@
+-        if (alreadyEnding)
+-            cohort->retire(m_dunitCohortRole);
+-        else
++        if (alreadyEnding) {
++            // Suppress only the ordinary cleanup re-entry of an actual
++            // selected EOF callback. Explicit termination is still failure.
++            if (!cohort->isExpectedCleanup(m_dunitCohortRole))
++                cohort->retire(m_dunitCohortRole);
++        } else
+@@ -277 +422,4 @@
+-    retireDunitCohortObservation();
++    // An explicit termination is never the expected EOF cleanup, even
++    // if ordinary cleanup is reentrant. Preserve the actual-ending bit.
++    if (auto cohort = m_dunitCohortObservation.lock())
++        cohort->retire(m_dunitCohortRole);
+@@ -619 +767,6 @@
+-    if (canSendMessage())
++    bool sendShutdown = canSendMessage();
++#if OS(DUNIT)
++    if (auto cohort = m_dunitCohortObservation.lock(); cohort && cohort->isExpectedCleanup(m_dunitCohortRole))
++        sendShutdown = false; // the genuine selected message was sent before this EOF
++#endif
++    if (sendShutdown)
+--- a/Source/WebKit/UIProcess/DunitPrivateCohortLauncher.h
++++ b/Source/WebKit/UIProcess/DunitPrivateCohortLauncher.h
+@@ -44,0 +45,22 @@
++#if ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    [[nodiscard]] bool beginGracefulClose()
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++        return m_selection && m_selection->m_state->beginGracefulClose();
++    }
++
++    DunitPrivateCohortLifecycle::CloseResult pollGracefulClose()
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++        if (!m_selection)
++            return DunitPrivateCohortLifecycle::CloseResult::Failed;
++        return m_selection->m_state->pollGracefulClose();
++    }
++
++    bool isExpectedWebClose() const
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++        return m_selection && m_selection->m_state->isExpectedCleanup(Wing::NativeIPC::Role::Web);
++    }
++#endif
++
+--- a/Source/WebKit/UIProcess/DunitPrivateCohortLifecycle.h
++++ b/Source/WebKit/UIProcess/DunitPrivateCohortLifecycle.h
+@@ -12,0 +13 @@
++#include <wtf/MonotonicTime.h>
+@@ -64,0 +66,10 @@
++    enum class CloseResult : uint8_t { Pending, Complete, Failed };
++    [[nodiscard]] bool beginGracefulClose();
++    CloseResult pollGracefulClose();
++    [[nodiscard]] bool beginExpectedClose(AuxiliaryProcessProxy&, IPC::Connection&, Wing::NativeIPC::Role);
++    void endExpectedClose(Wing::NativeIPC::Role);
++    bool isExpectedCleanup(Wing::NativeIPC::Role role) const
++    {
++        return m_closePhase == ClosePhase::AwaitingReaps && closeMember(role).inCleanup;
++    }
++
+@@ -67,0 +79,3 @@
++        if (m_closePhase == ClosePhase::Complete)
++            return;
++        m_closePhase = ClosePhase::Failed;
+@@ -84,0 +99,19 @@
++    enum class ClosePhase : uint8_t { Idle, Preparing, WaitingReady, AwaitingReaps, Complete, Failed };
++    struct ClosingMember {
++        uint64_t connectionID { 0 };
++        bool prepared { false };
++        bool shutdownSent { false };
++        bool inCleanup { false };
++        bool cleanupComplete { false };
++    };
++    ClosingMember& closeMember(Wing::NativeIPC::Role role) { return m_closingMembers[role == Wing::NativeIPC::Role::Web ? 0 : 1]; }
++    const ClosingMember& closeMember(Wing::NativeIPC::Role role) const { return m_closingMembers[role == Wing::NativeIPC::Role::Web ? 0 : 1]; }
++    AuxiliaryProcessProxy* closeProxy(Wing::NativeIPC::Role) const;
++    bool matchesCloseConnection(Wing::NativeIPC::Role) const;
++    void didPrepareGracefulClose(Wing::NativeIPC::Role, bool);
++    CloseResult failClose()
++    {
++        retire();
++        return CloseResult::Failed;
++    }
++
+@@ -106,0 +140,4 @@
++    ClosePhase m_closePhase { ClosePhase::Idle };
++    MonotonicTime m_closeDeadline;
++    ClosingMember m_closingMembers[2];
++    bool m_actualReapsConfirmed { false };
+--- a/Source/WebKit/UIProcess/DunitPrivateSupervisorClient.h
++++ b/Source/WebKit/UIProcess/DunitPrivateSupervisorClient.h
+@@ -21,0 +22 @@
++    enum class CloseResult : uint8_t { Pending, Ready, Retired, Failed };
+@@ -133,0 +135,56 @@
++    // Only the exact admitted selected pair may ask PID1 for graceful
++    // retirement, after both real typed Prepare replies. Keep this owner
++    // and its original control open until genuine terminal confirmation.
++    [[nodiscard]] bool beginGracefulRetirement()
++    {
++        if (m_state != State::Started || !m_members[0].taken || !m_members[1].taken)
++            return reject();
++        std::array<uint8_t, packetSize> packet { WING_COHORT_MAGIC[0], WING_COHORT_MAGIC[1], WING_COHORT_MAGIC[2], WING_COHORT_MAGIC[3], WING_COHORT_VERSION, 0, WING_COHORT_GRACEFUL_RETIRE, 0 };
++        store64<WING_COHORT_WEB_CORE_OFFSET>(packet, m_members[0].core);
++        store64<WING_COHORT_NET_CORE_OFFSET>(packet, m_members[1].core);
++        if (send(m_control, packet.data(), packet.size(), MSG_DONTWAIT | MSG_NOSIGNAL) != packetSize)
++            return reject();
++        m_state = State::GracefulWaitingReady;
++        return true;
++    }
++
++    // Only the UI main loop reads the original control. A verified READY
++    // does not imply any process has exited. A terminal receipt is valid
++    // only after READY and must be the exact original zero-status RETIRED.
++    CloseResult pollGracefulRetirement()
++    {
++        if (m_state != State::GracefulWaitingReady && m_state != State::GracefulWaitingRetired && m_state != State::GracefullyRetired)
++            return closeFailure();
++        std::array<uint8_t, packetSize + 1> packet;
++        auto received = recv(m_control, packet.data(), packet.size(), MSG_DONTWAIT);
++        if (received < 0 && errno == EINTR)
++            return CloseResult::Pending;
++        if (received < 0 && (errno == EAGAIN || errno == EWOULDBLOCK))
++            return m_state == State::GracefullyRetired ? CloseResult::Retired : CloseResult::Pending;
++        if (received != packetSize || !matchesOriginal(packet))
++            return closeFailure();
++        auto webPID = load32<WING_COHORT_WEB_PID_OFFSET>(packet);
++        auto networkPID = load32<WING_COHORT_NET_PID_OFFSET>(packet);
++        CloseResult result;
++        if (m_state == State::GracefulWaitingReady && packet[6] == WING_COHORT_GRACEFUL_READY
++            && webPID == static_cast<uint32_t>(m_members[0].pid) && networkPID == static_cast<uint32_t>(m_members[1].pid)) {
++            m_state = State::GracefulWaitingRetired;
++            result = CloseResult::Ready;
++        } else if (m_state == State::GracefulWaitingRetired && packet[6] == WING_COHORT_RETIRED && !webPID && !networkPID) {
++            m_state = State::GracefullyRetired;
++            result = CloseResult::Retired;
++        } else
++            return closeFailure();
++        // Reject queued duplicates or premature terminal packets before
++        // returning READY, and any extra packet or EOF after RETIRED.
++        for (unsigned attempt = 0; attempt < 8; ++attempt) {
++            received = recv(m_control, packet.data(), packet.size(), MSG_DONTWAIT);
++            if (received < 0 && (errno == EAGAIN || errno == EWOULDBLOCK))
++                return result;
++            if (received < 0 && errno == EINTR)
++                continue;
++            return closeFailure();
++        }
++        return closeFailure();
++    }
++
+@@ -141 +198,2 @@
+-        m_state = State::Failed;
++        if (m_state != State::GracefullyRetired)
++            m_state = State::Failed;
+@@ -149 +207 @@
+-    enum class State : uint8_t { Fresh, Inherited, Prepared, Waiting, Started, Failed };
++    enum class State : uint8_t { Fresh, Inherited, Prepared, Waiting, Started, GracefulWaitingReady, GracefulWaitingRetired, GracefullyRetired, Failed };
+@@ -203,0 +262,21 @@
++    }
++
++    bool matchesOriginal(const std::array<uint8_t, packetSize + 1>& packet) const
++    {
++        return packet[0] == WING_COHORT_MAGIC[0] && packet[1] == WING_COHORT_MAGIC[1]
++            && packet[2] == WING_COHORT_MAGIC[2] && packet[3] == WING_COHORT_MAGIC[3] && packet[4] == WING_COHORT_VERSION
++            && !packet[5] && !packet[7]
++            && load64<WING_COHORT_WEB_CORE_OFFSET>(packet) == m_members[0].core
++            && load64<WING_COHORT_NET_CORE_OFFSET>(packet) == m_members[1].core
++            && !load32<WING_COHORT_STATUS_OFFSET>(packet) && !load32<WING_COHORT_RESERVED_OFFSET>(packet);
++    }
++
++    CloseResult closeFailure()
++    {
++        // Even a prior receipt is not a license to accept a duplicate/EOF
++        // while the actual UI still awaits its local cleanup callbacks.
++        m_state = State::Failed;
++        closeEndpoint(m_control);
++        closeEndpoint(m_members[0].endpoint);
++        closeEndpoint(m_members[1].endpoint);
++        return CloseResult::Failed;
+--- a/Source/WebKit/UIProcess/DunitPrivateSupervisorProtocol.h
++++ b/Source/WebKit/UIProcess/DunitPrivateSupervisorProtocol.h
+@@ -18,0 +19,7 @@
++/* Selected DWM-owned active cohort only. Same original exact IDs; no new
++ * grant or child. Legacy RETIRE remains immediate cancellation (old direct
++ * fixture does not admit these two opcodes). UI obtains both actual role
++ * prepare replies before initiating graceful retirement. */
++#define WING_COHORT_GRACEFUL_RETIRE 6 /* UI->PID1; exact selected IDs, all other fields zero */
++#define WING_COHORT_GRACEFUL_READY 7 /* PID1->UI; exact selected IDs+actual STARTED PIDs, status/reserved zero */
++#define WING_COHORT_GRACEFUL_DEADLINE_MS 15000
+--- a/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
+@@ -30,0 +31 @@
++#include <wtf/Scope.h>
+@@ -578,0 +580,8 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    if (auto cohort = dunitCohortObservation(); cohort && cohort->beginExpectedClose(*this, connection, Wing::NativeIPC::Role::Network)) {
++        auto cleanup = WTF::makeScopeExit([cohort] { cohort->endExpectedClose(Wing::NativeIPC::Role::Network); });
++        shutDownProcess();
++        networkProcessDidTerminate(ProcessTerminationReason::RequestedByClient);
++        return;
++    }
++#endif
+--- a/Source/WebKit/UIProcess/WebProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/WebProcessProxy.cpp
+@@ -1503,0 +1504,7 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    if (auto cohort = dunitCohortObservation(); cohort && cohort->beginExpectedClose(*this, connection, Wing::NativeIPC::Role::Web)) {
++        auto cleanup = WTF::makeScopeExit([cohort] { cohort->endExpectedClose(Wing::NativeIPC::Role::Web); });
++        processDidTerminateOrFailedToLaunch(ProcessTerminationReason::RequestedByClient);
++        return;
++    }
++#endif

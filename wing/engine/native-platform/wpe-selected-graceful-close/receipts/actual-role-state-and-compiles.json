@@ -1,0 +1,137 @@
+{
+  "actual_native_compiles": {
+    "final_changed_candidate": {
+      "actual_log_sha256": "f7adede82754dd6f6fbb85f8bf6a76b0a4738f134bb66a67276f0c604fcd275e",
+      "actual_owner_count": 3,
+      "map_count": 22,
+      "objects": {
+        "UnifiedSource-NetworkProcess-2.cpp.o": {
+          "actual_compiler_command_sha256": "87b7b2fc778a0eb9dd350dd91f2774aed68dc49fe79191c0989fac8209f606f4",
+          "actual_depfile_sha256": "6202e033824159869e6af7de47a2b8cee547922985c1ca56759500ac2dd37fab",
+          "bytes": 1029304,
+          "sha256": "dd08e3dd64a8360e6b1cbcb3853ff70d1d040da34ca6c9cd0bae7ed9dbc7e1fd"
+        },
+        "UnifiedSource-Platform-2.cpp.o": {
+          "actual_compiler_command_sha256": "d1656bad4c169de947945d4dd6f05a962e770ddb82b4c6d4f126c3612931a635",
+          "actual_depfile_sha256": "7508e1cd38ad6476b2817d3da1dc55255d89c7ba5ee694180174025946a25ddf",
+          "bytes": 213424,
+          "sha256": "1f1ee48f22c6e2b2c807a7203f4719e643a060464288a97aa39458106c0d309f"
+        },
+        "UnifiedSource-Platform-4.cpp.o": {
+          "actual_compiler_command_sha256": "3c02b44d82017597e474c380b1be5758c3adeafe0e0efcc283e268078beafb01",
+          "actual_depfile_sha256": "8889d35cf8f65da4862aac4e5bc1a0fda175ec58592e49fb5dc88df0803e3469",
+          "bytes": 159528,
+          "sha256": "7d9c4a0e288ceb9017093d3bcc1458e0874522912f47f3058b0d01084b626486"
+        }
+      }
+    },
+    "previous_exact_candidate": {
+      "actual_log_sha256": "85b6e9653eb2a887f821f20c175e96cacbec3ab614f0ba2ddc5aec5721756284",
+      "actual_owner_count": 11,
+      "map_count": 22,
+      "objects": {
+        "MessageNames.cpp.o": {
+          "actual_compiler_command_sha256": "127d700c06d6e97962cc7d063cb5a10eb77883d91f1d5ebfce7dc89fb0a030de",
+          "actual_depfile_sha256": "3d5feff9dc80a0d48e9fd0a426235750a458474169187d512e77f3f5b5013f4e",
+          "bytes": 316616,
+          "sha256": "44d3c3f7ef651219466069f973f87781ff73a1b18d40b0f015c0372bf7f1df72"
+        },
+        "UnifiedSource-NetworkProcess-1.cpp.o": {
+          "actual_compiler_command_sha256": "272267e9c9a9c043d73d722dd475828f0474057253c94e028cb94e0061740821",
+          "actual_depfile_sha256": "d131832f05b6125c97942270f9849bcb17c142f2907dfb4c4c193b4c3a116576",
+          "bytes": 560320,
+          "sha256": "bfbc64ee62b5fc485fd0689195677dbe9b81a99f27ac1a755f4a33e3f24a6a01"
+        },
+        "UnifiedSource-NetworkProcess-12.cpp.o": {
+          "actual_compiler_command_sha256": "c6950aec86923ab8b3e97d22b8f1ff808e94968b794bba5cb1b526b25bbe8484",
+          "actual_depfile_sha256": "a32e2ef635bae9ebc5ae72d64cf38916a623147f3b51dd586cb5822b42c152bf",
+          "bytes": 288752,
+          "sha256": "e402486e46ae86f333e377e920e61e6ead2e81ad1a5a56ccc3c6e45ab4c42ede"
+        },
+        "UnifiedSource-NetworkProcess-2.cpp.o": {
+          "actual_compiler_command_sha256": "79666f511bb5991e25ff6d2e996806f5749cb0b0b87de92eeaedff4f9995832f",
+          "actual_depfile_sha256": "01ac07768f809f8ef3d837a7af584cec14e8b258b2de857cd4c768d442b1c395",
+          "bytes": 1029192,
+          "sha256": "340f3c27c46af8c48f1b18b3bd88891779f5bbcea4ca9051bf8f874e6c4cd485"
+        },
+        "UnifiedSource-NetworkProcess-4.cpp.o": {
+          "actual_compiler_command_sha256": "03178688c4ac1de40bafed0bc1017f9228099ad912be28d2266d4abd516b9dd0",
+          "actual_depfile_sha256": "a3ca7204a184151783818324a44bb07ae889afe78feca2f3ad8f923039b64ef7",
+          "bytes": 1536144,
+          "sha256": "f5a500591f3b4f6d853870c5408e158dc93944290d17625453b8f66ea8cb77cd"
+        },
+        "UnifiedSource-Platform-2.cpp.o": {
+          "actual_compiler_command_sha256": "330eba971b3beac4d7b8cb00a4c9d34dec2b232b3826b5a9eb0b32908d03af6b",
+          "actual_depfile_sha256": "6d19a9dde72e8421b109932f4f633c037bbd9747c6dfc08d8e33135178647a80",
+          "bytes": 212952,
+          "sha256": "b512ddd3e4c660a5c16095a8cf66e88a0774635b1631f951241811262cc038af"
+        },
+        "UnifiedSource-Platform-4.cpp.o": {
+          "actual_compiler_command_sha256": "f3a39eb85aa44a631631cbe0ceae33670e6ab8751d7e1d38a95f39c56137c22f",
+          "actual_depfile_sha256": "0541195918268b9fdb59519d1ab494d938db259de096011996fd38b80e743bb4",
+          "bytes": 159528,
+          "sha256": "7d9c4a0e288ceb9017093d3bcc1458e0874522912f47f3058b0d01084b626486"
+        },
+        "UnifiedSource-Shared-1.cpp.o": {
+          "actual_compiler_command_sha256": "5f3125562f95f982304d02243cf939149d25685fa022c0dfed3cfaa432aecaed",
+          "actual_depfile_sha256": "6ab8cb5902fa8238a1c3872e59dad5c7193de3e88d86179c914fb95a5890ce19",
+          "bytes": 80008,
+          "sha256": "c1dd1ac864e1d8a97c0e20bcfaa70b8c43753fe2c1a8343985c0dacc0876f23b"
+        },
+        "UnifiedSource-WebProcess-1.cpp.o": {
+          "actual_compiler_command_sha256": "649dd455c3a346d4a1a42c93479d53e118621bee6c3d5283bf9f30859640b5d3",
+          "actual_depfile_sha256": "2a93dcd40e00fb1781bae5e995cb6bbea2d120a7b0e0539b3aa45ae824aac3b1",
+          "bytes": 993808,
+          "sha256": "3a28fdc2dae80e9dfdfa859fc663787c34a1c691fe0df1e268018fb18429f0bf"
+        },
+        "UnifiedSource-WebProcess-23.cpp.o": {
+          "actual_compiler_command_sha256": "83cf2bb0e3d29e5cce9c657f7864de5aec004c4ba10be5b2657af81e4d4c567b",
+          "actual_depfile_sha256": "3c43bb1d9964f39b07f6bf4e99712de376af198485a5619d32f7a6b00fbd17bc",
+          "bytes": 312544,
+          "sha256": "2b0f8f986137ec9da67decd84f2cad4c64f48ad9ae530e914004e8d9b450ec3d"
+        },
+        "UnifiedSource-WebProcess-42.cpp.o": {
+          "actual_compiler_command_sha256": "902d44c8bd2515fb08380878ad0a8cfaff630ec4f8223276a3b883a9632a1037",
+          "actual_depfile_sha256": "8d2fe59b594c44e4e4e43e32d7241271f985bb9a4738661ffa90d8f0593fbba7",
+          "bytes": 80480,
+          "sha256": "0f128c369f242b6cca68a11db9fd56de90415c3cee8982a0401c609f24fd2969"
+        }
+      }
+    }
+  },
+  "actual_selected_state_fixture": {
+    "actual_guest_harness_exit": 0,
+    "actual_native_app_exit": 0,
+    "exact_header_sha256": "25369d4f5031bc991b4843039d79110b356c38a4cf4c12fa2d694599cc772f09",
+    "full_guest_serial_sha256": "c27085b834a2d52de7d8e4237dd7b8fc7845e8ec86ed7b805f620088f7dffb22",
+    "guest_iso_sha256": "e366f685131096a382e05a9e70d225d54df7c98efcca7c8b475118602abcaca5",
+    "host_state_controls": 12,
+    "native_elf_sha256": "0a4ca88f98558efbf83637bed68f1d2456b4b0870ceef28eb99d5e503fc690fe",
+    "note": "exact native pair and endpoint state logic only; no real PID1/actual WebKit child shutdown or Connection EOF classification runtime claim",
+    "proof_archive_sha256": "01e5cd006c5590418711dda90f78e3a19d9e99c411ec83e05ca931ae7dbc64d2",
+    "vfs_clean": true
+  },
+  "final_delta_paths": [
+    "Source/WebKit/NetworkProcess/NetworkProcess.cpp",
+    "Source/WebKit/Platform/IPC/Connection.cpp",
+    "Source/WebKit/Platform/IPC/Connection.h"
+  ],
+  "limitations": [
+    "Actual primary graph must regenerate all selected message enum/receivers and affected Connection class consumers, no previous object/PCH mixing.",
+    "Final three real WPE role links and integrated actual guest graceful handshake not yet qualified.",
+    "UI and PID1 source lanes separate. Both actual authenticated Prepare ACKs are prerequisite; role own Shutdown/actual cleanup never uses EOF alone."
+  ],
+  "previous_exact_candidate_sha256": "01e87ad819fe706609726cff4c4c5a6ecfcef95722dbe1ccbb2df34a8ec2836b",
+  "real_generated_outputs": {
+    "MessageNames.h": "97a1c3f5997348fb6e0885102a8230d9ab361975831288fa27f9e2763ddc2f1c",
+    "NetworkProcess/NetworkProcessMessageReceiver.cpp": "11519de924d6248480b9d9f0fc9d28c3fee06eaa25eaebc4026b4b7dc5be27b1",
+    "NetworkProcessMessages.h": "ec49766322fa28116df744bedafeeae61c09ce8391fc419fdb726b3b5634096f",
+    "WebProcess/WebProcessMessageReceiver.cpp": "e4dbc50fde0f933e67cd5a83c8d491cd45cac7ce29c035ea24c0ce71fd0882bb",
+    "WebProcessMessages.h": "86056b380e1c6e91a881400f948233e7eeb7fc77a87afbacb9dd23df23701db3"
+  },
+  "real_generated_schema_inputs": 192,
+  "scope": "actual selected child role source and narrow endpoint-state control; not integrated WebKit close runtime or public stability",
+  "source_patch_sha256": "801b8d77369ab6688a84d991e77f7dad009dd735b5b1d187294e81e4608c8f51",
+  "source_postimages_sha256": "d056a871269560afd7b7509da47dd0ec3786ba8bfff155a00ed57bf208039b62",
+  "source_preimages_sha256": "319fb3ba89a4f07b6dbbab60c8d2f3d167944d8e1dbdaeadd092336eb15759bc"
+}

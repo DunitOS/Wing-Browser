@@ -1,0 +1,17 @@
+{
+  "bytes": 2916,
+  "errors": [],
+  "favicon_requests": 0,
+  "html_sha256": "c05cebab3b029ded430f0598d4aa1a5e09f647d593f0a0a4d5ada0a8a4194fc0",
+  "local_http_document_acked_replies": 2,
+  "local_http_document_requests": 2,
+  "native_guest_static_probe": true,
+  "ok": true,
+  "packets": 26,
+  "resource_sha256": "c9f04ce8a061e34783b7092c5ad46e72cbe905048cdaae1432aecccba567fe03",
+  "responses": 19,
+  "same_origin_resource_acked_replies": 2,
+  "same_origin_resource_requests": 2,
+  "stream_drained": true,
+  "transport": "localhost-tcp-qemu-socket"
+}

@@ -1,0 +1,319 @@
+{
+  "actual_graceful_close": {
+    "actual_auxiliary_wait_pids_unordered": [
+      11,
+      12
+    ],
+    "actual_boot_pid": 2,
+    "actual_dwm_pid": 3,
+    "actual_network_wait": {
+      "code": 0,
+      "kind": 0
+    },
+    "actual_ui_pid": 6,
+    "actual_ui_wait": {
+      "code": 0,
+      "kind": 0
+    },
+    "actual_web_wait": {
+      "code": 0,
+      "kind": 0
+    },
+    "graceful_actual_os_protocol": "authenticated READY sent and RETIRED sent after actual two zero reaps",
+    "graceful_terminal_no_fallback": true,
+    "limitation": "UI clean-close in exact final selected build requires both genuine Prepare, authenticated original READY tuple, actual peer EOF cleanup and zero RETIRED. Individual UI replies/tuple and PID-to-role mapping are not independently printed; no claim separately observed.",
+    "source_bound_actual_ui_clean_close": true
+  },
+  "actual_lifecycle": {
+    "actual_ui_pid": 6,
+    "clean_actual_ui_reap": true,
+    "committed_exact_uri": "http://192.0.2.2/wing-local.html",
+    "connection": 1,
+    "expected_dwm_pid": 3,
+    "frame_counts": [
+      4,
+      2
+    ],
+    "nav_serials": [
+      1,
+      2
+    ],
+    "phase_content_hashes": [
+      "27a7f5bdff977441",
+      "a7282883141211df",
+      "d61e3d3e0927371a"
+    ]
+  },
+  "actual_qmp_captures": {
+    "before": {
+      "sha256": "cf54fdbaa2b4e3bd22e3f1937f92d6848c780fd706cc35ca191fa571ebef5a08",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "clicked": {
+      "actual_css_pixels": {
+        "background": {
+          "bounds": [
+            92,
+            126,
+            1530,
+            896
+          ],
+          "sampled_pixels": 116218
+        },
+        "pad": {
+          "bounds": [
+            266,
+            220,
+            1358,
+            802
+          ],
+          "sampled_pixels": 158257
+        },
+        "signature": {
+          "bounds": [
+            136,
+            150,
+            306,
+            194
+          ],
+          "sampled_pixels": 1978
+        }
+      },
+      "sha256": "46def4a9e771b7a0999fc14562673e55e0681fd7dc963f0848dddf0de773db6b",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "closed": {
+      "sha256": "226801a8f8b358e1d537dee1b7a78397d736bbc73319e0d9c103a7603c005c15",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "key": {
+      "actual_css_pixels": {
+        "background": {
+          "bounds": [
+            92,
+            126,
+            1530,
+            896
+          ],
+          "sampled_pixels": 114536
+        },
+        "pad": {
+          "bounds": [
+            266,
+            220,
+            1358,
+            802
+          ],
+          "sampled_pixels": 157618
+        },
+        "signature": {
+          "bounds": [
+            136,
+            150,
+            306,
+            194
+          ],
+          "sampled_pixels": 1978
+        }
+      },
+      "sha256": "06a0bb0e20b1019e054812a86cb65466654468575dcfc43a3a8ec05f4e6fb0ad",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "ready": {
+      "actual_css_pixels": {
+        "background": {
+          "bounds": [
+            92,
+            126,
+            1530,
+            896
+          ],
+          "sampled_pixels": 116218
+        },
+        "pad": {
+          "bounds": [
+            266,
+            220,
+            1358,
+            802
+          ],
+          "sampled_pixels": 156865
+        },
+        "signature": {
+          "bounds": [
+            136,
+            150,
+            306,
+            194
+          ],
+          "sampled_pixels": 1978
+        }
+      },
+      "sha256": "e1e525206056acaf3634bbb66f89198d24519007a7d7652d8de442c8ba4416af",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "reload": {
+      "actual_css_pixels": {
+        "background": {
+          "bounds": [
+            92,
+            126,
+            1530,
+            896
+          ],
+          "sampled_pixels": 116218
+        },
+        "pad": {
+          "bounds": [
+            266,
+            220,
+            1358,
+            802
+          ],
+          "sampled_pixels": 156841
+        },
+        "signature": {
+          "bounds": [
+            136,
+            150,
+            306,
+            194
+          ],
+          "sampled_pixels": 1978
+        }
+      },
+      "sha256": "5414165b709559968e6105847f4ca8a7f4989eb2e8386d076fc75837cbe7fb99",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "visual_status": "controlled actual HTML/CSS/JS pixel constraints passed; independent QMP screenshots retained"
+  },
+  "command": [
+    "/usr/bin/python3",
+    "$PRIVATE_KVM_CACHE/grace-only-os-harness-local/tools/qemu_test.py",
+    "--iso",
+    "$PRIVATE_KVM_CACHE/grace-only-local-iso/wing-native-visual-dev.iso",
+    "--image-profile",
+    "minimal",
+    "--accel",
+    "kvm",
+    "--cpus",
+    "4",
+    "--mem",
+    "6G",
+    "--qmp-transport",
+    "stdio",
+    "--markers-file",
+    "$PRIVATE_KVM_CACHE/grace-only-local-kvm-run-01/markers.json",
+    "--workdir",
+    "$PRIVATE_KVM_CACHE/grace-only-local-kvm-run-01/harness",
+    "--boot-timeout",
+    "120",
+    "--timeout",
+    "600",
+    "--post-boot-delay",
+    "0",
+    "--cmd-timeout",
+    "30",
+    "--json",
+    "--net-wing-visual",
+    "--wing-visual-html",
+    "$PRIVATE_KVM_CACHE/grace-only-acceptance-guard/wing-local.html",
+    "--wing-visual-html-sha256",
+    "c05cebab3b029ded430f0598d4aa1a5e09f647d593f0a0a4d5ada0a8a4194fc0",
+    "--wing-visual-count",
+    "2"
+  ],
+  "exact_identity": {
+    "ca_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+    "iso_sha256": "8eb19b7bc503d1fa12f736b4752495e95f5e1d45d809f93dc3eca29eb8f90482",
+    "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+    "launcher_index": 0,
+    "roles": {
+      "dwm": {
+        "bytes": 2501264,
+        "path": "/system/libexec/wing-native-dwm",
+        "sha256": "fa570b00f4ad75af2b59b22d4d6b0ef3099a43552e5360036c2ab2a23749f197"
+      },
+      "init": {
+        "bytes": 140928,
+        "path": "/app/init",
+        "sha256": "063c0acd4a519be1aed675dc28eb0b67735e7b6058d2da0600f56f57a5a60a3b"
+      },
+      "network": {
+        "bytes": 149122792,
+        "path": "/system/libexec/wing-native-network",
+        "sha256": "7957162e5fd26badc8d5990e6964981f759c9ffcc08a6609ccb00103cd9307a9"
+      },
+      "ui": {
+        "bytes": 159484488,
+        "path": "/system/libexec/wing-native-ui",
+        "sha256": "c8af947ee857d0379d25188ed5a1c29d068cf01edba022fcd48d597cff82a136"
+      },
+      "web": {
+        "bytes": 157478824,
+        "path": "/system/libexec/wing-native-web",
+        "sha256": "02b1a103148a95d22eb5ad3c36a7a8dc319db2f6131c827f17ae78e8e73cc450"
+      }
+    },
+    "root_archive_sha256": "625121fe414af9ad48085691f23e4953fdf85a430daaded67048806b1947a256"
+  },
+  "execution": "local bounded native page PASS",
+  "expected_committed_uri": "http://192.0.2.2/wing-local.html",
+  "graceful_exact_source_inputs": {
+    "actual_producer_provenance_sha256": "ab8ae41b55cb3cfae4aba21a70ad0b9a4b2ee73c62f166b75f2177cb0682af70",
+    "init_sha256": "063c0acd4a519be1aed675dc28eb0b67735e7b6058d2da0600f56f57a5a60a3b",
+    "original_build_receipt_sha256": "78804829379770bb6926183474ec34172121af692a702968c85d82dee5446545",
+    "os_commit": "4823dfa57f34622b99f161e6bfdd88cf4be26b46",
+    "os_tree": "5f02c3e1bdff7b35e70f8ced73d9da204f7444ea",
+    "published_actual_os_only_proof_sha256": "e218b56de33b5abc60f7135ef96c156a23c7cac7cea4466290eedc942f9e702e",
+    "scope": "grace-only actual source contract bound, no individual UI Prepare/READYPID/EOF wire trace exists",
+    "selected_rust_receipt_sha256": "3ad8788aa221a6ccc36d8d58c7ed67e3a29dede1296faae1f7791f0669170fe2",
+    "selected_ui_stage_sha256": "f3e5216ae3330c0911ac4794dbb512a3f19a4bfa9e7a28240adef9e493b631ae",
+    "source_bound_grace_patches": [
+      "25860e4952af3f763ab63035cd6b5d36c239ab619e78408e47d948f0916dda38",
+      "801b8d77369ab6688a84d991e77f7dad009dd735b5b1d187294e81e4608c8f51",
+      "99ec46a8106371d974eb209cdcb0ba68c7a0b55ddd99de610144884245215bcd",
+      "a7aa266a0a101d85c6147e5f79a7cf45e0b142c2053ed111a969f8df9b7f1f7a",
+      "af0de65a7b4f152e47ffe4eb7dd43e7a3c12f958f15f4fde88dafd311d79352f"
+    ]
+  },
+  "harness_exit_code": 0,
+  "isolated_peer_receipt": {
+    "bytes": 2916,
+    "errors": [],
+    "favicon_requests": 0,
+    "html_sha256": "c05cebab3b029ded430f0598d4aa1a5e09f647d593f0a0a4d5ada0a8a4194fc0",
+    "local_http_document_acked_replies": 2,
+    "local_http_document_requests": 2,
+    "native_guest_static_probe": true,
+    "ok": true,
+    "packets": 26,
+    "resource_sha256": "c9f04ce8a061e34783b7092c5ad46e72cbe905048cdaae1432aecccba567fe03",
+    "responses": 19,
+    "same_origin_resource_acked_replies": 2,
+    "same_origin_resource_requests": 2,
+    "stream_drained": true,
+    "transport": "localhost-tcp-qemu-socket"
+  },
+  "mode": "local",
+  "schema": "wing-native-acceptance-v1",
+  "serial_sha256": "e6706ee79c6bd03d7af919b449f3b1619c49228cdc64743d518fbb3eef9cef9e"
+}

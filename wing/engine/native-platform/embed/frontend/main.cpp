@@ -4,6 +4,7 @@ extern "C" int wing_sdk_native_run();
 
 #if defined(WING_DUNIT_SELECTED_UI)
 #include "config.h"
+#include "DunitPrivateCohortLauncher.h"
 #include "DunitPrivateSupervisorClient.h"
 #include "WebKitInitialize.h"
 #include "WebKitNetworkSessionPrivate.h"
@@ -54,6 +55,32 @@ extern "C" WebKitNetworkSession* wing_dunit_selected_session_new()
     auto* session = webkitNetworkSessionNewDunitPrivate(WTF::move(owner));
     traceStartup(session ? "WING-INIT private-session-factory returned\n" : "WING-INIT private-session-factory null\n");
     return session;
+}
+
+extern "C" int wing_dunit_selected_session_begin_close(WebKitNetworkSession* session)
+{
+    auto owner = webkitNetworkSessionDunitPrivateCohort(session).lock();
+    return owner && owner->beginGracefulClose() ? 0 : -1;
+}
+
+extern "C" int wing_dunit_selected_session_poll_close(WebKitNetworkSession* session)
+{
+    auto owner = webkitNetworkSessionDunitPrivateCohort(session).lock();
+    if (!owner)
+        return -1;
+    using Result = WebKit::DunitPrivateCohortLifecycle::CloseResult;
+    switch (owner->pollGracefulClose()) {
+    case Result::Pending: return 0;
+    case Result::Complete: return 1;
+    case Result::Failed: return -1;
+    }
+    return -1;
+}
+
+extern "C" int wing_dunit_selected_session_expected_web_close(WebKitNetworkSession* session)
+{
+    auto owner = webkitNetworkSessionDunitPrivateCohort(session).lock();
+    return owner && owner->isExpectedWebClose();
 }
 
 int main(int argc, char** argv)

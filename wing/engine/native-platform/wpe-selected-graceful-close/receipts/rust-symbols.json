@@ -1,0 +1,23 @@
+{
+  "exports": [
+    "wing_sdk_native_run_selected"
+  ],
+  "imports": [
+    "wing_content_blit_argb",
+    "wing_native_engine_button",
+    "wing_native_engine_close",
+    "wing_native_engine_focus",
+    "wing_native_engine_key",
+    "wing_native_engine_load_uri",
+    "wing_native_engine_new",
+    "wing_native_engine_pointer",
+    "wing_native_engine_pointer_leave",
+    "wing_native_engine_pump",
+    "wing_native_engine_reload",
+    "wing_native_engine_resize",
+    "wing_native_engine_scroll",
+    "wing_native_engine_state",
+    "wing_native_engine_stop",
+    "wing_native_engine_visible"
+  ]
+}

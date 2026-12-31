@@ -1,0 +1,62 @@
+[
+  {
+    "actual_tu": "UnifiedSource-UIProcess-1.cpp",
+    "old": {
+      "sha256": "a4538ba7e370a8325a01520005d00fb59b623cc30f31cc59850f8e21de4ca134",
+      "bytes": 14930128
+    },
+    "canonical": {
+      "sha256": "a4538ba7e370a8325a01520005d00fb59b623cc30f31cc59850f8e21de4ca134",
+      "bytes": 14930128
+    },
+    "equal": true
+  },
+  {
+    "actual_tu": "UnifiedSource-UIProcess-11.cpp",
+    "old": {
+      "sha256": "0d9ecfc70e9ea2cf1e9a78e19912a53230881f935ce8c9d31a693ce4aafee865",
+      "bytes": 19300114
+    },
+    "canonical": {
+      "sha256": "0d9ecfc70e9ea2cf1e9a78e19912a53230881f935ce8c9d31a693ce4aafee865",
+      "bytes": 19300114
+    },
+    "equal": true
+  },
+  {
+    "actual_tu": "UnifiedSource-UIProcess-36.cpp",
+    "old": {
+      "sha256": "33d351fabf64bf9059929198e4e8bcf1063d6fedb4e8eedad6efe5dc91b1fe1a",
+      "bytes": 16219253
+    },
+    "canonical": {
+      "sha256": "33d351fabf64bf9059929198e4e8bcf1063d6fedb4e8eedad6efe5dc91b1fe1a",
+      "bytes": 16219253
+    },
+    "equal": true
+  },
+  {
+    "actual_tu": "main.cpp",
+    "old": {
+      "sha256": "19a4a9d4b006891d859a187f2083a828b175b7a312355bee5b0cc7a0f77164f2",
+      "bytes": 11191286
+    },
+    "canonical": {
+      "sha256": "19a4a9d4b006891d859a187f2083a828b175b7a312355bee5b0cc7a0f77164f2",
+      "bytes": 11191286
+    },
+    "equal": true
+  },
+  {
+    "actual_tu": "wing-native-engine.c",
+    "old": {
+      "sha256": "9d60685e0142bc30d08f89f3a57e2dcd4a26b9916412c05f568c509797dd1686",
+      "bytes": 1921703
+    },
+    "canonical": {
+      "sha256": "9d60685e0142bc30d08f89f3a57e2dcd4a26b9916412c05f568c509797dd1686",
+      "bytes": 1921703
+    },
+    "equal": true
+  }
+]

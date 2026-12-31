@@ -13,6 +13,9 @@
 #if defined(WING_DUNIT_SELECTED_UI)
 /* Private same-process selected static entry, no additional Rust ABI. */
 extern WebKitNetworkSession *wing_dunit_selected_session_new(void);
+extern int wing_dunit_selected_session_begin_close(WebKitNetworkSession *);
+extern int wing_dunit_selected_session_poll_close(WebKitNetworkSession *);
+extern int wing_dunit_selected_session_expected_web_close(WebKitNetworkSession *);
 #endif
 
 struct WingNativeEngine {
@@ -102,6 +105,10 @@ static void load_changed(WebKitWebView *view, WebKitLoadEvent event, gpointer da
     WingNativeEngine *engine = data;
     if (view != engine->view)
         return;
+#if defined(WING_DUNIT_SELECTED_UI)
+    if (wing_dunit_selected_session_expected_web_close(engine->session))
+        return; /* exact expected Web cleanup, not a loaded document */
+#endif
     switch (event) {
     case WEBKIT_LOAD_STARTED:
         wing_content_block_presentation(engine->display, TRUE);
@@ -148,6 +155,10 @@ static gboolean load_failed(WebKitWebView *view, WebKitLoadEvent event,
     WingNativeEngine *engine = data;
     if (view != engine->view)
         return FALSE;
+#if defined(WING_DUNIT_SELECTED_UI)
+    if (wing_dunit_selected_session_expected_web_close(engine->session))
+        return TRUE; /* only the actual expected Web cleanup callback */
+#endif
     /* Public load-failed has no navigation ID, and URIs can repeat.
      * Conservatively fail an active load instead of trying to guess that
      * an asynchronous cancellation belonged to an older request. */
@@ -169,6 +180,12 @@ static void web_process_terminated(WebKitWebView *view,
     (void)reason;
     WingNativeEngine *engine = data;
     if (view == engine->view) {
+#if defined(WING_DUNIT_SELECTED_UI)
+        // Actual expected peer EOF during selected explicit close; no
+        // success is reported here. PID1's genuine reaps are still pending.
+        if (wing_dunit_selected_session_expected_web_close(engine->session))
+            return;
+#endif
         engine->load.phase = WING_LOAD_TERMINATED;
         wing_content_block_presentation(engine->display, TRUE);
 #ifdef WING_ACCEPTANCE_TRACE
@@ -501,12 +518,35 @@ int wing_native_engine_close(WingNativeEngine *engine)
 {
     if (!enter(engine))
         return -1;
+#if defined(WING_DUNIT_SELECTED_UI)
+    /* This call is only made by the selected SDK's successful explicit
+     * close path. Keep the actual view/session/display and SDK owner
+     * alive while the exact typed replies, PID1 READY, real Shutdown and
+     * both actual reaps complete. No second IPC reader or new FFI ABI. */
+    if (wing_dunit_selected_session_begin_close(engine->session))
+        return leave(engine, -1);
+    for (;;) {
+        int status = wing_dunit_selected_session_poll_close(engine->session);
+        if (status < 0)
+            return leave(engine, -1);
+        if (status == 1)
+            break;
+        if (!g_main_context_iteration(engine->context, FALSE))
+            g_usleep(1000);
+    }
+    // Both genuine auxiliary processes have been reaped. Dispose actual
+    // objects locally, without another page/visibility/stop IPC request.
+    g_signal_handlers_disconnect_by_data(engine->view, engine);
+    wing_content_block_presentation(engine->display, TRUE);
+    g_clear_pointer(&engine->committed_uri, g_free);
+#else
     wing_content_focus(engine->display, FALSE);
     wing_content_visible(engine->display, FALSE);
     wing_content_block_presentation(engine->display, TRUE);
     g_signal_handlers_disconnect_by_data(engine->view, engine);
     g_clear_pointer(&engine->committed_uri, g_free);
     webkit_web_view_stop_loading(engine->view);
+#endif
     g_clear_object(&engine->view);
 #if defined(WING_DUNIT_SELECTED_UI)
     g_clear_object(&engine->session);

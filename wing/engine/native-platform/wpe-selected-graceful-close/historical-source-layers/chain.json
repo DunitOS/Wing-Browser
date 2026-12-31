@@ -1,0 +1,39 @@
+{
+  "layers": [
+    {
+      "actual_original_patch_sha256": "801b8d77369ab6688a84d991e77f7dad009dd735b5b1d187294e81e4608c8f51",
+      "name": "21-selected-child-graceful-close",
+      "normalized_layer_patch": "21-selected-child-graceful-close.patch",
+      "normalized_layer_sha256": "3d67c2ea0efb75f3e4b8e16bbad71e63dc3bef5c0681c571d55acf1beae8b14a",
+      "paths": 15,
+      "postimages": "21-selected-child-graceful-close.postimages.sha256",
+      "postimages_sha256": "d056a871269560afd7b7509da47dd0ec3786ba8bfff155a00ed57bf208039b62",
+      "preimages": "21-selected-child-graceful-close.preimages.sha256",
+      "preimages_sha256": "319fb3ba89a4f07b6dbbab60c8d2f3d167944d8e1dbdaeadd092336eb15759bc"
+    },
+    {
+      "actual_original_patch_sha256": "25860e4952af3f763ab63035cd6b5d36c239ab619e78408e47d948f0916dda38",
+      "name": "22-selected-ui-graceful-close",
+      "normalized_layer_patch": "22-selected-ui-graceful-close.patch",
+      "normalized_layer_sha256": "3f472a81e75fed0ac4923d5b142beafcc653c17349d1dd5f94fc53825c6d1cfe",
+      "paths": 7,
+      "postimages": "22-selected-ui-graceful-close.postimages.sha256",
+      "postimages_sha256": "ef06792f3ebfbd4cdfd2b5c43ba74b02dd054ce1b56bdca2ba7ca681d54cfc9f",
+      "preimages": "22-selected-ui-graceful-close.preimages.sha256",
+      "preimages_sha256": "579fe4efa626a20cd1f3170532100bb4f45b14b9fa17e2da3322802f3dedeb66"
+    },
+    {
+      "actual_original_patch_sha256": "a7aa266a0a101d85c6147e5f79a7cf45e0b142c2053ed111a969f8df9b7f1f7a",
+      "name": "23-selected-graceful-ui-exact-pins",
+      "normalized_layer_patch": "23-selected-graceful-ui-exact-pins.patch",
+      "normalized_layer_sha256": "482510eabe225a379f23500a52b0343a4d6a759bcd3588c4701e4c0f1050d1a1",
+      "paths": 1,
+      "postimages": "23-selected-graceful-ui-exact-pins.postimages.sha256",
+      "postimages_sha256": "8fb3922d8c9d3eff7221fae0ab2667971b1b855dc02d1fc8d7e14f3dd942e297",
+      "preimages": "23-selected-graceful-ui-exact-pins.preimages.sha256",
+      "preimages_sha256": "83696fae4bf2f79a92d7a6ce88c916749a847c48fe4742a3b9091c91215f321b"
+    }
+  ],
+  "ordered_layer_count": 3,
+  "predecessor_exact_tree_sha256": "0cbfd736f315787eadb2c0ac28cdd1d810def8b6a6b3af7d3c551444d5092687"
+}

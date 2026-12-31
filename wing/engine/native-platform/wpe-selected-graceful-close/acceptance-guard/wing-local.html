@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WING_NATIVE_LOCAL_BOOT</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:sans-serif}
+body{background:#161521;color:#fff}
+#pad{position:absolute;inset:12%;display:block;border:0;border-radius:0;
+     color:#ffffff;background:#384152;font-size:30px;font-weight:bold;text-align:center;cursor:pointer}
+#signature{position:absolute;left:3%;top:3%;width:12%;height:6%;background:#c9ef31}
+body[data-phase=ready]{background:#182f9b}
+body[data-phase=ready] #pad{background:#29a9e3}
+body[data-phase=clicked]{background:#8c241b}
+body[data-phase=clicked] #pad{background:#e76118}
+body[data-phase=key]{background:#10564a}
+body[data-phase=key] #pad{background:#14ba72}
+</style>
+<div id="signature" aria-hidden="true"></div>
+<button id="pad" type="button">Awaiting actual JavaScript...</button>
+<script>
+'use strict';
+const pad=document.getElementById('pad');
+let phase='boot';
+function show(next,title,text){
+    phase=next; document.body.dataset.phase=next; document.title=title;
+    pad.textContent=text;
+}
+window.addEventListener('load',async()=>{
+    try {
+        const response=await fetch('/wing-resource.txt',{cache:'no-store'});
+        if(!response.ok || await response.text()!=='WING_NATIVE_RESOURCE_OK\n') throw Error('resource');
+        requestAnimationFrame(()=>show('ready','WING_NATIVE_LOCAL_READY','Native HTML + CSS + JavaScript + fetched resource: click, then press A'));
+    } catch(_) { show('boot','WING_NATIVE_LOCAL_RESOURCE_FAILED','Actual same-origin resource failed'); }
+});
+pad.addEventListener('click',()=>{
+    if(phase==='ready') show('clicked','WING_NATIVE_LOCAL_CLICKED','Real pointer click received. Press A.');
+});
+window.addEventListener('keydown',event=>{
+    if(phase==='clicked' && event.key.toLowerCase()==='a')
+        show('key','WING_NATIVE_LOCAL_KEY_A','Real keyboard A received. Reload returns to blue.');
+});
+</script>

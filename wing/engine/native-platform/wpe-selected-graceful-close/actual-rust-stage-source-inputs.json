@@ -1,0 +1,92 @@
+[
+  {
+    "path": "Cargo.lock",
+    "preimage": "f7dddbd63d411efdbfa590520362c3e14cd8ab2a34863b51d666eef5a9a497e2",
+    "sha256": "f7dddbd63d411efdbfa590520362c3e14cd8ab2a34863b51d666eef5a9a497e2",
+    "bytes": 10476
+  },
+  {
+    "path": "Cargo.toml",
+    "preimage": "1efaa1c5b75482ac4d81c7c22a138dfd0a801afa4f63761754a1a4595f5e80c2",
+    "sha256": "1efaa1c5b75482ac4d81c7c22a138dfd0a801afa4f63761754a1a4595f5e80c2",
+    "bytes": 936
+  },
+  {
+    "path": "assets/air.toml",
+    "preimage": "14cd5a4a347802ac309db2810b936d3eb0844777c5a79eac3ac0775f15da7b2d",
+    "sha256": "14cd5a4a347802ac309db2810b936d3eb0844777c5a79eac3ac0775f15da7b2d",
+    "bytes": 254
+  },
+  {
+    "path": "assets/default.toml",
+    "preimage": "59f433dbdd1493941449b8735e45284c6353145e514f9ebdb60a40ca56100273",
+    "sha256": "59f433dbdd1493941449b8735e45284c6353145e514f9ebdb60a40ca56100273",
+    "bytes": 245
+  },
+  {
+    "path": "assets/wing.svg",
+    "preimage": "4df4151bb4c1ee16a86b0b8359ecf36fa3058cde229bc9789711e3a27e1a51dd",
+    "sha256": "4df4151bb4c1ee16a86b0b8359ecf36fa3058cde229bc9789711e3a27e1a51dd",
+    "bytes": 554
+  },
+  {
+    "path": "native-keymap.xkb",
+    "preimage": "aac34a6e47f67dc9908bdc118df5aa0c57f39279419113a0fa7fc790616fccde",
+    "sha256": "aac34a6e47f67dc9908bdc118df5aa0c57f39279419113a0fa7fc790616fccde",
+    "bytes": 64753
+  },
+  {
+    "path": "src/lib.rs",
+    "preimage": "6fd2ac34f6df067085e47b4e430208aa0dd5c9e9f7e12d73a88c21ffa0415fa3",
+    "sha256": "1098104660f430e3611924fd60358e7df0d49612828d34230fd10cba2b8e2375",
+    "bytes": 17479
+  },
+  {
+    "path": "src/model.rs",
+    "preimage": "81507908e8e2847520edde694538c76329e1652975364f47de1e4dbdc8cd4b9a",
+    "sha256": "81507908e8e2847520edde694538c76329e1652975364f47de1e4dbdc8cd4b9a",
+    "bytes": 14339
+  },
+  {
+    "path": "src/native_location.rs",
+    "preimage": "ea4d797b88e131eaea475e2b1c86b325981ea82aad157ea15c8da20a43de9b6b",
+    "sha256": "ea4d797b88e131eaea475e2b1c86b325981ea82aad157ea15c8da20a43de9b6b",
+    "bytes": 679
+  },
+  {
+    "path": "src/native_owner.rs",
+    "preimage": "70dd76c66068b02c779c27ede4a822280d11e2af0862bcf7e6bf623b9abee3ff",
+    "sha256": "70dd76c66068b02c779c27ede4a822280d11e2af0862bcf7e6bf623b9abee3ff",
+    "bytes": 3060
+  },
+  {
+    "path": "src/native_session.rs",
+    "preimage": "a957c84ce095e24699c899c8060ba9bffe51af0c8ff8cd537064b9b5ee8bcdd5",
+    "sha256": "a957c84ce095e24699c899c8060ba9bffe51af0c8ff8cd537064b9b5ee8bcdd5",
+    "bytes": 3971
+  },
+  {
+    "path": "src/native_web.rs",
+    "preimage": "aa54a8ae669646100e13999793729b3d0eec316f636fa0f7443adfb201bcf770",
+    "sha256": "aa54a8ae669646100e13999793729b3d0eec316f636fa0f7443adfb201bcf770",
+    "bytes": 5012
+  },
+  {
+    "path": "src/paint.rs",
+    "preimage": "ec83908aa4e48044e645eeed2ed21d3a00c2bc0475340739f5eace68da7112ed",
+    "sha256": "ec83908aa4e48044e645eeed2ed21d3a00c2bc0475340739f5eace68da7112ed",
+    "bytes": 6944
+  },
+  {
+    "path": "src/theme.rs",
+    "preimage": "db63253715fc0ecce665b0394c008ff570a08e3d12b680446e8d62763a93b560",
+    "sha256": "db63253715fc0ecce665b0394c008ff570a08e3d12b680446e8d62763a93b560",
+    "bytes": 2283
+  },
+  {
+    "path": "src/view.rs",
+    "preimage": "0c2628bd17778c21a6c7302d2bf29a93a2640a0d98ab8ce892bb8ddd9e47d44f",
+    "sha256": "0c2628bd17778c21a6c7302d2bf29a93a2640a0d98ab8ce892bb8ddd9e47d44f",
+    "bytes": 13950
+  }
+]

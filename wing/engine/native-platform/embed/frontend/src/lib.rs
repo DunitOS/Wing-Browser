@@ -334,9 +334,9 @@ fn event_loop(s:&mut Session)->dunit::Result<()> {
     Ok(())
 }
 fn run()->dunit::Result<()> {
-    run_with_connection(Window::connect(PixelFormat::Argb8888)?)
+    run_with_connection(Window::connect(PixelFormat::Argb8888)?,false)
 }
-fn run_with_connection(connection:WindowConnection)->dunit::Result<()> {
+fn run_with_connection(connection:WindowConnection,selected:bool)->dunit::Result<()> {
     let (w,h)=connection.screen_info().map(|s|(
         (s.work_area.w*79/100).clamp(580,1440),(s.work_area.h*80/100).clamp(360,920)
     )).unwrap_or((960,560));
@@ -354,6 +354,10 @@ fn run_with_connection(connection:WindowConnection)->dunit::Result<()> {
     }
     let mut session=Session::new(owner,KEYMAP)?;
     let result=require(session.visible(false)).and_then(|_|event_loop(&mut session));
+    // Only a successful explicit SDK close/quit enters the selected
+    // graceful lifecycle. On an event-loop error the process must exit
+    // nonzero, keeping callback storage alive and letting PID1 cancel.
+    if selected && result.is_err() {return result;}
     let close=session.close();
     #[cfg(feature="acceptance-trace")]
     if result.is_ok() && close.is_ok() {
@@ -372,7 +376,7 @@ pub extern "C" fn wing_sdk_native_run()->i32 {
 #[no_mangle]
 pub extern "C" fn wing_sdk_native_run_selected(expected_dwm_pid:u32)->i32 {
     if ATTEMPTED.swap(true,Ordering::AcqRel){return dunit::errno::EPIPE as i32;}
-    let result=Window::connect_private_wing(PixelFormat::Argb8888,expected_dwm_pid).and_then(run_with_connection);
+    let result=Window::connect_private_wing(PixelFormat::Argb8888,expected_dwm_pid).and_then(|connection|run_with_connection(connection,true));
     match result{Ok(())=>0,Err(e)=>{let _=dunit::println!("wing: selected native SDK failed {}",e);e.raw_os_error() as i32}}
 }
 #[panic_handler]

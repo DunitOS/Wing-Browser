@@ -1,0 +1,39 @@
+{
+  "scope": "native static Rust ET_REL and exact selected input stage, no full link or guest",
+  "os_commit": "821d808d5701a4f0cd996497fe7c384cfc6aa225",
+  "sdk_source_manifest_sha256": "02eee20d6fefa0433cb68f4f6d7e1978f4ab729750f1a064458f04a4d00b06e9",
+  "old_rust_input_manifest_sha256": "18d8dc303f129d76ff198d278c80e03e12034551f05663b126d69aba9d543c04",
+  "new_rust_input_manifest_sha256": "512277eca8cdb1d94544f62d672c83c715746d9983b88f30a860221ea2c942d7",
+  "new_ui_manifest_sha256": "f3e5216ae3330c0911ac4794dbb512a3f19a4bfa9e7a28240adef9e493b631ae",
+  "rust_source_sha256": "1098104660f430e3611924fd60358e7df0d49612828d34230fd10cba2b8e2375",
+  "rust_archive_sha256": "2933af65a6486bb7a043f7ca8bd6ef2c652991df83ce5ec04b0a7ed93c509520",
+  "rust_archive_bytes": 11534220,
+  "rust_et_rel_sha256": "f0504109670486c4a017ecc4872023ee1f6bad078c6188fe2ffbee8ef98f694b",
+  "rust_et_rel_bytes": 2302088,
+  "exports": [
+    "wing_sdk_native_run_selected"
+  ],
+  "imports": [
+    "wing_content_blit_argb",
+    "wing_native_engine_button",
+    "wing_native_engine_close",
+    "wing_native_engine_focus",
+    "wing_native_engine_key",
+    "wing_native_engine_load_uri",
+    "wing_native_engine_new",
+    "wing_native_engine_pointer",
+    "wing_native_engine_pointer_leave",
+    "wing_native_engine_pump",
+    "wing_native_engine_reload",
+    "wing_native_engine_resize",
+    "wing_native_engine_scroll",
+    "wing_native_engine_state",
+    "wing_native_engine_stop",
+    "wing_native_engine_visible"
+  ],
+  "target_sha256": "99016bcfce389d6ce03df774a1cd0e453604d305e60f450766a3a4b6848fa0d2",
+  "linker_script_sha256": "b4987f08820ff72c050410bedd25b6edc528148c91ebf992be36c1f85bc14bdf",
+  "lld_sha256": "6f4b80ec87e2f2aca80a90564b0cbff2e223ba95cba1c8a40f288ae4e74f6337",
+  "rustc_version": "rustc 1.103.0-nightly (86e1353db 2026-12-29)",
+  "objcopy_version": "GNU objcopy (GNU Binutils for Debian) 2.44"
+}

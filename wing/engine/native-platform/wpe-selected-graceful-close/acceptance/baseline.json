@@ -1,0 +1,193 @@
+{
+  "exact_reduced_base_delta_from_previous": {
+    "app/init": {
+      "new_sha256": "063c0acd4a519be1aed675dc28eb0b67735e7b6058d2da0600f56f57a5a60a3b",
+      "old_sha256": "88694103e715ee044ef51f803a659408973f4e17c2f36ccab3bc3ec4dd384055"
+    }
+  },
+  "fonts": {
+    "DejaVu-LICENSE.txt": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+    "DejaVuSans.ttf": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+    "DejaVuSansMono.ttf": "b5babc084554ebdd142fe099d8b7c573ff161738bca913723d3e84f5c3df1c78"
+  },
+  "limine_source_inputs": {
+    "BOOTX64.EFI": {
+      "bytes": 249856,
+      "sha256": "51ca2b20ed14bbc678a396cdfb0c1d941acbc155cabebc9bfafabe4cdae1be73"
+    },
+    "LICENSE": {
+      "bytes": 1297,
+      "sha256": "6ea0b80a0ed3d69204ae56a397cd0b557823b4f2826890ec5776d2e34752f4cf"
+    },
+    "limine-bios-cd.bin": {
+      "bytes": 24576,
+      "sha256": "6eee0485702a0dc8a2df6f5e00bc6494a2a4a9d97f1dff2bdeed96e6e9f937d2"
+    },
+    "limine-bios-hdd.h": {
+      "bytes": 134720,
+      "sha256": "2b58563f9f274b5abc49637f3e70d798fbe4dd03ec5974fa2733a33e320ca2b0"
+    },
+    "limine-bios.sys": {
+      "bytes": 216644,
+      "sha256": "b94bd7ae8a7faf58c7c9ba727b7becfe2f5161b2c5b60096e98853aa263f5150"
+    },
+    "limine-uefi-cd.bin": {
+      "bytes": 2949120,
+      "sha256": "0ea0aa408c464014a306840acc843dc564e54f602b2077852ceb34178488bd03"
+    },
+    "limine.c": {
+      "bytes": 41988,
+      "sha256": "bf95953c35a342d9c5b83a88a8c18933a662b6af5c00a3edc131daefe748dc47"
+    },
+    "limine.h": {
+      "bytes": 18604,
+      "sha256": "f8b35287579dbe50e9d84cca7b558e39b2b64e499f9b37ef5ebe969c05104c33"
+    }
+  },
+  "minimal_archive_extras": {
+    "app/calc": {
+      "bytes": 19704,
+      "sha256": "030db9dc6d49658ba23f4f22d166ca1ba022c407ecd58dcb0491aa8ce5d4c1ee"
+    },
+    "app/dsh": {
+      "bytes": 105552,
+      "sha256": "f6e361ae51c939a9c1a8557ee02d1a6bf475b250e08ec5979d0e6fa46df999ee"
+    },
+    "app/dufetch": {
+      "bytes": 29672,
+      "sha256": "f97d8660922a5595733443f89f7bd2f22d05129f262b25f3a64e81d2c90d8ff8"
+    },
+    "app/fsck_dunit": {
+      "bytes": 17232,
+      "sha256": "9b36edced76b2ece8d0f9fc9e5166328b381085e6331cae02c656818703bbc3d"
+    },
+    "assets/exec-path": {
+      "bytes": 17,
+      "sha256": "0912ec3982593ce020bba53ceba58f7d99388c3bb809cd24ae563f92a44180b7"
+    },
+    "system/share/dunit-image.json": {
+      "bytes": 212,
+      "sha256": "753de34ee029e86545d059bc898e60347ba6c7f697d1a4b0d377fb187e1e2fb7"
+    }
+  },
+  "missing_required": [
+    "actual final linked grace-only selected Wing UI/Web/Network static ELFs with genuine map/producer receipt, exact final effective Wing source pins and trace built; any additional genuinely required immutable pinned runtime resources",
+    "actual stage identity + final overlay SHA manifest from those files; architecture paired-plan and actual assembled ISO hash/independent seal output",
+    "actual local+public native QEMU acceptance gates; no results yet"
+  ],
+  "native_build_inputs": {
+    "kernel.elf": {
+      "bytes": 4997728,
+      "sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af"
+    },
+    "userspace/calc": {
+      "bytes": 29824,
+      "sha256": "8090b1875d673393dea48d633bf84fda246d10aef6416e37e5cf8fb0b5e722df"
+    },
+    "userspace/dsh": {
+      "bytes": 133584,
+      "sha256": "2b484f46601012243a9d3277edb22a6e963a4dff9c2392fe1e2e08adb0cdb2b0"
+    },
+    "userspace/dufetch": {
+      "bytes": 41400,
+      "sha256": "36d2f947cbfe07c2eea5f6fcc64d7305a53c4b1291d0e77c492a91e89c91171d"
+    },
+    "userspace/fsck_dunit": {
+      "bytes": 26768,
+      "sha256": "de3bde8fbb4d44f73a0b477bced09884485d3c1960cfb8587e884f5168f8e5d9"
+    }
+  },
+  "previous_baseline_integrity_manifest_sha256": "30a1c91d63af9ebf34132ab56df1cff502ec2bfc16d15baf5d8fcc9c2395297a",
+  "previous_baseline_sha256": "a8f534017661ad5ced7e78a4ad8052196c8b607200341f676579a2865688f17b",
+  "previous_paired_minimal_reference": {
+    "excluded_actual_test_roles": {
+      "system/libexec/wing-native-network": "4a9e0f076777210f507c195c602f73e5600424a10322b1f895f9004814e1d9f5",
+      "system/libexec/wing-native-ui": "1e08c2b62dbadf2bdc34d4acea644f4353caac784f2463cdfe819cd7455f68b9",
+      "system/libexec/wing-native-web": "e2b568055c136295c3688ae31ab9b13225b16a5b628c943a05b30279e23265a0"
+    },
+    "iso_sha256": "b725f6809bf88158d388b7b6f56d47a4fecb0800aa8f4b0c84a030901a45376b",
+    "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+    "official_guest_gate": "actual selected DWM SDK witness; not browser",
+    "original_overlay_count": 111,
+    "original_overlay_manifest_sha256": "6d93e544b32fbf31181f67d6eebed3f7db0b23a4f0e52654bb5ea3b80515ffb7",
+    "reduced_base_count": 108,
+    "reduced_base_manifest_sha256": "0484071a04f88dc57445dc1aa93cee2b6116205846028a0294745757fb378574",
+    "root_archive_sha256": "02f95ef37c100288042e842d3e58d9f2aa1a64040ccabc456394e2a38691f3ee"
+  },
+  "production_ca_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+  "reference": {
+    "actual_guest_durable_receipt_sha256": "46ab65ef454d3d385ce0ee0662d069cf38a47411e1796141617f3f1771e31781",
+    "actual_guest_proof_path": "tools/fixtures/native_wing_dwm_cohort/proof-graceful-x86_64.json",
+    "actual_guest_proof_sha256": "e218b56de33b5abc60f7135ef96c156a23c7cac7cea4466290eedc942f9e702e",
+    "base_dwm_sha256": "fa570b00f4ad75af2b59b22d4d6b0ef3099a43552e5360036c2ab2a23749f197",
+    "base_init": {
+      "bytes": 140928,
+      "path": "app/init",
+      "sha256": "063c0acd4a519be1aed675dc28eb0b67735e7b6058d2da0600f56f57a5a60a3b"
+    },
+    "excluded_actual_test_roles": {
+      "system/libexec/wing-native-network": "c1334b3e26104651e327b2d6ad27d671a7c3f0c894562e798818f1e5a250eb53",
+      "system/libexec/wing-native-ui": "4adb0389676ee3818edadb78c89f2fc552edc99fe2f85c66925c955aa91a9518",
+      "system/libexec/wing-native-web": "bdbdf7a2d57e1c3fbd1fbca5e8ec93b896c7d7701b0361be944e14c7ee91e3cb"
+    },
+    "iso_sha256": "c1e8cb66526ce0896397c7fcdf364906f26f777ebe589b93abf60c9f9db4fe39",
+    "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+    "official_guest_gate": "actual selected DWM graceful OS/SDK lifecycle fixture; live root only; not browser, not a paired installer reference",
+    "original_overlay_count": 111,
+    "original_overlay_manifest_sha256": "3dfb3b5c75e7ddf6c34ceaadb02ff0b6acf14473db6cc02bfd965d53cde068ba",
+    "reduced_base_count": 108,
+    "reduced_base_manifest_sha256": "6d6766d1513a4563ed3cc7b44300415b0d94c2af3a33cae24ff7710ab9bd1816",
+    "root_archive_sha256": "b1b13105a19e00766a0a319102b8c982dc3d6beeedd3a8054b992bb4d235fff6"
+  },
+  "rejected_fixture_sha256": [
+    "1e08c2b62dbadf2bdc34d4acea644f4353caac784f2463cdfe819cd7455f68b9",
+    "4a9e0f076777210f507c195c602f73e5600424a10322b1f895f9004814e1d9f5",
+    "4adb0389676ee3818edadb78c89f2fc552edc99fe2f85c66925c955aa91a9518",
+    "581e0f685949636fd96d4a32b231e8166e63071a79f9c65ff01b515117b798c7",
+    "684ff15354f5d32736bc349a1e45cdfc18edfe17c294a9cb71b54ba94188dc41",
+    "9f347e819fbd956b5e5b19db620e2a526c48fecd70b45a1b5d6949ee2bdcd113",
+    "bdbdf7a2d57e1c3fbd1fbca5e8ec93b896c7d7701b0361be944e14c7ee91e3cb",
+    "c1334b3e26104651e327b2d6ad27d671a7c3f0c894562e798818f1e5a250eb53",
+    "e2b568055c136295c3688ae31ab9b13225b16a5b628c943a05b30279e23265a0"
+  ],
+  "schema": "dunit-wing-paired-minimal-input-baseline-v2-grace-only",
+  "scope": "grace-only existing selected DWM role lifecycle; no WebProcess replacement, no browser/guest claim",
+  "source_requirements": {
+    "controlled_local_harness_patch_sha256": "ebffcc86f049b8bb986f683751f90a3c37ae27d27b3ea86ec4cbc7109088b225",
+    "dwm_gitlink": "a1891a155810a71b8cb94b620b862724be0184ec",
+    "limine_commit": "aad3edd370955449717a334f0289dee10e2c5f01",
+    "musl_gitlink": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+    "os_commit": "4823dfa57f34622b99f161e6bfdd88cf4be26b46",
+    "os_source_file_sha256": {
+      "Makefile": "386e30b545e11440187ccadc2a738222b93f29bd286a81a9e8f43ea6038e16b8",
+      "assets/exec-path": "0912ec3982593ce020bba53ceba58f7d99388c3bb809cd24ae563f92a44180b7",
+      "images/minimal/profile.json": "ff93dfb5df007665229ffa7b010b5587bc6a58d381a904cbe0ceb373841e7b99",
+      "limine_dwm.conf": "5e80accba84e0c0127629be0e0d18fff2a6c2b50d17053298dd1ca54a4038b55",
+      "tests/fixtures/net-http/system/boot-services/netd-ipv4.conf": "1bb0bfc531078b0cb6f492bcea2e7213834db605c68013af0735ba4ef3fc3f38",
+      "tools/boot_image_validation.py": "af90a8c5b0fe5146ca7c279f215a0235e0a9052e1e7ce46e8e35da35c1a2e682",
+      "tools/check_userspace_elf.py": "e416bc169c1b650e076789590f82f992ef6fba445820d567ca37078bffb5d149",
+      "tools/fixtures/native_wing_cohort/cohort_protocol.h": "90f265359d886f6252df04f6e39fe9ef0f5d5a375dd2cfcedfb4b063bea3c1d2",
+      "tools/fixtures/native_wing_cohort/graceful-role.c": "e5b5a1b421bbd33ea7cb15d95311d0fd3e603ce5b115705eed500a8de9ca0800",
+      "tools/fixtures/native_wing_cohort/graceful-ui/Cargo.lock": "d7da673e52fccd43367a6c4f73dc16ad1e8681c8804b92d8327e16c3d67c178f",
+      "tools/fixtures/native_wing_cohort/graceful-ui/Cargo.toml": "8542282b734944e120565933128a6acf1fc4842d54c30924878cb47bcfaee59b",
+      "tools/fixtures/native_wing_cohort/graceful-ui/src/main.rs": "9d2c363714eddfbe3f11d2b968b0cb85e6ef574454be356630cf46f49a800d69",
+      "tools/fixtures/native_wing_dwm_cohort/GRACEFUL.md": "a8e168980883e3b30b31a4cc90c37d1da74427ddbe1c7baa020f9745039ecad3",
+      "tools/fixtures/native_wing_dwm_cohort/graceful_policy_host.rs": "3b361e602a014a51eea7cb5db58e8571b36c94f3b369eeb9161c2c9f7a4ea856",
+      "tools/fixtures/native_wing_dwm_cohort/proof-graceful-x86_64.json": "e218b56de33b5abc60f7135ef96c156a23c7cac7cea4466290eedc942f9e702e",
+      "tools/fixtures/native_wing_dwm_cohort/stage_graceful.py": "f0ce3e0faad2a0995f3650edffcca1cf736681096a9ab0fbed6d1bfe396633d7",
+      "tools/fixtures/native_wing_dwm_cohort/verify_graceful.py": "4185a5712e47fed5408823a2b0539605cb392a327c7949c680cf5f9d567947a4",
+      "tools/image_profile.py": "62ba8604390b05b9dc317f810170f31f5a3719457923bda5837a21ff1f17642d",
+      "tools/install_disk.py": "a637d5bb215728db6e0d2f82dfcdd7fb7e47138428c94140212c32d3b62d2886",
+      "tools/pack_initrd.py": "df2cb25e6a0f0734473a2ce23fb0210e23ffc95cbee2f3f20cd5da10dccca471",
+      "tools/qemu_test.py": "8cccc0fbf4e8f1a2340fc4e2c454159b689e1c33ec8e8e57c89a0ba2f54d9a07",
+      "userspace/system_apps/init/src/cohort_graceful_policy.rs": "4067040b1ee00eeaca0e2ce4d16ab3403e69844461e578f0fa2b0c3967ad1636",
+      "userspace/system_apps/init/src/cohort_supervisor.rs": "77fd941222f66c9878a3c4c0e63cd8f6a1b9103241730de7b515e8abb45d09e6",
+      "userspace/system_apps/init/src/main.rs": "c7b1d5849865198d75a2132c2d75c193ffe025d33dd98d58ec479b890b0c97eb"
+    },
+    "os_tree": "5f02c3e1bdff7b35e70f8ced73d9da204f7444ea",
+    "tcc_gitlink": "b975c7380d653eae72db3f2d74de0af49f5beb86",
+    "wing_checkpoint_commit": "74b1282e22adc0836ed1aee64dca577a89e6372d",
+    "wing_checkpoint_tree": "8a6b9d759cc6fd06d7509d78b0d02f00e57ca7a5"
+  },
+  "status": "exact reduced non-engine inputs only; prior verified init replaced solely by newly guest-qualified published grace init; no final role binaries or stage identity; no guest run"
+}
