@@ -1,0 +1,201 @@
+{
+  "adapted_producer": {
+    "build-runtime-pic.py": "57795e305ac62c0e73e9a0b20a5a907ba04367c50cdc97de245f60dd0a0beb1a",
+    "configure-runtime-pic.sh": "4790c1db1a7752aeec59bf19b52ec3c56684a9d0bda0d9f0a8471dde0744a4e8"
+  },
+  "builtins_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+  "cmake": "3.31.6",
+  "dunit_musl": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+  "dunit_os": "11dba33a6b84521d70632439bb29e1238e294103",
+  "fixture_overlay": {
+    "app/cpp20_cxxabi_shared": "0c2e07380378e262f8bf3b85950527dc86b5e9cb8e76cc2916dfa92588a580c4",
+    "app/cpp20_guard_pie": "beb1cb240e6e28a34bd5fe1507b472d7a21e5220a2a30ce654327c959c0ef674",
+    "app/cpp20_guard_static": "39f8bff5f0f5a89d460be57e8868890a32eca131e21bdd4a6ac3984b300ae4b4",
+    "app/cpp20_native_tls_pie": "3bef0546dc4daf179716621c1815f622bd0e15bb8a3cb899b9079b351beecba5",
+    "app/cpp20_native_tls_static": "8ec77d1fb456ce11877a6c2851a71543abfefba30e01d2e477f76d9d52622cfc",
+    "system/lib/ld-musl-x86_64.so.1": "bfdebe880cbda8b236e682292ee58cb67a23a4846770dea78d2459f13ddfc216",
+    "system/lib/libc++.so.1": "e4b43fb3b56105e20c1eba3c04c6766b524eaeaa25a3ba03835f179f33bb7b5a",
+    "system/lib/libc++abi.so.1": "a4dd7c8cce47a73f96bfb0edb740f39da62382c43275eb38e4b391084bb6955b",
+    "system/lib/libc.so": "bfdebe880cbda8b236e682292ee58cb67a23a4846770dea78d2459f13ddfc216",
+    "system/lib/libdunit_cxxabi_bridge.so.1": "80b3de122bd796b54febf20fbec196403c6251ab9872b433b030d12c1f304910",
+    "system/lib/libdunit_native_cxx_tls.so.1": "29d8bbf9d3ed3a892494ed6bb827e8289ecc6a41ea90e3a7aea48c1e5d5e7b38",
+    "system/lib/libunwind.so.1": "aae9ea3540f0cc445297e66fc3ceb35334b6247075f6e886afebc36db484fc03"
+  },
+  "guest": {
+    "embedded_fixture_bytes_verified": true,
+    "firmware": "BIOS",
+    "guard_raw_oracle": {
+      "modes": {
+        "pie": {
+          "initializer_count": 1,
+          "main_tid": 6,
+          "native_wait": [
+            6,
+            -6
+          ],
+          "parent": 6,
+          "payload": "5971e3ac",
+          "posix_wait_signal": 6,
+          "readers": 2,
+          "recursion_pid": 9,
+          "recursion_tid": 9,
+          "workers": [
+            7,
+            8
+          ]
+        },
+        "static": {
+          "initializer_count": 1,
+          "main_tid": 2,
+          "native_wait": [
+            6,
+            -6
+          ],
+          "parent": 2,
+          "payload": "5971e3ac",
+          "posix_wait_signal": 6,
+          "readers": 2,
+          "recursion_pid": 5,
+          "recursion_tid": 5,
+          "workers": [
+            3,
+            4
+          ]
+        }
+      },
+      "scope": "standalone native guard only; internal contention wait not measured",
+      "serial_sha256": "bece6dc71813b54997661cace2694248ec10f61c2d6989f666b3fcfbfcac256c"
+    },
+    "guard_raw_oracle_json_sha256": "8755e0ba01c72a517933d9e471b3bec859ef52e9c19bfe3d814b65c29684ee20",
+    "image_profile": "developer Minimal, SDK terminal, exact overlay and current stock matched loader/libc",
+    "initrd_sha256": "fe9bfccaf4745e922a4a24216d20453a836a9b13e528658dee3d24b281d739a3",
+    "iso_sha256": "98a58199d5319cc17f0478b40717ae425a0b57398b92774cc5703aa088b89b57",
+    "kernel_elf_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+    "network": "none",
+    "qemu_accel": "tcg",
+    "ram_mib": 1024,
+    "runs": {
+      "cpp20_libcxxabi_shared": {
+        "forbidden_hits": [],
+        "manifest_sha256": "1e482518192416cd1d4ce47624ba18060b25735bd8694eec09e942071c8378ac",
+        "missing_markers": [],
+        "pass": true,
+        "result_sha256": "352506aee1399083d036a8475d0f0f78e359b840d51181b5db8f7abc4cb0a712",
+        "serial_sha256": "1bb15f839eb6ebde03add53700e6de0c64b71c4b8abf0ef7716e66bdc48f538e"
+      },
+      "cpp20_native_guard": {
+        "forbidden_hits": [],
+        "manifest_sha256": "23b2a39fe9b0e6bd59c21d2a18fa735a7ca75300e30d053a87bcfb9fdab5ca8d",
+        "missing_markers": [],
+        "pass": true,
+        "result_sha256": "c75f30ba2f44f73c79e16e4182ecdc3cd92633b210ccb13340ed2dbd743989d4",
+        "serial_sha256": "bece6dc71813b54997661cace2694248ec10f61c2d6989f666b3fcfbfcac256c"
+      },
+      "cpp20_native_tls": {
+        "forbidden_hits": [],
+        "manifest_sha256": "d770f5e1f321a551ba0eff1741f56a8b052e14a718cde245c6cbad0e032f9698",
+        "missing_markers": [],
+        "pass": true,
+        "result_sha256": "b450b434e15052fdb059f2062478b286fa45003b2c8fdaa1d02f8b403bcf2503",
+        "serial_sha256": "baaf20551d6cd1190c0119b5bde9dcfb0eaf6ed5e4655bd114849c2ef455eb8a"
+      }
+    },
+    "vcpus": 1
+  },
+  "headers": {
+    "clang_resource": {
+      "files": 327,
+      "sha256": "18b182d3296bb6fdb75800eadbf1f57419c7ce414a5bf1bc35c86dc015e2f31c"
+    },
+    "localized_native": {
+      "files": 1689,
+      "sha256": "5f29c6cd428e0f9939d3d8a9fc05559c45bef76d027c6c7692325bdc0dd4ff46"
+    },
+    "stock_native": {
+      "files": 229,
+      "sha256": "5c6adf95bf0de53e774882b768c719a80fe6b5be26560796fe9e1445c9087019"
+    }
+  },
+  "historical_producer": {
+    "build-runtime-pic.py": "10ec5d2f671a23837921d660d196b6dfb6dd14aa252f917223409f21ed9b7020",
+    "cmake/Platform/Dunit.cmake": "6fb811272056b97566866e906fca76dd7d455e0df95b483926a74f34d6e8cafe",
+    "configure-runtime-pic.sh": "87164da290e08efcff9858116c4fc0f29b8dc7fc89c36e13ef7cb1d190d28bc9",
+    "driver.py": "841e8c90de05bedb7cc0bb41ecb669f7ad15be08a982266d1eb9749ed07354fa",
+    "target-cc": "841e8c90de05bedb7cc0bb41ecb669f7ad15be08a982266d1eb9749ed07354fa",
+    "target-cxx": "841e8c90de05bedb7cc0bb41ecb669f7ad15be08a982266d1eb9749ed07354fa",
+    "target-shared.cmake": "c6657b4733f780843887d3467268c5a006ac46430fc4ffbe786f5b5865948d6e"
+  },
+  "host": {
+    "cmake_dso_sha256": "8cd53a91ebd02f580b329d0c614a9a5e2c727e5b3541834cf317ec66266303e0",
+    "cmake_pie_sha256": "a6788db437defabd03ffe6668663911623eb585f724ed3c6d702bdddaeeaafe2",
+    "cmake_real_c_and_cxx_executable_abi_links": true,
+    "elf_symbol_and_hardening_gates": "pass",
+    "oracles_passed": 35
+  },
+  "host_tools": {
+    "clang-23": "2033aa32d783adec2a3d30a5d9229b60d9a7594ad73e19e87c3fd2b5ed21a9c2",
+    "lld": "6f4b80ec87e2f2aca80a90564b0cbff2e223ba95cba1c8a40f288ae4e74f6337",
+    "llvm-ar": "739e1aeba35694dddd16800c301c1580c88bd64d09bcba20321804ea03635a98",
+    "llvm-nm": "0c2a6f91bacf5453425ab10b734f25bb06414ab14a5d4b476c577daf544843a6",
+    "llvm-objcopy": "5039c9e1564f86a04a27a3f27559585613c6c2a8adf63954845849d3938cf922"
+  },
+  "llvm_host_distribution_sha256": "c3107384835f788768f614db610e87fba7077f125ca950eb02a78bab0a308065",
+  "llvm_source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "llvm_version": "23.1.5",
+  "locale_patch_sha256": "8277f4063cbd89a29b2cfd626bce189937ea10c1afb0f533adeac49adc089271",
+  "negative_compile_only": {
+    "cxa_guard": {
+      "actual_upstream_sha256": "9f6cd2a5bc7249b2f67ca92cdc52ffffeffdeb1f067c7b91f8c74457e1b4bf4e",
+      "native_gettid_import": false,
+      "prior_wing_object_identical": true,
+      "raw_number": 1145307301,
+      "raw_syscall_import": true
+    },
+    "cxa_thread_atexit": {
+      "actual_upstream_sha256": "a87c2d14e7e5aa4859ec54471761e83cace37cfe8b3b3ddc98f4b1bba055ea56",
+      "exports_tls_wrapper": false,
+      "native_tls_provider_import": false,
+      "prior_wing_object_identical": true
+    },
+    "scope": "Actual compiled upstream objects byte-identical to prior Wing historical object proof, not QEMU failures on current source."
+  },
+  "ninja": "1.12.1",
+  "python": "3.12.16",
+  "runtime_inputs": {
+    "clang-localized-runtime/libcxx/include/c++/v1/__config_site": "621d3383effe61fe2df7b40f4394e660c581b09765697d2f7a7014a7e91b69e7",
+    "clang-localized-runtime/libcxx/lib/libc++.a": "ed0ad12f8629134a6c12d402efdf03b2b86de19be3a97e1116547a4ccd8775d9",
+    "clang-localized-runtime/libcxx/lib/libc++abi.a": "d51c6454fa307305328f71110c57d26de44d4ed482813f3ba1c94e2623fa6093",
+    "clang-localized-runtime/libcxx/lib/libunwind.a": "a03c1b002d1f910e0ffdbbc3ddc9378130a00b9a05ddb3b2a4a6f191ad7845ef",
+    "full-wpe-assembly-work/shared-toolchain/runtime-pic-build/libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_guard.cpp.o": "e1ed5751c90343fac809ba8f7b9716f35119180a8f2fce72ae769366470be349",
+    "full-wpe-assembly-work/shared-toolchain/runtime-pic-build/libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_thread_atexit.cpp.o": "c5064d425988a49ce503826177221c5c7e1024e075e3d866408b9af7d6bbf928",
+    "full-wpe-assembly-work/shared-toolchain/runtime-pic/lib/libc++.so.1": "e4b43fb3b56105e20c1eba3c04c6766b524eaeaa25a3ba03835f179f33bb7b5a",
+    "full-wpe-assembly-work/shared-toolchain/runtime-pic/lib/libc++abi.so.1": "a4dd7c8cce47a73f96bfb0edb740f39da62382c43275eb38e4b391084bb6955b",
+    "full-wpe-assembly-work/shared-toolchain/runtime-pic/lib/libunwind.so.1": "aae9ea3540f0cc445297e66fc3ceb35334b6247075f6e886afebc36db484fc03",
+    "sysroot-strict-sdk/include/dunit/syscall.h": "1027d9dea622b04c09ec1808d46b591739860cbd644fbd20174deecd8587835a",
+    "sysroot-strict-sdk/lib/ld-musl-x86_64.so.1": "bfdebe880cbda8b236e682292ee58cb67a23a4846770dea78d2459f13ddfc216",
+    "sysroot-strict-sdk/lib/libc.a": "eb29b923b8aa88ef19c141c26805a790a09a7e25929e4aa4237f76b35d2fcd53",
+    "sysroot-strict-sdk/lib/libc.so": "bfdebe880cbda8b236e682292ee58cb67a23a4846770dea78d2459f13ddfc216"
+  },
+  "scope": "Exact current localized native x86_64 C++ static and shared runtime plus isolated guest fixtures; not full SDK/stock release, WPE engine, browser page, web access or hardware qualification.",
+  "source_adapters": {
+    "after": {
+      "libcxxabi/src/cxa_guard_impl.h": "1e11232ed30870f1714576f1aef28fd4e825c15f83b6aa607fe472d7f648ff49",
+      "libcxxabi/src/cxa_thread_atexit.cpp": "fecfad7758506ae1c611e027f0797c79e84b3017ca67df740a604440ecd3d9e4"
+    },
+    "before": {
+      "libcxxabi/src/cxa_guard_impl.h": "a797e74fdd91db19cfe8df5ce8a8a8b5ac1ecc0386fe9675476c786b40d34853",
+      "libcxxabi/src/cxa_thread_atexit.cpp": "fc3b8339aed4af2fbc113ca0bf01160b914f55b5c97d8f53786ad0e6c76aab15"
+    }
+  },
+  "source_wing_shared_profile": "0879ae6b9be0894cba0526bb6921d035a20079a0",
+  "sysroot": {
+    "include/dunit/syscall.h": "1027d9dea622b04c09ec1808d46b591739860cbd644fbd20174deecd8587835a",
+    "lib/Scrt1.o": "2c14f612d59e4058994ea322457c1205f61f02c23ccffa1376198742c615ddc7",
+    "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+    "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+    "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+    "lib/ld-musl-x86_64.so.1": "bfdebe880cbda8b236e682292ee58cb67a23a4846770dea78d2459f13ddfc216",
+    "lib/libc.a": "eb29b923b8aa88ef19c141c26805a790a09a7e25929e4aa4237f76b35d2fcd53",
+    "lib/libc.so": "bfdebe880cbda8b236e682292ee58cb67a23a4846770dea78d2459f13ddfc216"
+  }
+}
