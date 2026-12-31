@@ -1,0 +1,151 @@
+{
+  "external_strong_references": 555,
+  "external_weak_references": 1,
+  "first_30_webcore_groups": [
+    [
+      "Style",
+      45
+    ],
+    [
+      "ScriptExecutionContext",
+      18
+    ],
+    [
+      "FrameLoader",
+      17
+    ],
+    [
+      "HTMLNames",
+      17
+    ],
+    [
+      "SecurityOrigin",
+      11
+    ],
+    [
+      "InspectorInstrumentation",
+      11
+    ],
+    [
+      "TreeScope",
+      9
+    ],
+    [
+      "AXObjectCache",
+      8
+    ],
+    [
+      "LocalFrameView",
+      8
+    ],
+    [
+      "SecurityContext",
+      8
+    ],
+    [
+      "DocumentFontLoader",
+      8
+    ],
+    [
+      "EventLoopTaskGroup",
+      8
+    ],
+    [
+      "Page",
+      8
+    ],
+    [
+      "EventTarget",
+      7
+    ],
+    [
+      "LocalDOMWindow",
+      7
+    ],
+    [
+      "LocalFrameViewLayoutContext",
+      7
+    ],
+    [
+      "RenderView",
+      6
+    ],
+    [
+      "ContentSecurityPolicy",
+      6
+    ],
+    [
+      "SVGDocumentExtensions",
+      6
+    ],
+    [
+      "RenderObject",
+      5
+    ],
+    [
+      "ReportingScope",
+      5
+    ],
+    [
+      "RenderTreeUpdater",
+      5
+    ],
+    [
+      "CachedResourceClient",
+      5
+    ],
+    [
+      "Range",
+      5
+    ],
+    [
+      "Editor",
+      5
+    ],
+    [
+      "EventHandler",
+      4
+    ],
+    [
+      "CSSFontSelector",
+      4
+    ],
+    [
+      "ScriptController",
+      4
+    ],
+    [
+      "NavigationScheduler",
+      4
+    ],
+    [
+      "ExtensionStyleSheets",
+      4
+    ]
+  ],
+  "full_section_graph_sha256": "c97f5523fca0e964066971a9c9b9a64a368bbd054dba41869b6107ba5f59f92d",
+  "full_symbol_inventory_sha256": "68429cd8f89203a3c64cfba6968517202bf8969a79f8f27957798764f48fa8ac",
+  "objects": [
+    "ContainerNode",
+    "Document",
+    "Element",
+    "HTMLDocument",
+    "Node",
+    "witness"
+  ],
+  "root_sections": [
+    [
+      "witness",
+      ".text.main"
+    ]
+  ],
+  "scope": "Read only local ELF64 ET_REL to trace compiled object dependencies.\n\nApproximate section graph, not ld and not a runtime test. It follows actual\nallocatable-section relocations rooted in witness main and constructor roots;\nall available same-name definitions are retained conservatively. It does not\nsimulate archive extraction, symbol interposition, COMDAT selection, unwind\ntables, or dynamic linkage.",
+  "visited_sections": 866,
+  "witness": {
+    "bytes": 9000,
+    "planned_checks": 18,
+    "replay_identical": true,
+    "runtime": "not tested",
+    "sha256": "6825e89bd3d4ffd1ab594e6ac8b62f391a7da8ca316f5dedf82b7d0704854a4d"
+  }
+}
