@@ -1,0 +1,286 @@
+{
+  "actual_overlay_files": {
+    "/app/init": {
+      "sha256": "c08842dbac52ff5d168c41039a22deec8e2f0a33d697c0755447aa0ecbc89469",
+      "size": 94536
+    },
+    "/data/native-soup-test-ca.pem": {
+      "sha256": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+      "size": 615
+    },
+    "/system/boot-services/net-https-soup-native.toml": {
+      "sha256": "afd5d2226ab04b6555c5c4f1694b3a840d6ab0c961f4fc4b934b0056288ab834",
+      "size": 112
+    },
+    "/system/boot-services/netd-ipv4.conf": {
+      "sha256": "1bb0bfc531078b0cb6f492bcea2e7213834db605c68013af0735ba4ef3fc3f38",
+      "size": 29
+    },
+    "/system/boot-services/netd.toml": {
+      "sha256": "a1caf9c20fbe6809173a8272f29789ffe558ecd97b0c2d83f8835cd419635a32",
+      "size": 211
+    },
+    "/system/libexec/net-https-soup-native": {
+      "sha256": "f3d7788ceb415da74ed9fe7a1610d3596693b23f6d7d8660a4f17ce6287884fd",
+      "size": 9629624
+    },
+    "/system/libexec/netd": {
+      "sha256": "76aecdc64e9530d1fcabfa927886b60ace181e834c59da5a471d1d789b74f022",
+      "size": 379992
+    },
+    "/system/share/network/defaults.toml": {
+      "sha256": "cb825b92919aacbd5eef19442662d3a87967670a285df96090482d9e3e394cb5",
+      "size": 125
+    }
+  },
+  "date": "2026-12-31",
+  "dependency_provenance": [
+    "Official pinned source tarballs, historical package recipes except honest separate glib-networking candidate pin to actual rebuilt original libcrypto.",
+    "OpenSSL original libssl exact prior gate, libcrypto actual new digest recorded in ordered inputs; old historical byte equality not claimed. libcrypto cversion object embeds absolute build wrapper path; inability to compare old archive means other differences not excluded.",
+    "Actual stock raw libsoup debug-bearing archive differs old raw output; strip --strip-debug normalized archive has known exact historical normalized hash. No debug-only raw identity claim.",
+    "Historical localized native C++ runtime + actual Dunit compiler-rt and libatomic linked, no host target library member."
+  ],
+  "facade_archive_sha256": "42d8c3c5592a4b8beb5050d04f2f8dc02f9be62b05fd844517d4a8232f399891",
+  "facade_object_sha256": "55a8b733db8fbc343a6f9fad69dc69de117ebb58ebdadf1963991e7d8d7c58b5",
+  "format": 1,
+  "host_compiler_runtime_members": 0,
+  "independent_exact_native_relink_cmp_exit": 0,
+  "independent_exact_native_relink_sha256": "f3d7788ceb415da74ed9fe7a1610d3596693b23f6d7d8660a4f17ce6287884fd",
+  "limitations": [
+    "Unsupported UID/GID queries are a real production integration issue. libcrypto-lib-uid.o is actual linked upstream OPENSSL_issetugid fallback getuid()!=geteuid() || getgid()!=getegid(). Dunit musl returns identical raw ENOSYS converted uid/gid; comparison is not a meaningful authority/env-security check. Clean bounded PID1 fixture and explicitly verified CA do not qualify arbitrary environment or OpenSSL config handling. Production must review Dunit native authority and fail-closed config without fake POSIX identity.",
+    "Actual TLS fixture authenticates explicit test CA and SAN, rejects wrong host/expired/untrusted. Downgrade not followed by explicit client SOUP_MESSAGE_NO_REDIRECT, not the default Soup redirect policy.",
+    "No broad POSIX, dynamic dependency closure, full WebKit NetworkProcess, browser sandbox, real Internet, media or screenshot claim. Public guest attempted real DNS separately and encountered upstream network unreachable; this artificial 192.0.2.* peer is isolated."
+  ],
+  "link_map_sha256": "f10a3067950e914f1a818310a01ed36be972b64b9008b41ffc83c1d743486066",
+  "musl_gitlink": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+  "observed_unsupported_syscall_sentinels": [
+    {
+      "assessment": "Known mallocng allocator fallback: pinned malloc.c sets ctx.brk=-1 after failed growth and uses mmap.",
+      "count": 2,
+      "name": "__NR_brk",
+      "number": 1145307140
+    },
+    {
+      "count": 1,
+      "name": "__NR_getuid",
+      "number": 1145307217
+    },
+    {
+      "count": 1,
+      "name": "__NR_geteuid",
+      "number": 1145307222
+    },
+    {
+      "count": 1,
+      "name": "__NR_getgid",
+      "number": 1145307219
+    },
+    {
+      "count": 1,
+      "name": "__NR_getegid",
+      "number": 1145307223
+    },
+    {
+      "assessment": "Likely GLib thread naming (actual linked pthread_getname_np and pthread_setname_np issue PR_GET_NAME/PR_SET_NAME; upstream GThread name code not a security pass). Raw serial does not identify operation or call site. gtestutils also links PR_SET_DUMPABLE. Generic prctl remains unsupported.",
+      "count": 4,
+      "name": "__NR_prctl",
+      "number": 1145307272
+    }
+  ],
+  "ordered_native_link_archives": [
+    {
+      "name": "libsoup-3.0-candidate-nodebug.a",
+      "sha256": "279cb7630db7debc62ddce19a8fe4b2eb3a1c0724a0e0b2e15c2a37ea5543fcb",
+      "size": 1645634
+    },
+    {
+      "name": "libgioopenssl-candidate-nodebug.a",
+      "sha256": "ab27565eafdf060f67b3bf98e713d3ebaeb321420b496781878913d95c307a98",
+      "size": 297582
+    },
+    {
+      "name": "libssl.a",
+      "sha256": "c7db36f6da732915685b45d3dac396b06d9b64df94529bd5b119eade5e111b1b",
+      "size": 1948968
+    },
+    {
+      "name": "libcrypto.a",
+      "sha256": "610912d3ab43aa3f8d4266a75e332180e1c65e868f19a1291ad1b1256e9f5e76",
+      "size": 9733302
+    },
+    {
+      "name": "libgio-2.0.a",
+      "sha256": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+      "size": 4553700
+    },
+    {
+      "name": "libgobject-2.0.a",
+      "sha256": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+      "size": 767232
+    },
+    {
+      "name": "libgmodule-2.0.a",
+      "sha256": "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b",
+      "size": 17446
+    },
+    {
+      "name": "libglib-2.0.a",
+      "sha256": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+      "size": 2393502
+    },
+    {
+      "name": "libffi-call.a",
+      "sha256": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf",
+      "size": 24400
+    },
+    {
+      "name": "libpcre2-8.a",
+      "sha256": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+      "size": 585834
+    },
+    {
+      "name": "libz.a",
+      "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+      "size": 143430
+    },
+    {
+      "name": "libnghttp2.a",
+      "sha256": "f997391d598dfbf3bf3b8464d3a2879ad15267e6b7ce328f1f9f3a52ef5290a3",
+      "size": 368036
+    },
+    {
+      "name": "libsqlite3.a",
+      "sha256": "12f48dd58e6c5097bfea49a0710cdaad50a5e18f1183d1c104da5e988364d1ac",
+      "size": 1856990
+    },
+    {
+      "name": "libpsl.a",
+      "sha256": "ce84096c418657b1054badecca66df9a75dd17f33da5970a56b3abb92c5f97c6",
+      "size": 80244
+    },
+    {
+      "name": "libicuuc.a",
+      "sha256": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435",
+      "size": 3786992
+    },
+    {
+      "name": "libicudata.a",
+      "sha256": "0fb30f9583288c3e7bffd06e945f840fdfa3b3f41139bc6b8b2c0cac369beac9",
+      "size": 33558868
+    },
+    {
+      "name": "libc++.a",
+      "sha256": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39",
+      "size": 1844518
+    },
+    {
+      "name": "libc++abi.a",
+      "sha256": "ae6fec1c62d92153f81074df3fb2945c51db8c2fce8034fa449456ef784e459b",
+      "size": 707732
+    },
+    {
+      "name": "libunwind.a",
+      "sha256": "e6ea0898d5f4bc31c1dd1fcd448398fa97a97667bfe9e22476fa8fdd64e58803",
+      "size": 125418
+    },
+    {
+      "name": "libatomic.a",
+      "sha256": "74aabdc78d5679ea6a229850c939ab3057572fb88d250d3cacd77f662542528c",
+      "size": 23204
+    },
+    {
+      "name": "libclang_rt.builtins-x86_64.a",
+      "sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+      "size": 233936
+    }
+  ],
+  "pinned_backend_helper_sha256": "3896f861c53bfc4c33416a8813007e912b4db6d87f2d5549725e1d2d9c442011",
+  "qemu": {
+    "actual_flags": "--build --image-profile minimal --config limine_dwm.conf --net-https --accel tcg --cpus 2 --mem 1G --qmp-transport stdio --qemu-arg=-cpu --qemu-arg=max --boot-timeout 240 --timeout 420 --post-boot-delay 1 --settle 4 --linger 10",
+    "controlled_peer": {
+      "bytes": 12616,
+      "errors": [],
+      "ok": true,
+      "packets": 65,
+      "protocols": [
+        "ARP",
+        "UDP",
+        "DNS",
+        "TCP",
+        "TLS 1.3 (OpenSSL)",
+        "HTTP/1.1"
+      ],
+      "responses": 38,
+      "stages": [
+        "conflict_injected",
+        "dns_resolved",
+        "downgrade_sent",
+        "expired_attempted",
+        "redirect_sent",
+        "tls_gzip_chunked_sent",
+        "tls_handshake_ok",
+        "untrusted_attempted",
+        "wrong_san_attempted"
+      ],
+      "transport": "localhost-tcp-qemu-socket"
+    },
+    "forbidden_hits": [],
+    "guest_exit": 0,
+    "guest_pid": 3,
+    "harness": "tools/qemu_test.py",
+    "harness_exit": 0,
+    "harness_sha256": "8cccc0fbf4e8f1a2340fc4e2c454159b689e1c33ec8e8e57c89a0ba2f54d9a07",
+    "initrd_sha256": "0b7739c5b53cafbf9f21a9e888644596e7566e688c526c7b207adcb98eb8852f",
+    "iso_sha256": "74d3815db512b551876b4f9fc64394b4b68abee16640460fff3cfba01e449de9",
+    "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+    "marker_manifest_sha256": "7c1378a02583ed962799193a5fa3522bdcf1b86dfbad9fd13cc18787352a4ba0",
+    "missing_markers": [],
+    "note": "Actual CLI overrides marker manifest historic smoke config with non-smoke limine_dwm.conf. Marker file is exact tested manifest, including trusted_entropy true. Firmware path varies by host.",
+    "observed_markers": [
+      "[CLOCK] source=hpet resolution_ns=10 event=pit-100hz",
+      "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1 trusted=ready source=virtio",
+      "[STDOUT] [INIT] net-https-soup-native: registered",
+      "[STDOUT] [INIT] net-https-soup-native: network grant delivered",
+      "[STDOUT] [INIT] net-https-soup-native: spawn pid=3",
+      "[STDOUT] SOUP_CONTROLLED scoped real TCP socket ready",
+      "[STDOUT] [NETD] IPv4 static bound 192.0.2.12",
+      "[STDOUT] SOUP_CONTROLLED TLS13 verified CA hostname DNS redirect chunked gzip exact body",
+      "[STDOUT] SOUP_CONTROLLED downgrade not followed by explicit client policy",
+      "[STDOUT] SOUP_CERT_RESULT wrong-host bits=2 connection=REJECTED",
+      "[STDOUT] SOUP_CERT_RESULT expired bits=8 connection=REJECTED",
+      "[STDOUT] SOUP_CERT_RESULT untrusted bits=1 connection=REJECTED",
+      "[STDOUT] SOUP_CONTROLLED wrong hostname expired and untrusted certificates rejected",
+      "[STDOUT] [NETD] IPv4 static conflict 192.0.2.12",
+      "[STDOUT] SOUP_CONTROLLED network withdrawal reported error",
+      "[STDOUT] SOUP_CONTROLLED DONE PASS",
+      "[PROCESS-RUN] exited pid=3 code=0",
+      "[STDOUT] [INIT] net-https-soup-native: exited cleanly (code 0)",
+      "[STDOUT] [INIT] net-https-soup-native: stopped (restart policy)"
+    ],
+    "peer": "tools/net_https_transport.py",
+    "peer_sha256": "83068812f707636b181b487603042da8f866bbbfb172ba063ffc5c3b051d5248",
+    "serial_sha256": "1784b687c6255931290b0290ff093135ef4366c8b1fb6935b1d732eb9048298f"
+  },
+  "raw_glib_networking_archive_sha256": "2c3f7c2aa195358db207937d6c6bb1166e5b088b70bd524f99f09022124b85e2",
+  "raw_soup_archive_sha256": "79e9af2a02567d9be7d11348a3cf602ec32f39c69e5d9cdbc59a6057b4eb7c2c",
+  "scope": "Native actual SoupSession 3.8.2, GIO 2.90.3 and glib-networking 2.90.1 OpenSSL backend with OpenSSL 3.5.10, strict controlled HTTPS through stock scoped PID1/netd and exact original E1000 peer. Not public Internet or full WebKit.",
+  "sdk_libc_sha256": "eb29b923b8aa88ef19c141c26805a790a09a7e25929e4aa4237f76b35d2fcd53",
+  "sdk_native_compiler_sha256": "57ae6db6d3ccd89ac83403fca4ce9cea41cbb9d65acf09a55b34158661513932",
+  "source_only_builder_replay": {
+    "build_script_sha256": "8137e79bb62d60b17815a3c672cb63fc0e27a7b03a9b66864e340ac9cbe36ea0",
+    "exact_overlay_recursive_diff_exit": 0,
+    "exit": 0,
+    "guest_elf_cmp_exit": 0,
+    "native_elf_verified": true,
+    "scope": "Independent exact reconstruction from verified native staged inputs; no new QEMU needed because all eight overlay bytes match actual qualified ISO inputs. Not a complete dependency source rebuild."
+  },
+  "source_sha256": "55887e3305e83b8251d8e600a7f8c200157883d8956fafe8113fcf95e333ecb0",
+  "status": "passed",
+  "test_ca": {
+    "dcrt_sha256": "bb269253bf951def1ba4442c883f6e210acf5f5eff1579760f14aec15bf58188",
+    "der_sha256": "d51a0c0fba592d365de43c2cd64a6e5dd5062fd0052fd158fd5481df675382ee",
+    "pem_sha256": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+    "scope": "Existing controlled test peer fixture only; not a production or public trust root.",
+    "subject": "CN=Dunit Test CA 1"
+  }
+}

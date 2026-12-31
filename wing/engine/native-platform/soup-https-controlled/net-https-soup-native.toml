@@ -1,0 +1,4 @@
+name = "net-https-soup-native"
+exec = "/system/libexec/net-https-soup-native"
+net_connect = 2
+restart = "never"

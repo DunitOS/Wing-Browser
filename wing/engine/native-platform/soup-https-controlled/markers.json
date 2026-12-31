@@ -1,0 +1,38 @@
+{
+  "description": "Native actual SoupSession/GIO/OpenSSL strict HTTPS through scoped stock netd and original isolated E1000 TLS peer; not public Internet or full WebKit",
+  "run": {
+    "config": "limine_test_gui.conf",
+    "net_https": true,
+    "ready_marker": "[INIT] start: PID 1 userspace service manager",
+    "actions": [
+      {
+        "wait_marker": "SOUP_CONTROLLED DONE PASS",
+        "timeout": 220
+      }
+    ],
+    "trusted_entropy": true
+  },
+  "required": [
+    "[INIT] start: PID 1 userspace service manager",
+    "[INIT] net-https-soup-native: network grant delivered",
+    "[NETD] IPv4 static bound 192.0.2.12",
+    "SOUP_CONTROLLED scoped real TCP socket ready",
+    "SOUP_CONTROLLED TLS13 verified CA hostname DNS redirect chunked gzip exact body",
+    "SOUP_CONTROLLED downgrade not followed by explicit client policy",
+    "SOUP_CERT_RESULT wrong-host bits=",
+    "SOUP_CERT_RESULT expired bits=",
+    "SOUP_CERT_RESULT untrusted bits=",
+    "SOUP_CONTROLLED wrong hostname expired and untrusted certificates rejected",
+    "SOUP_CONTROLLED network withdrawal reported error",
+    "SOUP_CONTROLLED DONE PASS",
+    "[INIT] net-https-soup-native: exited cleanly (code 0)"
+  ],
+  "forbidden": [
+    "SOUP_CONTROLLED_FAIL",
+    "connection=ACCEPTED",
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[INIT] netd: faulted",
+    "[INIT] netd: restart"
+  ]
+}
