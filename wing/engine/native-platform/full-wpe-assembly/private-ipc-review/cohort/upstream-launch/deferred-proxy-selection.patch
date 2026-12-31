@@ -1,0 +1,353 @@
+--- a/Source/WebKit/UIProcess/Network/NetworkProcessProxy.h
++++ b/Source/WebKit/UIProcess/Network/NetworkProcessProxy.h
+@@ -383,7 +383,17 @@
+     void flushNetworkProcessIPC(CompletionHandler<void()>&&);
+ 
+ private:
++#if OS(DUNIT)
++    // Only the native UI cohort coordinator may select an unlaunched proxy.
++    // The usual factory continues to create and start a NetworkProcess.
++    friend class DunitPrivateProxySelection;
++    static Ref<NetworkProcessProxy> createUnlaunchedForNativeCohort();
++    explicit NetworkProcessProxy(bool launchImmediately = true);
++    void startNativeNetworkProcess();
++    bool m_nativeNetworkStartInvoked { false };
++#else
+     explicit NetworkProcessProxy();
++#endif
+ 
+     Type type() const final { return Type::Network; }
+ 
+--- a/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
+@@ -261,7 +261,17 @@
+     return false;
+ }
+ 
++#if OS(DUNIT)
++Ref<NetworkProcessProxy> NetworkProcessProxy::createUnlaunchedForNativeCohort()
++{
++    ASSERT(RunLoop::isMain());
++    return adoptRef(*new NetworkProcessProxy(false));
++}
++
++NetworkProcessProxy::NetworkProcessProxy(bool launchImmediately)
++#else
+ NetworkProcessProxy::NetworkProcessProxy()
++#endif
+     : AuxiliaryProcessProxy("NetworkProcess"_s, WebProcessPool::anyProcessPoolNeedsUIBackgroundAssertion() ? ShouldTakeUIBackgroundAssertion::Yes : ShouldTakeUIBackgroundAssertion::No
+     , anyProcessPoolAlwaysRunsAtBackgroundPriority() ? AlwaysRunsAtBackgroundPriority::Yes : AlwaysRunsAtBackgroundPriority::No
+     , networkProcessResponsivenessTimeout)
+@@ -277,6 +287,17 @@
+ {
+     RELEASE_LOG(Process, "%p - NetworkProcessProxy::NetworkProcessProxy", this);
+ 
++#if OS(DUNIT)
++    if (launchImmediately)
++        startNativeNetworkProcess();
++}
++
++void NetworkProcessProxy::startNativeNetworkProcess()
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    RELEASE_ASSERT(!m_nativeNetworkStartInvoked);
++    m_nativeNetworkStartInvoked = true;
++#endif
+     connect();
+     sendCreationParametersToNewProcess();
+     updateProcessAssertion();
+@@ -297,7 +318,10 @@
+ {
+     if (RefPtr downloadProxyMap = m_downloadProxyMap.get())
+         downloadProxyMap->invalidate();
+-    networkProcessesSet().remove(*this);
++#if OS(DUNIT)
++    if (m_nativeNetworkStartInvoked)
++#endif
++        networkProcessesSet().remove(*this);
+ #if PLATFORM(IOS_FAMILY)
+     removeBackgroundStateObservers();
+ #endif
+--- a/Source/WebKit/UIProcess/WebProcessProxy.h
++++ b/Source/WebKit/UIProcess/WebProcessProxy.h
+@@ -659,6 +659,15 @@
+ 
+     WebProcessProxy(WebProcessPool&, WebsiteDataStore*, IsPrewarmed, WebCore::CrossOriginMode, LockdownMode, EnhancedSecurity);
+ 
++    void launchSelectedWebProcess();
++#if OS(DUNIT)
++    // An actual main-frame proxy selected by the native UI cohort, not a
++    // dummy, prewarmed proxy or a remotely requested worker.
++    friend class DunitPrivateProxySelection;
++    static Ref<WebProcessProxy> createUnlaunchedForNativeCohort(WebProcessPool&, WebsiteDataStore&, LockdownMode, EnhancedSecurity, WebCore::CrossOriginMode);
++    bool m_nativeWebStartInvoked { false };
++#endif
++
+     // AuxiliaryProcessProxy
+     ASCIILiteral processName() const final { return "WebContent"_s; }
+ 
+--- a/Source/WebKit/UIProcess/WebProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/WebProcessProxy.cpp
+@@ -302,19 +302,36 @@
+ Ref<WebProcessProxy> WebProcessProxy::create(WebProcessPool& processPool, WebsiteDataStore* websiteDataStore, LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity, IsPrewarmed isPrewarmed, CrossOriginMode crossOriginMode, ShouldLaunchProcess shouldLaunchProcess)
+ {
+     Ref proxy = adoptRef(*new WebProcessProxy(processPool, websiteDataStore, isPrewarmed, crossOriginMode, lockdownMode, enhancedSecurity));
+-    if (shouldLaunchProcess == ShouldLaunchProcess::Yes) {
+-        if (liveProcessesLRU().computeSize() >= s_maxProcessCount) {
+-            for (auto& processPool : WebProcessPool::allProcessPools())
+-                processPool->webProcessCache().clear();
+-            if (liveProcessesLRU().computeSize() >= s_maxProcessCount)
+-                protect(liveProcessesLRU().first())->requestTermination(ProcessTerminationReason::ExceededProcessCountLimit);
+-        }
+-        ASSERT(liveProcessesLRU().computeSize() < s_maxProcessCount);
+-        liveProcessesLRU().add(proxy.get());
+-        proxy->connect();
+-    }
++    if (shouldLaunchProcess == ShouldLaunchProcess::Yes)
++        proxy->launchSelectedWebProcess();
+     return proxy;
+ }
++
++void WebProcessProxy::launchSelectedWebProcess()
++{
++#if OS(DUNIT)
++    RELEASE_ASSERT(RunLoop::isMain());
++    RELEASE_ASSERT(!m_nativeWebStartInvoked);
++    m_nativeWebStartInvoked = true;
++#endif
++    if (liveProcessesLRU().computeSize() >= s_maxProcessCount) {
++        for (auto& processPool : WebProcessPool::allProcessPools())
++            processPool->webProcessCache().clear();
++        if (liveProcessesLRU().computeSize() >= s_maxProcessCount)
++            protect(liveProcessesLRU().first())->requestTermination(ProcessTerminationReason::ExceededProcessCountLimit);
++    }
++    ASSERT(liveProcessesLRU().computeSize() < s_maxProcessCount);
++    liveProcessesLRU().add(*this);
++    connect();
++}
++
++#if OS(DUNIT)
++Ref<WebProcessProxy> WebProcessProxy::createUnlaunchedForNativeCohort(WebProcessPool& processPool, WebsiteDataStore& store, LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity, CrossOriginMode crossOriginMode)
++{
++    ASSERT(RunLoop::isMain());
++    return adoptRef(*new WebProcessProxy(processPool, &store, IsPrewarmed::No, crossOriginMode, lockdownMode, enhancedSecurity));
++}
++#endif
+ 
+ Ref<WebProcessProxy> WebProcessProxy::createForRemoteWorkers(RemoteWorkerType workerType, WebProcessPool& processPool, Site&& site, WebsiteDataStore& websiteDataStore, CrossOriginMode crossOriginMode, LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity)
+ {
+--- /dev/null
++++ b/Source/WebKit/UIProcess/DunitPrivateCohort.h
+@@ -0,0 +1,116 @@
++#pragma once
++
++#include <stdint.h>
++
++// Main-thread launcher bookkeeping, deliberately not an authority object.
++// Only the UI supervisor can call these transitions after its ordinary
++// launch/registration checks. No FD, PID lookup, syscall or IPC is exposed.
++namespace Wing::NativeIPC {
++
++enum class Role : uint8_t { Web, Network };
++enum class State : uint8_t { Empty, Prepared, Admitted, Retired };
++enum class Launch : uint8_t { Waiting, Starting, Confirmed };
++
++class PrivateCohort final {
++public:
++    using Identifier = uint64_t;
++
++    PrivateCohort() = default;
++    PrivateCohort(const PrivateCohort&) = delete;
++    PrivateCohort& operator=(const PrivateCohort&) = delete;
++    PrivateCohort(PrivateCohort&&) = delete;
++    PrivateCohort& operator=(PrivateCohort&&) = delete;
++
++    [[nodiscard]] constexpr State state() const { return state_; }
++
++    // The supervisor must already have selected both real WebKit process
++    // objects before obtaining an extra pair. These identifiers are
++    // consistency checks, never bearer credentials or PIDs.
++    [[nodiscard]] constexpr bool prepare(Identifier web, Identifier network)
++    {
++        if (state_ != State::Empty || !web || !network || web == network)
++            return reject();
++        web_.identifier = web;
++        network_.identifier = network;
++        state_ = State::Prepared;
++        return true;
++    }
++
++    // Call before handing the role's pre-created endpoint to its own
++    // normal child launcher. Always close both pending ends on refusal.
++    [[nodiscard]] constexpr bool beginLaunch(Role role, Identifier id)
++    {
++        auto* member = select(role);
++        if (state_ != State::Prepared || !matches(member, id)
++            || member->launch != Launch::Waiting)
++            return reject();
++        member->launch = Launch::Starting;
++        return true;
++    }
++
++    // Call only from the actual successful launcher completion at the
++    // selected child proxy, never in response to a web content message.
++    [[nodiscard]] constexpr bool confirmLaunch(Role role, Identifier id)
++    {
++        auto* member = select(role);
++        if (state_ != State::Prepared || !matches(member, id)
++            || member->launch != Launch::Starting)
++            return reject();
++        member->launch = Launch::Confirmed;
++        return true;
++    }
++
++    // A one-shot readiness assertion for the initial network connection.
++    // The arguments come from existing authenticated parent control
++    // connections / proxy objects, not from payload fields or PID routing.
++    [[nodiscard]] constexpr bool admit(Identifier web, Identifier network)
++    {
++        if (state_ != State::Prepared || !matches(&web_, web)
++            || !matches(&network_, network)
++            || web_.launch != Launch::Confirmed
++            || network_.launch != Launch::Confirmed)
++            return reject();
++        state_ = State::Admitted;
++        return true;
++    }
++
++    // The owner handles all resources: close pending ends, retire both
++    // members using the existing child lifecycle and cancel pending replies.
++    // An instance can never be reopened after retirement.
++    constexpr void retire()
++    {
++        state_ = State::Retired;
++        web_ = {};
++        network_ = {};
++    }
++
++private:
++    struct Member {
++        Identifier identifier { 0 };
++        Launch launch { Launch::Waiting };
++    };
++
++    constexpr Member* select(Role role)
++    {
++        switch (role) {
++        case Role::Web: return &web_;
++        case Role::Network: return &network_;
++        }
++        return nullptr;
++    }
++    static constexpr bool matches(const Member* member, Identifier id)
++    {
++        return member && id && member->identifier == id;
++    }
++    constexpr bool reject()
++    {
++        retire();
++        return false;
++    }
++
++    State state_ { State::Empty };
++    Member web_;
++    Member network_;
++};
++
++} // namespace Wing::NativeIPC
+--- /dev/null
++++ b/Source/WebKit/UIProcess/DunitPrivateProxySelection.h
+@@ -0,0 +1,80 @@
++#pragma once
++
++#if OS(DUNIT)
++
++#include "DunitPrivateCohort.h"
++#include "NetworkProcessProxy.h"
++#include "WebProcessProxy.h"
++#include "WebsiteDataStore.h"
++#include <memory>
++#include <wtf/RunLoop.h>
++
++namespace WebKit {
++
++// Selection only. This class bridges actual WebKit proxy identities to the
++// approved pure state guard. It owns the exact data store and the two
++// unlaunched proxy objects, never a global process/descriptor registry.
++// No process or IPC endpoint is started or handed out by this code.
++class DunitPrivateProxySelection final {
++public:
++    static std::unique_ptr<DunitPrivateProxySelection> create(WebProcessPool& pool, WebsiteDataStore& store, WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity, WebCore::CrossOriginMode mode)
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++        // The first native browser profile has one process-lifetime cohort.
++        // Old network processes, prewarmed WebProcesses, remote workers, etc.
++        // must never silently become members of this cohort.
++        static bool attempted = false;
++        if (attempted)
++            return nullptr;
++        attempted = true;
++        if (store.networkProcessIfExists() || NetworkProcessProxy::defaultNetworkProcess()
++            || !NetworkProcessProxy::allNetworkProcesses().isEmpty())
++            return nullptr;
++        for (auto& proxy : WebProcessProxy::allProcessMap().values()) {
++            if (!proxy->isDummyProcessProxy())
++                return nullptr;
++        }
++        auto candidate = std::unique_ptr<DunitPrivateProxySelection>(
++            new DunitPrivateProxySelection(pool, store, lockdownMode, enhancedSecurity, mode));
++        if (candidate->m_web->websiteDataStore() != candidate->m_store.ptr()
++            || candidate->m_web->processID() || candidate->m_network->processID()
++            || candidate->m_web->state() != AuxiliaryProcessProxy::State::Terminated
++            || candidate->m_network->state() != AuxiliaryProcessProxy::State::Terminated
++            || !candidate->m_state.prepare(candidate->m_web->coreProcessIdentifier().toUInt64(),
++                candidate->m_network->coreProcessIdentifier().toUInt64()))
++            return nullptr;
++        return candidate;
++    }
++
++    ~DunitPrivateProxySelection()
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++        m_state.retire();
++    }
++
++    DunitPrivateProxySelection(const DunitPrivateProxySelection&) = delete;
++    DunitPrivateProxySelection& operator=(const DunitPrivateProxySelection&) = delete;
++
++private:
++    // Reserved for the actual native supervisor integration. Do not expose
++    // raw proxy/descriptor handles through a public or message API.
++    friend class DunitPrivateCohortLauncher;
++
++    DunitPrivateProxySelection(WebProcessPool& pool, WebsiteDataStore& store,
++        WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity,
++        WebCore::CrossOriginMode mode)
++        : m_store(store)
++        , m_web(WebProcessProxy::createUnlaunchedForNativeCohort(pool, store, lockdownMode, enhancedSecurity, mode))
++        , m_network(NetworkProcessProxy::createUnlaunchedForNativeCohort())
++    {
++    }
++
++    Ref<WebsiteDataStore> m_store;
++    Ref<WebProcessProxy> m_web;
++    Ref<NetworkProcessProxy> m_network;
++    Wing::NativeIPC::PrivateCohort m_state;
++};
++
++} // namespace WebKit
++
++#endif // OS(DUNIT)
+--- a/Source/WebKit/UIProcess/WebProcessPool.cpp
++++ b/Source/WebKit/UIProcess/WebProcessPool.cpp
+@@ -97,6 +97,10 @@
+ #include "WebProcessProxyMessages.h"
+ #include "WebUserContentControllerProxy.h"
+ #include "WebsiteDataStore.h"
++
++#if OS(DUNIT)
++#include "DunitPrivateProxySelection.h"
++#endif
+ #include "WebsiteDataStoreParameters.h"
+ #include <JavaScriptCore/JSCInlines.h>
+ #include <WebCore/GamepadProvider.h>
