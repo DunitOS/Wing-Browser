@@ -1,0 +1,84 @@
+{
+  "compile_exit": 0,
+  "objects": {
+    "CSSAtRuleID.o": {
+      "bytes": 4864,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "dde59be721fa070ca386baccddef447f7e669531e042d798afb8f7b614047afc"
+    },
+    "CSSCustomPropertySyntax.o": {
+      "bytes": 24176,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "a492c3d56fe9a42a16efcd62fcebd6fe97186f30f0b6c559a9563c58ae535c3e"
+    },
+    "CSSParser.o": {
+      "bytes": 173464,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "2bad2a1cf0b0b4207addc7badecccc001ca40ec5f454eb59f2dcaf96e70533fc"
+    },
+    "CSSParserContext.o": {
+      "bytes": 10232,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "2a64566df142dc561c306a22d0cb390d3b834eac4529f3d1236c8656f8c9a399"
+    },
+    "CSSParserFastPaths.o": {
+      "bytes": 66320,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "91ede9c20783d7cae3ef95491963ba11df473248d3c1e2ca49d4fb17e1a7239e"
+    },
+    "CSSParserToken.o": {
+      "bytes": 48256,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "2924309ee5ee2110a07e4044a8a47fc81785debbade52bee44eb708f4e56eaa3"
+    },
+    "CSSParserTokenRange.o": {
+      "bytes": 7224,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "cc860fd541107af5ffdb21f318f587b908be73ebd7d2c9299a46dc5238fb048f"
+    },
+    "CSSPropertyParser.o": {
+      "bytes": 161344,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "d1131fcf66f7a57ec78397865052a143aa08a74c403dcb16cfca4fd2b0e7bc40"
+    },
+    "CSSSelector.o": {
+      "bytes": 101640,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "e6bbbfc7239041e7992e9283d8ba6682dc2bf1ddc34b0e70fe76d8ae59890bd0"
+    },
+    "CSSSelectorList.o": {
+      "bytes": 14168,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "b579df37d485e3e206a1a456f56328be081bb62525e569e6273e1cffc96e6402"
+    },
+    "CSSSelectorParser.o": {
+      "bytes": 115312,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "f587e09d500023e0e572664f8a99556f2142b5d5a08c66275dce5763edb127ce"
+    },
+    "CSSTokenizer.o": {
+      "bytes": 52136,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "1bffbc399c40282557257584b908f9daec14185b6b417b0d5f703dc807b0da1f"
+    },
+    "MutableCSSSelector.o": {
+      "bytes": 24712,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "a84a88aea6fe7adcf3ebf2d93eaa9cd975f52dea5ccc5b1356065182fa62818f"
+    },
+    "StyleSheetContents.o": {
+      "bytes": 71488,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "d51b8eb91e3f4dd650562dae16d583b33ffe11491b9976b77049b1408db30b44"
+    }
+  },
+  "prior_declaration_probe_byte_identical": {
+    "CSSParser.o": true,
+    "CSSParserContext.o": true,
+    "CSSParserFastPaths.o": false,
+    "CSSPropertyParser.o": true,
+    "CSSSelectorParser.o": true
+  },
+  "profile": "native coherent GLib WTF / new JSC declarations / AT-SPI / upstream IDL headers",
+  "runtime_tested": false
+}
