@@ -1,0 +1,814 @@
+diff --git a/Source/WebKit/Platform/IPC/Connection.h b/Source/WebKit/Platform/IPC/Connection.h
+index 2ffadfe3fd3531215e885c83034a2bf15ff23605..739d3c76f0e89c523c8948b3ce59bbb622a47ba5 100644
+--- a/Source/WebKit/Platform/IPC/Connection.h
++++ b/Source/WebKit/Platform/IPC/Connection.h
+@@ -33,6 +33,10 @@
+ #include "MessageNames.h"
+ #if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
+ #include "DunitFrameGeometry.h"
++#include "DunitBodyProtocol.h"
++#include <wtf/ThreadSafeRefCounted.h>
++#include <wtf/TZoneMalloc.h>
++#include <wtf/TZoneMallocInlines.h>
+ #endif
+ #include "MessageReceiveQueueMap.h"
+ #include "MessageReceiver.h"
+@@ -384,6 +388,9 @@ public:
+     // Set on the actual Web/UI parent connection before opening it. All other
+     // connections remain attachment-free. The selected receiver is established
+     // by the installed surface, not by an arbitrary incoming packet.
++    // Independently authorized selected supervisor/data endpoint only, before
++    // open. Never inferred from peer-controlled packets or frame selection.
++    void enableDunitBodyTransport();
+     enum class DunitFrameRole : uint8_t { None, Producer, Consumer };
+     void setDunitFrameRole(DunitFrameRole role)
+     {
+@@ -835,7 +842,63 @@ private:
+         Locker locker { m_dunitFrameLock };
+         return m_dunitFrameCredits.install(credit);
+     }
+-    gssize receiveDunitFrameAwareMessage(GError**);
++    // Receiver budget is independent of Connection lifetime. The Decoder may
++    // outlive this Connection and release its storage on a different queue.
++    class DunitBodyMemoryBudget : public ThreadSafeRefCounted<DunitBodyMemoryBudget> {
++    public:
++        bool reserve(uint32_t bytes)
++        {
++            Locker locker { m_lock };
++            return m_state.reserve(bytes);
++        }
++        void release(uint32_t bytes)
++        {
++            Locker locker { m_lock };
++            RELEASE_ASSERT(m_state.release(bytes));
++        }
++    private:
++        Lock m_lock;
++        DunitBodyBudgetState m_state WTF_GUARDED_BY_LOCK(m_lock);
++    };
++    struct DunitBodyBuffer {
++        WTF_MAKE_TZONE_ALLOCATED_INLINE(DunitBodyBuffer);
++    public:
++        DunitBodyBuffer(DunitBodyMemoryBudget& budget, uint32_t size)
++            : budget(budget), size(size) { }
++        ~DunitBodyBuffer()
++        {
++            bytes.clear(); // release actual owned storage before returning its credit
++            budget->release(size);
++        }
++        Ref<DunitBodyMemoryBudget> budget;
++        uint32_t size;
++        Vector<uint8_t> bytes;
++    };
++    bool m_dunitBodyTransportEnabled { false };
++    RefPtr<DunitBodyMemoryBudget> m_dunitBodyMemoryBudget;
++    DunitBodySenderState m_dunitBodySender;
++    DunitBodyReceiverState m_dunitBodyReceiver;
++    Vector<uint8_t> m_dunitBodyOutgoingBytes;
++    UnixFileDescriptor m_dunitBodyOutgoingSealed;
++    std::unique_ptr<DunitBodyBuffer> m_dunitBodyIncomingBuffer;
++    std::unique_ptr<RunLoop::Timer> m_dunitBodySendTimer;
++    std::unique_ptr<RunLoop::Timer> m_dunitBodyReceiveTimer;
++    std::unique_ptr<RunLoop::Timer> m_dunitBodySendAbsoluteTimer;
++    std::unique_ptr<RunLoop::Timer> m_dunitBodyReceiveAbsoluteTimer;
++    std::optional<MonotonicTime> m_dunitBodySendProgressDeadline;
++    std::optional<MonotonicTime> m_dunitBodyReceiveProgressDeadline;
++    std::optional<MonotonicTime> m_dunitBodySendAbsoluteDeadline;
++    std::optional<MonotonicTime> m_dunitBodyReceiveAbsoluteDeadline;
++    gssize receiveDunitSelectedPacket(GError**, std::unique_ptr<Decoder>&, bool&);
++    bool receiveDunitBodyPacket(const DunitBodyPacket&, UnixFileDescriptor&&, uint32_t sealedSize, std::unique_ptr<Decoder>&);
++    bool beginDunitBodyMessage(Encoder&, std::span<const uint8_t>);
++    void pumpDunitBodyTransport();
++    void monitorDunitBodyWrite();
++    void dunitBodyTransferTimedOut();
++    bool dunitBodyDeadlineExpired() const;
++    void armDunitBodySendTimeout();
++    void armDunitBodyReceiveTimeout();
++    void armDunitBodyAbsoluteTimeout(bool sending);
+ #endif
+ #if OS(ANDROID)
+     bool sendOutgoingHardwareBuffers();
+diff --git a/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp b/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp
+index a161051129fdb107ecb2cbc148d656b54a188310..18bcabc29d36105eded5aa32b46d0be6cd752bc0 100644
+--- a/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp
++++ b/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp
+@@ -41,6 +41,7 @@
+ #include <climits>
+ #include <dunit/syscall.h>
+ #include <fcntl.h>
++#include <sys/mman.h>
+ #include <unistd.h>
+ #endif
+ #endif
+@@ -107,6 +108,9 @@ private:
+ };
+
+ static_assert(sizeof(MessageInfo) + sizeof(AttachmentInfo) * s_attachmentMaxAmount <= s_messageMaxSize, "s_messageMaxSize is too small.");
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++static_assert(dunitInlineMessageMaxSize - sizeof(MessageInfo) == dunitBodyInlineLimit);
++#endif
+
+ #if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
+ // Only the registered Web/UI surface's generated chunk message may carry
+@@ -163,14 +167,43 @@ static gssize dunitPacketError(GError** error)
+     return dunitInlineFailure(error, g_io_error_from_errno(errno), "Native local packet operation failed");
+ }
+
+-// The one ConnectionGLib reader probes the ordinary op first. EOPNOTSUPP
+-// means a sealed message has not been consumed. Only a selected consumer
+-// may use op4, and its canonical envelope and generated destination are
+-// checked before the real Decoder is handed that immutable descriptor.
++static bool dunitBodyMessageAllowed(const DunitBodyIdentity& identity)
++{
++    if (!WTF::isValidEnum<MessageName>(identity.message))
++        return false;
++    auto message = static_cast<MessageName>(identity.message);
++    if (receiverName(message) == ReceiverName::Invalid || messageIsSync(message) != identity.sync)
++        return false;
++    // These private generated frame messages never enter the generic body
++    // protocol, even if a hostile peer constructs an oversized encoding.
++    switch (message) {
++    case MessageName::AcceleratedBackingStore_DunitSHMChunk:
++    case MessageName::AcceleratedSurface_DunitFrameTransportReady:
++    case MessageName::AcceleratedSurface_DunitSHMChunkAck:
++    case MessageName::AcceleratedSurface_DunitSHMPresented:
++    case MessageName::AcceleratedSurface_DunitSHMReleased:
++    case MessageName::AcceleratedSurface_DunitSHMRejected:
++        return false;
++    default:
++        return true;
++    }
++}
++
++static bool dunitBodyDecoderMatches(const Decoder& decoder, const DunitBodyIdentity& identity)
++{
++    return decoder.isValid() && static_cast<uint16_t>(decoder.messageName()) == identity.message
++        && decoder.destinationID() == identity.destination && decoder.isSyncMessage() == identity.sync;
++}
++
++// The only ConnectionGLib reader. EOPNOTSUPP means ordinary op2 did not
++// consume a sealed packet. Speculatively reserve the frame credit if eligible;
++// selected body endpoints may receive one transient FD even when a frame
++// Decoder already owns its credit. The disjoint header classifies that FD
++// after op4. No unapproved frame descriptor may reach an app Decoder.
+ IGNORE_CLANG_WARNINGS_BEGIN("unsafe-buffer-usage")
+-gssize Connection::receiveDunitFrameAwareMessage(GError** error)
++gssize Connection::receiveDunitSelectedPacket(GError** error, std::unique_ptr<Decoder>& completedBody, bool& consumed)
+ {
+-    ASSERT(m_dunitFrameRole == DunitFrameRole::Consumer);
++    ASSERT(m_dunitBodyTransportEnabled || m_dunitFrameRole == DunitFrameRole::Consumer);
+     auto surface = dunitFrameSurface();
+     auto buffer = m_readBuffer.mutableSpan();
+     if (g_cancellable_is_cancelled(m_cancellable.get()))
+@@ -181,17 +214,18 @@ gssize Connection::receiveDunitFrameAwareMessage(GError** error)
+     auto read = syscall(SYS_LOCAL_PACKET_OP, 2L, fd, buffer.data(), static_cast<long>(dunitInlineMessageMaxSize), 0L, 0L);
+     UnixFileDescriptor sealed;
+     uint32_t sealedSize = 0;
++    bool frameReserved = false;
+     if (read < 0 && errno == EOPNOTSUPP) {
+-        // Unlike the honest producer's one-credit state, this gate protects
+-        // the UI from a compromised WebProcess. Reserve before dequeueing
+-        // the attachment, so the app decoder queue cannot accumulate FDs.
+-        if (!reserveDunitFrameCredit(surface))
++        if (m_dunitFrameRole == DunitFrameRole::Consumer)
++            frameReserved = reserveDunitFrameCredit(surface);
++        if (!frameReserved && !m_dunitBodyTransportEnabled)
+             return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Unselected or excess native frame credit");
+         uint32_t received = UINT32_MAX;
+         read = syscall(SYS_LOCAL_PACKET_OP, 4L, fd, buffer.data(), static_cast<long>(dunitInlineMessageMaxSize), 0L, &received);
+-        if (read <= 0)
+-            cancelDunitFrameAdmission(surface);
+-        else {
++        if (read <= 0) {
++            if (frameReserved)
++                cancelDunitFrameAdmission(surface);
++        } else {
+             if (received >= INT_MAX)
+                 return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Invalid native sealed descriptor");
+             sealed = UnixFileDescriptor { static_cast<int>(received), UnixFileDescriptor::Adopt };
+@@ -204,23 +238,40 @@ gssize Connection::receiveDunitFrameAwareMessage(GError** error)
+         return dunitPacketError(error);
+     if (!read)
+         return 0;
++    if (static_cast<size_t>(read) > dunitInlineMessageMaxSize)
++        return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Oversize native packet");
++    auto packetBytes = buffer.first(static_cast<size_t>(read));
++    if (dunitBodyHasMagic(packetBytes)) {
++        if (frameReserved)
++            cancelDunitFrameAdmission(surface);
++        auto packet = decodeDunitBodyPacket(packetBytes);
++        if (!m_dunitBodyTransportEnabled || !packet
++            || !receiveDunitBodyPacket(*packet, WTF::move(sealed), sealedSize, completedBody))
++            return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Invalid selected native body packet or credit");
++        consumed = true;
++        return read;
++    }
++    // Only the disjoint raw body ACK can interleave with a partially sent
++    // body. Ordinary generated messages must retain their sender FIFO order.
++    if (m_dunitBodyReceiver.active())
++        return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Unexpected app packet during native body transfer");
+     auto metadataBytes = sealed ? sizeof(AttachmentInfo) : 0;
+     auto prefixBytes = sizeof(MessageInfo) + metadataBytes;
+-    if (static_cast<size_t>(read) < prefixBytes || static_cast<size_t>(read) > dunitInlineMessageMaxSize)
++    if (static_cast<size_t>(read) < prefixBytes)
+         return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Truncated native frame packet");
+     MessageInfo canonical(static_cast<size_t>(read) - prefixBytes, sealed ? 1 : 0);
+     if (std::memcmp(buffer.data(), &canonical, sizeof canonical))
+         return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Noncanonical native frame header");
+-    auto body = buffer.subspan(prefixBytes, static_cast<size_t>(read) - prefixBytes);
++    auto body = packetBytes.subspan(prefixBytes);
+     if (sealed) {
+         AttachmentInfo attachment;
+         auto credit = dunitFrameChunkCredit(body, surface, sealedSize);
+-        if (std::memcmp(buffer.data() + sizeof canonical, &attachment, sizeof attachment) || !credit
++        if (!frameReserved || m_dunitFrameRole != DunitFrameRole::Consumer
++            || std::memcmp(buffer.data() + sizeof canonical, &attachment, sizeof attachment) || !credit
+             || !installDunitFrameCredit(*credit))
+             return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Unexpected native frame attachment, destination or credit");
+         m_fileDescriptors.append(WTF::move(sealed));
+     } else {
+-        // Never allow an attachmentless chunk into the app decoder queue.
+         auto decoder = Decoder::create(body, { });
+         if (decoder && decoder->messageName() == MessageName::AcceleratedBackingStore_DunitSHMChunk)
+             return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Native frame chunk lacks sealed descriptor");
+@@ -229,6 +280,230 @@ gssize Connection::receiveDunitFrameAwareMessage(GError** error)
+     return read;
+ }
+
++bool Connection::receiveDunitBodyPacket(const DunitBodyPacket& packet, UnixFileDescriptor&& sealed, uint32_t sealedSize, std::unique_ptr<Decoder>& completedBody)
++{
++    if (dunitBodyDeadlineExpired() || !dunitBodyMessageAllowed(packet.identity))
++        return false;
++    if (packet.kind == DunitBodyKind::Ack) {
++        if (sealed || sealedSize || !m_dunitBodySender.acknowledge(packet))
++            return false;
++        if (m_dunitBodySender.active())
++            armDunitBodySendTimeout();
++        else {
++            m_dunitBodyOutgoingBytes.clear();
++            if (m_dunitBodySendTimer)
++                m_dunitBodySendTimer->stop();
++            if (m_dunitBodySendAbsoluteTimer)
++                m_dunitBodySendAbsoluteTimer->stop();
++            m_dunitBodySendProgressDeadline.reset();
++            m_dunitBodySendAbsoluteDeadline.reset();
++        }
++        return true;
++    }
++    if (!sealed || sealedSize != packet.length || !m_dunitBodyReceiver.accepts(packet))
++        return false;
++    if (!m_dunitBodyReceiver.active()) {
++        if (m_dunitBodyIncomingBuffer || !m_dunitBodyMemoryBudget
++            || !m_dunitBodyMemoryBudget->reserve(packet.identity.total))
++            return false;
++        m_dunitBodyIncomingBuffer = makeUnique<DunitBodyBuffer>(*m_dunitBodyMemoryBudget, packet.identity.total);
++        auto& bytes = m_dunitBodyIncomingBuffer->bytes;
++        armDunitBodyAbsoluteTimeout(false);
++        if (!bytes.tryReserveInitialCapacity(packet.identity.total) || !bytes.tryGrow(packet.identity.total)
++            || bytes.capacity() != packet.identity.total)
++            return false;
++    }
++    if (!m_dunitBodyIncomingBuffer || m_dunitBodyIncomingBuffer->size != packet.identity.total)
++        return false;
++    auto& bytes = m_dunitBodyIncomingBuffer->bytes;
++    auto* mapped = mmap(nullptr, packet.length, PROT_READ, MAP_SHARED, sealed.value(), 0);
++    if (mapped == MAP_FAILED)
++        return false;
++    std::memcpy(bytes.mutableSpan().subspan(packet.offset, packet.length).data(), mapped, packet.length);
++    auto unmapped = munmap(mapped, packet.length);
++    auto closed = close(sealed.release());
++    if (unmapped || closed)
++        return false;
++    // Validate the genuine encoded header before accepting the first chunk.
++    // A small bounded prefix includes the flags, name, destination and sync ID.
++    if (!packet.offset) {
++        auto prefix = Decoder::create(bytes.span().first(64), { });
++        if (!prefix || !dunitBodyDecoderMatches(*prefix, packet.identity))
++            return false;
++    }
++    if (!m_dunitBodyReceiver.didCopy(packet))
++        return false;
++    armDunitBodyReceiveTimeout();
++    if (m_dunitBodyReceiver.complete()) {
++        auto storage = WTF::move(m_dunitBodyIncomingBuffer);
++        std::span<const uint8_t> body = storage->bytes.span();
++        // Ownership moves into the true Decoder. The memory budget stays
++        // charged until that owned buffer is destroyed, even after dispatch
++        // or Connection close. No Connection reference is captured.
++        auto decoder = Decoder::create(body, [storage = WTF::move(storage)](auto) mutable { storage.reset(); }, { });
++        if (!decoder || !dunitBodyDecoderMatches(*decoder, packet.identity))
++            return false;
++        completedBody = WTF::move(decoder);
++    }
++    return true;
++}
++
++void Connection::enableDunitBodyTransport()
++{
++    RELEASE_ASSERT(!m_isConnected && !m_dunitBodyTransportEnabled);
++    m_dunitBodyTransportEnabled = true;
++    m_dunitBodyMemoryBudget = adoptRef(*new DunitBodyMemoryBudget);
++}
++
++bool Connection::dunitBodyDeadlineExpired() const
++{
++    auto now = MonotonicTime::now();
++    auto expired = [now](const std::optional<MonotonicTime>& deadline) {
++        return deadline && now >= *deadline;
++    };
++    return expired(m_dunitBodySendProgressDeadline) || expired(m_dunitBodyReceiveProgressDeadline)
++        || expired(m_dunitBodySendAbsoluteDeadline) || expired(m_dunitBodyReceiveAbsoluteDeadline);
++}
++
++void Connection::dunitBodyTransferTimedOut()
++{
++    if (m_isConnected) {
++        RELEASE_LOG_ERROR(IPC, "Selected native body transport progress timeout");
++        connectionDidClose();
++    }
++}
++
++void Connection::armDunitBodySendTimeout()
++{
++    if (!m_dunitBodySendTimer)
++        m_dunitBodySendTimer = makeUnique<RunLoop::Timer>(Ref { m_connectionQueue->runLoop() }, "Connection::DunitBodySendTimeout"_s, this, &Connection::dunitBodyTransferTimedOut);
++    m_dunitBodySendProgressDeadline = MonotonicTime::now() + 30_s;
++    m_dunitBodySendTimer->startOneShot(30_s);
++}
++
++void Connection::armDunitBodyReceiveTimeout()
++{
++    if (!m_dunitBodyReceiveTimer)
++        m_dunitBodyReceiveTimer = makeUnique<RunLoop::Timer>(Ref { m_connectionQueue->runLoop() }, "Connection::DunitBodyReceiveTimeout"_s, this, &Connection::dunitBodyTransferTimedOut);
++    m_dunitBodyReceiveProgressDeadline = MonotonicTime::now() + 30_s;
++    m_dunitBodyReceiveTimer->startOneShot(30_s);
++}
++
++void Connection::armDunitBodyAbsoluteTimeout(bool sending)
++{
++    auto& timer = sending ? m_dunitBodySendAbsoluteTimer : m_dunitBodyReceiveAbsoluteTimer;
++    auto& deadline = sending ? m_dunitBodySendAbsoluteDeadline : m_dunitBodyReceiveAbsoluteDeadline;
++    if (!timer)
++        timer = makeUnique<RunLoop::Timer>(Ref { m_connectionQueue->runLoop() }, "Connection::DunitBodyAbsoluteTimeout"_s, this, &Connection::dunitBodyTransferTimedOut);
++    // Never reset this total transfer deadline on a partial chunk/ACK.
++    RELEASE_ASSERT(!timer->isActive() && !deadline);
++    deadline = MonotonicTime::now() + 120_s;
++    timer->startOneShot(120_s);
++}
++
++bool Connection::beginDunitBodyMessage(Encoder& encoder, std::span<const uint8_t> body)
++{
++    if (!m_dunitBodyTransportEnabled || m_dunitBodySender.active() || body.size() > dunitBodyMaxBytes
++        || !dunitBodyMessageAllowed({ 1, encoder.destinationID(), static_cast<uint32_t>(body.size()), static_cast<uint16_t>(encoder.messageName()), encoder.isSyncMessage() })
++        || !m_dunitBodyOutgoingBytes.isEmpty() || m_dunitBodyOutgoingSealed
++        || !m_dunitBodyOutgoingBytes.tryAppend(body)
++        || !m_dunitBodySender.begin(static_cast<uint16_t>(encoder.messageName()), encoder.destinationID(), encoder.isSyncMessage(), static_cast<uint32_t>(body.size()))) {
++        RELEASE_LOG_ERROR(IPC, "Rejected unauthorized, oversized or unavailable native body message");
++        connectionDidClose();
++        return false;
++    }
++    // The original Encoder is going away. The bounded owned byte copy is
++    // retained until the exact final ACK; no mutable shared body or FD.
++    armDunitBodyAbsoluteTimeout(true);
++    armDunitBodySendTimeout();
++    pumpDunitBodyTransport();
++    return false; // stop the ordinary FIFO until the complete body is ACKed
++}
++
++void Connection::monitorDunitBodyWrite()
++{
++    // If an ordinary UnixMessage already owns the existing write monitor,
++    // its retry callback pumps this transport as well. Never add a writer.
++    if (m_hasPendingOutputMessage)
++        return;
++    m_hasPendingOutputMessage = true;
++    m_writeSocketMonitor.start(m_socket.get(), G_IO_OUT, m_connectionQueue->runLoop(), m_cancellable.get(), [this, protectedThis = protect(*this)](GIOCondition condition) -> gboolean {
++        m_connectionQueue->dispatch([this, protectedThis = protect(*this), condition] {
++            m_writeSocketMonitor.stop();
++            m_hasPendingOutputMessage = false;
++            if (!m_isConnected)
++                return;
++            if (!(condition & G_IO_OUT)) {
++                connectionDidClose();
++                return;
++            }
++            pumpDunitBodyTransport();
++            if (m_isConnected)
++                sendOutgoingMessages();
++        });
++        return G_SOURCE_REMOVE;
++    });
++}
++
++void Connection::pumpDunitBodyTransport()
++{
++    if (!m_isConnected || !m_dunitBodyTransportEnabled)
++        return;
++    if (dunitBodyDeadlineExpired()) {
++        dunitBodyTransferTimedOut();
++        return;
++    }
++    auto fd = static_cast<long>(g_socket_get_fd(m_socket.get()));
++    // ACK priority is independent of the app FIFO. Both peers may be sending
++    // a large body concurrently, or dispatching a nested sync request.
++    if (auto ack = m_dunitBodyReceiver.pendingAck()) {
++        auto wire = encodeDunitBodyPacket(*ack);
++        auto sent = syscall(SYS_LOCAL_PACKET_OP, 1L, fd, wire.data(), static_cast<long>(wire.size()), 0L, 0L);
++        if (sent < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
++            monitorDunitBodyWrite();
++            return;
++        }
++        if (sent != static_cast<long>(wire.size()) || !m_dunitBodyReceiver.didSendAck(*ack)) {
++            connectionDidClose();
++            return;
++        }
++        if (m_dunitBodyReceiver.active())
++            armDunitBodyReceiveTimeout();
++        else {
++            if (m_dunitBodyReceiveTimer)
++                m_dunitBodyReceiveTimer->stop();
++            if (m_dunitBodyReceiveAbsoluteTimer)
++                m_dunitBodyReceiveAbsoluteTimer->stop();
++            m_dunitBodyReceiveProgressDeadline.reset();
++            m_dunitBodyReceiveAbsoluteDeadline.reset();
++        }
++    }
++    auto chunk = m_dunitBodySender.next();
++    if (!chunk)
++        return;
++    if (!m_dunitBodyOutgoingSealed) {
++        auto bytes = m_dunitBodyOutgoingBytes.span().subspan(chunk->offset, chunk->length);
++        auto sealed = syscall(SYS_SEALED_BUFFER_OP, 0L, bytes.data(), static_cast<long>(bytes.size()), 0L, 0L, 0L);
++        if (sealed < 0 || sealed >= INT_MAX) {
++            connectionDidClose();
++            return;
++        }
++        m_dunitBodyOutgoingSealed = UnixFileDescriptor { static_cast<int>(sealed), UnixFileDescriptor::Adopt };
++    }
++    auto wire = encodeDunitBodyPacket(*chunk);
++    auto sent = syscall(SYS_LOCAL_PACKET_OP, 3L, fd, wire.data(), static_cast<long>(wire.size()), 0L, static_cast<long>(m_dunitBodyOutgoingSealed.value()));
++    if (sent < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
++        monitorDunitBodyWrite();
++        return; // identical sealed chunk and serial retained on EAGAIN
++    }
++    if (sent != static_cast<long>(wire.size()) || !m_dunitBodySender.didSend(*chunk)) {
++        connectionDidClose();
++        return;
++    }
++    m_dunitBodyOutgoingSealed = { };
++    armDunitBodySendTimeout();
++}
++
+ static gssize sendDunitFrameMessage(GSocket* socket, const MessageInfo& info, std::span<const uint8_t> body,
+     const UnixFileDescriptor& sealed, uint64_t surface, GCancellable* cancellable, GError** error)
+ {
+@@ -279,6 +554,23 @@ void Connection::platformInvalidate()
+         Locker locker { m_dunitFrameLock };
+         m_dunitFrameCredits.close();
+     }
++    if (m_dunitBodySendTimer)
++        m_dunitBodySendTimer->stop();
++    if (m_dunitBodyReceiveTimer)
++        m_dunitBodyReceiveTimer->stop();
++    if (m_dunitBodySendAbsoluteTimer)
++        m_dunitBodySendAbsoluteTimer->stop();
++    if (m_dunitBodyReceiveAbsoluteTimer)
++        m_dunitBodyReceiveAbsoluteTimer->stop();
++    m_dunitBodySendProgressDeadline.reset();
++    m_dunitBodyReceiveProgressDeadline.reset();
++    m_dunitBodySendAbsoluteDeadline.reset();
++    m_dunitBodyReceiveAbsoluteDeadline.reset();
++    m_dunitBodySender.close();
++    m_dunitBodyReceiver.close();
++    m_dunitBodyOutgoingSealed = { };
++    m_dunitBodyOutgoingBytes.clear();
++    m_dunitBodyIncomingBuffer.reset();
+ #endif
+     GUniqueOutPtr<GError> error;
+     g_socket_close(m_socket.get(), &error.outPtr());
+@@ -475,12 +767,24 @@ void Connection::readyReadHandler()
+ #endif
+
+     while (true) {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++        // A hostile peer can keep the level-triggered read queue nonempty.
++        // Don't rely solely on callbacks scheduled on this same RunLoop for
++        // the body progress and nonresettable total deadlines.
++        if (m_dunitBodyTransportEnabled && dunitBodyDeadlineExpired()) {
++            dunitBodyTransferTimedOut();
++            return;
++        }
++#endif
+         m_readBuffer.grow(m_readBuffer.capacity());
+         m_fileDescriptors.shrink(0);
+
+         GUniqueOutPtr<GError> error;
+ #if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
+-        auto bytesRead = m_dunitFrameRole == DunitFrameRole::Consumer ? receiveDunitFrameAwareMessage(&error.outPtr())
++        std::unique_ptr<Decoder> completedBody;
++        bool consumedBodyPacket = false;
++        auto bytesRead = (m_dunitBodyTransportEnabled || m_dunitFrameRole == DunitFrameRole::Consumer)
++            ? receiveDunitSelectedPacket(&error.outPtr(), completedBody, consumedBodyPacket)
+             : readBytesFromSocket(m_socket.get(), m_readBuffer, m_fileDescriptors, m_cancellable.get(), &error.outPtr());
+ #else
+         auto bytesRead = readBytesFromSocket(m_socket.get(), m_readBuffer, m_fileDescriptors, m_cancellable.get(), &error.outPtr());
+@@ -506,6 +810,27 @@ void Connection::readyReadHandler()
+             return;
+         }
+
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++        if (consumedBodyPacket) {
++            if (dunitBodyDeadlineExpired()) {
++                dunitBodyTransferTimedOut();
++                return;
++            }
++            // Actual Decoder dispatch before the final ACK is eligible. The
++            // cumulative owned-buffer budget remains charged until release.
++            if (completedBody)
++                processIncomingMessage(makeUniqueRefFromNonNullUniquePtr(WTF::move(completedBody)));
++            if (!m_isConnected)
++                return;
++            pumpDunitBodyTransport();
++            if (!m_isConnected)
++                return;
++            sendOutgoingMessages();
++            if (!m_isConnected)
++                return;
++            continue;
++        }
++#endif
+ #if OS(ANDROID)
+         RELEASE_ASSERT(m_readBuffer.size() >= sizeof(MessageInfo));
+         const auto& messageInfo = reinterpretCastSpanStartTo<MessageInfo>(m_readBuffer.span());
+@@ -568,6 +893,8 @@ bool Connection::platformCanSendOutgoingMessages() const
+ {
+ #if OS(ANDROID)
+     return !m_hasPendingOutputMessage && m_outgoingHardwareBuffers.isEmpty();
++#elif OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    return !m_hasPendingOutputMessage && !m_dunitBodySender.active() && !m_dunitBodyReceiver.pendingAck();
+ #else
+     return !m_hasPendingOutputMessage;
+ #endif
+@@ -597,10 +924,12 @@ bool Connection::sendOutgoingMessage(UniqueRef<Encoder>&& encoder)
+             connectionDidClose();
+             return false;
+         }
+-    } else
+-#endif
++    } else if (outputMessage.bodySize() > dunitInlineMessageMaxSize - sizeof(MessageInfo))
++        return beginDunitBodyMessage(encoder.get(), outputMessage.body());
++#else
+     if (!outputMessage.attachments().isEmpty() || outputMessage.bodySize() > dunitInlineMessageMaxSize - sizeof(MessageInfo))
+         return false;
++#endif
+ #else
+     size_t messageSizeWithBodyInline = sizeof(MessageInfo) + (outputMessage.attachments().size() * sizeof(AttachmentInfo)) + outputMessage.bodySize();
+     if (messageSizeWithBodyInline > s_messageMaxSize && outputMessage.bodySize()) {
+@@ -752,7 +1081,12 @@ bool Connection::sendOutputMessage(UnixMessage&& outputMessage)
+                     m_hasPendingOutputMessage = false;
+                     if (m_isConnected) {
+                         sendOutputMessage(WTF::move(message));
+-                        sendOutgoingMessages();
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++                        if (m_isConnected)
++                            pumpDunitBodyTransport();
++#endif
++                        if (m_isConnected)
++                            sendOutgoingMessages();
+                     }
+                 });
+             }
+diff --git a/Source/WebKit/Platform/IPC/glib/DunitBodyProtocol.h b/Source/WebKit/Platform/IPC/glib/DunitBodyProtocol.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..afd3f2afc680dfa2f6a042847a1d31c0920dea4d
+--- /dev/null
++++ b/Source/WebKit/Platform/IPC/glib/DunitBodyProtocol.h
+@@ -0,0 +1,228 @@
++#pragma once
++
++#include <algorithm>
++#include <array>
++#include <cstdint>
++#include <limits>
++#include <optional>
++#include <span>
++
++namespace IPC {
++
++// Native Dunit x86-64 private selected connection. The ordinary MessageInfo
++// is not reinterpreted: this wire magic is disjoint from a canonical <=4096
++// byte inline MessageInfo bodySize. All other bytes are explicit LE fields.
++static constexpr uint32_t dunitBodyInlineLimit = 4096 - 24;
++static constexpr uint32_t dunitBodyMaxBytes = 4 * 1024 * 1024;
++static constexpr uint32_t dunitBodyChunkBytes = 65536;
++static constexpr uint32_t dunitBodyBudgetBytes = 8 * 1024 * 1024;
++static constexpr uint32_t dunitBodyBudgetMessages = 8;
++static constexpr std::array<uint8_t, 8> dunitBodyMagic { 'D', 'U', 'N', 'B', 'O', 'D', 'Y', '!' };
++static constexpr size_t dunitBodyHeaderBytes = 48;
++using DunitBodyWire = std::array<uint8_t, dunitBodyHeaderBytes>;
++
++enum class DunitBodyKind : uint8_t { Chunk = 1, Ack = 2 };
++
++struct DunitBodyIdentity {
++    uint64_t serial;
++    uint64_t destination;
++    uint32_t total;
++    uint16_t message;
++    bool sync;
++    constexpr bool operator==(const DunitBodyIdentity&) const = default;
++};
++
++struct DunitBodyPacket {
++    DunitBodyKind kind;
++    DunitBodyIdentity identity;
++    uint32_t offset;
++    uint32_t length;
++    constexpr bool operator==(const DunitBodyPacket&) const = default;
++    constexpr bool valid() const
++    {
++        if (!identity.serial || identity.destination == std::numeric_limits<uint64_t>::max()
++            || identity.total <= dunitBodyInlineLimit || identity.total > dunitBodyMaxBytes)
++            return false;
++        if (kind == DunitBodyKind::Chunk)
++            return offset < identity.total && !(offset % dunitBodyChunkBytes)
++                && length == std::min(dunitBodyChunkBytes, identity.total - offset);
++        if (kind == DunitBodyKind::Ack)
++            return !length && offset && offset <= identity.total
++                && (offset == identity.total || !(offset % dunitBodyChunkBytes));
++        return false;
++    }
++    constexpr DunitBodyPacket acknowledgement() const
++    {
++        return { DunitBodyKind::Ack, identity, offset + length, 0 };
++    }
++};
++
++constexpr inline void dunitBodyPutLE(DunitBodyWire& wire, size_t offset, size_t count, uint64_t value)
++{
++    for (size_t i = 0; i < count; ++i)
++        wire[offset + i] = static_cast<uint8_t>(value >> (i * 8));
++}
++constexpr inline uint64_t dunitBodyGetLE(std::span<const uint8_t> wire, size_t offset, size_t count)
++{
++    uint64_t value = 0;
++    for (size_t i = 0; i < count; ++i)
++        value |= uint64_t { wire[offset + i] } << (i * 8);
++    return value;
++}
++constexpr inline bool dunitBodyHasMagic(std::span<const uint8_t> bytes)
++{
++    return bytes.size() >= dunitBodyMagic.size()
++        && std::equal(dunitBodyMagic.begin(), dunitBodyMagic.end(), bytes.begin());
++}
++constexpr inline DunitBodyWire encodeDunitBodyPacket(const DunitBodyPacket& packet)
++{
++    DunitBodyWire wire { };
++    std::copy(dunitBodyMagic.begin(), dunitBodyMagic.end(), wire.begin());
++    wire[8] = 1; // Version.
++    wire[9] = static_cast<uint8_t>(packet.kind);
++    wire[10] = packet.identity.sync;
++    dunitBodyPutLE(wire, 12, 2, packet.identity.message);
++    dunitBodyPutLE(wire, 16, 8, packet.identity.serial);
++    dunitBodyPutLE(wire, 24, 8, packet.identity.destination);
++    dunitBodyPutLE(wire, 32, 4, packet.identity.total);
++    dunitBodyPutLE(wire, 36, 4, packet.offset);
++    dunitBodyPutLE(wire, 40, 4, packet.length);
++    return wire;
++}
++constexpr inline std::optional<DunitBodyPacket> decodeDunitBodyPacket(std::span<const uint8_t> wire)
++{
++    if (wire.size() != dunitBodyHeaderBytes || !dunitBodyHasMagic(wire) || wire[8] != 1 || wire[10] > 1)
++        return std::nullopt;
++    DunitBodyPacket packet { static_cast<DunitBodyKind>(wire[9]),
++        { dunitBodyGetLE(wire, 16, 8), dunitBodyGetLE(wire, 24, 8),
++            static_cast<uint32_t>(dunitBodyGetLE(wire, 32, 4)),
++            static_cast<uint16_t>(dunitBodyGetLE(wire, 12, 2)), !!wire[10] },
++        static_cast<uint32_t>(dunitBodyGetLE(wire, 36, 4)), static_cast<uint32_t>(dunitBodyGetLE(wire, 40, 4)) };
++    if (!packet.valid())
++        return std::nullopt;
++    auto canonical = encodeDunitBodyPacket(packet);
++    if (!std::equal(canonical.begin(), canonical.end(), wire.begin()))
++        return std::nullopt;
++    return packet;
++}
++
++class DunitBodySenderState {
++public:
++    bool active() const { return !!m_identity; }
++    bool waiting() const { return m_waiting; }
++    bool begin(uint16_t message, uint64_t destination, bool sync, uint32_t total)
++    {
++        if (active() || m_lastSerial == std::numeric_limits<uint64_t>::max()
++            || total <= dunitBodyInlineLimit || total > dunitBodyMaxBytes)
++            return false;
++        m_identity = DunitBodyIdentity { ++m_lastSerial, destination, total, message, sync };
++        m_offset = 0;
++        return true;
++    }
++    std::optional<DunitBodyPacket> next() const
++    {
++        if (!active() || waiting())
++            return std::nullopt;
++        return chunk();
++    }
++    bool didSend(const DunitBodyPacket& packet)
++    {
++        if (!active() || waiting() || packet != chunk())
++            return false;
++        m_waiting = true;
++        return true;
++    }
++    bool acknowledge(const DunitBodyPacket& packet)
++    {
++        if (!active() || !waiting() || packet != chunk().acknowledgement())
++            return false;
++        m_offset = packet.offset;
++        m_waiting = false;
++        if (m_offset == m_identity->total)
++            m_identity.reset();
++        return true;
++    }
++    void close() { m_identity.reset(); m_waiting = false; m_lastSerial = std::numeric_limits<uint64_t>::max(); }
++private:
++    DunitBodyPacket chunk() const
++    {
++        return { DunitBodyKind::Chunk, *m_identity, m_offset, std::min(dunitBodyChunkBytes, m_identity->total - m_offset) };
++    }
++    std::optional<DunitBodyIdentity> m_identity;
++    uint64_t m_lastSerial { 0 };
++    uint32_t m_offset { 0 };
++    bool m_waiting { false };
++};
++
++class DunitBodyReceiverState {
++public:
++    bool active() const { return !!m_identity; }
++    bool accepts(const DunitBodyPacket& packet) const
++    {
++        if (m_pendingAck || packet.kind != DunitBodyKind::Chunk || !packet.valid())
++            return false;
++        if (active())
++            return packet.identity == m_identity && packet.offset == m_offset;
++        return m_lastSerial != std::numeric_limits<uint64_t>::max()
++            && packet.identity.serial == m_lastSerial + 1 && !packet.offset;
++    }
++    bool didCopy(const DunitBodyPacket& packet)
++    {
++        if (!accepts(packet))
++            return false;
++        m_identity = packet.identity;
++        m_offset = packet.offset + packet.length;
++        m_pendingAck = packet.acknowledgement();
++        return true;
++    }
++    bool complete() const { return active() && m_offset == m_identity->total; }
++    std::optional<DunitBodyPacket> pendingAck() const { return m_pendingAck; }
++    bool didSendAck(const DunitBodyPacket& packet)
++    {
++        if (!m_pendingAck || packet != m_pendingAck)
++            return false;
++        m_pendingAck.reset();
++        if (complete()) {
++            m_lastSerial = m_identity->serial;
++            m_identity.reset();
++        }
++        return true;
++    }
++    void close() { m_identity.reset(); m_pendingAck.reset(); m_lastSerial = std::numeric_limits<uint64_t>::max(); }
++private:
++    std::optional<DunitBodyIdentity> m_identity;
++    std::optional<DunitBodyPacket> m_pendingAck;
++    uint64_t m_lastSerial { 0 };
++    uint32_t m_offset { 0 };
++};
++
++// Connection charges before allocating any body, retains the charge while
++// assembly and actual Decoder-owned storage live, and releases only after
++// that storage is destroyed. Its wrapper locks this state across threads.
++class DunitBodyBudgetState {
++public:
++    bool reserve(uint32_t bytes)
++    {
++        if (bytes <= dunitBodyInlineLimit || bytes > dunitBodyMaxBytes
++            || m_messages >= dunitBodyBudgetMessages || bytes > dunitBodyBudgetBytes - m_bytes)
++            return false;
++        m_bytes += bytes;
++        ++m_messages;
++        return true;
++    }
++    bool release(uint32_t bytes)
++    {
++        if (!m_messages || bytes <= dunitBodyInlineLimit || bytes > m_bytes)
++            return false;
++        m_bytes -= bytes;
++        --m_messages;
++        return true;
++    }
++    uint32_t bytes() const { return m_bytes; }
++    uint32_t messages() const { return m_messages; }
++private:
++    uint32_t m_bytes { 0 };
++    uint32_t m_messages { 0 };
++};
++
++} // namespace IPC
