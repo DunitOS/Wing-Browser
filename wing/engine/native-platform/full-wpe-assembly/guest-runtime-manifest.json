@@ -1,0 +1,30 @@
+{
+  "artifacts": {
+    "ld-musl-x86_64.so.1": {
+      "bytes": 798960,
+      "sha256": "4b64428e8635fb774c0a2abe8d1ba184b16231919826bc3d5768ab9d0da5e7f6",
+      "source": "sysroot-strict-sdk/lib/ld-musl-x86_64.so.1"
+    },
+    "libc++.so.1": {
+      "bytes": 1021256,
+      "sha256": "e4b43fb3b56105e20c1eba3c04c6766b524eaeaa25a3ba03835f179f33bb7b5a",
+      "source": "full-wpe-assembly-work/shared-toolchain/runtime-pic/lib/libc++.so.1"
+    },
+    "libc++abi.so.1": {
+      "bytes": 408240,
+      "sha256": "fed412ec7879f916265dbcffcab80c2bfd0312b3445a7c149597972093fb2f50",
+      "source": "full-wpe-assembly-work/shared-toolchain/runtime-pic/lib/libc++abi.so.1"
+    },
+    "libc.so": {
+      "bytes": 798960,
+      "sha256": "4b64428e8635fb774c0a2abe8d1ba184b16231919826bc3d5768ab9d0da5e7f6",
+      "source": "sysroot-strict-sdk/lib/libc.so"
+    },
+    "libunwind.so.1": {
+      "bytes": 64032,
+      "sha256": "8c38efdeadd2ff7cf264d5c735ebe487e2639ed820135efc6e50f40745a25c7d",
+      "source": "full-wpe-assembly-work/shared-toolchain/runtime-pic/lib/libunwind.so.1"
+    }
+  },
+  "scope": "guest package preparation only; libraries not newly executed here"
+}

@@ -1,0 +1,41 @@
+{
+  "libatomic_source_sha256": "49460e687fa4d9c32321ade9d06f70740f9389183028922d97d06db97e9c581d",
+  "llvm_version": "23.1.5",
+  "pic_archives": {
+    "libatomic": {
+      "added_global_defs": [],
+      "global_def_inventory_identical": true,
+      "native_elf64_x86_64_et_rel_members": 1,
+      "old_abs32_relocations": 59,
+      "old_sha256": "a3ab0057d29984b8411360781fb80940c20131b8a56370906bfd3122959db491",
+      "pic_abs32_relocations": 0,
+      "pic_abs64_sections": {},
+      "pic_bytes": 23204,
+      "pic_sha256": "74aabdc78d5679ea6a229850c939ab3057572fb88d250d3cacd77f662542528c",
+      "removed_global_defs": []
+    },
+    "libwpe-1.0": {
+      "added_global_defs": [
+        [
+          "V",
+          "DW.ref.__gxx_personality_v0"
+        ]
+      ],
+      "headers_byte_identical": true,
+      "native_elf64_x86_64_et_rel_members": 13,
+      "old_abs32_relocations": 42,
+      "old_sha256": "cc7ae31747e5a17323360af73474f778d60e0b6215d2963a9db1305749081af2",
+      "pic_abs32_relocations": 0,
+      "pic_abs64_sections": {
+        ".rela.data": 8,
+        ".rela.data.DW.ref.__gxx_personality_v0": 1
+      },
+      "pic_bytes": 59830,
+      "pic_sha256": "0c9269d548e8b9e176694d9720b1b41c5db917e5af2b7b304229713aafc4e6dd",
+      "public_wpe_defs_identical": 91,
+      "removed_global_defs": []
+    }
+  },
+  "scope": "PIC compilation and ELF relocation/symbol metadata only; no full shared link or guest runtime",
+  "wpe_source_sha256": "c880fa8d607b2aa6eadde7d6d6302b1396ebc38368fe2332fa20e193c7ee1420"
+}

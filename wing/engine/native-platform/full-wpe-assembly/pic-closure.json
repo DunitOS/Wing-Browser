@@ -1,0 +1,227 @@
+{
+  "libraries": [
+    "c++",
+    "c++abi",
+    "dl",
+    "epoxy",
+    "expat",
+    "exslt",
+    "ffi-call",
+    "fontconfig",
+    "freetype",
+    "gcrypt",
+    "gio-2.0",
+    "glib-2.0",
+    "gmodule-2.0",
+    "gobject-2.0",
+    "gpg-error",
+    "gthread-2.0",
+    "harfbuzz",
+    "harfbuzz-icu",
+    "icudata",
+    "icui18n",
+    "icuuc",
+    "jpeg",
+    "m",
+    "nghttp2",
+    "pcre2-8",
+    "png",
+    "psl",
+    "sharpyuv",
+    "soup-3.0",
+    "sqlite3",
+    "unwind",
+    "webp",
+    "webpdemux",
+    "webpmux",
+    "wpe-1.0",
+    "xkbcommon",
+    "xml2",
+    "xslt",
+    "z"
+  ],
+  "modules": {
+    "epoxy": [
+      "dl",
+      "epoxy"
+    ],
+    "fontconfig": [
+      "expat",
+      "fontconfig",
+      "freetype",
+      "m",
+      "z"
+    ],
+    "freetype2": [
+      "freetype",
+      "z"
+    ],
+    "gio-2.0": [
+      "ffi-call",
+      "gio-2.0",
+      "glib-2.0",
+      "gmodule-2.0",
+      "gobject-2.0",
+      "m",
+      "pcre2-8",
+      "z"
+    ],
+    "gio-unix-2.0": [
+      "ffi-call",
+      "gio-2.0",
+      "glib-2.0",
+      "gmodule-2.0",
+      "gobject-2.0",
+      "m",
+      "pcre2-8",
+      "z"
+    ],
+    "glib-2.0": [
+      "glib-2.0",
+      "m",
+      "pcre2-8"
+    ],
+    "gmodule-2.0": [
+      "glib-2.0",
+      "gmodule-2.0",
+      "m",
+      "pcre2-8"
+    ],
+    "gthread-2.0": [
+      "glib-2.0",
+      "gthread-2.0",
+      "m",
+      "pcre2-8"
+    ],
+    "harfbuzz": [
+      "c++",
+      "c++abi",
+      "freetype",
+      "harfbuzz",
+      "unwind",
+      "z"
+    ],
+    "harfbuzz-icu": [
+      "c++",
+      "c++abi",
+      "freetype",
+      "harfbuzz",
+      "harfbuzz-icu",
+      "icudata",
+      "icuuc",
+      "unwind",
+      "z"
+    ],
+    "icu-i18n": [
+      "icudata",
+      "icui18n",
+      "icuuc"
+    ],
+    "icu-uc": [
+      "icudata",
+      "icuuc"
+    ],
+    "libexslt": [
+      "exslt",
+      "m",
+      "xml2",
+      "xslt",
+      "z"
+    ],
+    "libgcrypt": [
+      "gcrypt",
+      "gpg-error"
+    ],
+    "libjpeg": [
+      "jpeg"
+    ],
+    "libpng": [
+      "m",
+      "png",
+      "z"
+    ],
+    "libsoup-3.0": [
+      "ffi-call",
+      "gio-2.0",
+      "glib-2.0",
+      "gmodule-2.0",
+      "gobject-2.0",
+      "icudata",
+      "icuuc",
+      "m",
+      "nghttp2",
+      "pcre2-8",
+      "psl",
+      "soup-3.0",
+      "sqlite3",
+      "z"
+    ],
+    "libwebp": [
+      "m",
+      "sharpyuv",
+      "webp"
+    ],
+    "libwebpdemux": [
+      "m",
+      "sharpyuv",
+      "webp",
+      "webpdemux"
+    ],
+    "libwebpmux": [
+      "m",
+      "sharpyuv",
+      "webp",
+      "webpmux"
+    ],
+    "libxml-2.0": [
+      "m",
+      "xml2",
+      "z"
+    ],
+    "libxslt": [
+      "m",
+      "xml2",
+      "xslt",
+      "z"
+    ],
+    "sqlite3": [
+      "sqlite3"
+    ],
+    "wpe-1.0": [
+      "wpe-1.0"
+    ],
+    "xkbcommon": [
+      "xkbcommon"
+    ],
+    "zlib": [
+      "z"
+    ]
+  },
+  "pic_review_candidates": {
+    "c++": 1826,
+    "c++abi": 957,
+    "epoxy": 8548,
+    "expat": 726,
+    "ffi-call": 14,
+    "freetype": 639,
+    "gcrypt": 6612,
+    "gpg-error": 538,
+    "harfbuzz": 5245,
+    "harfbuzz-icu": 7,
+    "icui18n": 10692,
+    "icuuc": 3714,
+    "jpeg": 891,
+    "nghttp2": 552,
+    "pcre2-8": 636,
+    "png": 685,
+    "psl": 28,
+    "sharpyuv": 15,
+    "sqlite3": 3628,
+    "unwind": 351,
+    "webp": 506,
+    "webpdemux": 26,
+    "webpmux": 322,
+    "wpe-1.0": 37
+  },
+  "scope": "static pkg-config dependency graph of staged core WPE libraries; no CMake or shared link; optional TLS provider dependencies considered separately"
+}

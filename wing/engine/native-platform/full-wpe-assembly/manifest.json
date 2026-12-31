@@ -1,0 +1,391 @@
+{
+  "actual_full_wpe_configured": false,
+  "archives": {
+    "libatomic.a": {
+      "bytes": 23636,
+      "sha256": "a3ab0057d29984b8411360781fb80940c20131b8a56370906bfd3122959db491",
+      "source": "webkit-native-work/atomic/libatomic.a"
+    },
+    "libc++.a": {
+      "bytes": 1844518,
+      "sha256": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39",
+      "source": "webkit-network-work/soup-deps/system/lib/libc++.a"
+    },
+    "libc++abi.a": {
+      "bytes": 707508,
+      "sha256": "b7de1b64fb61bcf3f76b8ead6bd09a74daec4f5bb1e49adb67c3be5c83b1535b",
+      "source": "webkit-network-work/soup-deps/system/lib/libc++abi.a"
+    },
+    "libcairo-gobject.a": {
+      "bytes": 43368,
+      "sha256": "98408c75f6873da308299bf187700e5750d7dfca0225f72789454c2c4668990e",
+      "source": "gtk-lane-work/deps/system/lib/libcairo-gobject.a"
+    },
+    "libcairo.a": {
+      "bytes": 1435434,
+      "sha256": "b5361d436234343f2edcda622dc806fb755537bfb758836c32770d2ff53f086e",
+      "source": "gtk-lane-work/deps/system/lib/libcairo.a"
+    },
+    "libcrypto.a": {
+      "bytes": 9733294,
+      "sha256": "8a22a633c0ad6c3ba590aace251ee4171e14e9d4b08a79e921546b77b3e0beb2",
+      "source": "webkit-network-work/gio-tls-deps/system/lib/libcrypto.a"
+    },
+    "libepoxy.a": {
+      "bytes": 1654850,
+      "sha256": "a5f59aa1a3cf058a13a91b44603541fd103ee24ec0da946075952cd946ade60e",
+      "source": "gtk-lane-work/deps/system/lib/libepoxy.a"
+    },
+    "libexpat.a": {
+      "bytes": 400858,
+      "sha256": "d44cdaa6a46f52c626b8252d8d0e1883af84c536a2de2019123135253fe0ad9d",
+      "source": "gtk-lane-work/deps/system/lib/libexpat.a"
+    },
+    "libexslt.a": {
+      "bytes": 138498,
+      "sha256": "cc37beb8ff2e58744d7115e52d679d6b0889f73a534ad87114fc98ed0ba16dba",
+      "source": "webkit-xslt-work/pb-stage1/system/lib/libexslt.a"
+    },
+    "libffi-call.a": {
+      "bytes": 24400,
+      "sha256": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf",
+      "source": "gtk-lane-work/deps/system/lib/libffi-call.a"
+    },
+    "libfontconfig.a": {
+      "bytes": 782538,
+      "sha256": "038eaca53db91bd2bea5e33ef178d06f9050e5b781a0b888e3299dde5f6ba912",
+      "source": "gtk-lane-work/deps/system/lib/libfontconfig.a"
+    },
+    "libfreetype.a": {
+      "bytes": 1239748,
+      "sha256": "918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806",
+      "source": "gtk-lane-work/deps/system/lib/libfreetype.a"
+    },
+    "libfribidi.a": {
+      "bytes": 164722,
+      "sha256": "c93c5e3b40ffed7d87454f7c011bd1d3fceefa06c93e1127e94e0abe12da8cb9",
+      "source": "gtk-lane-work/deps/system/lib/libfribidi.a"
+    },
+    "libgcrypt.a": {
+      "bytes": 9368642,
+      "sha256": "2e7c3cd798d71b70b40000d4291e4fea3cb55e4d44f49fabedf7ca82220d321b",
+      "source": "webkit-native-work/staged/system/lib/libgcrypt.a"
+    },
+    "libgdk_pixbuf-2.0.a": {
+      "bytes": 281826,
+      "sha256": "a4a97a0923028f717cd26856340d762eed9c95676da6275ccc67170479ae6484",
+      "source": "gtk-lane-work/deps/system/lib/libgdk_pixbuf-2.0.a"
+    },
+    "libgio-2.0.a": {
+      "bytes": 4553700,
+      "sha256": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+      "source": "gtk-lane-work/deps/system/lib/libgio-2.0.a"
+    },
+    "libglib-2.0.a": {
+      "bytes": 2393502,
+      "sha256": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+      "source": "gtk-lane-work/deps/system/lib/libglib-2.0.a"
+    },
+    "libgmodule-2.0.a": {
+      "bytes": 17446,
+      "sha256": "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b",
+      "source": "gtk-lane-work/deps/system/lib/libgmodule-2.0.a"
+    },
+    "libgobject-2.0.a": {
+      "bytes": 767232,
+      "sha256": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+      "source": "gtk-lane-work/deps/system/lib/libgobject-2.0.a"
+    },
+    "libgpg-error.a": {
+      "bytes": 1209464,
+      "sha256": "9ca210a8c403aa209b6e4aceba66aa63aad6e6d611e615fe491e0aa22128e4c7",
+      "source": "webkit-native-work/staged/system/lib/libgpg-error.a"
+    },
+    "libgraphene-1.0.a": {
+      "bytes": 250132,
+      "sha256": "2650654fcf86c36c31d8608238d0a0fc1823c2e9314e340acab20de70617e0e5",
+      "source": "gtk-lane-work/deps/system/lib/libgraphene-1.0.a"
+    },
+    "libgthread-2.0.a": {
+      "bytes": 2374,
+      "sha256": "54b71fb8ac9386384de778f9be4feafbfb20af06514bc4d3b8cd1bad13ef52a8",
+      "source": "gtk-lane-work/deps/system/lib/libgthread-2.0.a"
+    },
+    "libharfbuzz-icu.a": {
+      "bytes": 6486,
+      "sha256": "309cebf7a8b54c2d978cefb41da86a42fd14a257ee6b5f11e8debf5df2cc03ca",
+      "source": "webkit-native-work/staged/system/lib/libharfbuzz-icu.a"
+    },
+    "libharfbuzz-subset.a": {
+      "bytes": 4325272,
+      "sha256": "2f35893c3a572b0c30ce949452e01b3acbfa739d540b05ab9205eed771faceec",
+      "source": "gtk-lane-work/deps/system/lib/libharfbuzz-subset.a"
+    },
+    "libharfbuzz.a": {
+      "bytes": 2962058,
+      "sha256": "46620cda5a60ec3b3a33d9616d7c37478e366ba9fa30b816694d4417f5cd161d",
+      "source": "gtk-lane-work/deps/system/lib/libharfbuzz.a"
+    },
+    "libicudata.a": {
+      "bytes": 33558868,
+      "sha256": "0fb30f9583288c3e7bffd06e945f840fdfa3b3f41139bc6b8b2c0cac369beac9",
+      "source": "webkit-native-work/staged/system/lib/libicudata.a"
+    },
+    "libicui18n.a": {
+      "bytes": 7549344,
+      "sha256": "ba9f8a5c00b3b3564cdc875ca9f3a694b34058994fbaabdc748e62680969521b",
+      "source": "webkit-native-work/staged/system/lib/libicui18n.a"
+    },
+    "libicuuc.a": {
+      "bytes": 3786992,
+      "sha256": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435",
+      "source": "webkit-native-work/staged/system/lib/libicuuc.a"
+    },
+    "libjpeg.a": {
+      "bytes": 792734,
+      "sha256": "3c6500057bc0f6532a1667235f81e721b136ecb2bdebcbae57ac833ce9f898ae",
+      "source": "gtk-lane-work/deps/system/lib/libjpeg.a"
+    },
+    "libnghttp2.a": {
+      "bytes": 368036,
+      "sha256": "f997391d598dfbf3bf3b8464d3a2879ad15267e6b7ce328f1f9f3a52ef5290a3",
+      "source": "webkit-network-work/soup-deps/system/lib/libnghttp2.a"
+    },
+    "libpango-1.0.a": {
+      "bytes": 730626,
+      "sha256": "e6314f2a4f91c1e0e5f293a35bbf58e99ead2bd8200b36fd73d7a16366629eeb",
+      "source": "gtk-lane-work/deps/system/lib/libpango-1.0.a"
+    },
+    "libpangocairo-1.0.a": {
+      "bytes": 98192,
+      "sha256": "8d18c86bbc988a4d39f2d47098b286b4619609dbf3cdf4e13d91f799e6d52a32",
+      "source": "gtk-lane-work/deps/system/lib/libpangocairo-1.0.a"
+    },
+    "libpangoft2-1.0.a": {
+      "bytes": 149570,
+      "sha256": "df1ad54d6afaa5f9d0d997de99da81402db0913ba1ec869d6f3565db7b416d94",
+      "source": "gtk-lane-work/deps/system/lib/libpangoft2-1.0.a"
+    },
+    "libpcre2-8.a": {
+      "bytes": 585834,
+      "sha256": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+      "source": "gtk-lane-work/deps/system/lib/libpcre2-8.a"
+    },
+    "libpcre2-posix.a": {
+      "bytes": 8970,
+      "sha256": "23e88264d31005dc1e847f94facfdae8a0554cb08fc9ea1a30e3442593ab2e2d",
+      "source": "gtk-lane-work/deps/system/lib/libpcre2-posix.a"
+    },
+    "libpixman-1.a": {
+      "bytes": 1021864,
+      "sha256": "fddd0a8203dd053073f1f31c72b2ad72f6041e9a507d2a186afdf7a9e78fe334",
+      "source": "gtk-lane-work/deps/system/lib/libpixman-1.a"
+    },
+    "libpng.a": {
+      "bytes": 390878,
+      "sha256": "057ffcbf162bb958365f519392acea03c0211120fa7699f346cbb2b1caf90572",
+      "source": "gtk-lane-work/deps/system/lib/libpng.a"
+    },
+    "libpsl.a": {
+      "bytes": 80244,
+      "sha256": "ce84096c418657b1054badecca66df9a75dd17f33da5970a56b3abb92c5f97c6",
+      "source": "webkit-network-work/soup-deps/system/lib/libpsl.a"
+    },
+    "libsharpyuv.a": {
+      "bytes": 37648,
+      "sha256": "7c45184581370ee5ec40ee86dfbfc4fbf8cb8c603e48eaf095b38e001f95789f",
+      "source": "webkit-webpdemux-work/combined-stage/system/lib/libsharpyuv.a"
+    },
+    "libsoup-3.0.a": {
+      "bytes": 3785130,
+      "sha256": "0ae7b2e6952d3d6a1d5e0e789aa9b705de3761e90fd962ed03e6e767b0601772",
+      "source": "webkit-network-work/soup-replay/system/lib/libsoup-3.0.a"
+    },
+    "libsqlite3.a": {
+      "bytes": 1856990,
+      "sha256": "12f48dd58e6c5097bfea49a0710cdaad50a5e18f1183d1c104da5e988364d1ac",
+      "source": "webkit-network-work/soup-deps/system/lib/libsqlite3.a"
+    },
+    "libssl.a": {
+      "bytes": 1948968,
+      "sha256": "c7db36f6da732915685b45d3dac396b06d9b64df94529bd5b119eade5e111b1b",
+      "source": "webkit-network-work/gio-tls-deps/system/lib/libssl.a"
+    },
+    "libtiff.a": {
+      "bytes": 732738,
+      "sha256": "b446e352414555512b0c406cc0b77ebdc5b3ab86e5f075fa89a4563a056f4572",
+      "source": "gtk-lane-work/deps/system/lib/libtiff.a"
+    },
+    "libunwind.a": {
+      "bytes": 125338,
+      "sha256": "361229829a44ac343ec40897886161f3e1c52390cf02313841ab8172f24fb4d0",
+      "source": "webkit-network-work/soup-deps/system/lib/libunwind.a"
+    },
+    "libwebp.a": {
+      "bytes": 663506,
+      "sha256": "6cc28e96b0e8b3f2f9240ccd8d0d618e2cefe1dbf3c6f98b6f71efcbb6023f88",
+      "source": "webkit-webpdemux-work/combined-stage/system/lib/libwebp.a"
+    },
+    "libwebpdemux.a": {
+      "bytes": 22634,
+      "sha256": "3aa86a9c64bf8167c60b474f8636a8f6dc26edf92c1e41f9f5d128649eed0a4f",
+      "source": "webkit-webpdemux-work/combined-stage/system/lib/libwebpdemux.a"
+    },
+    "libwebpmux.a": {
+      "bytes": 90216,
+      "sha256": "2b1c1c30ed6a099a9975c29620b27b1dc41f2bc3c47140000c3f680c8dc256e1",
+      "source": "webkit-webpmux-restore/stage/system/lib/libwebpmux.a"
+    },
+    "libwpe-1.0.a": {
+      "bytes": 58726,
+      "sha256": "cc7ae31747e5a17323360af73474f778d60e0b6215d2963a9db1305749081af2",
+      "source": "wpe-native-work/recipe-stage/system/lib/libwpe-1.0.a"
+    },
+    "libxkbcommon.a": {
+      "bytes": 608834,
+      "sha256": "11a371f9b98fdbfebf145a992ba701c39483ef1f1b389558028eb4b4ab6447c7",
+      "source": "xkb-native-work/install/system/lib/libxkbcommon.a"
+    },
+    "libxml2.a": {
+      "bytes": 2163556,
+      "sha256": "da7492aeaa196df20037efb28c1ed9526ef8894e6260d79762797b4f879bb738",
+      "source": "webkit-native-work/staged/system/lib/libxml2.a"
+    },
+    "libxslt.a": {
+      "bytes": 417378,
+      "sha256": "1bebdadf2468da596b5f5e60c8ac1fb27ad2fa305b329f5d9a889a7c51c8a9ca",
+      "source": "webkit-xslt-work/pb-stage1/system/lib/libxslt.a"
+    },
+    "libz.a": {
+      "bytes": 143430,
+      "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+      "source": "gtk-lane-work/deps/system/lib/libz.a"
+    }
+  },
+  "conflicts_kept_first": [],
+  "family_readiness": {
+    "Epoxy": {
+      "archives_missing": [],
+      "archives_present": [
+        "libepoxy.a"
+      ]
+    },
+    "Freetype": {
+      "archives_missing": [],
+      "archives_present": [
+        "libfreetype.a"
+      ]
+    },
+    "GLib": {
+      "archives_missing": [],
+      "archives_present": [
+        "libglib-2.0.a",
+        "libgio-2.0.a",
+        "libgthread-2.0.a",
+        "libgmodule-2.0.a",
+        "libgobject-2.0.a"
+      ]
+    },
+    "HarfBuzz": {
+      "archives_missing": [],
+      "archives_present": [
+        "libharfbuzz.a",
+        "libharfbuzz-icu.a"
+      ]
+    },
+    "ICU": {
+      "archives_missing": [],
+      "archives_present": [
+        "libicuuc.a",
+        "libicui18n.a",
+        "libicudata.a"
+      ]
+    },
+    "JPEG": {
+      "archives_missing": [],
+      "archives_present": [
+        "libjpeg.a"
+      ]
+    },
+    "LibGcrypt": {
+      "archives_missing": [],
+      "archives_present": [
+        "libgcrypt.a",
+        "libgpg-error.a"
+      ]
+    },
+    "LibXml2": {
+      "archives_missing": [],
+      "archives_present": [
+        "libxml2.a"
+      ]
+    },
+    "LibXslt": {
+      "archives_missing": [],
+      "archives_present": [
+        "libxslt.a"
+      ]
+    },
+    "PNG": {
+      "archives_missing": [],
+      "archives_present": [
+        "libpng.a"
+      ]
+    },
+    "SQLite3": {
+      "archives_missing": [],
+      "archives_present": [
+        "libsqlite3.a"
+      ]
+    },
+    "Soup3": {
+      "archives_missing": [],
+      "archives_present": [
+        "libsoup-3.0.a"
+      ]
+    },
+    "Tasn1": {
+      "archives_missing": [
+        "libtasn1.a"
+      ],
+      "archives_present": []
+    },
+    "WPE": {
+      "archives_missing": [],
+      "archives_present": [
+        "libwpe-1.0.a"
+      ]
+    },
+    "WebP": {
+      "archives_missing": [],
+      "archives_present": [
+        "libwebp.a",
+        "libwebpdemux.a",
+        "libwebpmux.a"
+      ]
+    },
+    "XkbCommon": {
+      "archives_missing": [],
+      "archives_present": [
+        "libxkbcommon.a"
+      ]
+    },
+    "ZLIB": {
+      "archives_missing": [],
+      "archives_present": [
+        "libz.a"
+      ]
+    }
+  },
+  "files": 1133,
+  "missing_required_families": [
+    "Tasn1"
+  ],
+  "scope": "dependency archive and path inventory only; not full CMake configuration, linkage or runtime",
+  "source_prefixes": [
+    "webkit-native-work/webkit-deps/system",
+    "wpe-native-work/recipe-stage/system",
+    "webkit-xslt-work/pb-stage1/system",
+    "webkit-webpmux-restore/stage/system"
+  ]
+}

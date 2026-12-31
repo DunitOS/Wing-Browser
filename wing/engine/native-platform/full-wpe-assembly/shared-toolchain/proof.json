@@ -1,0 +1,513 @@
+{
+  "files": {
+    "build-runtime-pic.py": {
+      "bytes": 3984,
+      "sha256": "10ec5d2f671a23837921d660d196b6dfb6dd14aa252f917223409f21ed9b7020"
+    },
+    "cmake-check/build/libmetadata.so.1.0": {
+      "bytes": 15528,
+      "sha256": "8677b9189b91484d7f2d7d52196c289fc7784f194af73202d4d0d11ae9983006"
+    },
+    "cmake-check/build/metadata-app": {
+      "bytes": 10936,
+      "sha256": "922cf866b822b0b5df082d4c71d7dccb02350ecd366a6bd3030644fac13674e7"
+    },
+    "cmake-check/libmetadata.so.1.0.elf.txt": {
+      "bytes": 3619,
+      "sha256": "bc94a66456769663cadbaa3f4e084921196d2af266dece4df98d03135c684d32"
+    },
+    "cmake-check/metadata-app.elf.txt": {
+      "bytes": 3587,
+      "sha256": "06a3f525647296dbd9a163c8aff47e13205165a8c758fe0b1b2b7b6dbb3f1d33"
+    },
+    "cmake-check/source/CMakeLists.txt": {
+      "bytes": 277,
+      "sha256": "f5e8f2d388d90d2b38acccf818ec12b1291ee4ff101c3e8f1bfc8efec3c46300"
+    },
+    "cmake-check/source/app.cpp": {
+      "bytes": 93,
+      "sha256": "82185b419f5f4c986670555ddb341c41367962f266747afb2d3f7058db6fcb56"
+    },
+    "cmake-check/source/bridge.cpp": {
+      "bytes": 147,
+      "sha256": "2657f32e12e385810aa49e8c7259d06ba85719425e0e37953c00c62458d499d6"
+    },
+    "cmake/Platform/Dunit.cmake": {
+      "bytes": 716,
+      "sha256": "6fb811272056b97566866e906fca76dd7d455e0df95b483926a74f34d6e8cafe"
+    },
+    "configure-runtime-pic.sh": {
+      "bytes": 2790,
+      "sha256": "87164da290e08efcff9858116c4fc0f29b8dc7fc89c36e13ef7cb1d190d28bc9"
+    },
+    "driver.py": {
+      "bytes": 11687,
+      "sha256": "758bed49ff20094e4cec08660cef630b2848b3c1eb5e75e5ec3097fe7458e7c7"
+    },
+    "target-shared.cmake": {
+      "bytes": 1525,
+      "sha256": "c6657b4733f780843887d3467268c5a006ac46430fc4ffbe786f5b5865948d6e"
+    }
+  },
+  "linker": "direct pinned LLVM 23.1.5 ld.lld",
+  "runtime": {
+    "config_site": {
+      "bytes": 1889,
+      "sha256": "621d3383effe61fe2df7b40f4394e660c581b09765697d2f7a7014a7e91b69e7"
+    },
+    "guest_validation": "not run; local native ELF metadata only",
+    "libc++.so.1": {
+      "bytes": 1021256,
+      "needed": [
+        "libc++abi.so.1",
+        "libunwind.so.1",
+        "libc.so"
+      ],
+      "objects": [
+        {
+          "bytes": 116816,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/algorithm.cpp.o",
+          "sha256": "502214cd37826784169c168a016a038476546dc44ba0ca0c4e073c8c013bccb0"
+        },
+        {
+          "bytes": 4400,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/any.cpp.o",
+          "sha256": "739c3b4063041bf25ebed45acc92710a5c4cafde2b9f274aeccb3e03bcca3941"
+        },
+        {
+          "bytes": 1984,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/bind.cpp.o",
+          "sha256": "ee786eb94c60628cc2a0cd618218344675584564ed595f249ecdb657b3599ac3"
+        },
+        {
+          "bytes": 4296,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/call_once.cpp.o",
+          "sha256": "33f2a74a859a1fe0ee8b463ce56306f2c824466af81cfda31d62439e21bc9008"
+        },
+        {
+          "bytes": 73232,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/charconv.cpp.o",
+          "sha256": "bed775bfec3ec04ea529ad431bce305cb10847e3d159d826384f4080f2285445"
+        },
+        {
+          "bytes": 4568,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/chrono.cpp.o",
+          "sha256": "79a53f4bc8f230522adb19153f03e723e6bbb37aea2a7ee4833f7cd94f3c36d4"
+        },
+        {
+          "bytes": 3504,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/error_category.cpp.o",
+          "sha256": "f940da3163a402388a30c1c38792624eae6e31cdf299213cc89474792b7a17ed"
+        },
+        {
+          "bytes": 7192,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/exception.cpp.o",
+          "sha256": "38ce537582a8251846bd3a7274123d12c449d87863b53b83abec809c416ace88"
+        },
+        {
+          "bytes": 2824,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/expected.cpp.o",
+          "sha256": "eab88518e2cd39d254c5d20bdc82626197aa62dc1f864ad8b200b29c37757b1a"
+        },
+        {
+          "bytes": 3064,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/filesystem/filesystem_clock.cpp.o",
+          "sha256": "bce916e7bfeedba6ca983f1a83840501e331b9c6d415fd6ae0dd24c0fbaa501b"
+        },
+        {
+          "bytes": 10080,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/filesystem/filesystem_error.cpp.o",
+          "sha256": "567ea7d157d0bee6cb86d55f70dfb3226ae3eb61f8f4e14c7eb877db94b96480"
+        },
+        {
+          "bytes": 32256,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/filesystem/path.cpp.o",
+          "sha256": "2467479f4b15cd5f600d0b429261909bc8d6d082c59f23bf88fb78ce04641438"
+        },
+        {
+          "bytes": 6088,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/functional.cpp.o",
+          "sha256": "319d70c0e996482a58a64c7b0b9e470a14bb1b1baaaabb2973e6fc5589ce1199"
+        },
+        {
+          "bytes": 5032,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/hash.cpp.o",
+          "sha256": "a8c26a7f5880d61cdeab7743d42d79c599731e0e608146f9a3e891f16a61d013"
+        },
+        {
+          "bytes": 11976,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/memory.cpp.o",
+          "sha256": "bbf6465ec817172597d24503d6dc7b60e075cb0485dfbd170e2485de0c4f6ed4"
+        },
+        {
+          "bytes": 26920,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/memory_resource.cpp.o",
+          "sha256": "bebb387aa7305db77cc17643c42bfb4651e280d70b1daa6b28bf6dc5a54e6693"
+        },
+        {
+          "bytes": 744,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/new_handler.cpp.o",
+          "sha256": "0912c78317ae523337714d0016991fd52aef22f20b3dbf9f1a84181d1229c196"
+        },
+        {
+          "bytes": 1680,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/new_helpers.cpp.o",
+          "sha256": "f363a8babdc73e61e9ce50e87ae10976c5db867af2e94a5656726c8b3a11aaef"
+        },
+        {
+          "bytes": 4816,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/optional.cpp.o",
+          "sha256": "28832d2f2eaf7cbed8decfbff684611552fb36904e504c5b93cf3d1cfe272e54"
+        },
+        {
+          "bytes": 1328,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/print.cpp.o",
+          "sha256": "17a37884d5a0ee604f519361edd26523345f879f00b3cc93940abce6d76850d8"
+        },
+        {
+          "bytes": 5240,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/random_shuffle.cpp.o",
+          "sha256": "5795177d8b82660d46927240ef5ab166ed8009619b560e3d0c78b43c587ecea8"
+        },
+        {
+          "bytes": 116312,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/ryu/d2fixed.cpp.o",
+          "sha256": "ed4ea84f0d0f6fbbfb4c632794b2ad0c58df971b24fa0f9a8c028f5dc3ead689"
+        },
+        {
+          "bytes": 17840,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/ryu/d2s.cpp.o",
+          "sha256": "f540d92b870f346d57b1af906d627727070aaadddbbc3e11575cd5422133d3b4"
+        },
+        {
+          "bytes": 8816,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/ryu/f2s.cpp.o",
+          "sha256": "1cde22a5da88bade510460101145e706e7127c887a970f2941e9b320fe6a2101"
+        },
+        {
+          "bytes": 7752,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/stdexcept.cpp.o",
+          "sha256": "1174810880f11b995b31224d2fd3f43384512a761fdfbfbbf24f9d0535c52b61"
+        },
+        {
+          "bytes": 66248,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/string.cpp.o",
+          "sha256": "eeb555d074ab2c0d4120dd4f93e54ba5e9c053d95670a44613f29257a3687063"
+        },
+        {
+          "bytes": 25704,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/system_error.cpp.o",
+          "sha256": "90cb9699adc1a9195963943d25dce85cd0f74574cb0d8bdcb12ba82c4f5eef9a"
+        },
+        {
+          "bytes": 744,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/typeinfo.cpp.o",
+          "sha256": "951fb775e330c48f3135f412c234a64f3f257fd254b9a4315f4fda38cec5b142"
+        },
+        {
+          "bytes": 5832,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/valarray.cpp.o",
+          "sha256": "f93e00a9d985e71b6cdf8cf79a6c8f644ac538d789bc615894aeebf6fa19d0f3"
+        },
+        {
+          "bytes": 4264,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/variant.cpp.o",
+          "sha256": "765c53fea475329fb3ed2709abc073f6248502c239975b0a37ef04b45fac2df5"
+        },
+        {
+          "bytes": 5256,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/vector.cpp.o",
+          "sha256": "7dc4d644f7627500659bf7e6844e6b86baad89b1955d115ee077b4a8cfc712c9"
+        },
+        {
+          "bytes": 1512,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/verbose_abort.cpp.o",
+          "sha256": "dd1df78ce0f7255f51e75fb1020e72e38a901919e3f56e60b85bfa6d8d7de93f"
+        },
+        {
+          "bytes": 13248,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/atomic.cpp.o",
+          "sha256": "f80d3ea49aa901f220fa125ce961f8e79429fd041b9518f73930378cba5fcdcd"
+        },
+        {
+          "bytes": 4728,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/barrier.cpp.o",
+          "sha256": "5d3b244870cd19e9c46af408b8e8d0bb71e58244cfcb91e33f750b0307017d46"
+        },
+        {
+          "bytes": 2496,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/condition_variable_destructor.cpp.o",
+          "sha256": "9afc57a94c47f984cd85d5cd178f1598aa6868b82e9f3a2f62ec8fa94eff29cc"
+        },
+        {
+          "bytes": 6848,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/condition_variable.cpp.o",
+          "sha256": "b91ea6613eb3d67e7ec0c0a0f5dd856b71a206f71872bbd3bc69587069787616"
+        },
+        {
+          "bytes": 29864,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/future.cpp.o",
+          "sha256": "a2e9f19bebcbdc2708ef272dabc966d6abd2bdb09614161b8f45adc160acbfa5"
+        },
+        {
+          "bytes": 2440,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/mutex_destructor.cpp.o",
+          "sha256": "c0a794a28dc334d13b62ae8e7560194fd28b485999ffbd1ce4cb0599f4f057a4"
+        },
+        {
+          "bytes": 15368,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/mutex.cpp.o",
+          "sha256": "da5c4dc58d0e6cfb71fee59504c0cbdd90ad5e35865f1cd14bedc3d4968191c0"
+        },
+        {
+          "bytes": 7552,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/shared_mutex.cpp.o",
+          "sha256": "c55cdc4017db8692d51080e032322d2aafc25fb645b6c5326139c7cff53549c3"
+        },
+        {
+          "bytes": 15408,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/thread.cpp.o",
+          "sha256": "7757f8d567b6cfe7022f9e56762f0525e630dbd7dcdb3255fc500dfe35051000"
+        },
+        {
+          "bytes": 744,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/fstream.cpp.o",
+          "sha256": "0c3a7b123df62ac32c415bf921ead12e131c5a5a92fe3b011e9444fb4d4efd99"
+        },
+        {
+          "bytes": 25176,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/ios.cpp.o",
+          "sha256": "d9ccd435c40c872a3e03096afd1865c0344f6eb2f82620fe660e8418085a7616"
+        },
+        {
+          "bytes": 192784,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/ios.instantiations.cpp.o",
+          "sha256": "733458afd52857e771ec852526a0781e088d854a105a34a32356072ba78bcbf1"
+        },
+        {
+          "bytes": 21456,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/iostream.cpp.o",
+          "sha256": "78dce06c65586f6663ece0125a872135fbaf5f59c9cef10f97e0acb624f57cda"
+        },
+        {
+          "bytes": 501360,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/locale.cpp.o",
+          "sha256": "818a40f8d2041e7d58be8298b4e3d65446d3b74dca7c440d856c54f1328a519f"
+        },
+        {
+          "bytes": 2368,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/ostream.cpp.o",
+          "sha256": "e0125222c9e1dbb735af344ff89fc239d2708b1b40f912b22dfea0990aa01b1e"
+        },
+        {
+          "bytes": 13832,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/regex.cpp.o",
+          "sha256": "c424ef865e93c18eea9115990ad579fe5c99b15bf499151b185a351081005efd"
+        },
+        {
+          "bytes": 30000,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/strstream.cpp.o",
+          "sha256": "9680551bdd25c518778caefb000bb3ca03cc45c07ddd77f5d6ed094e9d7cb736"
+        },
+        {
+          "bytes": 19456,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/text_encoding.cpp.o",
+          "sha256": "74cbfd3e4144f355eceb37ddde298c660ef372f3950864cf28d0beb82395cd5f"
+        },
+        {
+          "bytes": 31288,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/filesystem/directory_entry.cpp.o",
+          "sha256": "d042feb843ea28abc91fb11039c85c4e5f87d1ef12cb421d3fd19f195c2bea7c"
+        },
+        {
+          "bytes": 64344,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/filesystem/directory_iterator.cpp.o",
+          "sha256": "4736fa26ab6455df81525b461f0c4c60bd24319faef22fbbb902d0635d5fdf03"
+        },
+        {
+          "bytes": 109248,
+          "path": "libcxx/src/CMakeFiles/cxx_shared.dir/filesystem/operations.cpp.o",
+          "sha256": "df82a620333c509b37b04345a6e37b79abbe59af7320d4e094c62ea2d600abee"
+        }
+      ],
+      "sha256": "e4b43fb3b56105e20c1eba3c04c6766b524eaeaa25a3ba03835f179f33bb7b5a"
+    },
+    "libc++abi.so.1": {
+      "bytes": 408240,
+      "needed": [
+        "libunwind.so.1",
+        "libc.so"
+      ],
+      "objects": [
+        {
+          "bytes": 2776,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_aux_runtime.cpp.o",
+          "sha256": "1c3a8cd352bc7e4dbe38914a26117fd4fe426594e3afee7b0034488ea3e207a1"
+        },
+        {
+          "bytes": 4824,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_default_handlers.cpp.o",
+          "sha256": "b67a93759e9f13eda3e7e4b05957aea2ae39393e04d1556a8699e7fe0fa49f48"
+        },
+        {
+          "bytes": 535104,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_demangle.cpp.o",
+          "sha256": "dbcaea373be3c0d58932df4ad7d64d8763efc53c2bc166e558ad14e75636ab48"
+        },
+        {
+          "bytes": 1848,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_exception_storage.cpp.o",
+          "sha256": "5348675b680f00dc76970e71c466850be3593333d4b6e763314cd744d1400fbf"
+        },
+        {
+          "bytes": 7392,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_guard.cpp.o",
+          "sha256": "9f6cd2a5bc7249b2f67ca92cdc52ffffeffdeb1f067c7b91f8c74457e1b4bf4e"
+        },
+        {
+          "bytes": 5312,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_handlers.cpp.o",
+          "sha256": "0b41dcc2c39d9348352aa4eca212bac4270056bc6611c79976171da819629b38"
+        },
+        {
+          "bytes": 11176,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_vector.cpp.o",
+          "sha256": "4013a0f9a1db06190f7f3fbd258ff6f32ba0416797c47643a043da46142ae7bf"
+        },
+        {
+          "bytes": 1824,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_virtual.cpp.o",
+          "sha256": "56ec7b3fb0ee42a3a25d01eb45ca77fe101183f43135704b227c23dd5c02aa73"
+        },
+        {
+          "bytes": 8352,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib_exception.cpp.o",
+          "sha256": "eebeaebea315614406ddbc637288dde984b5b24125c68aa1868bdd159cd307de"
+        },
+        {
+          "bytes": 13304,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib_stdexcept.cpp.o",
+          "sha256": "bc67d276f3c8153ecf51ea6c5e86575375a087c6c6e4fd37b570ef3631e1c06a"
+        },
+        {
+          "bytes": 6864,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib_typeinfo.cpp.o",
+          "sha256": "728a5d3543a3fe121396b9f8d7bfe8147837c7bbe499a72aea370bbb65b21af1"
+        },
+        {
+          "bytes": 1800,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/abort_message.cpp.o",
+          "sha256": "4628c31f60b273bddc58a45aa78bf78d3fc9c9e1887f8f6e443397ff1233903d"
+        },
+        {
+          "bytes": 7512,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/fallback_malloc.cpp.o",
+          "sha256": "7df62d55c1d93c4b38fd4cd5c162b1aca072cd3144f7b5379f45f0b85844ba85"
+        },
+        {
+          "bytes": 62208,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/private_typeinfo.cpp.o",
+          "sha256": "6bfbe91eede3a685c8fb69ba2daf0f3d688c95b1566419ca789f249a4f47328b"
+        },
+        {
+          "bytes": 10136,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib_new_delete.cpp.o",
+          "sha256": "d4af46341df80ec26e772fef3608ba4a5a6f9f2e013989097c86d758c6e92762"
+        },
+        {
+          "bytes": 14800,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_exception.cpp.o",
+          "sha256": "8a4bab706e68418e5145704be5e5914e1d9bbc6e4c5f3c47a993e9fff9acb6b0"
+        },
+        {
+          "bytes": 11472,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_personality.cpp.o",
+          "sha256": "84ccb555dbe54b90ccae7b516d7183f53ebb936db6e342363de94f0eaf70e7e9"
+        },
+        {
+          "bytes": 752,
+          "path": "libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_thread_atexit.cpp.o",
+          "sha256": "a87c2d14e7e5aa4859ec54471761e83cace37cfe8b3b3ddc98f4b1bba055ea56"
+        }
+      ],
+      "sha256": "fed412ec7879f916265dbcffcab80c2bfd0312b3445a7c149597972093fb2f50"
+    },
+    "libunwind.so.1": {
+      "bytes": 64032,
+      "needed": [
+        "libc.so"
+      ],
+      "objects": [
+        {
+          "bytes": 94832,
+          "path": "libunwind/src/CMakeFiles/unwind_shared_objects.dir/libunwind.cpp.o",
+          "sha256": "53011edfcf0e63de72d1443c65e340c83794e9f69af4a076a152baada2a72e32"
+        },
+        {
+          "bytes": 744,
+          "path": "libunwind/src/CMakeFiles/unwind_shared_objects.dir/Unwind-EHABI.cpp.o",
+          "sha256": "a68e9f4296baa83ef84d7eba6ce3c53f5b32290f63de4dd1acd9445ab8038bcc"
+        },
+        {
+          "bytes": 744,
+          "path": "libunwind/src/CMakeFiles/unwind_shared_objects.dir/Unwind-seh.cpp.o",
+          "sha256": "3ce8b9dd156a297c3d55e546ea6778b5bdd236030570d8a46396368ef1629dba"
+        },
+        {
+          "bytes": 17784,
+          "path": "libunwind/src/CMakeFiles/unwind_shared_objects.dir/UnwindLevel1.c.o",
+          "sha256": "f5d37f2002854fafa8183a9ae4b6d20058a2a6e47f4f190ce70af65c0fa15e25"
+        },
+        {
+          "bytes": 9984,
+          "path": "libunwind/src/CMakeFiles/unwind_shared_objects.dir/UnwindLevel1-gcc-ext.c.o",
+          "sha256": "2a8b206050d96b23f7d2cd84f0160e7fa9181ac4abb85c28e55632693c9f2be8"
+        },
+        {
+          "bytes": 744,
+          "path": "libunwind/src/CMakeFiles/unwind_shared_objects.dir/Unwind-sjlj.c.o",
+          "sha256": "3cc1d99621468b2e85dbe2af45bd64f2dc1e705995cbc44d2e2cd27750450b6a"
+        },
+        {
+          "bytes": 744,
+          "path": "libunwind/src/CMakeFiles/unwind_shared_objects.dir/Unwind-wasm.c.o",
+          "sha256": "ac47f1b8e40c6e3333602d88107e8b802820672d1dcd933a6fece88899cc1aa0"
+        },
+        {
+          "bytes": 528,
+          "path": "libunwind/src/CMakeFiles/unwind_shared_objects.dir/UnwindRegistersRestore.S.o",
+          "sha256": "dcfec2ae15e461778886780c6b2035d3c43ba50e432e858869f3487c71c8466f"
+        },
+        {
+          "bytes": 520,
+          "path": "libunwind/src/CMakeFiles/unwind_shared_objects.dir/UnwindRegistersSave.S.o",
+          "sha256": "29ddd63959b64584e8bf7f4fb01deb1692d8a011581d6af81d1b061e8427169e"
+        }
+      ],
+      "sha256": "8c38efdeadd2ff7cf264d5c735ebe487e2639ed820135efc6e50f40745a25c7d"
+    }
+  },
+  "scope": "Native C/C++ compiler/linker metadata and shared runtime link only; no QEMU or guest execution",
+  "sysroot": {
+    "Scrt1.o": {
+      "bytes": 1496,
+      "sha256": "2c14f612d59e4058994ea322457c1205f61f02c23ccffa1376198742c615ddc7"
+    },
+    "crti.o": {
+      "bytes": 872,
+      "sha256": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826"
+    },
+    "crtn.o": {
+      "bytes": 640,
+      "sha256": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d"
+    },
+    "ld-musl-x86_64.so.1": {
+      "bytes": 798960,
+      "sha256": "4b64428e8635fb774c0a2abe8d1ba184b16231919826bc3d5768ab9d0da5e7f6"
+    },
+    "libc.so": {
+      "bytes": 798960,
+      "sha256": "4b64428e8635fb774c0a2abe8d1ba184b16231919826bc3d5768ab9d0da5e7f6"
+    }
+  }
+}

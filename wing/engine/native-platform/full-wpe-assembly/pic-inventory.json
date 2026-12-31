@@ -1,0 +1,333 @@
+{
+  "archives": {
+    "libatomic.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 59,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 59
+      }
+    },
+    "libc++.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 1826,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 1826
+      }
+    },
+    "libc++abi.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 957,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 957
+      }
+    },
+    "libcairo-gobject.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libcairo.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libcrypto.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 27488,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 27488
+      }
+    },
+    "libepoxy.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 8548,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 8548
+      }
+    },
+    "libexpat.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 726,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 726
+      }
+    },
+    "libexslt.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libffi-call.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 14,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 14
+      }
+    },
+    "libfontconfig.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libfreetype.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 639,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 639
+      }
+    },
+    "libfribidi.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libgcrypt.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 6612,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 6612
+      }
+    },
+    "libgdk_pixbuf-2.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 1578,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 1578
+      }
+    },
+    "libgio-2.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libglib-2.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libgmodule-2.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libgobject-2.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libgpg-error.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 538,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 538
+      }
+    },
+    "libgraphene-1.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libgthread-2.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libharfbuzz-icu.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 7,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 7
+      }
+    },
+    "libharfbuzz-subset.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 6169,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 6169
+      }
+    },
+    "libharfbuzz.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 5245,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 5245
+      }
+    },
+    "libicudata.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libicui18n.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 10692,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 10692
+      }
+    },
+    "libicuuc.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 3714,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 3714
+      }
+    },
+    "libjpeg.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 891,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 891
+      }
+    },
+    "libnghttp2.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 552,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 552
+      }
+    },
+    "libpango-1.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 3005,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 3005
+      }
+    },
+    "libpangocairo-1.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 249,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 249
+      }
+    },
+    "libpangoft2-1.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 498,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 498
+      }
+    },
+    "libpcre2-8.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 636,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 636
+      }
+    },
+    "libpcre2-posix.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 7,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 7
+      }
+    },
+    "libpixman-1.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libpng.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 685,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 685
+      }
+    },
+    "libpsl.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 28,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 28
+      }
+    },
+    "libsharpyuv.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 15,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 15
+      }
+    },
+    "libsoup-3.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libsqlite3.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 3628,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 3628
+      }
+    },
+    "libssl.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 6560,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 6560
+      }
+    },
+    "libtiff.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 2026,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 2026
+      }
+    },
+    "libunwind.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 351,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 351
+      }
+    },
+    "libwebp.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 506,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 506
+      }
+    },
+    "libwebpdemux.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 26,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 26
+      }
+    },
+    "libwebpmux.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 322,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 322
+      }
+    },
+    "libwpe-1.0.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 37,
+      "readelf_exit": 0,
+      "sections": {
+        "text": 37
+      }
+    },
+    "libxkbcommon.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libxml2.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libxslt.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    },
+    "libz.a": {
+      "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+      "readelf_exit": 0,
+      "sections": {}
+    }
+  },
+  "scope": "heuristic relocation metadata of existing target archives only; not a shared link test, includes possible false positives and cannot certify PIC"
+}

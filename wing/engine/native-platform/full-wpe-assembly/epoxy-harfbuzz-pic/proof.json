@@ -1,0 +1,109 @@
+{
+  "archives": {
+    "epoxy": {
+      "added_defined_globals": [],
+      "archive_bytes": 1526026,
+      "members": [
+        "dispatch_common.o",
+        "dispatch_egl.o",
+        "gl_generated_dispatch.o",
+        "egl_generated_dispatch.o"
+      ],
+      "native_et_rel_objects": 4,
+      "new_defined_global_names": 3446,
+      "new_relocations": {
+        "absolute32_allocatable_sections": 0,
+        "types": {
+          "R_X86_64_64": 3420,
+          "R_X86_64_PC32": 5605,
+          "R_X86_64_PLT32": 925,
+          "R_X86_64_REX_GOTPCRELX": 3520
+        }
+      },
+      "old_defined_global_names": 3446,
+      "old_relocations": {
+        "absolute32_allocatable_sections": 8548,
+        "types": {
+          "R_X86_64_32": 4704,
+          "R_X86_64_32S": 3844,
+          "R_X86_64_64": 3891,
+          "R_X86_64_PC32": 6891,
+          "R_X86_64_PLT32": 910
+        }
+      },
+      "old_sha256": "a5f59aa1a3cf058a13a91b44603541fd103ee24ec0da946075952cd946ade60e",
+      "removed_defined_globals": [],
+      "sha256": "9a2610dcc11ad8f5c6e7de895c0cd02ae83ce8bc738d18b621c3cd8daf96954d"
+    },
+    "harfbuzz": {
+      "added_defined_globals": [
+        "DW.ref.__gxx_personality_v0",
+        "_ZN2OT4post13accelerator_t7cmp_keyEPKvS3_Pv",
+        "_ZNK2OT4post13accelerator_t14get_glyph_nameEjPcj"
+      ],
+      "archive_bytes": 2950360,
+      "members": [
+        "harfbuzz.o"
+      ],
+      "native_et_rel_objects": 1,
+      "new_defined_global_names": 2273,
+      "new_relocations": {
+        "absolute32_allocatable_sections": 0,
+        "types": {
+          "R_X86_64_64": 164,
+          "R_X86_64_GOTPCREL": 2,
+          "R_X86_64_PC32": 9372,
+          "R_X86_64_PLT32": 8970,
+          "R_X86_64_REX_GOTPCRELX": 132
+        }
+      },
+      "old_defined_global_names": 2270,
+      "old_relocations": {
+        "absolute32_allocatable_sections": 5245,
+        "types": {
+          "R_X86_64_32": 3736,
+          "R_X86_64_32S": 1509,
+          "R_X86_64_64": 3442,
+          "R_X86_64_PC32": 1951,
+          "R_X86_64_PLT32": 8972
+        }
+      },
+      "old_sha256": "46620cda5a60ec3b3a33d9616d7c37478e366ba9fa30b816694d4417f5cd161d",
+      "removed_defined_globals": [],
+      "sha256": "151066e2dd083807c04cc6606d87a096f5f7ce41c980e92d9e0c871270bec9f3"
+    },
+    "harfbuzz-icu": {
+      "added_defined_globals": [],
+      "archive_bytes": 6494,
+      "members": [
+        "hb-icu.o"
+      ],
+      "native_et_rel_objects": 1,
+      "new_defined_global_names": 5,
+      "new_relocations": {
+        "absolute32_allocatable_sections": 0,
+        "types": {
+          "R_X86_64_PC32": 10,
+          "R_X86_64_PLT32": 26
+        }
+      },
+      "old_defined_global_names": 5,
+      "old_relocations": {
+        "absolute32_allocatable_sections": 7,
+        "types": {
+          "R_X86_64_32": 6,
+          "R_X86_64_32S": 1,
+          "R_X86_64_PC32": 3,
+          "R_X86_64_PLT32": 26
+        }
+      },
+      "old_sha256": "309cebf7a8b54c2d978cefb41da86a42fd14a257ee6b5f11e8debf5df2cc03ca",
+      "removed_defined_globals": [],
+      "sha256": "4d786e99e198d19fe701b7ef50ff149524d384ea5f4b1ef342247f39a3a8c672"
+    }
+  },
+  "harfbuzz_current_header_config_sha256": "621d3383effe61fe2df7b40f4394e660c581b09765697d2f7a7014a7e91b69e7",
+  "harfbuzz_source_sha256": "e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb",
+  "llvm_version": "23.1.5",
+  "scope": "PIC native archive compilation + read-only metadata, no shared DSO link and no QEMU/runtime tests"
+}

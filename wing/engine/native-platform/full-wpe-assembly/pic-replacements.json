@@ -1,0 +1,132 @@
+{
+  "replacement_count": 21,
+  "replacements": {
+    "libatomic.a": {
+      "new_sha256": "74aabdc78d5679ea6a229850c939ab3057572fb88d250d3cacd77f662542528c",
+      "old_sha256": "a3ab0057d29984b8411360781fb80940c20131b8a56370906bfd3122959db491",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "webkit-pic-wpe-work/atomic/stage/system/lib/libatomic.a"
+    },
+    "libepoxy.a": {
+      "new_sha256": "9a2610dcc11ad8f5c6e7de895c0cd02ae83ce8bc738d18b621c3cd8daf96954d",
+      "old_sha256": "a5f59aa1a3cf058a13a91b44603541fd103ee24ec0da946075952cd946ade60e",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "webkit-pic-epoxy-hb-work/epoxy-stage/system/lib/libepoxy.a"
+    },
+    "libexpat.a": {
+      "new_sha256": "ae5e69125a7796e623e785209c683ae8a994853d12df7bed8b3ebfc81a3006bd",
+      "old_sha256": "d44cdaa6a46f52c626b8252d8d0e1883af84c536a2de2019123135253fe0ad9d",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "full-wpe-assembly-work/expat-pic/stage/system/lib/libexpat.a"
+    },
+    "libffi-call.a": {
+      "new_sha256": "d5ad23775e48bd479d67ea9ccc5c5e30b346ce84a36f3b92759bf2c6612177b4",
+      "old_sha256": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "wpe-pic-glibdeps-work/stage/system/lib/libffi-call.a"
+    },
+    "libfreetype.a": {
+      "new_sha256": "0c0f5220777675b1f704fc81c34d3d856105a4b4cb7f77cb154ffac611e6c7af",
+      "old_sha256": "918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "full-wpe-assembly-work/freetype-pic/stage/system/lib/libfreetype.a"
+    },
+    "libgcrypt.a": {
+      "new_sha256": "5d7b00abefddcdb1ee700ab951a805188b745b5591f1218b6caca1112e81e62f",
+      "old_sha256": "2e7c3cd798d71b70b40000d4291e4fea3cb55e4d44f49fabedf7ca82220d321b",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "gcrypt-pic-work/gcrypt-stage/system/lib/libgcrypt.a"
+    },
+    "libgpg-error.a": {
+      "new_sha256": "e2d3e146ca0dbdaf707b913796ed784c8b9bf12bde52452065c7549fdb4cf4c4",
+      "old_sha256": "9ca210a8c403aa209b6e4aceba66aa63aad6e6d611e615fe491e0aa22128e4c7",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "gcrypt-pic-work/gpg-stage/system/lib/libgpg-error.a"
+    },
+    "libharfbuzz-icu.a": {
+      "new_sha256": "4d786e99e198d19fe701b7ef50ff149524d384ea5f4b1ef342247f39a3a8c672",
+      "old_sha256": "309cebf7a8b54c2d978cefb41da86a42fd14a257ee6b5f11e8debf5df2cc03ca",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "webkit-pic-epoxy-hb-work/harfbuzz-icu-stage/system/lib/libharfbuzz-icu.a"
+    },
+    "libharfbuzz.a": {
+      "new_sha256": "151066e2dd083807c04cc6606d87a096f5f7ce41c980e92d9e0c871270bec9f3",
+      "old_sha256": "46620cda5a60ec3b3a33d9616d7c37478e366ba9fa30b816694d4417f5cd161d",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "webkit-pic-epoxy-hb-work/harfbuzz-stage/system/lib/libharfbuzz.a"
+    },
+    "libjpeg.a": {
+      "new_sha256": "008978a4b95101a9dd43b44d8ca321f49903540762d8131329b26b55b7815b12",
+      "old_sha256": "3c6500057bc0f6532a1667235f81e721b136ecb2bdebcbae57ac833ce9f898ae",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "wpe-pic-images-work/stage/system/lib/libjpeg.a"
+    },
+    "libnghttp2.a": {
+      "new_sha256": "486334fe4f9ef8df1f8b7fd86423a30cd9c0bbea2fa24eca70bb33553bfb2f80",
+      "old_sha256": "f997391d598dfbf3bf3b8464d3a2879ad15267e6b7ce328f1f9f3a52ef5290a3",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "webkit-pic-http-work/stage/nghttp2-stage/system/lib/libnghttp2.a"
+    },
+    "libpcre2-8.a": {
+      "new_sha256": "9fdbf2ce666990233c3b1fdb479d7460901b8d4f54efc6dde433cf63a72f0fd9",
+      "old_sha256": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "wpe-pic-glibdeps-work/stage/system/lib/libpcre2-8.a"
+    },
+    "libpcre2-posix.a": {
+      "new_sha256": "f1aa1e40981b80b37e64c6762a181f41f14b971fdf7cdc5e6f5be2bffc3b3b1c",
+      "old_sha256": "23e88264d31005dc1e847f94facfdae8a0554cb08fc9ea1a30e3442593ab2e2d",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "wpe-pic-glibdeps-work/stage/system/lib/libpcre2-posix.a"
+    },
+    "libpng.a": {
+      "new_sha256": "5cf24757f1d2c8f884e5f700e9951da518c080130a068296f13e3d13a1556f7a",
+      "old_sha256": "057ffcbf162bb958365f519392acea03c0211120fa7699f346cbb2b1caf90572",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "wpe-pic-images-work/stage/system/lib/libpng.a"
+    },
+    "libpsl.a": {
+      "new_sha256": "d2fbb230dfdc2ceb7b640daa4bf5cd2020985a0ab374197d6a41a235de578f22",
+      "old_sha256": "ce84096c418657b1054badecca66df9a75dd17f33da5970a56b3abb92c5f97c6",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "webkit-pic-http-work/stage/psl-stage/system/lib/libpsl.a"
+    },
+    "libsharpyuv.a": {
+      "new_sha256": "6816ad6d9955ab498fa91353595b348bf2411f2c6253fa01f5da5027d92e96e4",
+      "old_sha256": "7c45184581370ee5ec40ee86dfbfc4fbf8cb8c603e48eaf095b38e001f95789f",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "wpe-pic-images-work/stage/system/lib/libsharpyuv.a"
+    },
+    "libsqlite3.a": {
+      "new_sha256": "e8ea62020c8519aec2819b35e86b0978a69f1c5909507b84acd05809ded2e8b4",
+      "old_sha256": "12f48dd58e6c5097bfea49a0710cdaad50a5e18f1183d1c104da5e988364d1ac",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "full-wpe-assembly-work/sqlite-pic/stage/system/lib/libsqlite3.a"
+    },
+    "libwebp.a": {
+      "new_sha256": "6dc2a4390378e5758e9917cff4814950b4575ae8d1d60b26f280218014c00d11",
+      "old_sha256": "6cc28e96b0e8b3f2f9240ccd8d0d618e2cefe1dbf3c6f98b6f71efcbb6023f88",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "wpe-pic-images-work/stage/system/lib/libwebp.a"
+    },
+    "libwebpdemux.a": {
+      "new_sha256": "8fda00efa628ece1a374926e974cf8d029694e5b3660e5086a7b1cb6ffa3a9ee",
+      "old_sha256": "3aa86a9c64bf8167c60b474f8636a8f6dc26edf92c1e41f9f5d128649eed0a4f",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "wpe-pic-images-work/stage/system/lib/libwebpdemux.a"
+    },
+    "libwebpmux.a": {
+      "new_sha256": "f80b473bed6aa27d5632c6734c1305a7eaa909ee183dfb144eca15fac66464d0",
+      "old_sha256": "2b1c1c30ed6a099a9975c29620b27b1dc41f2bc3c47140000c3f680c8dc256e1",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "wpe-pic-images-work/stage/system/lib/libwebpmux.a"
+    },
+    "libwpe-1.0.a": {
+      "new_sha256": "0c9269d548e8b9e176694d9720b1b41c5db917e5af2b7b304229713aafc4e6dd",
+      "old_sha256": "cc7ae31747e5a17323360af73474f778d60e0b6215d2963a9db1305749081af2",
+      "selected_alloc_section_abs32_relocations": 0,
+      "source": "webkit-pic-wpe-work/wpe/stage/system/lib/libwpe-1.0.a"
+    }
+  },
+  "scope": "accumulated native PIC compile-only replacements; no full shared link or runtime"
+}
