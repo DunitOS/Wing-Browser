@@ -42,7 +42,7 @@ impl Owner {
     pub fn content_hit(&self,x:i32,y:i32)->bool {
         let Some(win)=self.win.as_ref() else { return false; };
         let (w,h)=win.size();
-        !self.browser.tab().url().is_empty() && self.browser.panel.is_none() &&
+        !self.viewport.failed && !self.browser.tab().url().is_empty() && self.browser.panel.is_none() &&
             x>=0 && x<w as i32 && y>=view::content_top(&self.browser) && y<h as i32 &&
             target(&self.hits,x,y)==Action::Idle
     }
@@ -53,7 +53,7 @@ impl Owner {
 pub unsafe extern "C" fn present(ctx:*mut c_void,argb:*const c_void,bytes:usize,w:u32,h:u32,stride:usize)->c_int {
     if ctx.is_null() { return -1; }
     let owner=unsafe { &mut *ctx.cast::<Owner>() };
-    if owner.browser.tab().url().is_empty() || owner.geometry()!=Some((w,h)) { return -1; }
+    if owner.viewport.failed || owner.browser.tab().url().is_empty() || owner.geometry()!=Some((w,h)) { return -1; }
     let Some(next)= (unsafe { Viewport::from_frame(argb,bytes,w,h,stride) }) else { return -1; };
     let previous=mem::replace(&mut owner.viewport,next);
     match owner.paint() {

@@ -96,6 +96,13 @@ const KEYMAP:&[u8]=include_bytes!("../native-keymap.xkb");
 fn physical_key(sc:i32)->Option<u32> {
     match sc { 1..=0x1c | 0x1e..=0x29 | 0x2b..=0x35 | 0x39 => Some(sc as u32+8), _=>None }
 }
+// Only explicit browser commands take keyboard focus away from a page.
+fn chrome_shortcut(code:i32, modifiers:u32)->bool {
+    let ctrl=modifiers & KEYMOD_CTRL as u32 != 0;
+    let alt=modifiers & KEYMOD_ALT as u32 != 0;
+    code==0x3f || (ctrl && matches!(code,0x14|0x11|0x26|0x23|0x30|0x20|0x0f|0x13)) ||
+        (alt && matches!(code,0x4b|0x4d|0x47))
+}
 fn now()->dunit::Result<u32> { Ok(kernel_uptime()?.as_millis() as u32) }
 fn require(ok:bool)->dunit::Result<()> { if ok {Ok(())} else {Err(dunit::Error(dunit::errno::EIO))} }
 
@@ -116,9 +123,18 @@ fn event_loop(s:&mut Session)->dunit::Result<()> {
             s.owner(|o| {o.viewport=Default::default();});
             require(s.stop())?;
             require(s.visible(!requested.is_empty()))?;
-            if !requested.is_empty() {
-                require(s.navigate(&requested))?;
-            } else {
+            // Invalid user/profile addresses are a recoverable navigation
+            // error, not a fatal engine/SDK failure. Keep the strict C URI
+            // validator; never display an old page under an invalid address.
+            if !requested.is_empty() && !s.navigate(&requested) {
+                require(s.visible(false))?;
+                require(s.focus(false))?;
+                focused=false; inside=false; buttons.fill(false); keys.fill(false);
+                s.owner(|o| {
+                    o.viewport.failed=true;
+                    o.browser.message="Unable to open this address";
+                });
+            } else if requested.is_empty() {
                 require(s.focus(false))?;
                 focused=false; inside=false; buttons.fill(false); keys.fill(false);
             }
@@ -126,7 +142,7 @@ fn event_loop(s:&mut Session)->dunit::Result<()> {
         }
         if reload {
             reload=false;
-            if !requested.is_empty() { require(s.reload())?; }
+            if !requested.is_empty() && !s.owner(|o|o.viewport.failed) { require(s.reload())?; }
         }
         // Outside a Rust frame borrow: the synchronous C present callback
         // alone accesses owner while dispatch is active.
@@ -202,7 +218,7 @@ fn event_loop(s:&mut Session)->dunit::Result<()> {
                         !o.browser.tab().url().is_empty());
                     let m=i.y as u32;
                     let is_reload=i.x==0x3f || (i.x==0x13 && m&KEYMOD_CTRL as u32!=0);
-                    if native && !is_reload && m & (KEYMOD_CTRL|KEYMOD_ALT) as u32==0 {
+                    if native && !chrome_shortcut(i.x,m) {
                         if let Some(k)=physical_key(i.x) {require(s.key(k,true,m,t))?;keys[i.x as usize]=true;}
                     } else {
                         if focused {require(s.focus(false))?;focused=false;buttons.fill(false);keys.fill(false);}

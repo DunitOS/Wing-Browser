@@ -1,0 +1,61 @@
+{
+  "archive": {
+    "sha256": "a3ca1067a2ce635f8b8bceeb79f0179c0b4acf315b6d97dc66bb26fe0d21504f",
+    "size_bytes": 11479396
+  },
+  "cargo": "cargo 1.103.0-nightly (09f5d233d 2026-12-22)",
+  "cargo_command": "cargo build --offline --locked --lib --release --target <SDK>/userspace/x86_64-unknown-none.json -Z build-std=core,alloc -Z build-std-features=compiler-builtins-mem -Z json-target-spec",
+  "production_source_commit": "6f54015328fe67c59960f05a2101a3fd711baa33",
+  "relocatable_elf": {
+    "exports": [
+      "wing_sdk_native_run"
+    ],
+    "sha256": "6f62385b94e43c7c6820069062939906e7c2abb86b8455a0dd272b20dfd14c70",
+    "size_bytes": 2284256,
+    "unresolved_imports": [
+      "wing_content_blit_argb",
+      "wing_native_engine_button",
+      "wing_native_engine_close",
+      "wing_native_engine_focus",
+      "wing_native_engine_key",
+      "wing_native_engine_load_uri",
+      "wing_native_engine_new",
+      "wing_native_engine_pointer",
+      "wing_native_engine_pointer_leave",
+      "wing_native_engine_pump",
+      "wing_native_engine_reload",
+      "wing_native_engine_resize",
+      "wing_native_engine_scroll",
+      "wing_native_engine_state",
+      "wing_native_engine_stop",
+      "wing_native_engine_visible"
+    ]
+  },
+  "rustc": "rustc 1.103.0-nightly (6f5af70d5 2026-12-25)",
+  "scope": "Rust SDK frontend build and relocatable object only; not a linked or runnable full browser",
+  "sdk": "preserved Dunit GUI SDK fixture previously used for mixed-runtime proof",
+  "sdk_target_sha256": "99016bcfce389d6ce03df774a1cd0e453604d305e60f450766a3a4b6848fa0d2",
+  "source_sha256": {
+    "Cargo.lock": "f7dddbd63d411efdbfa590520362c3e14cd8ab2a34863b51d666eef5a9a497e2",
+    "Cargo.toml": "a6226a934acce832fb36df185321842c3b159ff893806bad66e8af5acce683bb",
+    "assets/air.toml": "14cd5a4a347802ac309db2810b936d3eb0844777c5a79eac3ac0775f15da7b2d",
+    "assets/default.toml": "59f433dbdd1493941449b8735e45284c6353145e514f9ebdb60a40ca56100273",
+    "assets/wing.svg": "4df4151bb4c1ee16a86b0b8359ecf36fa3058cde229bc9789711e3a27e1a51dd",
+    "native-keymap.xkb": "aac34a6e47f67dc9908bdc118df5aa0c57f39279419113a0fa7fc790616fccde",
+    "src/lib.rs": "087bb263b25462667ba05b84a2a80595dad442cae8940eee1b4f03e03365500a",
+    "src/model.rs": "81507908e8e2847520edde694538c76329e1652975364f47de1e4dbdc8cd4b9a",
+    "src/native_owner.rs": "a909e8670f707467aeef6107d268588eec7bcfdf3acc90c5ab6c030771c94b50",
+    "src/native_session.rs": "d61659ef181596e65e611d2dc5d339bba90445f2ff310dc376701bf9da0fcc55",
+    "src/native_web.rs": "f1670022d655ba8498f47e14fa7a2babe5f3f4c81fc699afc337503f5cacc343",
+    "src/paint.rs": "ec83908aa4e48044e645eeed2ed21d3a00c2bc0475340739f5eace68da7112ed",
+    "src/theme.rs": "db63253715fc0ecce665b0394c008ff570a08e3d12b680446e8d62763a93b560",
+    "src/view.rs": "0c2628bd17778c21a6c7302d2bf29a93a2640a0d98ab8ce892bb8ddd9e47d44f"
+  },
+  "unverified": [
+    "C adapter link",
+    "WPE shared runtime",
+    "native browser executable",
+    "QEMU execution",
+    "actual page rendering"
+  ]
+}

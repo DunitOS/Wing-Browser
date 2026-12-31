@@ -28,7 +28,8 @@ DSW1 decoder, frame host, second SDK Window, or fallback in this candidate.
 - `lib.rs`: existing production native config/theme/chrome behavior with
   native load URI, resize, bounded GLib dispatch, matching URI/title state,
   page focus, physical pointer press/release, and limited physical
-  keyboard press/release. Multi-view tab actions explicitly report unsupported
+  keyboard press/release. Rejected addresses stay in the application and
+  display an error; unrelated Ctrl/Alt combinations preserve page focus. Multi-view tab actions explicitly report unsupported
   until upstream native adapter supports multiple views.
 - `Cargo.toml`, `main.cpp`, `prepare-source.sh`: staticlib profile and
   source-only staging. No changes to authoritative repository.
@@ -49,9 +50,12 @@ static executable link wrapper), adapter and full installed native WPE.
 The final dynamic ELF validator, needed native DSO closure and actual
 WebProcess/NetworkProcess resources must agree with the full build.
 
-`prepare-source.sh` only stages source at a separate path. It was not
-executed, and no Rust compile, partial link, configure, QEMU or network test
-was performed for this candidate. This is not a built native Wing.
+The Rust frontend was compiled against the preserved Dunit SDK GUI fixture
+with the actual custom x86-64 SDK target and locked offline Cargo dependencies.
+The resulting relocatable object exposes only `wing_sdk_native_run`, with 16
+unresolved imports, all explicit native engine/blitter C API symbols. The
+full C adapter, native WebKit shared library, final executable, QEMU and web
+page execution remain unverified. See `frontend-compile-proof.json`.
 
 ## Deliberate incomplete areas; no fabricated behavior
 
