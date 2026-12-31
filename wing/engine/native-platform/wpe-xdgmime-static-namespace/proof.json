@@ -1,0 +1,68 @@
+{
+  "scope": "native target compile/link control of two genuine independent MIME implementations; no guest runtime/role/browser claim",
+  "webkit_upstream": "WPE WebKit 2.54.5",
+  "webkit_upstream_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "glib_upstream": "GLib 2.90.3",
+  "glib_upstream_sha256": "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574",
+  "actual_gio_archive_sha256": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+  "existing_webkit_prefix": "_wk_xdg",
+  "existing_gio_prefix": "_gio_xdg",
+  "old_strong_intersection": [
+    "_caches",
+    "_xdg_binary_or_text_fallback"
+  ],
+  "corrected_strong_intersection_count": 0,
+  "actual_webkit_strong_count": 77,
+  "actual_gio_strong_count": 2839,
+  "actual_object_count_compiled": 8,
+  "actual_object_sha256": {
+    "xdgmime.c.o": "c95f5bea782b8fdb64f92725007c45f1c6d5237fdb4729bf6718b5063cd55f2e",
+    "xdgmimealias.c.o": "bcde23e177b2eaafc59f312c254e944cf7dfd6879b96690c91046f0f7a1e6a5d",
+    "xdgmimecache.c.o": "f57a4e8484d5a189aecf04cac42ebbd240ab126e2c917ba554ec483ec0366a3b",
+    "xdgmimeglob.c.o": "35609e3bdf0d36a7845f63a5a5e974ff0f08d8cf3853962c3b3b4e2672c2518a",
+    "xdgmimeicon.c.o": "e5a6355b0d643d5ea4e52735a1384a641a74645a0e76c0e562c331a4888f0cb9",
+    "xdgmimeint.c.o": "e2c8c88d24f86ef13b38b5b55fca8f2446b9a468ad9ca17a3a020f9f7c79c291",
+    "xdgmimemagic.c.o": "e75e482dcfdfbec7539ae5d0646c73ea8a8065b8bf9e633180116b8c411992fe",
+    "xdgmimeparent.c.o": "c2e455edf9e1b8ddd7b62b0269fe4598f66a03d7a67387903cdc5b96d4e3f23e"
+  },
+  "source_patch_sha256": "1fbd9beb470870750b5079aa39e1f727b355cf0578a23bc171c3a59d0d3bdf36",
+  "preimages_sha256": "916aacdc10a8c010c0224538284a929fe61393be59f8da870d3736581cec2263",
+  "postimages_sha256": "cf8e4fb2cd1d83038957b286a2aeaa05782501d1b5dcd81b7a38c0260cf00607",
+  "actual_corrected_archive_sha256": "b01bec60c008422270d66b1c452e0a820bbe4c5aa01a5777e2b0887bcc688585",
+  "actual_native_executable_sha256": "8c1953953c3a120cc29bb5a2dabaaf2cd0bac6ca41710ab2c07fbc3e41c4c6ac",
+  "actual_native_executable_bytes": 4082600,
+  "actual_native_elf_check": "PASS 4 LOAD 15232 symbols",
+  "actual_final_symbols": [
+    "00000000002fce10 t __wk_xdg_binary_or_text_fallback",
+    "000000000053bda0 b __wk_xdg_caches",
+    "000000000053cbc0 b _caches",
+    "0000000000361ae0 t _gio_xdg_get_mime_type_for_data",
+    "00000000002f80f0 t _wk_xdg_get_mime_type_for_data",
+    "0000000000362960 t _xdg_binary_or_text_fallback",
+    "000000000053bde0 b n_caches",
+    "000000000053cbc8 b n_caches"
+  ],
+  "actual_native_link_map_sha256": "a06b7c965f6e2657f56d43bd87a03605fae6f00bc886ab538be3acc6850d8b7d",
+  "notes": "actual static link and official ELF checker succeeded; initial final nm -g filter omitted localized hidden symbols and shell exited1 after link/check, corrected with nm all and observed both copies at distinct addresses; no guest execution",
+  "clean_source_only_replay_exact_archive_and_elf": true,
+  "clean_replay_original_log_sha256": "b963902dfe62ed78c4e1461e7c625b091dc3b5ea6caa077742d415a59312bfea",
+  "raw_log_sha256_before_host_path_and_whitespace_normalization": {
+    "actual-linked-separate-symbols.log": "cb7066a21a9618aebc1d62aed937b703402b3eb870caad5c0aa63a6e4a78adc9",
+    "actual-native-elf-check.log": "8fec0a2bdfe3fcbeed631e60e3da2ed51cecdbb467f994eeefeb5bbc925f55a4",
+    "clean-replay.log": "b963902dfe62ed78c4e1461e7c625b091dc3b5ea6caa077742d415a59312bfea"
+  },
+  "replay_script_sha256": "6ce1eb7e7d6287b55a0c93235a7e2763a4d3e3b81e0ed23c21dcaa201dfb5c40",
+  "files_sha256": {
+    "README.md": "71526372f88c0bc99f9f5383973a971ed68da5a52c9356dbf464c0c3f3dc8ae7",
+    "build-control.sh": "6ce1eb7e7d6287b55a0c93235a7e2763a4d3e3b81e0ed23c21dcaa201dfb5c40",
+    "postimages.sha256": "cf8e4fb2cd1d83038957b286a2aeaa05782501d1b5dcd81b7a38c0260cf00607",
+    "preimages.sha256": "916aacdc10a8c010c0224538284a929fe61393be59f8da870d3736581cec2263",
+    "receipts/actual-linked-separate-symbols.log": "cb7066a21a9618aebc1d62aed937b703402b3eb870caad5c0aa63a6e4a78adc9",
+    "receipts/actual-native-elf-check.log": "c2c7878a3c5aae9796e541aaf7ce4d7b4893741dd672ce08ae2ea4ea55713587",
+    "receipts/clean-replay.log": "81b40524d65796bdf1ab5f40a5fcf7c37047c3db72c3d1db9aa10fd4186cae14",
+    "two-real-mime-consumers.c": "407e64620c1aae636375c477282a246c6fa3d412463ae114648df5d689295e15",
+    "webkit-xdgmime-private-namespace.patch": "87203471921f75cf238e83c4cd732cb46faf188ccfb5fa0c57207aaf2b057529"
+  },
+  "original_contextual_patch_sha256": "1fbd9beb470870750b5079aa39e1f727b355cf0578a23bc171c3a59d0d3bdf36",
+  "tracked_zero_context_patch_sha256": "87203471921f75cf238e83c4cd732cb46faf188ccfb5fa0c57207aaf2b057529"
+}

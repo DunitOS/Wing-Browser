@@ -1,0 +1,8 @@
+--- a/Source/ThirdParty/xdgmime/src/xdgmimecache.h
++++ b/Source/ThirdParty/xdgmime/src/xdgmimecache.h
+@@ -49,0 +50 @@
++#define _caches                                     XDG_RESERVED_ENTRY(caches)
+--- a/Source/ThirdParty/xdgmime/src/xdgmimeint.h
++++ b/Source/ThirdParty/xdgmime/src/xdgmimeint.h
+@@ -55,0 +56 @@
++#define _xdg_binary_or_text_fallback XDG_RESERVED_ENTRY(binary_or_text_fallback)

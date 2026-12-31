@@ -1,0 +1,8 @@
+00000000002fce10 t __wk_xdg_binary_or_text_fallback
+000000000053bda0 b __wk_xdg_caches
+000000000053cbc0 b _caches
+0000000000361ae0 t _gio_xdg_get_mime_type_for_data
+00000000002f80f0 t _wk_xdg_get_mime_type_for_data
+0000000000362960 t _xdg_binary_or_text_fallback
+000000000053bde0 b n_caches
+000000000053cbc8 b n_caches
