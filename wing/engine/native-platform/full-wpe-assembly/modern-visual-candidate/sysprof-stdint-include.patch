@@ -1,0 +1,10 @@
+--- a/Source/ThirdParty/libsysprof-capture/sysprof-capture-util-private.h
++++ b/Source/ThirdParty/libsysprof-capture/sysprof-capture-util-private.h
+@@ -61,6 +61,7 @@
+ #endif
+ 
+ #include <errno.h>
++#include <stdint.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <unistd.h>

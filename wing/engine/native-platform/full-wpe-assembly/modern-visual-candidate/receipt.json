@@ -1,0 +1,803 @@
+{
+  "checkpoints_sha256": {
+    "dunit-icu-harfbuzz-candidate-checkpoint.tar.gz": "7a2e5c08e871860b781331f1d9445bc5e50c621a249f6dd8714479ff17f4ccfd",
+    "dunit-wpe-modern-configure-06-evidence.tar.gz": "69bb83b50f63ce0940317ca3166e4963298e772a617cab90fb87f0f7197c931e",
+    "dunit-wpe-modern-selected-stage-configure-02.tar.gz": "77cc3a6a49bc986d129f6b324e61cd8f5801a8863dad7d391efbc2e7e640756d"
+  },
+  "configure": {
+    "CMakeCache_sha256": "25b1df3723bbf8005a3760b420abaad82f6ffadd6e5b09d3d6f3b827625fa8af",
+    "actual_feature_probes": {
+      "ATOMICS_ARE_BUILTIN": "fail as expected",
+      "ATOMICS_REQUIRE_LIBATOMIC": "pass real native archive",
+      "CXX_STDLIB": "LIBCPP 19+",
+      "C_and_CXX_ABI_EXECUTABLE": "pass",
+      "FreeType": "2.15.0 actually found",
+      "LibXslt": "1.1.45 actual selected archive",
+      "STD_FILESYSTEM_IS_AVAILABLE": "pass",
+      "SysProfCapture": "genuine bundled source selected; reallocarray and strlcpy found",
+      "Tasn1": "4.21.0 actually found in selected prefix",
+      "WOFF2": "1.0.2 actual selected DSO"
+    },
+    "actual_final_exit": 0,
+    "attempts": [
+      {
+        "attempt": 1,
+        "exit_code": 127,
+        "log_sha256": "4c9b2b31a0fe1d25e8aa22f1b88e87b91aa18fdedf70616622979c2ef96ecc3d",
+        "result": "host tool loader librhash.so.1 absent; no upstream CMake invocation"
+      },
+      {
+        "attempt": 2,
+        "configure_log_yaml_sha256": "ddad6c69e7a5f329b8056cb547fcfaa7aa76c70bb74b9c25e47b5e6af4e36076",
+        "exit_code": 1,
+        "log_sha256": "b1eae39c20c245988899fe6a733ba804c9e19833c28a832a70cb02cc6228ba54",
+        "result": "actual first fatal: atk is required for USE_ATK"
+      },
+      {
+        "attempt": 3,
+        "configure_log_yaml_sha256": "e4d9cfe48e65e90b3e62a917ccadf91ec756f4503179d23e89aae230c4563ac4",
+        "exit_code": 1,
+        "log_sha256": "5f6faf87a6240ffc311f167d71385e0d3ca33b59805dfc21572d6a4dfc71bff6",
+        "result": "actual first fatal: Flite is needed for ENABLE_SPEECH_SYNTHESIS"
+      },
+      {
+        "attempt": 4,
+        "configure_log_yaml_sha256": "3b6befac04e873e080c65a46cf7276cf821e3b1d49602f8bc079fe181b875fbe",
+        "exit_code": 1,
+        "log_sha256": "304f3bc39b88533ff7ffa2f4f813d84e90c96b421cd84e26a49f6e703e54a3ef",
+        "result": "actual first fatal: missing GStreamer under public USE_GSTREAMER default"
+      },
+      {
+        "attempt": 5,
+        "configure_log_yaml_sha256": "96ee55f015c425df56e2b81df57c5d56774797ec3703c4dacdff0f1e1597f1ec",
+        "exit_code": 1,
+        "log_sha256": "e52b6a91a9ccb970a22cd23a30d622772427f69caceca92450e3821add224b6b",
+        "result": "actual first fatal: system libsysprof-capture-4 not found, upstream recommends bundled provider"
+      },
+      {
+        "attempt": 6,
+        "configure_log_yaml_sha256": "6878768b978bbba05efa058ab1caae02c4f6faac86cf008f5d0e7866574b348d",
+        "exit_code": 0,
+        "log_sha256": "72b41b58e272cadbc1f0b17231545ec660f4e3cd7ba657ffc5eb65f59e7be683",
+        "result": "actual Configuring done; Generating done; build.ninja exists"
+      }
+    ],
+    "build_graph_exists": true,
+    "build_ninja_sha256": "d0d9b68dd7d32f3dc7bdb137110f7a0dab8f38a7a3c583dc1d8f65b46433b63e",
+    "compile_commands_count": 2493,
+    "compile_commands_sha256": "c972537a5ebf6abe325689c1f380450dc6e2d766ff2e8f65fe272814dfffd627",
+    "effective_boolean_options": {
+      "ENABLE_ACCESSIBILITY_ISOLATED_TREE": "OFF",
+      "ENABLE_API_TESTS": "OFF",
+      "ENABLE_APPLE_PAY": "OFF",
+      "ENABLE_APPLE_PAY_AUTOMATIC_RELOAD_LINE_ITEM": "OFF",
+      "ENABLE_APPLE_PAY_AUTOMATIC_RELOAD_PAYMENTS": "OFF",
+      "ENABLE_APPLE_PAY_COUPON_CODE": "OFF",
+      "ENABLE_APPLE_PAY_DEFERRED_LINE_ITEM": "OFF",
+      "ENABLE_APPLE_PAY_DEFERRED_PAYMENTS": "OFF",
+      "ENABLE_APPLE_PAY_DELEGATED_REQUEST": "OFF",
+      "ENABLE_APPLE_PAY_DISBURSEMENTS": "OFF",
+      "ENABLE_APPLE_PAY_INSTALLMENTS": "OFF",
+      "ENABLE_APPLE_PAY_LATER": "OFF",
+      "ENABLE_APPLE_PAY_LATER_AVAILABILITY": "OFF",
+      "ENABLE_APPLE_PAY_MERCHANT_CATEGORY_CODE": "OFF",
+      "ENABLE_APPLE_PAY_MULTI_MERCHANT_PAYMENTS": "OFF",
+      "ENABLE_APPLE_PAY_PAYMENT_ORDER_DETAILS": "OFF",
+      "ENABLE_APPLE_PAY_RECURRING_LINE_ITEM": "OFF",
+      "ENABLE_APPLE_PAY_RECURRING_PAYMENTS": "OFF",
+      "ENABLE_APPLE_PAY_SELECTED_SHIPPING_METHOD": "OFF",
+      "ENABLE_APPLE_PAY_SHIPPING_CONTACT_EDITING_MODE": "OFF",
+      "ENABLE_APPLE_PAY_SHIPPING_METHOD_DATE_COMPONENTS_RANGE": "OFF",
+      "ENABLE_APPLICATION_MANIFEST": "OFF",
+      "ENABLE_ASYNC_SCROLLING": "ON",
+      "ENABLE_ATTACHMENT_ELEMENT": "OFF",
+      "ENABLE_AUTOCAPITALIZE": "ON",
+      "ENABLE_AV1": "OFF",
+      "ENABLE_AVF_CAPTIONS": "OFF",
+      "ENABLE_BACK_FORWARD_LIST_SWIFT": "OFF",
+      "ENABLE_BREAKPAD": "OFF",
+      "ENABLE_BUBBLEWRAP_SANDBOX": "OFF",
+      "ENABLE_CACHE_PARTITIONING": "OFF",
+      "ENABLE_COG": "OFF",
+      "ENABLE_CONTENT_EXTENSIONS": "ON",
+      "ENABLE_CONTENT_FILTERING": "OFF",
+      "ENABLE_CONTEXT_MENUS": "ON",
+      "ENABLE_CSS_TAP_HIGHLIGHT_COLOR": "ON",
+      "ENABLE_CURSOR_VISIBILITY": "ON",
+      "ENABLE_C_LOOP": "ON",
+      "ENABLE_DARK_MODE_CSS": "ON",
+      "ENABLE_DATACUE_VALUE": "OFF",
+      "ENABLE_DEVICE_ORIENTATION": "OFF",
+      "ENABLE_DFG_JIT": "OFF",
+      "ENABLE_DOCUMENTATION": "OFF",
+      "ENABLE_DRAG_SUPPORT": "ON",
+      "ENABLE_ENCRYPTED_MEDIA": "OFF",
+      "ENABLE_EXPERIMENTAL_FEATURES": "OFF",
+      "ENABLE_FTL_JIT": "OFF",
+      "ENABLE_FULLSCREEN_API": "ON",
+      "ENABLE_GAMEPAD": "ON",
+      "ENABLE_GEOLOCATION": "ON",
+      "ENABLE_GPU_PROCESS": "OFF",
+      "ENABLE_IMAGE_DIFF": "ON",
+      "ENABLE_INSPECTOR_ALTERNATE_DISPATCHERS": "OFF",
+      "ENABLE_INSPECTOR_EXTENSIONS": "OFF",
+      "ENABLE_INSPECTOR_TELEMETRY": "OFF",
+      "ENABLE_INTROSPECTION": "OFF",
+      "ENABLE_IOS_GESTURE_EVENTS": "OFF",
+      "ENABLE_IOS_TOUCH_EVENTS": "OFF",
+      "ENABLE_IPC_TESTING_SWIFT": "OFF",
+      "ENABLE_JAVASCRIPTCORE": "ON",
+      "ENABLE_JAVASCRIPT_SHELL": "ON",
+      "ENABLE_JIT": "OFF",
+      "ENABLE_JOURNALD_LOG": "OFF",
+      "ENABLE_JSC_RESTRICTED_OPTIONS_BY_DEFAULT": "OFF",
+      "ENABLE_LAYOUT_TESTS": "OFF",
+      "ENABLE_LEGACY_CUSTOM_PROTOCOL_MANAGER": "OFF",
+      "ENABLE_LEGACY_ENCRYPTED_MEDIA": "OFF",
+      "ENABLE_LLVM_PROFILE_GENERATION": "OFF",
+      "ENABLE_MALLOC_HEAP_BREAKDOWN": "OFF",
+      "ENABLE_MATHML": "ON",
+      "ENABLE_MEDIA_CAPTURE": "OFF",
+      "ENABLE_MEDIA_CONTROLS_CONTEXT_MENUS": "OFF",
+      "ENABLE_MEDIA_RECORDER": "OFF",
+      "ENABLE_MEDIA_SESSION": "OFF",
+      "ENABLE_MEDIA_SESSION_COORDINATOR": "OFF",
+      "ENABLE_MEDIA_SESSION_PLAYLIST": "OFF",
+      "ENABLE_MEDIA_SOURCE": "OFF",
+      "ENABLE_MEDIA_SOURCE_IN_WORKERS": "OFF",
+      "ENABLE_MEDIA_STATISTICS": "OFF",
+      "ENABLE_MEDIA_STREAM": "OFF",
+      "ENABLE_MEDIA_TELEMETRY": "OFF",
+      "ENABLE_MEMORY_SAMPLER": "OFF",
+      "ENABLE_MHTML": "ON",
+      "ENABLE_MINIBROWSER": "OFF",
+      "ENABLE_MODEL_ELEMENT": "OFF",
+      "ENABLE_MOUSE_CURSOR_SCALE": "ON",
+      "ENABLE_NAVIGATOR_STANDALONE": "OFF",
+      "ENABLE_NOTIFICATIONS": "ON",
+      "ENABLE_OFFSCREEN_CANVAS": "ON",
+      "ENABLE_OFFSCREEN_CANVAS_IN_WORKERS": "ON",
+      "ENABLE_ORIENTATION_EVENTS": "OFF",
+      "ENABLE_PAYMENT_REQUEST": "OFF",
+      "ENABLE_PDFJS": "ON",
+      "ENABLE_PDFKIT_PLUGIN": "OFF",
+      "ENABLE_PDF_HUD": "OFF",
+      "ENABLE_PDF_PLUGIN": "OFF",
+      "ENABLE_PERIODIC_MEMORY_MONITOR": "ON",
+      "ENABLE_PICTURE_IN_PICTURE_API": "OFF",
+      "ENABLE_POINTER_LOCK": "OFF",
+      "ENABLE_PREDEFINED_COLOR_SPACE_DISPLAY_P3": "OFF",
+      "ENABLE_REFTRACKER": "OFF",
+      "ENABLE_RELEASE_LOG": "OFF",
+      "ENABLE_REMOTE_INSPECTOR": "OFF",
+      "ENABLE_RESOURCE_USAGE": "OFF",
+      "ENABLE_SAMPLING_PROFILER": "OFF",
+      "ENABLE_SANDBOX_EXTENSIONS": "OFF",
+      "ENABLE_SERVICE_CONTROLS": "OFF",
+      "ENABLE_SHAREABLE_RESOURCE": "ON",
+      "ENABLE_SMOOTH_SCROLLING": "ON",
+      "ENABLE_SPATIAL_PORTAL": "OFF",
+      "ENABLE_SPEECH_SYNTHESIS": "OFF",
+      "ENABLE_SPELLCHECK": "OFF",
+      "ENABLE_STREAMING_IPC_IN_LOG_FORWARDING": "OFF",
+      "ENABLE_SWIFT_DEMO_URI_SCHEME": "OFF",
+      "ENABLE_TELEPHONE_NUMBER_DETECTION": "OFF",
+      "ENABLE_TEXT_AUTOSIZING": "OFF",
+      "ENABLE_THUNDER": "OFF",
+      "ENABLE_TOUCH_EVENTS": "ON",
+      "ENABLE_UNIFIED_BUILDS": "ON",
+      "ENABLE_UNIFIED_PDF": "OFF",
+      "ENABLE_UNSAFE_BUFFER_USAGE_WARNING": "OFF",
+      "ENABLE_USER_MESSAGE_HANDLERS": "ON",
+      "ENABLE_VARIATION_FONTS": "ON",
+      "ENABLE_VIDEO": "OFF",
+      "ENABLE_VIDEO_PRESENTATION_MODE": "OFF",
+      "ENABLE_VIDEO_USES_ELEMENT_FULLSCREEN": "OFF",
+      "ENABLE_WEBASSEMBLY": "OFF",
+      "ENABLE_WEBASSEMBLY_BBQJIT": "OFF",
+      "ENABLE_WEBASSEMBLY_OMGJIT": "OFF",
+      "ENABLE_WEBCORE": "ON",
+      "ENABLE_WEBDRIVER": "ON",
+      "ENABLE_WEBDRIVER_BIDI": "OFF",
+      "ENABLE_WEBDRIVER_KEYBOARD_GRAPHEME_CLUSTERS": "OFF",
+      "ENABLE_WEBDRIVER_KEYBOARD_INTERACTIONS": "OFF",
+      "ENABLE_WEBDRIVER_MOUSE_INTERACTIONS": "OFF",
+      "ENABLE_WEBDRIVER_TOUCH_INTERACTIONS": "OFF",
+      "ENABLE_WEBDRIVER_WHEEL_INTERACTIONS": "OFF",
+      "ENABLE_WEBGL": "OFF",
+      "ENABLE_WEBGPU": "OFF",
+      "ENABLE_WEBKIT": "ON",
+      "ENABLE_WEBKIT_OVERFLOW_SCROLLING_CSS_PROPERTY": "OFF",
+      "ENABLE_WEBKIT_TOUCH_CALLOUT_CSS_PROPERTY": "OFF",
+      "ENABLE_WEBXR": "OFF",
+      "ENABLE_WEBXR_HIT_TEST": "OFF",
+      "ENABLE_WEBXR_LAYERS": "OFF",
+      "ENABLE_WEB_API_STATISTICS": "OFF",
+      "ENABLE_WEB_AUDIO": "OFF",
+      "ENABLE_WEB_AUTHN": "OFF",
+      "ENABLE_WEB_CODECS": "OFF",
+      "ENABLE_WEB_RTC": "OFF",
+      "ENABLE_WIRELESS_PLAYBACK_TARGET": "OFF",
+      "ENABLE_WK_WEB_EXTENSIONS": "OFF",
+      "ENABLE_WPE_1_1_API": "OFF",
+      "ENABLE_WPE_LEGACY_API": "OFF",
+      "ENABLE_WPE_PLATFORM": "ON",
+      "ENABLE_WPE_PLATFORM_DRM": "OFF",
+      "ENABLE_WPE_PLATFORM_HEADLESS": "ON",
+      "ENABLE_WPE_PLATFORM_WAYLAND": "OFF",
+      "ENABLE_WPE_QT_API": "OFF",
+      "ENABLE_WRITING_TOOLS": "OFF",
+      "ENABLE_XSLT": "ON",
+      "USE_64KB_PAGE_BLOCK": "OFF",
+      "USE_ATK": "OFF",
+      "USE_AVIF": "OFF",
+      "USE_CXX_STDLIB_ASSERTIONS": "ON",
+      "USE_EXTERNAL_HOLEPUNCH": "OFF",
+      "USE_FLITE": "OFF",
+      "USE_GBM": "OFF",
+      "USE_GSTREAMER": "OFF",
+      "USE_GSTREAMER_FULL": "OFF",
+      "USE_GSTREAMER_GL": "OFF",
+      "USE_GSTREAMER_MPEGTS": "OFF",
+      "USE_GSTREAMER_WEBRTC": "OFF",
+      "USE_HEADER_MAPS": "OFF",
+      "USE_ISO_MALLOC": "ON",
+      "USE_JPEGXL": "OFF",
+      "USE_LCMS": "OFF",
+      "USE_LIBBACKTRACE": "OFF",
+      "USE_LIBDRM": "OFF",
+      "USE_LIBHYPHEN": "OFF",
+      "USE_LIBRICE": "OFF",
+      "USE_MIMALLOC": "OFF",
+      "USE_PGO_PROFILE": "OFF",
+      "USE_SKIA": "ON",
+      "USE_SKIA_ENCODERS": "ON",
+      "USE_SKIA_OPENTYPE_SVG": "ON",
+      "USE_SPIEL": "OFF",
+      "USE_SYSPROF_CAPTURE": "ON",
+      "USE_SYSTEM_MALLOC": "ON",
+      "USE_SYSTEM_SYSPROF_CAPTURE": "OFF",
+      "USE_SYSTEM_UNIFDEF": "ON",
+      "USE_THIN_ARCHIVES": "ON",
+      "USE_VULKAN": "OFF",
+      "USE_WOFF2": "ON"
+    },
+    "forced_feature_answers": false,
+    "initial_graph_targets": 23431,
+    "no_media_no_full_feature_parity": true,
+    "sandbox_scope": "Upstream OptionsWPE defaults Bubblewrap ON only for Linux and OFF for Dunit; no explicit sandbox override was passed. Native browser process isolation not qualified.",
+    "target_list": [
+      "WPEPlatform",
+      "WebKit",
+      "WPEWebProcess",
+      "WPENetworkProcess",
+      "WTF",
+      "JavaScriptCore",
+      "WebCore",
+      "SysProfCapture"
+    ]
+  },
+  "first_actual_build": {
+    "actual_object_compile_exit": 0,
+    "actual_object_compile_log_sha256": "9dff7e459f0e9d883fe80c1d2dd7a3d46c0953aed6ddbea5a6fa89ef251b80e1",
+    "actual_object_type": "x86-64 ET_REL",
+    "actual_recompiled_object_sha256": "2121acbff2bfce712700ce43db36c7fd5dabf7a9abaabd657327033b2b7c7557",
+    "failed_log_sha256": "bdf0a04218a0f0db09beaf9bad9dbda66ff9cfe42329ddea277b7540e26716d1",
+    "fixed_header_postimage_sha256": "9c49dada090038d1d95f74a4c8c0eec328ad2016696f1a2cb359d48e7a0baa15",
+    "initial_actual_failure": "Source/ThirdParty/libsysprof-capture/sysprof-capture-util-private.h:106 unknown int32_t in sysprof-platform.c.o; actual Ninja exit1",
+    "portable_fix_patch_sha256": "4df11ecd9977a9aca32391541029ced09d891a59a00325828b0ed497b0fc639e",
+    "requested_real_IPC_targets_dry_run_actions": 7618,
+    "residual_sysprof_runtime": "Actual sysprof_memfd_create imports syscall; Dunit __NR_memfd_create=1145307432 is unsupported ENOSYS sentinel. Ring-buffer/profiler runtime not qualified; no ABI workaround.",
+    "scope": "portable required stdint include, no API behavior change, no tracing or engine runtime claim; whole original graph resumed, not complete at receipt cutoff",
+    "upstream_header_preimage_sha256": "c022c48d2701e915ea6956240187f97619b6feb45762d67a12d948a431e55758"
+  },
+  "replay_scripts": {
+    "configure_modern_visual_sha256": "f47a1b9d18811b4938e706aa838e35889a1dd7c08881e949c6ea855251ab3226",
+    "expected_selected_files_sha256": "b4673e88e558e962cb24adf1fb4340f197cf276874bda2d89d82d2612a9be437",
+    "stage_modern_sha256": "2b932f2f48de5f46f6020bd7f2aeecd60b0b547fd1ab072f73579d52ea294e53",
+    "verify_selected_prefix_sha256": "f6dd2afe2df921daf430461ef4f34ab28c80701f94dddcdaf538d7cf962188bb"
+  },
+  "repository_inputs": {
+    "Dunit_PB_commit": "6939b539b0d672b9cb384154c91b20be61a9de94",
+    "Wing_Browser_base": "ed72a9e4967920a809e402c7cb34660be83857dc",
+    "dunit_musl_commit": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+    "dunit_os_checkout_at_observation": "2aaad547cabcb2766b2a0f618b4da3b5b9022388",
+    "dunit_os_sdk_build_commit": "11dba33a6b84521d70632439bb29e1238e294103"
+  },
+  "scope": "Actual full upstream WPE CMake configure/generate and bounded first native object-build evidence for separate modern visual-only Dunit target profile. No complete engine/process/page/media/screenshot/runtime claim.",
+  "source": {
+    "GIO_static_init_postimages": {
+      "WebKit/PlatformWPE.cmake": "7abb534166fa43d8649412cceffb090f88c72599ac83598ab8d70959ec710fc7",
+      "WebKit/Shared/WebKit2Initialize.cpp": "eda42831cb5aeb8a129c1f01f749e7102fe84e6496689bc62869f2d36b7304c1"
+    },
+    "applied_existing_adapters": {
+      "gio-native-integration/dunit-gio-static-init.patch": "9a6b34caeffc174af81df9a52599d9f9805345532e6721fc689897dee3686da7",
+      "jsc-interpreter/webkit-dunit-entropy.patch": "6db459dffa76c890e95951df264f9e6a07675312dd931f9463309dcdf8468c37",
+      "jsc-interpreter/webkit-dunit-stdio.patch": "67854050345d6dcec035b9da147b535e13b7aa8cfd48e0c31b84da967bc90f5c",
+      "jsc-interpreter/webkit-dunit.patch": "1c63967eb170e80d7ec2508160517bd7f59c5ab3b5647926ffdd5a5d0a2538be",
+      "memory-telemetry/wpe-2.54.5-dunit-memory-telemetry.patch": "816eeab3f9861e1d349a830188c1b0cd38121bdf690e4a7f9c35cc0039d78e1a"
+    },
+    "process_cohort_candidate_patches_applied": false,
+    "release": "WPE WebKit 2.54.5",
+    "sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+    "upstream_FindTasn1_sha256": "8ff18b43fc0dc1fd2c149ccdff3bfeb943b92dc791e850a41da4dc13f8219ba9",
+    "upstream_OptionsWPE_sha256": "ca6eb46eb5d634bd2839752050d2bdf36eb356318e6f78b88f9f1998b74675a3"
+  },
+  "stage": {
+    "TLS_static_backend": {
+      "archive_sha256": "ab27565eafdf060f67b3bf98e713d3ebaeb321420b496781878913d95c307a98",
+      "scope": "actual normalized native PIC backend staged at /system/lib; no dynamic GIO module or second registry; native private CA/TLS fixture is separate from WebKit and public HTTPS"
+    },
+    "artifact_entries": {
+      "lib/libatomic.a": {
+        "bytes": 23204,
+        "origin": "libatomic",
+        "sha256": "74aabdc78d5679ea6a229850c939ab3057572fb88d250d3cacd77f662542528c",
+        "source": "assembly/stages/libatomic/system/lib/libatomic.a"
+      },
+      "lib/libbrotlicommon-static.a": {
+        "bytes": 138256,
+        "origin": "woff2-current",
+        "sha256": "d3483a00704546c06bb45445233ffe3bd70fbb60b4b2854330a9ca6398115636",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlicommon-static.a"
+      },
+      "lib/libbrotlicommon.a": {
+        "bytes": 138256,
+        "origin": "woff2-current",
+        "sha256": "d3483a00704546c06bb45445233ffe3bd70fbb60b4b2854330a9ca6398115636",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlicommon-static.a"
+      },
+      "lib/libbrotlicommon.so": {
+        "bytes": 139120,
+        "origin": "woff2-current",
+        "sha256": "cc175bb0783cefd167c11dabf1f33b037482f9dea4ae54c3f96638204eec06c8",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlicommon.so.1.2.1"
+      },
+      "lib/libbrotlicommon.so.1": {
+        "bytes": 139120,
+        "origin": "woff2-current",
+        "sha256": "cc175bb0783cefd167c11dabf1f33b037482f9dea4ae54c3f96638204eec06c8",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlicommon.so.1.2.1"
+      },
+      "lib/libbrotlicommon.so.1.2.1": {
+        "bytes": 139120,
+        "origin": "woff2-current",
+        "sha256": "cc175bb0783cefd167c11dabf1f33b037482f9dea4ae54c3f96638204eec06c8",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlicommon.so.1.2.1"
+      },
+      "lib/libbrotlidec-static.a": {
+        "bytes": 62710,
+        "origin": "woff2-current",
+        "sha256": "e643b88e2e2873570338255893307ab8a2ed82ee274d6b06df684fe37b873d0f",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlidec-static.a"
+      },
+      "lib/libbrotlidec.a": {
+        "bytes": 62710,
+        "origin": "woff2-current",
+        "sha256": "e643b88e2e2873570338255893307ab8a2ed82ee274d6b06df684fe37b873d0f",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlidec-static.a"
+      },
+      "lib/libbrotlidec.so": {
+        "bytes": 59112,
+        "origin": "woff2-current",
+        "sha256": "08b1285e7701139c4fd0169fed76ddea07ffe581397750e3dd4c58f494b9e22b",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlidec.so.1.2.1"
+      },
+      "lib/libbrotlidec.so.1": {
+        "bytes": 59112,
+        "origin": "woff2-current",
+        "sha256": "08b1285e7701139c4fd0169fed76ddea07ffe581397750e3dd4c58f494b9e22b",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlidec.so.1.2.1"
+      },
+      "lib/libbrotlidec.so.1.2.1": {
+        "bytes": 59112,
+        "origin": "woff2-current",
+        "sha256": "08b1285e7701139c4fd0169fed76ddea07ffe581397750e3dd4c58f494b9e22b",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlidec.so.1.2.1"
+      },
+      "lib/libbrotlienc-static.a": {
+        "bytes": 857082,
+        "origin": "woff2-current",
+        "sha256": "66d98de05af5496be3a75e27f354db37987f87a16e57caf377e0aed5289684f2",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlienc-static.a"
+      },
+      "lib/libbrotlienc.a": {
+        "bytes": 857082,
+        "origin": "woff2-current",
+        "sha256": "66d98de05af5496be3a75e27f354db37987f87a16e57caf377e0aed5289684f2",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlienc-static.a"
+      },
+      "lib/libbrotlienc.so": {
+        "bytes": 767776,
+        "origin": "woff2-current",
+        "sha256": "667113b9704bd2bb13ec467625c7d3bb3c18d71d507bf351d2c870f4abc0390b",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlienc.so.1.2.1"
+      },
+      "lib/libbrotlienc.so.1": {
+        "bytes": 767776,
+        "origin": "woff2-current",
+        "sha256": "667113b9704bd2bb13ec467625c7d3bb3c18d71d507bf351d2c870f4abc0390b",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlienc.so.1.2.1"
+      },
+      "lib/libbrotlienc.so.1.2.1": {
+        "bytes": 767776,
+        "origin": "woff2-current",
+        "sha256": "667113b9704bd2bb13ec467625c7d3bb3c18d71d507bf351d2c870f4abc0390b",
+        "source": "sdk/woff2-current-work/stage/system/lib/libbrotlienc.so.1.2.1"
+      },
+      "lib/libcrypto.a": {
+        "bytes": 9918086,
+        "origin": "openssl",
+        "sha256": "c9fd2ae183828cb8be1e5c8ea573603457bd6ec04daa0262ce70ac1e8e931ed9",
+        "source": "assembly/stages/openssl/system/lib/libcrypto.a"
+      },
+      "lib/libepoxy.a": {
+        "bytes": 1526026,
+        "origin": "libepoxy",
+        "sha256": "9a2610dcc11ad8f5c6e7de895c0cd02ae83ce8bc738d18b621c3cd8daf96954d",
+        "source": "assembly/stages/libepoxy/system/lib/libepoxy.a"
+      },
+      "lib/libexpat.a": {
+        "bytes": 411930,
+        "origin": "expat",
+        "sha256": "ae5e69125a7796e623e785209c683ae8a994853d12df7bed8b3ebfc81a3006bd",
+        "source": "assembly/stages/expat/system/lib/libexpat.a"
+      },
+      "lib/libexslt.a": {
+        "bytes": 138498,
+        "origin": "libxslt",
+        "sha256": "cc37beb8ff2e58744d7115e52d679d6b0889f73a534ad87114fc98ed0ba16dba",
+        "source": "assembly/stages/libxslt/system/lib/libexslt.a"
+      },
+      "lib/libffi-call.a": {
+        "bytes": 24824,
+        "origin": "libffi-call-pic",
+        "sha256": "d5ad23775e48bd479d67ea9ccc5c5e30b346ce84a36f3b92759bf2c6612177b4",
+        "source": "assembly/stages/libffi-call-pic/system/lib/libffi-call.a"
+      },
+      "lib/libfontconfig.a": {
+        "bytes": 782538,
+        "origin": "fontconfig",
+        "sha256": "038eaca53db91bd2bea5e33ef178d06f9050e5b781a0b888e3299dde5f6ba912",
+        "source": "assembly/stages/fontconfig/system/lib/libfontconfig.a"
+      },
+      "lib/libfreetype.a": {
+        "bytes": 1241244,
+        "origin": "freetype",
+        "sha256": "0c0f5220777675b1f704fc81c34d3d856105a4b4cb7f77cb154ffac611e6c7af",
+        "source": "assembly/stages/freetype/system/lib/libfreetype.a"
+      },
+      "lib/libgcrypt.a": {
+        "bytes": 2084706,
+        "origin": "libgcrypt",
+        "sha256": "5d7b00abefddcdb1ee700ab951a805188b745b5591f1218b6caca1112e81e62f",
+        "source": "assembly/stages/libgcrypt/system/lib/libgcrypt.a"
+      },
+      "lib/libgio-2.0.a": {
+        "bytes": 4553700,
+        "origin": "gio",
+        "sha256": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+        "source": "assembly/stages/gio/system/lib/libgio-2.0.a"
+      },
+      "lib/libgioopenssl.a": {
+        "bytes": 297582,
+        "origin": "normalized-native-GIO-backend-candidate",
+        "sha256": "ab27565eafdf060f67b3bf98e713d3ebaeb321420b496781878913d95c307a98",
+        "source": "network/libgioopenssl-candidate-nodebug.a"
+      },
+      "lib/libglib-2.0.a": {
+        "bytes": 2393502,
+        "origin": "glib-core",
+        "sha256": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+        "source": "assembly/stages/glib-core/system/lib/libglib-2.0.a"
+      },
+      "lib/libgmodule-2.0.a": {
+        "bytes": 17446,
+        "origin": "gio",
+        "sha256": "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b",
+        "source": "assembly/stages/gio/system/lib/libgmodule-2.0.a"
+      },
+      "lib/libgobject-2.0.a": {
+        "bytes": 767232,
+        "origin": "gobject",
+        "sha256": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+        "source": "assembly/stages/gobject/system/lib/libgobject-2.0.a"
+      },
+      "lib/libgpg-error.a": {
+        "bytes": 295752,
+        "origin": "libgpg-error",
+        "sha256": "e2d3e146ca0dbdaf707b913796ed784c8b9bf12bde52452065c7549fdb4cf4c4",
+        "source": "assembly/stages/libgpg-error/system/lib/libgpg-error.a"
+      },
+      "lib/libgthread-2.0.a": {
+        "bytes": 2374,
+        "origin": "gio",
+        "sha256": "54b71fb8ac9386384de778f9be4feafbfb20af06514bc4d3b8cd1bad13ef52a8",
+        "source": "assembly/stages/gio/system/lib/libgthread-2.0.a"
+      },
+      "lib/libharfbuzz-icu.a": {
+        "bytes": 6494,
+        "origin": "harfbuzz-icu-pic",
+        "sha256": "4d786e99e198d19fe701b7ef50ff149524d384ea5f4b1ef342247f39a3a8c672",
+        "source": "assembly/stages/harfbuzz-icu-pic/system/lib/libharfbuzz-icu.a"
+      },
+      "lib/libharfbuzz.a": {
+        "bytes": 2950360,
+        "origin": "harfbuzz-pic",
+        "sha256": "151066e2dd083807c04cc6606d87a096f5f7ce41c980e92d9e0c871270bec9f3",
+        "source": "assembly/stages/harfbuzz-pic/system/lib/libharfbuzz.a"
+      },
+      "lib/libicudata.a": {
+        "bytes": 33558868,
+        "origin": "icu-pic-candidate",
+        "sha256": "0fb30f9583288c3e7bffd06e945f840fdfa3b3f41139bc6b8b2c0cac369beac9",
+        "source": "assembly/stages/icu-pic-candidate/system/lib/libicudata.a"
+      },
+      "lib/libicui18n.a": {
+        "bytes": 7559500,
+        "origin": "icu-pic-candidate",
+        "sha256": "1cf8e6ea2f9420e8c3598a1b41f542d48b86581715f64829ad27dd645b75f404",
+        "source": "assembly/stages/icu-pic-candidate/system/lib/libicui18n.a"
+      },
+      "lib/libicuuc.a": {
+        "bytes": 3821180,
+        "origin": "icu-pic-candidate",
+        "sha256": "d66d2db815b8fe504dfe5687c3bad1f3e48a261a65b9fe69adceedf20b8635a6",
+        "source": "assembly/stages/icu-pic-candidate/system/lib/libicuuc.a"
+      },
+      "lib/libjpeg.a": {
+        "bytes": 790942,
+        "origin": "libjpeg-turbo",
+        "sha256": "008978a4b95101a9dd43b44d8ca321f49903540762d8131329b26b55b7815b12",
+        "source": "assembly/stages/libjpeg-turbo/system/lib/libjpeg.a"
+      },
+      "lib/libnghttp2.a": {
+        "bytes": 373860,
+        "origin": "nghttp2-pic",
+        "sha256": "486334fe4f9ef8df1f8b7fd86423a30cd9c0bbea2fa24eca70bb33553bfb2f80",
+        "source": "assembly/stages/nghttp2-pic/system/lib/libnghttp2.a"
+      },
+      "lib/libpcre2-8.a": {
+        "bytes": 578498,
+        "origin": "pcre2-pic",
+        "sha256": "9fdbf2ce666990233c3b1fdb479d7460901b8d4f54efc6dde433cf63a72f0fd9",
+        "source": "assembly/stages/pcre2-pic/system/lib/libpcre2-8.a"
+      },
+      "lib/libpcre2-posix.a": {
+        "bytes": 8778,
+        "origin": "pcre2-pic",
+        "sha256": "f1aa1e40981b80b37e64c6762a181f41f14b971fdf7cdc5e6f5be2bffc3b3b1c",
+        "source": "assembly/stages/pcre2-pic/system/lib/libpcre2-posix.a"
+      },
+      "lib/libpng.a": {
+        "bytes": 389254,
+        "origin": "libpng",
+        "sha256": "5cf24757f1d2c8f884e5f700e9951da518c080130a068296f13e3d13a1556f7a",
+        "source": "assembly/stages/libpng/system/lib/libpng.a"
+      },
+      "lib/libpsl.a": {
+        "bytes": 80252,
+        "origin": "libpsl-selected",
+        "sha256": "d2fbb230dfdc2ceb7b640daa4bf5cd2020985a0ab374197d6a41a235de578f22",
+        "source": "assembly/stages/libpsl-pic/system/lib/libpsl.a"
+      },
+      "lib/libsharpyuv.a": {
+        "bytes": 37264,
+        "origin": "libwebp",
+        "sha256": "6816ad6d9955ab498fa91353595b348bf2411f2c6253fa01f5da5027d92e96e4",
+        "source": "assembly/stages/libwebp/system/lib/libsharpyuv.a"
+      },
+      "lib/libsoup-3.0.a": {
+        "bytes": 3784626,
+        "origin": "libsoup-selected",
+        "sha256": "79e9af2a02567d9be7d11348a3cf602ec32f39c69e5d9cdbc59a6057b4eb7c2c",
+        "source": "assembly/stages/libsoup/system/lib/libsoup-3.0.a"
+      },
+      "lib/libsqlite3.a": {
+        "bytes": 2141070,
+        "origin": "sqlite-pic-clang",
+        "sha256": "e8ea62020c8519aec2819b35e86b0978a69f1c5909507b84acd05809ded2e8b4",
+        "source": "assembly/stages/sqlite-pic-clang/system/lib/libsqlite3.a"
+      },
+      "lib/libssl.a": {
+        "bytes": 1994256,
+        "origin": "openssl",
+        "sha256": "6f1edbce395d1a2d2ee8756879c70d25093dbf59bfbe385e3a57500b92f9365b",
+        "source": "assembly/stages/openssl/system/lib/libssl.a"
+      },
+      "lib/libtasn1.a": {
+        "bytes": 138962,
+        "origin": "qualified Tasn1 extension c8207c8",
+        "sha256": "930e363bd47050f96a8e6091380c44c9d8be0ff5a3447c5975713b46a317855f"
+      },
+      "lib/libwebp.a": {
+        "bytes": 661562,
+        "origin": "libwebp",
+        "sha256": "6dc2a4390378e5758e9917cff4814950b4575ae8d1d60b26f280218014c00d11",
+        "source": "assembly/stages/libwebp/system/lib/libwebp.a"
+      },
+      "lib/libwebpdemux.a": {
+        "bytes": 22466,
+        "origin": "libwebpdemux",
+        "sha256": "8fda00efa628ece1a374926e974cf8d029694e5b3660e5086a7b1cb6ffa3a9ee",
+        "source": "assembly/stages/libwebpdemux/system/lib/libwebpdemux.a"
+      },
+      "lib/libwebpmux.a": {
+        "bytes": 91064,
+        "origin": "libwebpmux",
+        "sha256": "f80b473bed6aa27d5632c6734c1305a7eaa909ee183dfb144eca15fac66464d0",
+        "source": "assembly/stages/libwebpmux/system/lib/libwebpmux.a"
+      },
+      "lib/libwoff2common.a": {
+        "bytes": 11780,
+        "origin": "woff2-current",
+        "sha256": "043d5d9dc6dbeaa6093ceded9ad16e56bab5b77eaa099fb94405de0acd98cfad",
+        "source": "sdk/woff2-current-work/stage/system/lib/libwoff2common.a"
+      },
+      "lib/libwoff2common.so": {
+        "bytes": 16152,
+        "origin": "woff2-current",
+        "sha256": "ecddc87b34b21c58abcc903a46107e651086e5cdf1d71b7ace8e3384eeb0afad",
+        "source": "sdk/woff2-current-work/stage/system/lib/libwoff2common.so.1.0.2"
+      },
+      "lib/libwoff2common.so.1.0.2": {
+        "bytes": 16152,
+        "origin": "woff2-current",
+        "sha256": "ecddc87b34b21c58abcc903a46107e651086e5cdf1d71b7ace8e3384eeb0afad",
+        "source": "sdk/woff2-current-work/stage/system/lib/libwoff2common.so.1.0.2"
+      },
+      "lib/libwoff2dec.a": {
+        "bytes": 62330,
+        "origin": "woff2-current",
+        "sha256": "8dadcfc98125b6ceb46e8fdd86c8a64c0f2b01500b3ebe250b1c148cd6dbd393",
+        "source": "sdk/woff2-current-work/stage/system/lib/libwoff2dec.a"
+      },
+      "lib/libwoff2dec.so": {
+        "bytes": 58464,
+        "origin": "woff2-current",
+        "sha256": "b09b36d973c1e680aa30f8b7e5a427139a2cae12310e94c5a98397226c05af25",
+        "source": "sdk/woff2-current-work/stage/system/lib/libwoff2dec.so.1.0.2"
+      },
+      "lib/libwoff2dec.so.1.0.2": {
+        "bytes": 58464,
+        "origin": "woff2-current",
+        "sha256": "b09b36d973c1e680aa30f8b7e5a427139a2cae12310e94c5a98397226c05af25",
+        "source": "sdk/woff2-current-work/stage/system/lib/libwoff2dec.so.1.0.2"
+      },
+      "lib/libwoff2enc.a": {
+        "bytes": 116902,
+        "origin": "woff2-current",
+        "sha256": "a766e6afe3d38865359dc8f0f541693947419749fd8db1cecb8c9e35a4e8d52c",
+        "source": "sdk/woff2-current-work/stage/system/lib/libwoff2enc.a"
+      },
+      "lib/libwoff2enc.so": {
+        "bytes": 74520,
+        "origin": "woff2-current",
+        "sha256": "f314134e287c2f2f4ce9773a948dc4af61e2a2e3eb424a76692aa61209cd6ea0",
+        "source": "sdk/woff2-current-work/stage/system/lib/libwoff2enc.so.1.0.2"
+      },
+      "lib/libwoff2enc.so.1.0.2": {
+        "bytes": 74520,
+        "origin": "woff2-current",
+        "sha256": "f314134e287c2f2f4ce9773a948dc4af61e2a2e3eb424a76692aa61209cd6ea0",
+        "source": "sdk/woff2-current-work/stage/system/lib/libwoff2enc.so.1.0.2"
+      },
+      "lib/libxkbcommon.a": {
+        "bytes": 608834,
+        "origin": "libxkbcommon",
+        "sha256": "11a371f9b98fdbfebf145a992ba701c39483ef1f1b389558028eb4b4ab6447c7",
+        "source": "assembly/stages/libxkbcommon/system/lib/libxkbcommon.a"
+      },
+      "lib/libxml2.a": {
+        "bytes": 2163556,
+        "origin": "libxml2",
+        "sha256": "da7492aeaa196df20037efb28c1ed9526ef8894e6260d79762797b4f879bb738",
+        "source": "assembly/stages/libxml2/system/lib/libxml2.a"
+      },
+      "lib/libxslt.a": {
+        "bytes": 417378,
+        "origin": "libxslt",
+        "sha256": "1bebdadf2468da596b5f5e60c8ac1fb27ad2fa305b329f5d9a889a7c51c8a9ca",
+        "source": "assembly/stages/libxslt/system/lib/libxslt.a"
+      },
+      "lib/libz.a": {
+        "bytes": 143430,
+        "origin": "zlib",
+        "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+        "source": "assembly/stages/zlib/system/lib/libz.a"
+      }
+    },
+    "base_files": 1090,
+    "base_inventory_sha256": "4106168923c6433c6d846b5fa18665524973e8dc3c32baf22e4a037f568da181",
+    "base_manifest_sha256": "f9b4267d4df7d28fbd29b1ccc29d1976b2b7f8fab528452b1127b4be2387f0f3",
+    "candidate_raw_debug_artifact_differences": {
+      "libcrypto.a": {
+        "actual": "c9fd2ae183828cb8be1e5c8ea573603457bd6ec04daa0262ce70ac1e8e931ed9",
+        "historical": "0ac9ae9ff74f5efda4c1118259f05b6b9272b84ddbd2beaa01bd766d35bb9bf3",
+        "scope": "actual current native PIC archive, explicit new candidate provenance; no old equality claim"
+      },
+      "libsoup-3.0.a": {
+        "actual": "79e9af2a02567d9be7d11348a3cf602ec32f39c69e5d9cdbc59a6057b4eb7c2c",
+        "allocated_abs32_relocations": 0,
+        "historical": "0ae7b2e6952d3d6a1d5e0e789aa9b705de3761e90fd962ed03e6e767b0601772",
+        "native_ET_REL_members": 81,
+        "normalized_actual_matches_prior": "279cb7630db7debc62ddce19a8fe4b2eb3a1c0724a0e0b2e15c2a37ea5543fcb"
+      }
+    },
+    "final_files": 1095,
+    "historical_gates_modified": false,
+    "historical_manifest_sha256": "7612210f48234fc9b350df3f33132552ad3ea3ea19db65dccca397d71f7a2d24",
+    "historical_pic_replacements_sha256": "54b359d7310a4bb4f37251676ca6d63a31d242324449fd0271dd82a267633779",
+    "publication_stage_fresh_replay": {
+      "log_sha256": "ef6ad3c3983309b5d51498e2edac524907313d4c2df38c0794de9ef4102669c2",
+      "negative_tests": {
+        "optimized": {
+          "log_sha256": "f0504a39120e7903b2a98ae37b0b9b46ea14cd7e8abdc47e30ad2c960622fbea",
+          "rejected_before_output": true
+        },
+        "outside": {
+          "log_sha256": "f6f6533bb454ece1d67b376d042dd5040ce15b3b7d85ebf919ce562c02c0d55d",
+          "rejected_before_output": true
+        },
+        "tamper": {
+          "log_sha256": "c829df995a55e3fa58c20c2475e90f68387fd4845b25790842be47018d8dfe70",
+          "rejected_before_output": true
+        }
+      },
+      "scope": "actual exact fresh replay of hardened stage producer against genuine selected target artifacts; byte-identical 1090-file selected-native-stage.json and all 1090 copied file digests verified; separate Tasn1 extension previously verified"
+    },
+    "publication_verifier_actual_negative": "same base and final prefix rejected",
+    "publication_verifier_actual_positive": "1090 base / 1095 final exact regular file inventory/digests PASS; independently recomputed base inventory digest from actual base and final files; exactly five Tasn1 artifacts",
+    "publication_verifier_log_sha256": "7ab3d6b73359597a45195866e593dc803e45725552c25626c03c264442262e2c",
+    "publication_verifier_negative_log_sha256": "08993a96526b76013cc4e1fe0a9cf1024b0d11f7c7322a38179e401e75c40bf9",
+    "selected_artifact_entries": 63,
+    "target_pkg_config_absolute_flags_inside_selected_prefix": true,
+    "target_pkg_config_modules_actual": 27,
+    "tasn1_artifacts": {
+      "include/libtasn1.h": {
+        "bytes": 18034,
+        "sha256": "bc559605c9937a397057cbdac3c8237b46fab0d75bb0b73d09e4cd28917bceab"
+      },
+      "lib/libtasn1.a": {
+        "bytes": 138962,
+        "sha256": "930e363bd47050f96a8e6091380c44c9d8be0ff5a3447c5975713b46a317855f"
+      },
+      "lib/pkgconfig/libtasn1.pc": {
+        "bytes": 1032,
+        "sha256": "9c64fa7b9674caac0a401b3186641a7809a88e820f4e0f847315d42148d53367"
+      },
+      "share/licenses/libtasn1/AUTHORS": {
+        "bytes": 456,
+        "sha256": "34384e8860c713e31e9339a5d4eb0727a9a93d2a5bb74b36053d9a66920bff9e"
+      },
+      "share/licenses/libtasn1/COPYING.LESSERv2": {
+        "bytes": 26419,
+        "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+      }
+    },
+    "tasn1_extension_receipt_sha256": "06b8def4395ee245d5ba68ed14348fee89cc1c85dffe029b7d71b8b029ea3353",
+    "woff2_current_audit_sha256": "51ad384a8542bae9ecb38ec2572a77988f633ce7d2d8b2ac0d40ef7b3167519c"
+  },
+  "toolchain": {
+    "ABI_ELF_scope": "Both actual x86-64 ET_DYN PIE, native PT_INTERP /system/lib/ld-musl-x86_64.so.1; C NEEDED libc.so; C++ NEEDED libc++.so.1 libc++abi.so.1 libunwind.so.1 libc.so. Host implicit target include/library paths absent. Not guest execution of configure ELFs.",
+    "CMAKE_SYSTEM_NAME": "Dunit",
+    "CMake": "3.31.6",
+    "LLVM": "23.1.5",
+    "LLVM_host_archive_sha256": "c3107384835f788768f614db610e87fba7077f125ca950eb02a78bab0a308065",
+    "LLVM_source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+    "actual_CXX_ABI_ELF_sha256": "a4a56fdad668c532807b7db1ce7cbab680af15d2069291c7450e277d9447b5dc",
+    "actual_C_ABI_ELF_sha256": "9d28ec21f06079ed900f95086802304bab06d76ae4d8dad86dbb28d5c1d1ff3c",
+    "current_runtime_artifact_sha256": {
+      "libc++.so.1": "e4b43fb3b56105e20c1eba3c04c6766b524eaeaa25a3ba03835f179f33bb7b5a",
+      "libc++abi.so.1": "a4dd7c8cce47a73f96bfb0edb740f39da62382c43275eb38e4b391084bb6955b",
+      "libc.a": "eb29b923b8aa88ef19c141c26805a790a09a7e25929e4aa4237f76b35d2fcd53",
+      "libc.so": "bfdebe880cbda8b236e682292ee58cb67a23a4846770dea78d2459f13ddfc216",
+      "libunwind.so.1": "aae9ea3540f0cc445297e66fc3ceb35334b6247075f6e886afebc36db484fc03",
+      "localized_config_site": "621d3383effe61fe2df7b40f4394e660c581b09765697d2f7a7014a7e91b69e7"
+    },
+    "driver_sha256": "841e8c90de05bedb7cc0bb41ecb669f7ad15be08a982266d1eb9749ed07354fa",
+    "runtime_separate_guest_qualification": "shared-toolchain/current-profile/proof.json; not WPE runtime proof",
+    "target": "x86_64-unknown-dunit",
+    "toolchain_script_sha256": "c6657b4733f780843887d3467268c5a006ac46430fc4ffbe786f5b5865948d6e"
+  }
+}

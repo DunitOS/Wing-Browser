@@ -1,0 +1,137 @@
+{
+  "actual_exact_output_sha256": {
+    "harfbuzz-icu-original": {
+      "libharfbuzz-icu.a": "309cebf7a8b54c2d978cefb41da86a42fd14a257ee6b5f11e8debf5df2cc03ca"
+    },
+    "harfbuzz-icu-pic": {
+      "libharfbuzz-icu.a": "4d786e99e198d19fe701b7ef50ff149524d384ea5f4b1ef342247f39a3a8c672"
+    },
+    "harfbuzz-original-candidate": {
+      "libharfbuzz.a": "46620cda5a60ec3b3a33d9616d7c37478e366ba9fa30b816694d4417f5cd161d"
+    },
+    "harfbuzz-pic": {
+      "libharfbuzz.a": "151066e2dd083807c04cc6606d87a096f5f7ce41c980e92d9e0c871270bec9f3"
+    },
+    "icu-original-candidate": {
+      "libicudata.a": "0fb30f9583288c3e7bffd06e945f840fdfa3b3f41139bc6b8b2c0cac369beac9",
+      "libicui18n.a": "ba9f8a5c00b3b3564cdc875ca9f3a694b34058994fbaabdc748e62680969521b",
+      "libicuuc.a": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435"
+    },
+    "icu-pic-candidate": {
+      "libicudata.a": "0fb30f9583288c3e7bffd06e945f840fdfa3b3f41139bc6b8b2c0cac369beac9",
+      "libicui18n.a": "1cf8e6ea2f9420e8c3598a1b41f542d48b86581715f64829ad27dd645b75f404",
+      "libicuuc.a": "d66d2db815b8fe504dfe5687c3bad1f3e48a261a65b9fe69adceedf20b8635a6"
+    }
+  },
+  "harfbuzz_original_actual_generated_runtime_inputs": {
+    "inputs": {
+      "libcxx_headers_sha256": "1bb0f3f1d802877c82296ae1869a7bac47f8570de1a81a0f680e316d0d313a3a",
+      "llvm_headers_sha256": "76c5ffb67ac308070a8a4647dc5982741c43d7b28cc86d0b5316ad2c61537a93",
+      "musl_headers_sha256": "b9ecdb7ea412361a624a982d077f488e502e5c2b928e9e414f78c1cdd900250a",
+      "package_inputs": {
+        "builtins": {
+          "archive_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+          "receipt_sha256": "b4c9df91137e378d7fe475bf800c4dc3f3a6098a31eca1918ee59988973f2d65"
+        },
+        "libcxx": {
+          "archive_sha256": "b22910627ab854bc65ea970de2ce256d88ac1ffe366b9b3769f1f68facc88cdb",
+          "receipt_sha256": "36b6b68189e94d9747232ea10b43d2192dfee7a50608fead5e0eef892ef65968"
+        },
+        "libcxxabi": {
+          "archive_sha256": "a889143a74082f18d566e179b2a0cc4b540550b4418a9b096012361f06c93e2f",
+          "receipt_sha256": "81a7e351cf82db90ba6a7f18746fa08e3d8005cecbb2293b851d4ce7b1dc4518"
+        },
+        "libunwind": {
+          "archive_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf",
+          "receipt_sha256": "093ce74e13ccd642e89eb2e6e55b60c1bc695c3ec1b91633dee5d8586a94e505"
+        }
+      },
+      "sysroot_inputs": {
+        "include/dunit/syscall.h": "7d34bd5704abae9022a4a03ebb8b7c3a021ac53993239d4663647edb4e71cbaa",
+        "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+        "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+        "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+        "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+        "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+        "lib/libc.a": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138"
+      }
+    },
+    "llvm_version": "23.1.5",
+    "mode": "static",
+    "profile": "dunit-cxx20-runtime-project",
+    "source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+    "target": "x86_64-unknown-dunit"
+  },
+  "harfbuzz_original_historical_runtime_inputs": {
+    "inputs": {
+      "libcxx_headers_sha256": "1bb0f3f1d802877c82296ae1869a7bac47f8570de1a81a0f680e316d0d313a3a",
+      "llvm_headers_sha256": "76c5ffb67ac308070a8a4647dc5982741c43d7b28cc86d0b5316ad2c61537a93",
+      "musl_headers_sha256": "892870a7f0cff79466808a6904355bc29739c22c75bdcfe6353efc8e28574f9b",
+      "package_inputs": {
+        "builtins": {
+          "archive_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+          "receipt_sha256": "b4c9df91137e378d7fe475bf800c4dc3f3a6098a31eca1918ee59988973f2d65"
+        },
+        "libcxx": {
+          "archive_sha256": "b22910627ab854bc65ea970de2ce256d88ac1ffe366b9b3769f1f68facc88cdb",
+          "receipt_sha256": "5788e920335c70929e237e199fad28c67a9ee920a6483e9847469d68339e8efe"
+        },
+        "libcxxabi": {
+          "archive_sha256": "a889143a74082f18d566e179b2a0cc4b540550b4418a9b096012361f06c93e2f",
+          "receipt_sha256": "1f990880d0924e63e5cbcb86e3cf2c0f98a79b46abb884c155f028acd0aa41d0"
+        },
+        "libunwind": {
+          "archive_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf",
+          "receipt_sha256": "f2249ce4c9c06fe414f1e218b1fb8fd0c8e40991ee18d221fa598beb4a8f54b4"
+        }
+      },
+      "sysroot_inputs": {
+        "include/dunit/syscall.h": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+        "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+        "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+        "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+        "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+        "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+        "lib/libc.a": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc"
+      }
+    },
+    "llvm_version": "23.1.5",
+    "mode": "static",
+    "profile": "dunit-cxx20-runtime-project",
+    "source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+    "target": "x86_64-unknown-dunit"
+  },
+  "icu": {
+    "candidate_actual_archive_pins": {
+      "libc++.a": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39",
+      "libc++abi.a": "ae6fec1c62d92153f81074df3fb2945c51db8c2fce8034fa449456ef784e459b",
+      "libunwind.a": "e6ea0898d5f4bc31c1dd1fcd448398fa97a97667bfe9e22476fa8fdd64e58803"
+    },
+    "config_site_sha256": "621d3383effe61fe2df7b40f4394e660c581b09765697d2f7a7014a7e91b69e7",
+    "historical_archive_pins": {
+      "libc++.a": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39",
+      "libc++abi.a": "b7de1b64fb61bcf3f76b8ead6bd09a74daec4f5bb1e49adb67c3be5c83b1535b",
+      "libunwind.a": "361229829a44ac343ec40897886161f3e1c52390cf02313841ab8172f24fb4d0"
+    },
+    "llvm_version": "23.1.5",
+    "recipes": [
+      {
+        "candidate_recipe": "original/build.sh",
+        "candidate_recipe_sha256": "8fdaade74c57f2070de4ae6babfa469bb6d4fee5a17faa8dc458f0923fef9bab",
+        "historical_recipe": "build.sh",
+        "historical_recipe_sha256": "0efdf1169cacd03fb4446a25a2b9cbe381df3386622cef43e6dab1fdeabc316f"
+      },
+      {
+        "candidate_recipe": "pic/build-pic.sh",
+        "candidate_recipe_sha256": "8562a66ebc2ec8ef3f4f4ee6766eef31bce47e85f9a203d3585615b301d9e9c4",
+        "historical_recipe": "build-pic.sh",
+        "historical_recipe_sha256": "a2eec72e9a35d977d1b1a02f17ae56a7434b5e8206240abbc6e87ebeaa2c6484"
+      }
+    ],
+    "scope": "Separate candidate profile; original historical recipes, output guards and proof untouched. New actual incidental localized support archives contain path-dependent strings; old gate not satisfied. No guest or whole-WPE claim.",
+    "source_sha256": "06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99",
+    "syscall_header_sha256": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+    "sysroot_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138"
+  },
+  "scope": "Actual separate local candidate input receipts, not historical recipe proof or arbitrary pin bypass. Historical originals and output hash gates unchanged. Use actual selected artifacts or regenerate a newly documented candidate if path-dependent raw inputs differ."
+}
