@@ -1,0 +1,43 @@
+{
+  "description": "Clean replay: native WTF GLib event loop and real HTML tokenizer",
+  "run": {
+    "cmd": [
+      "exec /app/glib-runloop-native",
+      "exec /app/html-real-native"
+    ],
+    "command_actions": {
+      "exec /app/glib-runloop-native": [
+        {
+          "wait_marker": "[EXEC] /app/glib-runloop-native returned code=",
+          "timeout": 30
+        },
+        {
+          "wait_marker": "[PROCESS-RUN] VFS handles clean",
+          "timeout": 10
+        }
+      ],
+      "exec /app/html-real-native": [
+        {
+          "wait_marker": "[EXEC] /app/html-real-native returned code=",
+          "timeout": 30
+        },
+        {
+          "wait_marker": "[PROCESS-RUN] VFS handles clean",
+          "timeout": 10
+        }
+      ]
+    }
+  },
+  "required": [
+    "[WTF-GLIB] checks=4",
+    "[WTF-GLIB] native runloop PASS",
+    "[EXEC] /app/glib-runloop-native returned code=0",
+    "[PROCESS-RUN] VFS handles clean",
+    "[HTML-REAL] default options PASS",
+    "[HTML-REAL] UTF8 and tokens PASS",
+    "[EXEC] /app/html-real-native returned code=0"
+  ],
+  "forbidden": [
+    "[PANIC]"
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "version": "WPE WebKit 2.54.5",
+  "scope": "WTF GLib native CMake, actual HTML tokenizer with PAL decoding and qualified DOM names; not full Document/WPE or website",
+  "source_archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "guest_ram_mib": 256,
+  "nic": "disabled",
+  "wtf_glib_cmake_profile_sha256": "5a048aa0fa6359a908ee58535825e5debd6c23b9a8641ff112d84b416d2aee1d",
+  "webcore_probe_profile_sha256": "9d4a7e0fb974187c2521a4eaad1840e9ed9c076566e85f4ed59d5ec09898981c",
+  "wtf_thin_archive_sha256": "f9fe867ce19078be5f854d143ab16d55e8c63c95f51deb94a8f7bfd0dff69ed3",
+  "wtf_archive_members": 177,
+  "wtf_build_actions": 758,
+  "bmalloc_archive_sha256": "9747830ef522cbc8f92588c46db2f39ffc527c5208e083c818329c3ae0214427",
+  "skia_archive_sha256": "52b00308d31421d4547b1d78912caf8eeb0a8fa233186d76a35a87f3c4a372a7",
+  "object_replay": {
+    "tokenizer": {
+      "HTMLEntityParser.o": {
+        "first": "16fe3e441c2ac6c5f292993e41ef749e26d8d90a300b26e782152a0cc4391685",
+        "replay": "16fe3e441c2ac6c5f292993e41ef749e26d8d90a300b26e782152a0cc4391685",
+        "identical": true
+      },
+      "HTMLEntitySearch.o": {
+        "first": "f6cd2f70b9f4d3203db458be09452125e2036861155ec62590d1d9a0163105f1",
+        "replay": "f6cd2f70b9f4d3203db458be09452125e2036861155ec62590d1d9a0163105f1",
+        "identical": true
+      },
+      "HTMLEntityTable.o": {
+        "first": "a68adbe7aca97f105041dae14ea6374ca76eb5ddbfeb3d169b151a13bb1874db",
+        "replay": "a68adbe7aca97f105041dae14ea6374ca76eb5ddbfeb3d169b151a13bb1874db",
+        "identical": true
+      },
+      "HTMLParserOptions.o": {
+        "first": "1480e91c13257f18210851d2d99295c5694f79772718d9f3f466c818758a5fd1",
+        "replay": "1480e91c13257f18210851d2d99295c5694f79772718d9f3f466c818758a5fd1",
+        "identical": true
+      },
+      "HTMLTokenizer.o": {
+        "first": "18f15f439ba0d0a6a60c810529858c99e5368262dbb31a77625088f2c6d633b3",
+        "replay": "18f15f439ba0d0a6a60c810529858c99e5368262dbb31a77625088f2c6d633b3",
+        "identical": true
+      },
+      "SegmentedString.o": {
+        "first": "13175715c79621103aa0d00391535c38596048074307c949b96bdec1643b7763",
+        "replay": "13175715c79621103aa0d00391535c38596048074307c949b96bdec1643b7763",
+        "identical": true
+      },
+      "TagName.o": {
+        "first": "3606c63450d1b68a651595f45ec8c6b291b47ea75619628f1c086d96e3ef6f3e",
+        "replay": "3606c63450d1b68a651595f45ec8c6b291b47ea75619628f1c086d96e3ef6f3e",
+        "identical": true
+      },
+      "TextCodec.o": {
+        "first": "786b9089b573e1662240127fabcd3ecb5e2bd6375d5bf0e5ec42a77871fd2e2a",
+        "replay": "786b9089b573e1662240127fabcd3ecb5e2bd6375d5bf0e5ec42a77871fd2e2a",
+        "identical": true
+      },
+      "TextCodecUTF8.o": {
+        "first": "932ef89af553ea609a15e4a9833fa85e66fe236348a17fb09874955e891010af",
+        "replay": "932ef89af553ea609a15e4a9833fa85e66fe236348a17fb09874955e891010af",
+        "identical": true
+      },
+      "witness.o": {
+        "first": "cbd971ec4e3d87589c773ed0a83d1267aac1688432db02bec728726a69b06cec",
+        "replay": "cbd971ec4e3d87589c773ed0a83d1267aac1688432db02bec728726a69b06cec",
+        "identical": true
+      }
+    },
+    "qualified_name": {
+      "CachedResourceRequestInitiatorTypes.o": {
+        "first": "1ccedf8dd87521c0ceff4dbd4bff95c1cd519bd89e0542dc990e0a551202cc18",
+        "replay": "1ccedf8dd87521c0ceff4dbd4bff95c1cd519bd89e0542dc990e0a551202cc18",
+        "identical": true
+      },
+      "CommonAtomStrings.o": {
+        "first": "1c9f1c25ca3c72f4571bde65421296ab0fbad3fdf671cca346f8c5d693d281fe",
+        "replay": "1c9f1c25ca3c72f4571bde65421296ab0fbad3fdf671cca346f8c5d693d281fe",
+        "identical": true
+      },
+      "DisplayList.o": {
+        "first": "d936fb9a738096247cf50e136e2462bea4240902717adbdf30a67c1ae1411abd",
+        "replay": "d936fb9a738096247cf50e136e2462bea4240902717adbdf30a67c1ae1411abd",
+        "identical": true
+      },
+      "DisplayListItems.o": {
+        "first": "9e133b7c7a2eeab9bc4452fa03191bd266684c77665235f67d92d0952688d472",
+        "replay": "9e133b7c7a2eeab9bc4452fa03191bd266684c77665235f67d92d0952688d472",
+        "identical": true
+      },
+      "EventNames.o": {
+        "first": "cdcaba46044dca405c4c470ac265de9f48c1476075f705a85e9af0819b50a8c4",
+        "replay": "cdcaba46044dca405c4c470ac265de9f48c1476075f705a85e9af0819b50a8c4",
+        "identical": true
+      },
+      "FontCascadeDescription.o": {
+        "first": "6b0b9734cbb8db041b504a0f508f7e5018546c18d87843caeabe44d56df26e5c",
+        "replay": "6b0b9734cbb8db041b504a0f508f7e5018546c18d87843caeabe44d56df26e5c",
+        "identical": true
+      },
+      "FontCascadeFonts.o": {
+        "first": "b919c9dd77ea745ca655f81fc46d872ea3f360211e5a978d816f988aa005840c",
+        "replay": "7a9d5c646c88c410269ef6b84a1a50805f281e8bd15f9efb2fa124b698044a9c",
+        "identical": false
+      },
+      "FontCustomPlatformDataSkia.o": {
+        "first": "71c7fa10e387acb7a22094754d9fa3abcb615fec2a7f7c2ae2031f130d39ee47",
+        "replay": "71c7fa10e387acb7a22094754d9fa3abcb615fec2a7f7c2ae2031f130d39ee47",
+        "identical": true
+      },
+      "FontDescription.o": {
+        "first": "65dafe641bfa8a6fc79ee567d9f5162eabe5af7c3a63441fb6aeecbaab5ae5db",
+        "replay": "65dafe641bfa8a6fc79ee567d9f5162eabe5af7c3a63441fb6aeecbaab5ae5db",
+        "identical": true
+      },
+      "FontDescriptionSkia.o": {
+        "first": "d6d8d3c34ebe23025347ba7dc2b4b75bfc24faea080d0bae3864ace25cef3369",
+        "replay": "d6d8d3c34ebe23025347ba7dc2b4b75bfc24faea080d0bae3864ace25cef3369",
+        "identical": true
+      },
+      "FontFeatureValues.o": {
+        "first": "16534c7f8ae43632e2feb2d8307122dcbd0daaf6a831393fa27a4dfe3ed7f7a4",
+        "replay": "16534c7f8ae43632e2feb2d8307122dcbd0daaf6a831393fa27a4dfe3ed7f7a4",
+        "identical": true
+      },
+      "FontRanges.o": {
+        "first": "977a0cfdf6b98e7520861051efa466b1f1ba0b099828569bc9452ed67f82016c",
+        "replay": "977a0cfdf6b98e7520861051efa466b1f1ba0b099828569bc9452ed67f82016c",
+        "identical": true
+      },
+      "FontRenderOptionsSkia.o": {
+        "first": "ee875d12cd0c3eb7fc4f393e73edf726167143cd914c5e63b997db1ec2f5ad95",
+        "replay": "ee875d12cd0c3eb7fc4f393e73edf726167143cd914c5e63b997db1ec2f5ad95",
+        "identical": true
+      },
+      "FontSelectionAlgorithm.o": {
+        "first": "d6c04ee448742ebab092d30b0d58ecfa7d0d60c6a72f13729127472eba2dbc25",
+        "replay": "d6c04ee448742ebab092d30b0d58ecfa7d0d60c6a72f13729127472eba2dbc25",
+        "identical": true
+      },
+      "FontSkia.o": {
+        "first": "0b6e616702523dbf13249df56a59d71f48177e4a4c80b710aade32e09bbcdee0",
+        "replay": "0b6e616702523dbf13249df56a59d71f48177e4a4c80b710aade32e09bbcdee0",
+        "identical": true
+      },
+      "FontVariationsSkia.o": {
+        "first": "2c2856e09d7ea2ab11c42bee9d1cc50f632379ea160242e54309c3b62a27dccd",
+        "replay": "2c2856e09d7ea2ab11c42bee9d1cc50f632379ea160242e54309c3b62a27dccd",
+        "identical": true
+      },
+      "Gradient.o": {
+        "first": "670abd6cc3fcd66959d4d18a25d6a198726def4950493175c0f03493b683240f",
+        "replay": "670abd6cc3fcd66959d4d18a25d6a198726def4950493175c0f03493b683240f",
+        "identical": true
+      },
+      "HTMLNames.o": {
+        "first": "0949bd7e8495a095d361aa24a088cc5bda1e0c97e9e9e9196c767c5abd8d54dd",
+        "replay": "0949bd7e8495a095d361aa24a088cc5bda1e0c97e9e9e9196c767c5abd8d54dd",
+        "identical": true
+      },
+      "MIMETypeRegistry.o": {
+        "first": "6b802c6cca9915c7c97811f951d69e134597c52de9a839705d471cb25334b678",
+        "replay": "6b802c6cca9915c7c97811f951d69e134597c52de9a839705d471cb25334b678",
+        "identical": true
+      },
+      "MathMLNames.o": {
+        "first": "d13cdc1b29cc03e2cbd772c0c53525359bd6327347b714fa20ccd492d77ff2ee",
+        "replay": "d13cdc1b29cc03e2cbd772c0c53525359bd6327347b714fa20ccd492d77ff2ee",
+        "identical": true
+      },
+      "Namespace.o": {
+        "first": "36b45d722f60c9f0eceaeebfa1c8d2a0378ecadca03bd1d71ec43ff825594221",
+        "replay": "36b45d722f60c9f0eceaeebfa1c8d2a0378ecadca03bd1d71ec43ff825594221",
+        "identical": true
+      },
+      "NodeName.o": {
+        "first": "b63e6fe4e31d19849e849637ab4d25e53450974ad81770f83d75026de5b7d32c",
+        "replay": "b63e6fe4e31d19849e849637ab4d25e53450974ad81770f83d75026de5b7d32c",
+        "identical": true
+      },
+      "OpenTypeMathData.o": {
+        "first": "871e6878af1bcf642061bb3bbfa93590e3aac8a510faeff39792138480f385e4",
+        "replay": "871e6878af1bcf642061bb3bbfa93590e3aac8a510faeff39792138480f385e4",
+        "identical": true
+      },
+      "PALTextCodecICU.o": {
+        "first": "b4a7c977fd62c5122689a7707127cf4e319fa1afd785a0682b8218066ad2c846",
+        "replay": "b4a7c977fd62c5122689a7707127cf4e319fa1afd785a0682b8218066ad2c846",
+        "identical": true
+      },
+      "PALThreadGlobalData.o": {
+        "first": "69d5d0995a4bbe8799c25a03c9be08ad7165e26a495f8832538645010edcb08f",
+        "replay": "69d5d0995a4bbe8799c25a03c9be08ad7165e26a495f8832538645010edcb08f",
+        "identical": true
+      },
+      "PathSkia.o": {
+        "first": "2a253f2d1f396e752181ba3361ecafaf98bae2f598d6c50a40e52002e646f6b2",
+        "replay": "2a253f2d1f396e752181ba3361ecafaf98bae2f598d6c50a40e52002e646f6b2",
+        "identical": true
+      },
+      "Pattern.o": {
+        "first": "6309b5ca01757abd867d8d6df425613f9d069926bb5dc93a24fd9a026f6c5736",
+        "replay": "6309b5ca01757abd867d8d6df425613f9d069926bb5dc93a24fd9a026f6c5736",
+        "identical": true
+      },
+      "QualifiedName.o": {
+        "first": "2ba676ab9de2d59c76dc0cf64ee3d60ba98a6910e9297ed2e6dbfba330e8b9df",
+        "replay": "2ba676ab9de2d59c76dc0cf64ee3d60ba98a6910e9297ed2e6dbfba330e8b9df",
+        "identical": true
+      },
+      "QualifiedNameCache.o": {
+        "first": "e8d6451dc29d7d4bc10081aa2f169b799b99132311a45907318acf2a059b3f19",
+        "replay": "e8d6451dc29d7d4bc10081aa2f169b799b99132311a45907318acf2a059b3f19",
+        "identical": true
+      },
+      "SVGNames.o": {
+        "first": "aaf22f2066895f58bd15f2fb9dd811fe5b9cdf25a1a827c1099a6f5fb1409083",
+        "replay": "aaf22f2066895f58bd15f2fb9dd811fe5b9cdf25a1a827c1099a6f5fb1409083",
+        "identical": true
+      },
+      "SkiaHarfBuzzFont.o": {
+        "first": "43f1234c1826cca5e5472a2b9e15b4a7dc02cae8dd7ea0071baf76a631d7bd87",
+        "replay": "43f1234c1826cca5e5472a2b9e15b4a7dc02cae8dd7ea0071baf76a631d7bd87",
+        "identical": true
+      },
+      "SkiaHarfBuzzFontCache.o": {
+        "first": "8ac4b8257ad9c537933d1b3a40577e731bc824bae9f6483084f44a879eb3d323",
+        "replay": "8ac4b8257ad9c537933d1b3a40577e731bc824bae9f6483084f44a879eb3d323",
+        "identical": true
+      },
+      "SkiaSystemFallbackFontCache.o": {
+        "first": "818e8a17bceb76dd80e5a751c1596479b250b4e545780475eeece6d5444cea53",
+        "replay": "818e8a17bceb76dd80e5a751c1596479b250b4e545780475eeece6d5444cea53",
+        "identical": true
+      },
+      "SourceImage.o": {
+        "first": "e406babba60bb05a5ca898ba8a2e6168b3ca7e48663a12a6aaa9d5e3f35d97c5",
+        "replay": "e406babba60bb05a5ca898ba8a2e6168b3ca7e48663a12a6aaa9d5e3f35d97c5",
+        "identical": true
+      },
+      "SystemFallbackFontCache.o": {
+        "first": "6abfcc12702da16be8aec8c085d332ff06c613ea3a7106ddca993bb27f652c0b",
+        "replay": "6abfcc12702da16be8aec8c085d332ff06c613ea3a7106ddca993bb27f652c0b",
+        "identical": true
+      },
+      "SystemFontDatabase.o": {
+        "first": "3833b83ab3a0467b77503cc2108e12d380f9d51ffd51c3bdb0abe1eb6fe79377",
+        "replay": "3833b83ab3a0467b77503cc2108e12d380f9d51ffd51c3bdb0abe1eb6fe79377",
+        "identical": true
+      },
+      "TagName.o": {
+        "first": "3606c63450d1b68a651595f45ec8c6b291b47ea75619628f1c086d96e3ef6f3e",
+        "replay": "3606c63450d1b68a651595f45ec8c6b291b47ea75619628f1c086d96e3ef6f3e",
+        "identical": true
+      },
+      "TextFlags.o": {
+        "first": "98db8caff850994f65ab9e213ab1874381d29d67045e95e70909afebb2f2eaa1",
+        "replay": "98db8caff850994f65ab9e213ab1874381d29d67045e95e70909afebb2f2eaa1",
+        "identical": true
+      },
+      "XLinkNames.o": {
+        "first": "43e49814a17b7a2344bffd2703cffeaf801f3297a49b935a01f4c8b233e6da5b",
+        "replay": "43e49814a17b7a2344bffd2703cffeaf801f3297a49b935a01f4c8b233e6da5b",
+        "identical": true
+      },
+      "XMLNSNames.o": {
+        "first": "a0b2f38773b1fc520ef2e3c15bab8f2274e7d548db7639628b2eff259ec8025d",
+        "replay": "a0b2f38773b1fc520ef2e3c15bab8f2274e7d548db7639628b2eff259ec8025d",
+        "identical": true
+      },
+      "XMLNames.o": {
+        "first": "d2390413c848472646422209d9a1e5df1273ec9a37aefa74a9fa1a89fbde9e1f",
+        "replay": "d2390413c848472646422209d9a1e5df1273ec9a37aefa74a9fa1a89fbde9e1f",
+        "identical": true
+      },
+      "witness.o": {
+        "first": "ae8948aa076415db6bc9a18ae01dfade7831787885d9c4752d37e2d365e5b328",
+        "replay": "82787750790798aa5e29aa6d243d6ac19972a168478bcd199392a517b5d79328",
+        "identical": false
+      }
+    },
+    "font": {
+      "Font.o": {
+        "first": "91e37b47fe75aba294cbe526b3ba479c8d4efe6e65c4a8ac33bb59102504a7a7",
+        "replay": "237723756095a5ed70e9334d174d82fb065787560664628785ca4a1def6935fe",
+        "identical": false
+      },
+      "FontCache.o": {
+        "first": "d9013bdde0ca083c5348c64a02e3cb55b198762929945ecdae569d53f311874a",
+        "replay": "d9013bdde0ca083c5348c64a02e3cb55b198762929945ecdae569d53f311874a",
+        "identical": true
+      },
+      "FontCacheSkia.o": {
+        "first": "ff2273df2e5bf09caa73aeb8bbf474d15457f95bce8edc1ad0931d573af23594",
+        "replay": "ff2273df2e5bf09caa73aeb8bbf474d15457f95bce8edc1ad0931d573af23594",
+        "identical": true
+      },
+      "FontCascadeCache.o": {
+        "first": "5eecf17c3713418050138e7e3e94b5a738e1f9f559fd75b090c7d5a715bbaf6a",
+        "replay": "5eecf17c3713418050138e7e3e94b5a738e1f9f559fd75b090c7d5a715bbaf6a",
+        "identical": true
+      },
+      "FontPlatformData.o": {
+        "first": "22f0aecb7c7983f11d41fd6c63f738b80c465b52294638dccb5ececb52399ed7",
+        "replay": "22f0aecb7c7983f11d41fd6c63f738b80c465b52294638dccb5ececb52399ed7",
+        "identical": true
+      },
+      "FontPlatformDataSkia.o": {
+        "first": "ccf48ac364e2f0e52e921a1bef24fe4785087320e80d7c8fb200be745c0c995e",
+        "replay": "ccf48ac364e2f0e52e921a1bef24fe4785087320e80d7c8fb200be745c0c995e",
+        "identical": true
+      },
+      "MainThreadSharedTimer.o": {
+        "first": "2f55091a4168181b5ae2599a8e4eb519668b254d3c4e5825de9eecffb076f740",
+        "replay": "2f55091a4168181b5ae2599a8e4eb519668b254d3c4e5825de9eecffb076f740",
+        "identical": true
+      },
+      "ThreadGlobalData.o": {
+        "first": "2759f1b4279f469237815771993d0480b68650da33baf0023e282a69cfe9a64b",
+        "replay": "2759f1b4279f469237815771993d0480b68650da33baf0023e282a69cfe9a64b",
+        "identical": true
+      },
+      "ThreadTimers.o": {
+        "first": "eb6367406b2c58c4701d7e8908248c8092fd3e4b0fcb6148d563d4f3ba76920a",
+        "replay": "eb6367406b2c58c4701d7e8908248c8092fd3e4b0fcb6148d563d4f3ba76920a",
+        "identical": true
+      },
+      "Timer.o": {
+        "first": "ca6c714cbcf94c8739fe585269711f4949251f1095064be2fec3bbc565bcdfef",
+        "replay": "ca6c714cbcf94c8739fe585269711f4949251f1095064be2fec3bbc565bcdfef",
+        "identical": true
+      }
+    }
+  },
+  "elf_replay": {
+    "glib-runloop-native": {
+      "first": "26de1a0ee1eb64a14c7dd9cac571d66a3c5f4f556314d33315693f5859fd016b",
+      "replay": "26de1a0ee1eb64a14c7dd9cac571d66a3c5f4f556314d33315693f5859fd016b",
+      "identical": true
+    },
+    "html-real-native": {
+      "first": "c09e382c39d26373b4944412a71eabaffc151ebaf69fa7fa4f88912a26088063",
+      "replay": "c09e382c39d26373b4944412a71eabaffc151ebaf69fa7fa4f88912a26088063",
+      "identical": true
+    },
+    "coherent-qname-native": {
+      "first": "d2a4f3de318ccc8cd45dccced52d90313058308a67b3a963019acbc62692d822",
+      "replay": "a919ef67334e36c421f2a4fb87cd1d6945b511fc24d1f0b728762776b7da6517",
+      "identical": false
+    }
+  },
+  "native_runs": {
+    "glib-runloop-result.json": {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "markers_checked": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "commands": [
+        {
+          "command": "exec /app/glib-runloop-native",
+          "serial_output": "\n[EXEC] loading /app/glib-runloop-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[STDOUT] [WTF-GLIB] checks=4\n[STDOUT] \n[STDOUT] [WTF-GLIB] native runloop PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/glib-runloop-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.5,
+          "timed_out": false
+        }
+      ]
+    },
+    "html-real-result.json": {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "markers_checked": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "commands": [
+        {
+          "command": "exec /app/html-real-native",
+          "serial_output": "\n[EXEC] loading /app/html-real-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[STDOUT] [HTML-REAL] default options PASS\n[STDOUT] \n[STDOUT] [HTML-REAL] UTF8 and tokens PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/html-real-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.38,
+          "timed_out": false
+        }
+      ]
+    },
+    "replay-result.json": {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "markers_checked": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "commands": [
+        {
+          "command": "exec /app/glib-runloop-native",
+          "serial_output": "\n[EXEC] loading /app/glib-runloop-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[STDOUT] [WTF-GLIB] checks=4\n[STDOUT] \n[STDOUT] [WTF-GLIB] native runloop PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/glib-runloop-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.41,
+          "timed_out": false
+        },
+        {
+          "command": "exec /app/html-real-native",
+          "serial_output": "\n[EXEC] loading /app/html-real-native\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[STDOUT] [HTML-REAL] default options PASS\n[STDOUT] \n[STDOUT] [HTML-REAL] UTF8 and tokens PASS\n[PROCESS-RUN] exited pid=3 code=0\n[EXEC] /app/html-real-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.23,
+          "timed_out": false
+        }
+      ]
+    },
+    "qname-result.json": {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "markers_checked": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "commands": [
+        {
+          "command": "exec /app/coherent-qname-native",
+          "serial_output": "\n[EXEC] loading /app/coherent-qname-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[STDOUT] [WC-QNAME] checks=8\n[STDOUT] \n[STDOUT] [WC-QNAME] actual DOM names PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/coherent-qname-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.67,
+          "timed_out": false
+        }
+      ]
+    },
+    "qname-replay-result.json": {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "markers_checked": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "commands": [
+        {
+          "command": "exec /app/coherent-qname-native",
+          "serial_output": "\n[EXEC] loading /app/coherent-qname-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[STDOUT] [WC-QNAME] checks=8\n[STDOUT] \n[STDOUT] [WC-QNAME] actual DOM names PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/coherent-qname-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.69,
+          "timed_out": false
+        }
+      ]
+    }
+  },
+  "remaining_compile_boundaries": {
+    "Document.cpp": "JSDOMWindow.h missing using real AT-SPI headers",
+    "Node.cpp": "JSNode.h missing using real AT-SPI headers",
+    "ContainerNode.cpp": "JSNode.h missing using real AT-SPI headers",
+    "Element.cpp": "JSCustomElementRegistry.h missing using real AT-SPI headers",
+    "GraphicsContextSkia.cpp": "actual EGL header does not recognize Dunit native platform"
+  },
+  "tree_compile_only_replay": {
+    "HTMLConstructionSite.o": {
+      "first": "d01a25075c3702119aafd13d6fb32f7253e72685119c639575728cec8f1f36ec",
+      "replay": "d01a25075c3702119aafd13d6fb32f7253e72685119c639575728cec8f1f36ec",
+      "identical": true
+    },
+    "HTMLDocumentParser.o": {
+      "first": "d0679b58dfbbd6689ad8511b098f1664d0d19f8fa67c30e55ed81b7331d4e556",
+      "replay": "d0679b58dfbbd6689ad8511b098f1664d0d19f8fa67c30e55ed81b7331d4e556",
+      "identical": true
+    },
+    "HTMLDocumentParserFastPath.o": {
+      "first": "6042808c60668285d9c87e0660b17c79d2405ec9a551e6e9b14652fa1ac31099",
+      "replay": "6042808c60668285d9c87e0660b17c79d2405ec9a551e6e9b14652fa1ac31099",
+      "identical": true
+    },
+    "HTMLElementStack.o": {
+      "first": "2c48104b87ec56dc6e53cfc9ec74dc02d37837511b294cbf9566d6abdeef6936",
+      "replay": "2c48104b87ec56dc6e53cfc9ec74dc02d37837511b294cbf9566d6abdeef6936",
+      "identical": true
+    },
+    "HTMLFormattingElementList.o": {
+      "first": "ee1b8adcee8c734c1286c57a0b1b732ba5973fbaf2d611fda2de9dafdc6f4e2f",
+      "replay": "ee1b8adcee8c734c1286c57a0b1b732ba5973fbaf2d611fda2de9dafdc6f4e2f",
+      "identical": true
+    },
+    "HTMLMetaCharsetParser.o": {
+      "first": "dec79efc1e932468969389894e211ce2f1ebdaca7f5be7c934fda20162e7be25",
+      "replay": "dec79efc1e932468969389894e211ce2f1ebdaca7f5be7c934fda20162e7be25",
+      "identical": true
+    },
+    "HTMLTreeBuilder.o": {
+      "first": "0f8969f3292fde566c9b54eb6f7c3ee020335f8c2a0029ca17127182b493aa44",
+      "replay": "0f8969f3292fde566c9b54eb6f7c3ee020335f8c2a0029ca17127182b493aa44",
+      "identical": true
+    }
+  },
+  "actual_html_document_compile_only_sha256": "41eff84280fa36898804b47734d4fb164159c4d5077058a6524304fc52c3f231"
+}
