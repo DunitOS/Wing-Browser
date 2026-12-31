@@ -1,0 +1,74 @@
+{
+  "probes": {
+    "support": {
+      "DocumentSyncData": {
+        "bytes": 4312,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "7dd86d651258eff41ac78af106ff119582daeaa45864172a2bd409aeb061a943",
+        "status": "compiled"
+      },
+      "FrameDestructionObserver": {
+        "bytes": 4240,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "2f35513b2adef9ba8fd62ec90c76feedd9f72abe79eab60addf2b990d61ececf",
+        "status": "compiled"
+      },
+      "ProcessWarming": {
+        "bytes": 5160,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "c91c8cf35d91a97e70f941dbb1c2fcfb0e9df90e9e12ca8691c86030139858a2",
+        "status": "compiled"
+      },
+      "ScriptExecutionContext": {
+        "first_error": "<WORKSPACE>/dunit-resume/webcore-real-platform-work/wtf-glib-build/JavaScriptCore/PrivateHeaders/JavaScriptCore/JSValueRef.h:30:10: fatal error: 'JavaScriptCore/WebKitAvailability.h' file not found",
+        "status": "compile-error"
+      },
+      "Settings": {
+        "bytes": 39704,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "454f74861d46eb81cb5b8ff7c4365a49fc9faddd5e690f4273e9c4f63f88fc44",
+        "status": "compiled"
+      },
+      "SettingsBase": {
+        "bytes": 52272,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "666db4e365009f1c54b241aa9d4bd965ea4d20702e689f5b265442c1c55dd0ef",
+        "status": "compiled"
+      },
+      "StyleDocumentScope": {
+        "bytes": 107520,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "c157d8089b39e382c4ca380598e3b50f76cd75b12e2ae2bdcd71fd54f5162ef9",
+        "status": "compiled"
+      },
+      "TreeScope": {
+        "first_error": "<WORKSPACE>/dunit-resume/webcore-real-platform-work/wtf-glib-build/JavaScriptCore/PrivateHeaders/JavaScriptCore/JSValueRef.h:30:10: fatal error: 'JavaScriptCore/WebKitAvailability.h' file not found",
+        "status": "compile-error"
+      }
+    },
+    "support-public": {
+      "ScriptExecutionContext": {
+        "bytes": 222280,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "eb2a86a7c46ca8615a5b2f6041e6cd5c0b14a2251aa870b54656dfef1629c56a",
+        "status": "compiled"
+      },
+      "TreeScope": {
+        "bytes": 86672,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "9eeea5becd641b0a81dcbefc5c0483a6f451c32080cd46e9f190486ca93cafef",
+        "status": "compiled"
+      }
+    }
+  },
+  "scope": "compile-only native supporting modules, no executable linkage or runtime",
+  "target": "x86_64-unknown-dunit"
+}

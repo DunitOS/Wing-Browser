@@ -1,0 +1,43 @@
+{
+  "abstract_heap_header_sha256": "29dd6341e49e4fe62b731b5ba543330d31f61c1df2340514d8e5b30876ac4685",
+  "corrected_two_unit_compile_exit": 0,
+  "header_replay_identical": true,
+  "initial_errors": {
+    "JSDocument": "DOMJITAbstractHeapRepository.h not generated",
+    "JSElement": "DOMJITAbstractHeapRepository.h not generated"
+  },
+  "objects": {
+    "JSCustomElementRegistry.o": {
+      "bytes": 107880,
+      "compile_group": "initial",
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "8fcdd271983f2fdc0a3eae786dc27a5cd35b637c5ae53536d98a7842ccf8da94"
+    },
+    "JSDOMWindow.o": {
+      "bytes": 877064,
+      "compile_group": "initial",
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "d7188ff2984251fb7564a8a0ab2f7a46e1394a0748e1f1733aafab17a7aa3e03"
+    },
+    "JSDocument.o": {
+      "bytes": 578376,
+      "compile_group": "auxiliary-header replay",
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "4a4b5ab42b23446e877adb86ceaae9514795299952fdc7085839a415d71de4b9"
+    },
+    "JSElement.o": {
+      "bytes": 398312,
+      "compile_group": "auxiliary-header replay",
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "35e4dc8fb5a05ac5aa090127b4061a0c4ac9c8647588af7b5e2e66267b513dd6"
+    },
+    "JSNode.o": {
+      "bytes": 137608,
+      "compile_group": "initial",
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "03f403655e593ff0cc5b2459ec405f578496166c309997e13a0157e418af0868"
+    }
+  },
+  "runtime_tested": false,
+  "scope": "genuine generated JS wrapper implementation compile-only on coherent native GLib JSC declaration profile"
+}
