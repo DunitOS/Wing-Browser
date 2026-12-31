@@ -1,0 +1,43 @@
+{
+  "description": "Native production-pinned genuine public Mozilla trust bundle sealed path parse/refusal only, through actual ordinary exact-env helper, no authority or NIC.",
+  "run": {
+    "cmd": [
+      "exec /app/wing-env-probe"
+    ],
+    "command_actions": {
+      "exec /app/wing-env-probe": [
+        {
+          "wait_marker": "WING_ENV_PASS ordinary parent actual env replaced not inherited",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "[EXEC] /app/wing-env-probe returned code=0",
+          "timeout": 30
+        }
+      ]
+    },
+    "trusted_entropy": true
+  },
+  "required": [
+    "[TERM-007] Starting main loop",
+    "WING_ENV actual ordinary launcher inherited all 13 poison values",
+    "WING_ENV UI exact whitelist no grant",
+    "WING_ENV Web exact whitelist no grant",
+    "WING_ENV Network exact whitelist actual parent PID no grant",
+    "WING_ENV exact replacement actual three children reaped",
+    "WING_ENV_PASS ordinary parent actual env replaced not inherited",
+    "[EXEC] /app/wing-env-probe returned code=0",
+    "[PROCESS-RUN] VFS handles clean",
+    "WING_ENV invalid same or reserved selected peer rejected",
+    "trusted=ready source=virtio",
+    "PUBLIC_CA ordinary role still no IPv4 or IPv6 authority",
+    "PUBLIC_CA_LOAD_PASS exact production pin native Mozilla 113 anchors parsed and real default session database identical"
+  ],
+  "forbidden": [
+    "WING_ENV_FAIL",
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[PROCESS-RUN] VFS handles leaked",
+    "PUBLIC_CA_TAMPER_REJECTED"
+  ]
+}

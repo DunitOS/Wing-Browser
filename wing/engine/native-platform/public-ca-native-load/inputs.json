@@ -1,0 +1,128 @@
+{
+  "exact_test_outputs": {
+    "positive-overlay/app/wing-env-probe": "5ed79f71eb7712bb0b2c21eb1178a1580dd3339aa01d325788ab239c8decfa1e",
+    "positive-overlay/system/boot-services/wing-trust/ca.pem": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+    "positive-overlay/system/libexec/wing-env-role": "10fb75b13ea48b246fb4599542168549ed61db7be22c68d85788b09175f3e9ca",
+    "production-trust.o": "8af82e36ac15d0e05d7d75ef299e6b3df0144e3196207709508ec499c8624c6c",
+    "tamper-overlay/app/wing-env-probe": "5ed79f71eb7712bb0b2c21eb1178a1580dd3339aa01d325788ab239c8decfa1e",
+    "tamper-overlay/system/boot-services/wing-trust/ca.pem": "bd7a6f3bf1e1eb15716693dd07365e2e8a6c47f3e823a0914dba7fcaa43c6c03",
+    "tamper-overlay/system/libexec/wing-env-role": "5676e8d717c7901f24a8a1e7be08c9fda656b1851bbca52560f54bda3b603dce"
+  },
+  "format": 1,
+  "ordered_native_link_archives": [
+    {
+      "name": "libsoup-3.0-candidate-nodebug.a",
+      "sha256": "279cb7630db7debc62ddce19a8fe4b2eb3a1c0724a0e0b2e15c2a37ea5543fcb",
+      "size": 1645634
+    },
+    {
+      "name": "libgioopenssl-candidate-nodebug.a",
+      "sha256": "ab27565eafdf060f67b3bf98e713d3ebaeb321420b496781878913d95c307a98",
+      "size": 297582
+    },
+    {
+      "name": "libssl.a",
+      "sha256": "c7db36f6da732915685b45d3dac396b06d9b64df94529bd5b119eade5e111b1b",
+      "size": 1948968
+    },
+    {
+      "name": "libcrypto.a",
+      "sha256": "610912d3ab43aa3f8d4266a75e332180e1c65e868f19a1291ad1b1256e9f5e76",
+      "size": 9733302
+    },
+    {
+      "name": "libgio-2.0.a",
+      "sha256": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+      "size": 4553700
+    },
+    {
+      "name": "libgobject-2.0.a",
+      "sha256": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+      "size": 767232
+    },
+    {
+      "name": "libgmodule-2.0.a",
+      "sha256": "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b",
+      "size": 17446
+    },
+    {
+      "name": "libglib-2.0.a",
+      "sha256": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+      "size": 2393502
+    },
+    {
+      "name": "libffi-call.a",
+      "sha256": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf",
+      "size": 24400
+    },
+    {
+      "name": "libpcre2-8.a",
+      "sha256": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+      "size": 585834
+    },
+    {
+      "name": "libz.a",
+      "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+      "size": 143430
+    },
+    {
+      "name": "libnghttp2.a",
+      "sha256": "f997391d598dfbf3bf3b8464d3a2879ad15267e6b7ce328f1f9f3a52ef5290a3",
+      "size": 368036
+    },
+    {
+      "name": "libsqlite3.a",
+      "sha256": "12f48dd58e6c5097bfea49a0710cdaad50a5e18f1183d1c104da5e988364d1ac",
+      "size": 1856990
+    },
+    {
+      "name": "libpsl.a",
+      "sha256": "ce84096c418657b1054badecca66df9a75dd17f33da5970a56b3abb92c5f97c6",
+      "size": 80244
+    },
+    {
+      "name": "libicuuc.a",
+      "sha256": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435",
+      "size": 3786992
+    },
+    {
+      "name": "libicudata.a",
+      "sha256": "0fb30f9583288c3e7bffd06e945f840fdfa3b3f41139bc6b8b2c0cac369beac9",
+      "size": 33558868
+    },
+    {
+      "name": "libc++.a",
+      "sha256": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39",
+      "size": 1844518
+    },
+    {
+      "name": "libc++abi.a",
+      "sha256": "ae6fec1c62d92153f81074df3fb2945c51db8c2fce8034fa449456ef784e459b",
+      "size": 707732
+    },
+    {
+      "name": "libunwind.a",
+      "sha256": "e6ea0898d5f4bc31c1dd1fcd448398fa97a97667bfe9e22476fa8fdd64e58803",
+      "size": 125418
+    },
+    {
+      "name": "libatomic.a",
+      "sha256": "74aabdc78d5679ea6a229850c939ab3057572fb88d250d3cacd77f662542528c",
+      "size": 23204
+    },
+    {
+      "name": "libclang_rt.builtins-x86_64.a",
+      "sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+      "size": 233936
+    }
+  ],
+  "production_ca_source": {
+    "candidate_only": true,
+    "certificates": 113,
+    "license": "MPL-2.0",
+    "size": 189475,
+    "source": "https://curl.se/ca/cacert.pem (curl CA Extract Mozilla bundle dated Dec 3 2026, actual upstream sidecar SHA256 matched at acquisition)",
+    "source_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12"
+  },
+  "scope": "Bounded production-pin public CA native parse/refusal only, actual ordinary role no authority; no public TLS/browser"
+}

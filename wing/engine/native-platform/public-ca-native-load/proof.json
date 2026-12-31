@@ -1,0 +1,281 @@
+{
+  "actual_ordinary_role_no_grant": true,
+  "actual_os_checkout": "4383845bdfcfce1953cf0ca70bbd445d3cd2f291",
+  "cases": {
+    "positive": {
+      "actual_markers_sha256": "a9cc433d7fe2f1528284d6ddfd952a125186839e4f04695978af67777bd085ff",
+      "cause": "Independent endpoint-owner test fixture called socketpair(AF_UNIX,SOCK_SEQPACKET,0,...) without native mandatory SOCK_CLOEXEC|SOCK_NONBLOCK flags; genuine pinned musl rejects unsupported type. Actual CA action exit0 and VFS clean; full combined harness not passed. Corrected independent owner-only ELF, all combined marker bytes preserved.",
+      "embedded_exact_files": {
+        "/app/wing-env-probe": {
+          "sha256": "5ed79f71eb7712bb0b2c21eb1178a1580dd3339aa01d325788ab239c8decfa1e",
+          "size": 47144
+        },
+        "/app/wing_selected_data_endpoint": {
+          "sha256": "9366415608966813b06773a67a4a26db40298e84502728b805bbba5a254557e2",
+          "size": 422720
+        },
+        "/boot/kernel.elf": {
+          "sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+          "size": 4997728
+        },
+        "/system/boot-services/wing-trust/ca.pem": {
+          "sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+          "size": 189475
+        },
+        "/system/libexec/wing-env-role": {
+          "sha256": "10fb75b13ea48b246fb4599542168549ed61db7be22c68d85788b09175f3e9ca",
+          "size": 9624384
+        }
+      },
+      "forbidden_hits": [
+        "Assertion failed"
+      ],
+      "harness_exit": 1,
+      "iso_sha256": "a76ece39b1c5ed045f3ec89ba04bddd85a2edef41eb68eb67b2804884e347357",
+      "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+      "missing_markers": [
+        "WING_SELECTED_DATA_ENDPOINT_PASS: typed fixed endpoint, exact peer, single ownership, wrong/duplicate/reserved/absent rejected",
+        "[EXEC] /app/wing_selected_data_endpoint returned code=0"
+      ],
+      "observed_markers": [
+        "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1 trusted=ready source=virtio",
+        "[EXEC] loading /app/wing-env-probe",
+        "[STDOUT] WING_ENV actual ordinary launcher inherited all 13 poison values",
+        "[STDOUT] WING_ENV UI exact whitelist no grant",
+        "[WAIT] pid=4 kind=0 code=0",
+        "[STDOUT] WING_ENV invalid same or reserved selected peer rejected",
+        "[STDOUT] WING_ENV Web exact whitelist no grant",
+        "[WAIT] pid=5 kind=0 code=0",
+        "[STDOUT] WING_ENV invalid same or reserved selected peer rejected",
+        "[STDOUT] WING_ENV Network exact whitelist actual parent PID no grant",
+        "[STDOUT] PUBLIC_CA_LOAD_PASS exact production pin native Mozilla 113 anchors parsed and real default session database identical",
+        "[STDOUT] PUBLIC_CA ordinary role still no IPv4 or IPv6 authority",
+        "[WAIT] pid=6 kind=0 code=0",
+        "[STDOUT] WING_ENV exact replacement actual three children reaped",
+        "[WAIT] pid=3 kind=0 code=0",
+        "[STDOUT] WING_ENV_PASS ordinary parent actual env replaced not inherited",
+        "[EXEC] /app/wing-env-probe returned code=0",
+        "[PROCESS-RUN] VFS handles clean",
+        "[EXEC] loading /app/wing_selected_data_endpoint",
+        "[STDERR] Assertion failed: !socketpair(AF_UNIX, SOCK_SEQPACKET, 0, ui) (",
+        "[EXEC] /app/wing_selected_data_endpoint killed by signal",
+        "[PROCESS-RUN] VFS handles clean"
+      ],
+      "observed_unsupported_syscall_sentinels": [
+        {
+          "count": 6,
+          "names": [
+            "__NR_brk"
+          ],
+          "number": 1145307140
+        }
+      ],
+      "original_ca_forbidden": [],
+      "original_ca_markers_sha256": "cd8298711b46af31cd0d0ef79548bbffb0d92f1279f027421f5bec1d03149f52",
+      "original_ca_missing": [],
+      "raw_serial_sha256": "11a8e7f9c2f26c1e59933858b650c4b946a9a541b2831b48c03e7fe946f7edb2",
+      "retained_full_iso_independently_rehashed": true,
+      "root_archive_sha256": "dc247101f9f08e2507746ab6eeb1f88bd421ebabe148bf394b2e378622320c60",
+      "status": "failed combined harness; standalone CA action met original requirements"
+    },
+    "positive-endpoint-v2": {
+      "actual_markers_sha256": "a9cc433d7fe2f1528284d6ddfd952a125186839e4f04695978af67777bd085ff",
+      "embedded_exact_files": {
+        "/app/wing-env-probe": {
+          "sha256": "5ed79f71eb7712bb0b2c21eb1178a1580dd3339aa01d325788ab239c8decfa1e",
+          "size": 47144
+        },
+        "/app/wing_selected_data_endpoint": {
+          "sha256": "1ee6e7a0ba19cb2d8fb5a7fed2404604addc06a280a9d9377513c3618ea9483e",
+          "size": 422720
+        },
+        "/boot/kernel.elf": {
+          "sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+          "size": 4997728
+        },
+        "/system/boot-services/wing-trust/ca.pem": {
+          "sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+          "size": 189475
+        },
+        "/system/libexec/wing-env-role": {
+          "sha256": "10fb75b13ea48b246fb4599542168549ed61db7be22c68d85788b09175f3e9ca",
+          "size": 9624384
+        }
+      },
+      "forbidden_hits": [],
+      "harness_exit": 0,
+      "iso_sha256": "dee031b023c1824570a1deac3f5d5bd266878e7452f7fceb13d572fb92ef9cf3",
+      "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+      "missing_markers": [],
+      "observed_markers": [
+        "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1 trusted=ready source=virtio",
+        "[EXEC] loading /app/wing-env-probe",
+        "[STDOUT] WING_ENV actual ordinary launcher inherited all 13 poison values",
+        "[STDOUT] WING_ENV UI exact whitelist no grant",
+        "[WAIT] pid=4 kind=0 code=0",
+        "[STDOUT] WING_ENV invalid same or reserved selected peer rejected",
+        "[STDOUT] WING_ENV Web exact whitelist no grant",
+        "[WAIT] pid=5 kind=0 code=0",
+        "[STDOUT] WING_ENV invalid same or reserved selected peer rejected",
+        "[STDOUT] WING_ENV Network exact whitelist actual parent PID no grant",
+        "[STDOUT] PUBLIC_CA_LOAD_PASS exact production pin native Mozilla 113 anchors parsed and real default session database identical",
+        "[STDOUT] PUBLIC_CA ordinary role still no IPv4 or IPv6 authority",
+        "[WAIT] pid=6 kind=0 code=0",
+        "[STDOUT] WING_ENV exact replacement actual three children reaped",
+        "[WAIT] pid=3 kind=0 code=0",
+        "[STDOUT] WING_ENV_PASS ordinary parent actual env replaced not inherited",
+        "[EXEC] /app/wing-env-probe returned code=0",
+        "[PROCESS-RUN] VFS handles clean",
+        "[EXEC] loading /app/wing_selected_data_endpoint",
+        "[STDOUT] WING_SELECTED_DATA_ENDPOINT_PASS: typed fixed endpoint, exact peer, single ownership, wrong/duplicate/reserved/absent rejected",
+        "[EXEC] /app/wing_selected_data_endpoint returned code=0",
+        "[PROCESS-RUN] VFS handles clean"
+      ],
+      "observed_unsupported_syscall_sentinels": [
+        {
+          "count": 6,
+          "names": [
+            "__NR_brk"
+          ],
+          "number": 1145307140
+        },
+        {
+          "count": 1,
+          "names": [
+            "__NR_getsockopt"
+          ],
+          "number": 1145307179
+        }
+      ],
+      "original_ca_forbidden": [],
+      "original_ca_markers_sha256": "cd8298711b46af31cd0d0ef79548bbffb0d92f1279f027421f5bec1d03149f52",
+      "original_ca_missing": [],
+      "raw_serial_sha256": "c0219b56e1281900a0a818c107cf8c47d4cc0c663bbd52497689bc6e953fba33",
+      "retained_full_iso_independently_rehashed": true,
+      "root_archive_sha256": "ecb7d727c1bd3a40923eb4d7bf2600e9abb8e9151de20b17561d1c77233abc3d",
+      "status": "passed combined actual harness"
+    },
+    "tamper": {
+      "actual_markers_sha256": "1fbdc257fa2a55d1d1a83e0746a9d3e83c018159c07f082fbfdbf437a1fb27d3",
+      "embedded_exact_files": {
+        "/app/wing-env-probe": {
+          "sha256": "5ed79f71eb7712bb0b2c21eb1178a1580dd3339aa01d325788ab239c8decfa1e",
+          "size": 47144
+        },
+        "/boot/kernel.elf": {
+          "sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+          "size": 4997728
+        },
+        "/system/boot-services/wing-trust/ca.pem": {
+          "sha256": "bd7a6f3bf1e1eb15716693dd07365e2e8a6c47f3e823a0914dba7fcaa43c6c03",
+          "size": 189475
+        },
+        "/system/libexec/wing-env-role": {
+          "sha256": "5676e8d717c7901f24a8a1e7be08c9fda656b1851bbca52560f54bda3b603dce",
+          "size": 9499576
+        }
+      },
+      "forbidden_hits": [],
+      "harness_exit": 0,
+      "iso_sha256": "8f928814c073cebbc668684673e37da3abbca25f2252ef9c2b216cf2ee7744b8",
+      "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+      "missing_markers": [],
+      "observed_markers": [
+        "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1 trusted=ready source=virtio",
+        "[EXEC] loading /app/wing-env-probe",
+        "[STDOUT] WING_ENV actual ordinary launcher inherited all 13 poison values",
+        "[STDOUT] WING_ENV UI exact whitelist no grant",
+        "[WAIT] pid=4 kind=0 code=0",
+        "[STDOUT] WING_ENV invalid same or reserved selected peer rejected",
+        "[STDOUT] WING_ENV Web exact whitelist no grant",
+        "[WAIT] pid=5 kind=0 code=0",
+        "[STDOUT] WING_ENV invalid same or reserved selected peer rejected",
+        "[STDOUT] WING_ENV Network exact whitelist actual parent PID no grant",
+        "[STDOUT] PUBLIC_CA_TAMPER_REJECTED production pin mismatch before backend or session",
+        "[STDOUT] PUBLIC_CA ordinary role still no IPv4 or IPv6 authority",
+        "[WAIT] pid=6 kind=0 code=0",
+        "[STDOUT] WING_ENV exact replacement actual three children reaped",
+        "[WAIT] pid=3 kind=0 code=0",
+        "[STDOUT] WING_ENV_PASS ordinary parent actual env replaced not inherited",
+        "[EXEC] /app/wing-env-probe returned code=0",
+        "[PROCESS-RUN] VFS handles clean"
+      ],
+      "observed_unsupported_syscall_sentinels": [
+        {
+          "count": 6,
+          "names": [
+            "__NR_brk"
+          ],
+          "number": 1145307140
+        }
+      ],
+      "original_ca_forbidden": [],
+      "original_ca_markers_sha256": "1fbdc257fa2a55d1d1a83e0746a9d3e83c018159c07f082fbfdbf437a1fb27d3",
+      "original_ca_missing": [],
+      "raw_serial_sha256": "d387459eb84de9e3b12581112ebd95e70b79e0f2d73ab8c34e962396688b5fde",
+      "retained_full_iso_independently_rehashed": true,
+      "root_archive_sha256": "3f41dbb1a34597b01b0ac81c526458dd2dd618d0cc5fb5a48f0ef55b3a287672",
+      "status": "passed standalone actual harness"
+    }
+  },
+  "date": "2026-12-31",
+  "format": 1,
+  "limitations": [
+    "Actual positive CA action verifies exact pinned production helper, genuine 113 native GIO certificate objects, real default and SoupSession DB identity, no IP authority; separate negative same-size pin mismatch before backend/session and same denial. No socket connection, actual public certificate chain, hostname or HTTP/TLS handshake.",
+    "Independent endpoint-owner fixture fixed only native socketpair required CLOEXEC/NONBLOCK flags; same combined marker SHA, unchanged CA files and roles; first combined harness FAIL retained. Additional endpoint sentinel getsockopt arises in independent malformed descriptor test, not CA role; native brk mmap fallback diagnostics remain.",
+    "No stock/global trust store change or production selected binary. Production helper is same exact source/object previously compile-only; this bounded ordinary fixture now actually loads public bundle, but final real WPE role .init_array/crypto-init ordering, provider closure and all authenticated session/IPC TLS admission, real site/renderer/runtime still separate."
+  ],
+  "musl_gitlink": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+  "native_facade_object_sha256": "55a8b733db8fbc343a6f9fad69dc69de117ebb58ebdadf1963991e7d8d7c58b5",
+  "native_sdk_libc_sha256": "eb29b923b8aa88ef19c141c26805a790a09a7e25929e4aa4237f76b35d2fcd53",
+  "peer_env_launcher_sha256": "5ed79f71eb7712bb0b2c21eb1178a1580dd3339aa01d325788ab239c8decfa1e",
+  "production_test_ca_macro_defined": false,
+  "production_trust_header_sha256": "a3011fd151515b940dfb4a77bc3859bb750ed25b9bb118973b90a0db5265efcc",
+  "production_trust_object_sha256": "8af82e36ac15d0e05d7d75ef299e6b3df0144e3196207709508ec499c8624c6c",
+  "production_trust_source_sha256": "d5aa8fba9947b24d38e14641a1fe3068c9ee5a310cd8f387e4c10d1b06072237",
+  "public_ca_source": {
+    "actual_native_parsed_anchor_count": 113,
+    "changed_same_size_tamper_sha256": "bd7a6f3bf1e1eb15716693dd07365e2e8a6c47f3e823a0914dba7fcaa43c6c03",
+    "expected_anchor_count": 113,
+    "genuine_pem_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+    "license": "MPL-2.0",
+    "native_object_type": "GTlsCertificateOpenssl",
+    "public_ca_installation_or_activation": false,
+    "sidecar_actual_digest_match": true,
+    "size": 189475,
+    "upstream_sidecar_file_sha256": "abdc9f28737f185fd8390d63b2efa9f089339b482bfffaccddd538c2c1d314cf",
+    "url": "https://curl.se/ca/cacert.pem (official Mozilla CA extract Dec3 2026)"
+  },
+  "published_trust_source_commit": "f8f453b197d6f7d9bbc22a0754ac660f581fc24d",
+  "scope": "Native production-pin public Mozilla bundle parse/refusal under actual ordinary exact-env helper, no actual grant/network/public TLS/hostname/browser/production role. Separate CA-owned output and independent endpoint-owner combined positive.",
+  "source_builder_replay": {
+    "actual_ca_owned_overlay_files_byte_identical": {
+      "positive": {
+        "/app/wing-env-probe": "5ed79f71eb7712bb0b2c21eb1178a1580dd3339aa01d325788ab239c8decfa1e",
+        "/system/boot-services/wing-trust/ca.pem": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+        "/system/libexec/wing-env-role": "10fb75b13ea48b246fb4599542168549ed61db7be22c68d85788b09175f3e9ca"
+      },
+      "tamper": {
+        "/app/wing-env-probe": "5ed79f71eb7712bb0b2c21eb1178a1580dd3339aa01d325788ab239c8decfa1e",
+        "/system/boot-services/wing-trust/ca.pem": "bd7a6f3bf1e1eb15716693dd07365e2e8a6c47f3e823a0914dba7fcaa43c6c03",
+        "/system/libexec/wing-env-role": "5676e8d717c7901f24a8a1e7be08c9fda656b1851bbca52560f54bda3b603dce"
+      }
+    },
+    "exit": 0,
+    "host_gcc_runtime_member_count": 0,
+    "native_elf_checks": true,
+    "production_trust_object_byte_identical": true,
+    "scope": "Every actual CA-owned overlay file in final positive combined and standalone tamper guests independently recreated exactly. Additional unrelated C++ owner fixture in successful combined run is not produced by this builder. Some redundant full ISO copies may be pruned after actual runner exact extraction/hash; retained kernel/root archives/serial rehashed here."
+  },
+  "source_sha256": {
+    "README.md": "a730b8b0b5067e25854ea56336e17d4516eb34987433bc36bfb86126ce0640db",
+    "build.sh": "ae3946fefd1c7f7aca62d99cfd5e9a935a023718e57d3bbd083c93408ae67624",
+    "inputs.json": "8b90024aefac41bb27d22e61ebf5fdc55f524e0e61aae4551150976f43b9a18b",
+    "positive-combined-markers.json": "a9cc433d7fe2f1528284d6ddfd952a125186839e4f04695978af67777bd085ff",
+    "positive-markers.json": "cd8298711b46af31cd0d0ef79548bbffb0d92f1279f027421f5bec1d03149f52",
+    "public-ca-role.c": "8d056d85444c0b3b5e8104ae444bdaddde66095c531e92a1a0f7721cda590547",
+    "tamper-markers.json": "1fbdc257fa2a55d1d1a83e0746a9d3e83c018159c07f082fbfdbf437a1fb27d3"
+  },
+  "status": "passed",
+  "wing_publication_base": "277a2e05db6296b84c6a22bb1f35470863b3a676"
+}
