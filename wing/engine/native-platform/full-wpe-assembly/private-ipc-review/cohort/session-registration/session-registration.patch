@@ -1,0 +1,136 @@
+--- a/Source/WebKit/NetworkProcess/NetworkProcess.cpp
++++ b/Source/WebKit/NetworkProcess/NetworkProcess.cpp
+@@ -400,15 +400,8 @@
+ #endif
+ }
+ 
+-void NetworkProcess::createNetworkConnectionToWebProcess(ProcessIdentifier identifier, PAL::SessionID sessionID, NetworkProcessConnectionParameters&& parameters, CompletionHandler<void(std::optional<IPC::Connection::Handle>&&, HTTPCookieAcceptPolicy)>&& completionHandler)
+-{
+-    RELEASE_LOG(Process, "%p - NetworkProcess::createNetworkConnectionToWebProcess: Create connection for web process core identifier %" PRIu64, this, identifier.toUInt64());
+-    auto connectionIdentifiers = IPC::Connection::createConnectionIdentifierPair();
+-    if (!connectionIdentifiers) {
+-        completionHandler({ }, HTTPCookieAcceptPolicy::Never);
+-        return;
+-    }
+-
++Ref<NetworkConnectionToWebProcess> NetworkProcess::registerWebProcessConnection(ProcessIdentifier identifier, PAL::SessionID sessionID, NetworkProcessConnectionParameters& parameters, IPC::Connection::Identifier&& serverIdentifier)
++{
+     auto& allowedFirstParties = m_allowedFirstPartiesForCookies.ensure(identifier, [&] {
+         return AllowedFirstParties { parameters.loadedWebArchive, { }, { } };
+     }).iterator->value;
+@@ -419,20 +412,17 @@
+         allowedFirstParties.sites.add(site);
+     }
+ 
+-    auto newConnection = NetworkConnectionToWebProcess::create(*this, identifier, sessionID, WTF::move(parameters), WTF::move(connectionIdentifiers->server));
++    auto newConnection = NetworkConnectionToWebProcess::create(*this, identifier, sessionID, WTF::move(parameters), WTF::move(serverIdentifier));
+     Ref connection = newConnection;
+ 
+     ASSERT(!m_webProcessConnections.contains(identifier));
+     m_webProcessConnections.add(identifier, WTF::move(newConnection));
+ 
+-    CheckedPtr storage = storageSession(sessionID);
+-
+-    RELEASE_LOG(Process, "%p - NetworkProcess::createNetworkConnectionToWebProcess: Finished creating connection for web process core identifier %" PRIu64 ", notifying the UI process", this, identifier.toUInt64());
+-
+-    completionHandler(WTF::move(connectionIdentifiers->client), storage ? storage->cookieAcceptPolicy() : HTTPCookieAcceptPolicy::Never);
+-
+-    RELEASE_LOG(Process, "%p - NetworkProcess::createNetworkConnectionToWebProcess: Handed off connect for web process core identifier %" PRIu64 " to the UI process", this, identifier.toUInt64());
+-
++    return connection;
++}
++
++void NetworkProcess::completeWebProcessConnectionRegistration(ProcessIdentifier identifier, PAL::SessionID sessionID, NetworkProcessConnectionParameters& parameters, Ref<NetworkConnectionToWebProcess>&& connection)
++{
+     connection->setOnLineState(NetworkStateNotifier::singleton().onLine());
+ 
+ #if ENABLE(IPC_TESTING_API)
+@@ -462,6 +452,28 @@
+         }
+         session->storageManager().startReceivingMessageFromConnection(connection->connection(), WTF::move(allowedSites), connection->sharedPreferencesForWebProcessValue());
+     }
++}
++
++void NetworkProcess::createNetworkConnectionToWebProcess(ProcessIdentifier identifier, PAL::SessionID sessionID, NetworkProcessConnectionParameters&& parameters, CompletionHandler<void(std::optional<IPC::Connection::Handle>&&, HTTPCookieAcceptPolicy)>&& completionHandler)
++{
++    RELEASE_LOG(Process, "%p - NetworkProcess::createNetworkConnectionToWebProcess: Create connection for web process core identifier %" PRIu64, this, identifier.toUInt64());
++    auto connectionIdentifiers = IPC::Connection::createConnectionIdentifierPair();
++    if (!connectionIdentifiers) {
++        completionHandler({ }, HTTPCookieAcceptPolicy::Never);
++        return;
++    }
++
++    auto connection = registerWebProcessConnection(identifier, sessionID, parameters, WTF::move(connectionIdentifiers->server));
++
++    CheckedPtr storage = storageSession(sessionID);
++
++    RELEASE_LOG(Process, "%p - NetworkProcess::createNetworkConnectionToWebProcess: Finished creating connection for web process core identifier %" PRIu64 ", notifying the UI process", this, identifier.toUInt64());
++
++    completionHandler(WTF::move(connectionIdentifiers->client), storage ? storage->cookieAcceptPolicy() : HTTPCookieAcceptPolicy::Never);
++
++    RELEASE_LOG(Process, "%p - NetworkProcess::createNetworkConnectionToWebProcess: Handed off connect for web process core identifier %" PRIu64 " to the UI process", this, identifier.toUInt64());
++
++    completeWebProcessConnectionRegistration(identifier, sessionID, parameters, WTF::move(connection));
+ }
+ 
+ void NetworkProcess::sharedPreferencesForWebProcessDidChange(WebCore::ProcessIdentifier identifier, SharedPreferencesForWebProcess&& sharedPreferences, CompletionHandler<void()>&& completionHandler)
+--- a/Source/WebKit/NetworkProcess/NetworkProcess.h
++++ b/Source/WebKit/NetworkProcess/NetworkProcess.h
+@@ -572,6 +572,8 @@
+     void didReceiveSyncNetworkProcessMessage(IPC::Connection&, IPC::Decoder&, UniqueRef<IPC::Encoder>&);
+     void initializeNetworkProcess(NetworkProcessCreationParameters&&, CompletionHandler<void()>&&);
+     void createNetworkConnectionToWebProcess(WebCore::ProcessIdentifier, PAL::SessionID, NetworkProcessConnectionParameters&&,  CompletionHandler<void(std::optional<IPC::Connection::Handle>&&, WebCore::HTTPCookieAcceptPolicy)>&&);
++    Ref<NetworkConnectionToWebProcess> registerWebProcessConnection(WebCore::ProcessIdentifier, PAL::SessionID, NetworkProcessConnectionParameters&, IPC::Connection::Identifier&&);
++    void completeWebProcessConnectionRegistration(WebCore::ProcessIdentifier, PAL::SessionID, NetworkProcessConnectionParameters&, Ref<NetworkConnectionToWebProcess>&&);
+     void sharedPreferencesForWebProcessDidChange(WebCore::ProcessIdentifier, SharedPreferencesForWebProcess&&, CompletionHandler<void()>&&);
+ 
+     void fetchWebsitesWithUserInteractions(PAL::SessionID, CompletionHandler<void(HashSet<RegistrableDomain>&&)>&&);
+--- a/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
+@@ -350,10 +350,8 @@
+     ASSERT_UNUSED(connection, &this->connection() == &connection);
+ }
+ 
+-void NetworkProcessProxy::getNetworkProcessConnection(WebProcessProxy& webProcessProxy, CompletionHandler<void(NetworkProcessConnectionInfo&&)>&& reply)
+-{
+-    RELEASE_LOG(ProcessSuspension, "%p - NetworkProcessProxy::getNetworkProcessConnection: Taking a background assertion because web process pid %i (core identifier %" PRIu64 ") is requesting a connection", this, webProcessProxy.processID(), webProcessProxy.coreProcessIdentifier().toUInt64());
+-    startResponsivenessTimer(UseLazyStop::No);
++NetworkProcessConnectionParameters NetworkProcessProxy::connectionParametersForWebProcess(WebProcessProxy& webProcessProxy)
++{
+     NetworkProcessConnectionParameters parameters;
+ #if ENABLE(IPC_TESTING_API)
+     parameters.ignoreInvalidMessageForTesting = webProcessProxy.ignoreInvalidMessageForTesting();
+@@ -369,6 +367,14 @@
+     auto& cookiesData = webProcessProxy.allowedFirstPartiesForCookiesData();
+     parameters.loadedWebArchive = cookiesData.first;
+     parameters.allowedFirstPartiesForCookies = cookiesData.second;
++    return parameters;
++}
++
++void NetworkProcessProxy::getNetworkProcessConnection(WebProcessProxy& webProcessProxy, CompletionHandler<void(NetworkProcessConnectionInfo&&)>&& reply)
++{
++    RELEASE_LOG(ProcessSuspension, "%p - NetworkProcessProxy::getNetworkProcessConnection: Taking a background assertion because web process pid %i (core identifier %" PRIu64 ") is requesting a connection", this, webProcessProxy.processID(), webProcessProxy.coreProcessIdentifier().toUInt64());
++    startResponsivenessTimer(UseLazyStop::No);
++    auto parameters = connectionParametersForWebProcess(webProcessProxy);
+     sendWithAsyncReply(Messages::NetworkProcess::CreateNetworkConnectionToWebProcess { webProcessProxy.coreProcessIdentifier(), webProcessProxy.sessionID(), parameters }, [weakThis = WeakPtr { *this }, reply = WTF::move(reply)](auto&& identifier, auto cookieAcceptPolicy) mutable {
+         RefPtr protectedThis = weakThis.get();
+         if (!protectedThis) {
+--- a/Source/WebKit/UIProcess/Network/NetworkProcessProxy.h
++++ b/Source/WebKit/UIProcess/Network/NetworkProcessProxy.h
+@@ -96,6 +96,8 @@
+ }
+ 
+ namespace WebKit {
++
++struct NetworkProcessConnectionParameters;
+ 
+ class DownloadProxy;
+ class DownloadProxyMap;
+@@ -398,6 +400,7 @@
+     Type type() const final { return Type::Network; }
+ 
+     void sendCreationParametersToNewProcess();
++    static NetworkProcessConnectionParameters connectionParametersForWebProcess(WebProcessProxy&);
+ 
+     // AuxiliaryProcessProxy
+     ASCIILiteral processName() const final { return "Networking"_s; }
