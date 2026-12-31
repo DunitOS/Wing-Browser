@@ -1,5 +1,6 @@
 #include "wing-native-engine.h"
 #include "../content.h"
+#include "native-load.h"
 
 #include <glib.h>
 #include <wpe/webkit.h>
@@ -11,11 +12,83 @@ struct WingNativeEngine {
     WPEDisplay *display;
     WebKitWebView *view;
     gboolean busy;
+    WingLoad load;
+    gchar *committed_uri;
 };
 
 /* The WPE UI process has singleton settings/screen managers. Do not create a
  * second active/native display or reopen the process's SDK owner. */
 static gint claimed;
+
+/* Capture the location only at an actual main-frame commit/finish. Reading
+ * a later provisional URI from get_uri() must not rewrite chrome for the
+ * last committed document. Empty means the address could not be displayed. */
+static void capture_location(WingNativeEngine *engine)
+{
+    const gchar *uri = webkit_web_view_get_uri(engine->view);
+    g_clear_pointer(&engine->committed_uri, g_free);
+    if (uri && *uri && strlen(uri) <= 64 * 1024)
+        engine->committed_uri = g_strdup(uri);
+    /* GLib may dispatch a frame before Rust next polls state. Do not copy
+     * a frame from an unrepresentable committed location into chrome. */
+    wing_content_block_presentation(engine->display, !engine->committed_uri);
+}
+
+static void load_changed(WebKitWebView *view, WebKitLoadEvent event, gpointer data)
+{
+    WingNativeEngine *engine = data;
+    if (view != engine->view)
+        return;
+    switch (event) {
+    case WEBKIT_LOAD_STARTED:
+        wing_content_block_presentation(engine->display, TRUE);
+        g_clear_pointer(&engine->committed_uri, g_free);
+        wing_load_start(&engine->load);
+        break;
+    case WEBKIT_LOAD_REDIRECTED: break; /* provisional URI, not a document */
+    case WEBKIT_LOAD_COMMITTED:
+        wing_load_commit(&engine->load);
+        if (engine->load.phase == WING_LOAD_COMMITTED)
+            capture_location(engine);
+        break;
+    case WEBKIT_LOAD_FINISHED:
+        wing_load_finish(&engine->load);
+        if (engine->load.phase == WING_LOAD_FINISHED)
+            capture_location(engine);
+        break;
+    }
+}
+
+static gboolean load_failed(WebKitWebView *view, WebKitLoadEvent event,
+    const gchar *uri, GError *error, gpointer data)
+{
+    (void)event;
+    (void)uri;
+    (void)error;
+    WingNativeEngine *engine = data;
+    if (view != engine->view)
+        return FALSE;
+    /* Public load-failed has no navigation ID, and URIs can repeat.
+     * Conservatively fail an active load instead of trying to guess that
+     * an asynchronous cancellation belonged to an older request. */
+    wing_load_fail(&engine->load);
+    if (engine->load.phase == WING_LOAD_FAILED)
+        wing_content_block_presentation(engine->display, TRUE);
+    /* Native chrome supplies the error; don't load a substitute document.
+     * TLS verification and WebKit's default TLS-error handler are unchanged. */
+    return TRUE;
+}
+
+static void web_process_terminated(WebKitWebView *view,
+    WebKitWebProcessTerminationReason reason, gpointer data)
+{
+    (void)reason;
+    WingNativeEngine *engine = data;
+    if (view == engine->view) {
+        engine->load.phase = WING_LOAD_TERMINATED;
+        wing_content_block_presentation(engine->display, TRUE);
+    }
+}
 
 static void set_error(char *out, size_t cap, const char *message)
 {
@@ -73,6 +146,7 @@ WingNativeEngine *wing_native_engine_new(void *owner, WingNativePresent present,
         set_error(error, error_capacity, detail ? detail->message : "Native WPE display connect failed");
         goto fail;
     }
+    wing_content_block_presentation(engine->display, TRUE);
     wpe_display_set_primary(engine->display);
 
     /* Upstream WPE 2.0 WebKitWebView:display is construct-only. Its actual
@@ -90,6 +164,9 @@ WingNativeEngine *wing_native_engine_new(void *owner, WingNativePresent present,
         set_error(error, error_capacity, "Native WebKit content viewport was not mapped");
         goto fail;
     }
+    g_signal_connect(engine->view, "load-changed", G_CALLBACK(load_changed), engine);
+    g_signal_connect(engine->view, "load-failed", G_CALLBACK(load_failed), engine);
+    g_signal_connect(engine->view, "web-process-terminated", G_CALLBACK(web_process_terminated), engine);
     engine->busy = FALSE;
     g_clear_error(&detail);
     return engine;
@@ -150,8 +227,13 @@ int wing_native_engine_load_uri(WingNativeEngine *engine, const char *uri, size_
         if (c <= 0x20 || c == 0x7f)
             allowed = FALSE;
     }
-    if (allowed)
+    if (engine->load.phase == WING_LOAD_TERMINATED)
+        allowed = FALSE;
+    if (allowed) {
+        wing_content_block_presentation(engine->display, TRUE);
+        wing_load_request(&engine->load);
         webkit_web_view_load_uri(engine->view, value);
+    }
     g_free(value);
     return leave(engine, allowed ? 0 : -1);
 }
@@ -160,6 +242,10 @@ int wing_native_engine_reload(WingNativeEngine *engine)
 {
     if (!enter(engine))
         return -1;
+    if (engine->load.phase == WING_LOAD_TERMINATED)
+        return leave(engine, -1);
+    wing_content_block_presentation(engine->display, TRUE);
+    wing_load_request(&engine->load);
     webkit_web_view_reload(engine->view);
     return leave(engine, 0);
 }
@@ -197,14 +283,19 @@ int wing_native_engine_state(WingNativeEngine *engine, WingNativeState *state,
 {
     if (!state || !enter(engine))
         return -1;
-    const char *current_uri = webkit_web_view_get_uri(engine->view);
+    const char *current_uri = engine->committed_uri;
     const char *current_title = webkit_web_view_get_title(engine->view);
     if (!current_uri)
         current_uri = "";
     if (!current_title)
         current_title = "";
+    /* Omit oversized titles rather than losing the origin or lifecycle state. */
+    if (strlen(current_title) > 64 * 1024)
+        current_title = "";
     *state = (WingNativeState) {
         .loading = !!webkit_web_view_is_loading(engine->view),
+        .phase = engine->load.phase,
+        .serial = engine->load.serial,
         .can_go_back = !!webkit_web_view_can_go_back(engine->view),
         .can_go_forward = !!webkit_web_view_can_go_forward(engine->view),
         .progress = webkit_web_view_get_estimated_load_progress(engine->view),
@@ -268,6 +359,9 @@ int wing_native_engine_close(WingNativeEngine *engine)
         return -1;
     wing_content_focus(engine->display, FALSE);
     wing_content_visible(engine->display, FALSE);
+    wing_content_block_presentation(engine->display, TRUE);
+    g_signal_handlers_disconnect_by_data(engine->view, engine);
+    g_clear_pointer(&engine->committed_uri, g_free);
     webkit_web_view_stop_loading(engine->view);
     g_clear_object(&engine->view);
     g_clear_object(&engine->display);

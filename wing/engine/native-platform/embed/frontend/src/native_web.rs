@@ -5,9 +5,20 @@ use core::ffi::{c_char,c_int,c_void};
 pub type Present = unsafe extern "C" fn(*mut c_void,*const c_void,usize,u32,u32,usize)->c_int;
 #[repr(C)] #[derive(Default)]
 pub struct State {
-    pub loading:u32, pub can_go_back:u32, pub can_go_forward:u32,
-    pub progress:f64, pub uri_bytes:usize, pub title_bytes:usize,
+    pub loading:u32, pub can_go_back:u32, pub can_go_forward:u32, pub phase:u32,
+    pub progress:f64, pub uri_bytes:usize, pub title_bytes:usize, pub serial:u64,
 }
+// Mirror the private phase tags in native-load.h, not upstream WebKit enum values.
+pub const COMMITTED:u32=2;
+pub const FINISHED:u32=3;
+pub const FAILED:u32=4;
+pub const TERMINATED:u32=5;
+const _: () = {
+    assert!(core::mem::size_of::<State>() == 48);
+    assert!(core::mem::offset_of!(State,phase) == 12);
+    assert!(core::mem::offset_of!(State,progress) == 16);
+    assert!(core::mem::offset_of!(State,serial) == 40);
+};
 extern "C" {
     pub fn wing_native_engine_new(owner:*mut c_void,present:Present,keymap:*const c_char,keymap_length:usize,width:u32,height:u32,error:*mut c_char,error_capacity:usize)->*mut Engine;
     pub fn wing_native_engine_pump(engine:*mut Engine,budget:u32)->c_int;
@@ -17,8 +28,6 @@ extern "C" {
     pub fn wing_native_engine_load_uri(engine:*mut Engine,uri:*const c_char,bytes:usize)->c_int;
     pub fn wing_native_engine_reload(engine:*mut Engine)->c_int;
     pub fn wing_native_engine_stop(engine:*mut Engine)->c_int;
-    pub fn wing_native_engine_go_back(engine:*mut Engine)->c_int;
-    pub fn wing_native_engine_go_forward(engine:*mut Engine)->c_int;
     pub fn wing_native_engine_state(engine:*mut Engine,state:*mut State,uri:*mut c_char,uri_capacity:usize,title:*mut c_char,title_capacity:usize)->c_int;
     pub fn wing_native_engine_pointer(engine:*mut Engine,x:i32,y:i32,modifiers:u32,time:u32)->c_int;
     pub fn wing_native_engine_pointer_leave(engine:*mut Engine,modifiers:u32,time:u32)->c_int;
@@ -58,13 +67,13 @@ impl Viewport {
 
 /// Caller holds no mutable Rust owner reference during FFI; callbacks may
 /// borrow it synchronously. Two-pass bounded state copy, no borrowed C text.
-pub unsafe fn read_state(engine:*mut Engine)->Option<(State,String,String)> {
+pub unsafe fn read_state(engine:*mut Engine)->Option<(State,Option<String>,String)> {
     let mut state=State::default();
     if unsafe { wing_native_engine_state(engine,&mut state,core::ptr::null_mut(),0,core::ptr::null_mut(),0) } != -2 { return None; }
-    if state.uri_bytes>64*1024 || state.title_bytes>64*1024 { return None; }
+    if state.uri_bytes>64*1024 || state.title_bytes>64*1024 { return Some((state,None,String::new())); }
     let mut uri=vec![0;state.uri_bytes+1];
     let mut title=vec![0;state.title_bytes+1];
     if unsafe { wing_native_engine_state(engine,&mut state,uri.as_mut_ptr().cast(),uri.len(),title.as_mut_ptr().cast(),title.len()) }!=0 { return None; }
     uri.truncate(state.uri_bytes); title.truncate(state.title_bytes);
-    Some((state,String::from_utf8(uri).ok()?,String::from_utf8(title).ok()?))
+    Some((state,String::from_utf8(uri).ok(),String::from_utf8(title).unwrap_or_default()))
 }

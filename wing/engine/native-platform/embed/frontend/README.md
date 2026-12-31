@@ -26,7 +26,7 @@ DSW1 decoder, frame host, second SDK Window, or fallback in this candidate.
 - `view.rs`: actual production view with shared content_top, actual render
   status and native loading/status wording. No host wording.
 - `lib.rs`: existing production native config/theme/chrome behavior with
-  native load URI, resize, bounded GLib dispatch, matching URI/title state,
+  native load URI, resize, bounded GLib dispatch, committed URI/title state,
   page focus, physical pointer press/release, and limited physical
   keyboard press/release. Rejected addresses stay in the application and
   display an error; unrelated Ctrl/Alt combinations preserve page focus. Multi-view tab actions explicitly report unsupported
@@ -50,12 +50,12 @@ static executable link wrapper), adapter and full installed native WPE.
 The final dynamic ELF validator, needed native DSO closure and actual
 WebProcess/NetworkProcess resources must agree with the full build.
 
-The Rust frontend was compiled against the preserved Dunit SDK GUI fixture
+The historical Rust frontend was compiled against the preserved Dunit SDK GUI fixture
 with the actual custom x86-64 SDK target and locked offline Cargo dependencies.
 The resulting relocatable object exposes only `wing_sdk_native_run`, with 16
 unresolved imports, all explicit native engine/blitter C API symbols. The
-full C adapter, native WebKit shared library, final executable, QEMU and web
-page execution remain unverified. See `frontend-compile-proof.json`.
+linked native WebKit shared library, final executable and browser page execution
+were not covered. `frontend-compile-proof.json` describes that earlier revision.
 
 ## Deliberate incomplete areas; no fabricated behavior
 
@@ -65,11 +65,14 @@ page execution remain unverified. See `frontend-compile-proof.json`.
   model and triggers native load URI; not claimed as actual WebKit session
   state/history restoration. Actual engine navigation/stop/reload APIs
   available for future proper model integration.
-- Native load-changed/load-failed signals are not wired into the Rust
-  model. Read-state title is applied only for exact requested URI; redirects
-  and page-initiated URL changes are not represented as definitive until
-  proper signals are wired. No success is inferred from navigation return.
-  Native page/process failure reporting still needs those signals.
+- The adapter observes WebKit's main-frame `load-changed`, `load-failed` and
+  `web-process-terminated`. A load failure remains failed after FINISHED;
+  process termination is terminal for this session. The address and title
+  reflect actual committed top-level loads, including redirects. Editing
+  stays under the user's control. Same-document History API changes that
+  emit no load event are not synchronized. A committed or finished load is
+  not a rendered frame, proof of TLS policy, or success of subresources.
+  See [load lifecycle verification](../LOAD-LIFECYCLE.md).
 - Input forwards negotiated event fields and matching press/release. Base
   PC keys only; the SDK scancode representation does not expose a proven
   extended-key mapping from the inspected source. Keypad/extended and

@@ -42,7 +42,7 @@ impl Session {
     pub fn stop(&mut self)->bool { unsafe {ffi::wing_native_engine_stop(self.engine)==0} }
     pub fn visible(&mut self,v:bool)->bool { unsafe {ffi::wing_native_engine_visible(self.engine,v as i32)==0} }
     pub fn focus(&mut self,v:bool)->bool {unsafe {ffi::wing_native_engine_focus(self.engine,v as i32)==0}}
-    pub fn state(&mut self)->Option<(ffi::State,String,String)> {unsafe{ffi::read_state(self.engine)}}
+    pub fn state(&mut self)->Option<(ffi::State,Option<String>,String)> {unsafe{ffi::read_state(self.engine)}}
     pub fn pointer(&mut self,x:i32,y:i32,m:u32,t:u32)->bool {unsafe{ffi::wing_native_engine_pointer(self.engine,x,y,m,t)==0}}
     pub fn leave(&mut self,m:u32,t:u32)->bool {unsafe{ffi::wing_native_engine_pointer_leave(self.engine,m,t)==0}}
     pub fn button(&mut self,b:u32,down:bool,m:u32,t:u32)->bool {unsafe{ffi::wing_native_engine_button(self.engine,b,down as i32,m,t)==0}}

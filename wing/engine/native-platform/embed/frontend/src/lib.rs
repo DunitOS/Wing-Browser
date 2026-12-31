@@ -1,6 +1,9 @@
 #![no_std]
 extern crate alloc;
-mod model;
+mod model {
+    include!("model.rs");
+    include!("native_location.rs");
+}
 mod paint;
 mod theme;
 mod view;
@@ -11,6 +14,7 @@ use alloc::{string::String, vec::Vec};
 use core::sync::atomic::{AtomicBool, Ordering};
 use native_owner::Owner;
 use native_session::Session;
+use native_web as ffi;
 use dunit::{fs, time::{Duration,kernel_uptime}, window::*};
 use model::ThemeMode;
 use model::{Action as A, Browser, Panel, Settings, Tool as T, DEFAULTS};
@@ -108,6 +112,11 @@ fn require(ok:bool)->dunit::Result<()> { if ok {Ok(())} else {Err(dunit::Error(d
 
 fn event_loop(s:&mut Session)->dunit::Result<()> {
     let mut requested=String::new();
+    let mut pending_command=false;
+    let mut last_serial=0;
+    let mut rejected=false;
+    let mut unknown_location=false;
+    let mut terminated=false;
     let mut refresh=false;
     let mut reload=false;
     let mut dirty=true;
@@ -120,19 +129,23 @@ fn event_loop(s:&mut Session)->dunit::Result<()> {
         // Apply only explicit native navigation. Never call BrowserClient.
         if url!=requested {
             requested=url;
+            rejected=false;
+            unknown_location=false;
+            pending_command=!requested.is_empty();
             s.owner(|o| {o.viewport=Default::default();});
             require(s.stop())?;
-            require(s.visible(!requested.is_empty()))?;
+            require(s.visible(!requested.is_empty() && !terminated))?;
             // Invalid user/profile addresses are a recoverable navigation
             // error, not a fatal engine/SDK failure. Keep the strict C URI
             // validator; never display an old page under an invalid address.
-            if !requested.is_empty() && !s.navigate(&requested) {
+            if !requested.is_empty() && (terminated || !s.navigate(&requested)) {
+                rejected=true;
                 require(s.visible(false))?;
                 require(s.focus(false))?;
                 focused=false; inside=false; buttons.fill(false); keys.fill(false);
                 s.owner(|o| {
                     o.viewport.failed=true;
-                    o.browser.message="Unable to open this address";
+                    o.browser.message=if terminated {"Web process terminated; reopen Wing"} else {"Unable to open this address"};
                 });
             } else if requested.is_empty() {
                 require(s.focus(false))?;
@@ -142,19 +155,77 @@ fn event_loop(s:&mut Session)->dunit::Result<()> {
         }
         if reload {
             reload=false;
-            if !requested.is_empty() && !s.owner(|o|o.viewport.failed) { require(s.reload())?; }
+            if !requested.is_empty() && !terminated && !rejected {
+                pending_command=true;
+                if s.owner(|o|o.viewport.failed) {
+                    s.owner(|o| {o.viewport=Default::default(); o.browser.message="";});
+                    require(s.navigate(&requested))?;
+                    dirty=true;
+                } else { require(s.reload())?; }
+            }
         }
         // Outside a Rust frame borrow: the synchronous C present callback
         // alone accesses owner while dispatch is active.
         require(s.pump())?;
-        if let Some((_state,uri,title))=s.state() {
-            // No speculative redirect synchronization before upstream
-            // load-changed signal integration; only matching current URI.
-            if uri==requested && !requested.is_empty() {
-                dirty|=s.owner(|o| {
-                    let b=&mut o.browser;
-                    if b.tab().page_title==title {false} else {b.tabs[b.current].page_title=title;true}
+        {
+            let (state,uri,title)=s.state().ok_or(dunit::Error(dunit::errno::EIO))?;
+            if state.phase==ffi::TERMINATED && !terminated {
+                terminated=true;
+                require(s.focus(false))?;
+                require(s.visible(false))?;
+                focused=false; inside=false; buttons.fill(false); keys.fill(false);
+                s.owner(|o| {
+                    o.viewport=Default::default();
+                    o.viewport.failed=true;
+                    o.browser.tabs[o.browser.current].page_title.clear();
+                    o.browser.message="Web process terminated; reopen Wing";
                 });
+                dirty=true;
+            } else if !terminated && !requested.is_empty() && !rejected {
+                if state.phase==ffi::FAILED && (!s.owner(|o|o.viewport.failed) || last_serial!=state.serial) {
+                    require(s.focus(false))?;
+                    focused=false; inside=false; buttons.fill(false); keys.fill(false);
+                    s.owner(|o| {
+                        o.viewport=Default::default();
+                        o.viewport.failed=true;
+                        o.browser.tabs[o.browser.current].page_title.clear();
+                        o.browser.message="Page load failed";
+                    });
+                    dirty=true;
+                } else if matches!(state.phase,ffi::COMMITTED|ffi::FINISHED) {
+                    // This is the committed main-frame URI, including a real
+                    // redirect. Updating requested here prevents a second load.
+                    if let Some(uri)=uri.filter(|u| !u.is_empty()) {
+                        unknown_location=false;
+                        let same_navigation=pending_command || last_serial==state.serial;
+                        dirty|=s.owner(|o| {
+                            let b=&mut o.browser;
+                            let changed=b.tab().url()!=uri || b.tab().page_title!=title || o.viewport.failed;
+                            b.native_commit_location(&uri,same_navigation);
+                            b.tabs[b.current].page_title=title;
+                            if o.viewport.failed { b.message=""; }
+                            o.viewport.failed=false;
+                            changed
+                        });
+                        requested=uri;
+                        last_serial=state.serial;
+                        pending_command=false;
+                    } else if !unknown_location {
+                        // Do not present an unrepresentable committed location
+                        // under a different origin left in the address bar.
+                        unknown_location=true;
+                        require(s.focus(false))?;
+                        focused=false; inside=false; buttons.fill(false); keys.fill(false);
+                        s.owner(|o| {
+                            o.viewport=Default::default();
+                            o.viewport.failed=true;
+                            o.browser.tabs[o.browser.current].page_title.clear();
+                            o.browser.message="Unable to display the page address";
+                        });
+                        dirty=true;
+                    }
+                }
+                if state.phase==ffi::FAILED {last_serial=state.serial;}
             }
         }
         if dirty {

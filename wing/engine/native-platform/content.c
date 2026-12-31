@@ -9,7 +9,7 @@ typedef struct {
     WPEView *view; /* weak */
     WPEToplevel *toplevel; /* weak */
     uint32_t width,height;
-    gboolean connected,visible,focused,in_present,inside;
+    gboolean connected,visible,focused,in_present,inside,presentation_blocked;
     double x,y;
     WPEModifiers key_mods,buttons;
 } WingDisplay;
@@ -60,7 +60,7 @@ static gboolean render(WPEView *v,WPEBuffer *b,const WPERectangle *damage,
                         guint n_damage,GError **error) {
     (void)damage;(void)n_damage;
     WingDisplay *d=owner(wpe_view_get_display(v));
-    if (!d || d->in_present || !can_map(v) || !wpe_view_get_mapped(v)
+    if (!d || d->presentation_blocked || d->in_present || !can_map(v) || !wpe_view_get_mapped(v)
         || wpe_buffer_get_display(b)!=WPE_DISPLAY(d)
         || !WPE_IS_BUFFER_SHM(b) || wpe_buffer_get_rendering_fence(b)>=0
         || wpe_buffer_shm_get_format(WPE_BUFFER_SHM(b))!=WPE_PIXEL_FORMAT_ARGB8888) {
@@ -184,6 +184,12 @@ gboolean wing_content_resize(WPEDisplay *display,uint32_t w,uint32_t h) {
     if (d->toplevel) wpe_toplevel_resized(d->toplevel,(int)w,(int)h);
     if (d->view) wpe_view_resized(d->view,(int)w,(int)h);
     return TRUE;
+}
+/* Synchronous private UI-process gate. Unlike visibility, this never calls
+ * into WebKit, starts a draw, or changes the lifetime of an input buffer. */
+void wing_content_block_presentation(WPEDisplay *display,gboolean blocked) {
+    WingDisplay *d=owner(display);
+    if (d) d->presentation_blocked=!!blocked;
 }
 void wing_content_visible(WPEDisplay *display,gboolean visible) {
     WingDisplay *d=owner(display);

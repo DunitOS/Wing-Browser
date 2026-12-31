@@ -20,6 +20,7 @@ WPEDisplay *wing_content_display_new(const WingContentSink *sink,const char *key
 /* Owner supplies current web content dimensions, excluding native chrome. */
 gboolean wing_content_resize(WPEDisplay *display,uint32_t width,uint32_t height);
 void wing_content_visible(WPEDisplay *display,gboolean visible);
+void wing_content_block_presentation(WPEDisplay *display,gboolean blocked);
 void wing_content_focus(WPEDisplay *display,gboolean focused);
 /* Coordinates relative to the web content rectangle. Owner performs hit test.
  * Timestamp is monotonic milliseconds; modifiers are Dunit SHIFT=1 CTRL=2 ALT=4 SUPER=8. */

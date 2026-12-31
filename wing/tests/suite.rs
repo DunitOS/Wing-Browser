@@ -1,8 +1,10 @@
 #![cfg(test)]
 #![allow(dead_code)]
 extern crate alloc;
-#[path = "../src/model.rs"]
-mod model;
+mod model {
+    include!("../src/model.rs");
+    include!("../engine/native-platform/embed/frontend/src/native_location.rs");
+}
 use model::{Action as A, Browser, Panel, Settings, ThemeMode, Tool as T, DEFAULTS};
 
 fn browser() -> Browser {
@@ -13,6 +15,27 @@ fn type_in(b: &mut Browser, text: &str) {
         b.input(0, c as u32)
     }
 }
+#[test]
+fn native_commit_redirect_does_not_navigate_again_or_destroy_active_edits() {
+    let mut b = browser();
+    b.open("https://requested.test/".into());
+    b.act(A::Tool(T::Address));
+    b.select_all = true;
+    type_in(&mut b, "typing");
+    b.native_commit_location("https://final.test/", true);
+    assert_eq!(b.tab().url(), "https://final.test/");
+    assert_eq!(b.text, "typing");
+    assert_eq!(b.focus, Some(model::Focus::Address));
+    b.act(A::Tool(T::Back));
+    assert_eq!(b.tab().url(), "");
+    b.act(A::Tool(T::Forward));
+    assert_eq!(b.tab().url(), "https://final.test/");
+    b.native_commit_location("https://other.test/", false);
+    b.native_commit_location("https://other.test/", false);
+    b.act(A::Tool(T::Back));
+    assert_eq!(b.tab().url(), "https://final.test/");
+}
+
 #[test]
 fn settings_round_trip() {
     let mut b = browser();

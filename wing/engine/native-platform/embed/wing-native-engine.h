@@ -20,9 +20,11 @@ typedef struct {
     uint32_t loading;
     uint32_t can_go_back;
     uint32_t can_go_forward;
+    uint32_t phase; /* WingLoadPhase in native-load.h */
     double progress;
     size_t uri_bytes; /* UTF-8 length excluding NUL */
-    size_t title_bytes;
+    size_t title_bytes; /* display title, omitted above 64 KiB */
+    uint64_t serial; /* increments on a genuine top-level LOAD_STARTED */
 } WingNativeState;
 
 /* owner is already a live SDK owner. present is synchronous and must return
