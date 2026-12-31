@@ -1,0 +1,110 @@
+{
+  "probes": {
+    "probe": {
+      "ContainerNode": {
+        "bytes": 150600,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "934ba163a046457fb6dd887447b01a9a825a0644501190238a92f5470e50a532",
+        "status": "compiled"
+      },
+      "Document": {
+        "first_error": "<WORKSPACE>/dunit-resume/webkit-native-work/wpewebkit-2.54.5/Source/WebCore/bindings/js/WebCoreJSClientData.h:26:10: fatal error: 'WebCoreJSBuiltins.h' file not found",
+        "status": "compile-error"
+      },
+      "Element": {
+        "first_error": "<WORKSPACE>/dunit-resume/webkit-native-work/wpewebkit-2.54.5/Source/WebCore/bindings/js/WebCoreJSClientData.h:26:10: fatal error: 'WebCoreJSBuiltins.h' file not found",
+        "status": "compile-error"
+      },
+      "HTMLDocument": {
+        "bytes": 92024,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "449462836ed7fa4f9c00b1dbb5ac74af2a2650c94f291b3065bce08398d29746",
+        "status": "compiled"
+      },
+      "Node": {
+        "bytes": 221896,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "85c6ea257d2b4e380191c6e7a502bbb3f5942d6d6302e09f42129d7a497de3f6",
+        "status": "compiled"
+      }
+    },
+    "probe-glib": {
+      "ContainerNode": {
+        "bytes": 150600,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "934ba163a046457fb6dd887447b01a9a825a0644501190238a92f5470e50a532",
+        "status": "compiled"
+      },
+      "Document": {
+        "first_error": "<WORKSPACE>/dunit-resume/webkit-native-work/wpewebkit-2.54.5/Source/WebCore/dom/TransformSource.h:25:10: fatal error: 'libxml/tree.h' file not found",
+        "status": "compile-error"
+      },
+      "Element": {
+        "bytes": 722664,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "ab5dd8d3b87a7ba0a858e378fbbec21f99832d43ebd89d4ba59642a7a765016a",
+        "status": "compiled"
+      },
+      "HTMLDocument": {
+        "bytes": 92024,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "449462836ed7fa4f9c00b1dbb5ac74af2a2650c94f291b3065bce08398d29746",
+        "status": "compiled"
+      },
+      "Node": {
+        "bytes": 221896,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "85c6ea257d2b4e380191c6e7a502bbb3f5942d6d6302e09f42129d7a497de3f6",
+        "status": "compiled"
+      }
+    },
+    "probe-glib-xml": {
+      "ContainerNode": {
+        "status": "not-started"
+      },
+      "Document": {
+        "first_error": "<WORKSPACE>/dunit-resume/webkit-native-work/wpewebkit-2.54.5/Source/WebCore/xml/XSLStyleSheet.h:30:10: fatal error: 'libxslt/transform.h' file not found",
+        "status": "compile-error"
+      },
+      "Element": {
+        "status": "not-started"
+      },
+      "HTMLDocument": {
+        "status": "not-started"
+      },
+      "Node": {
+        "status": "not-started"
+      }
+    },
+    "probe-glib-xslt": {
+      "ContainerNode": {
+        "status": "not-started"
+      },
+      "Document": {
+        "bytes": 1452840,
+        "elf_type": "ET_REL",
+        "machine": "EM_X86_64",
+        "sha256": "aa8020c354efa5e01d53093f9bd3c747f30e775e378216253900b07cecb4fcc9",
+        "status": "compiled"
+      },
+      "Element": {
+        "status": "not-started"
+      },
+      "HTMLDocument": {
+        "status": "not-started"
+      },
+      "Node": {
+        "status": "not-started"
+      }
+    }
+  },
+  "scope": "compile-only isolated WebCore profile; no link or webpage runtime",
+  "target": "x86_64-unknown-dunit"
+}
