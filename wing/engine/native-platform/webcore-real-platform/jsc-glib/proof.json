@@ -1,0 +1,181 @@
+{
+  "archive_object_manifest": {
+    "bytes": 106526,
+    "sha256": "e65723604a42ba1db300ddb9d89772b23f0555d4656c9582478c391e0bf4a593"
+  },
+  "archives": {
+    "libJavaScriptCore.a": {
+      "bytes": 2005300,
+      "members": 141,
+      "sha256": "d2d7d53c1a3e0d92d51b7e7b7bb7a07ccf592dcefd938bdf467eae38780772d0"
+    },
+    "libWTF.a": {
+      "bytes": 265282,
+      "members": 177,
+      "sha256": "f9fe867ce19078be5f854d143ab16d55e8c63c95f51deb94a8f7bfd0dff69ed3"
+    },
+    "libbmalloc.a": {
+      "bytes": 29152,
+      "members": 168,
+      "sha256": "9747830ef522cbc8f92588c46db2f39ffc527c5208e083c818329c3ae0214427"
+    }
+  },
+  "build": {
+    "JavaScriptCoreJIT_actions": 54,
+    "JavaScriptCore_actions": 1865,
+    "exit_code": 0,
+    "fresh_full_rebuild_reproducibility": "not tested; verified incremental relink in separate output directory",
+    "incremental_replay_no_work": true
+  },
+  "config": {
+    "bytes": 6443,
+    "sha256": "5a048aa0fa6359a908ee58535825e5debd6c23b9a8641ff112d84b416d2aee1d"
+  },
+  "helper_object_manifest": {
+    "bytes": 13534,
+    "sha256": "d2001ce697e1cd5b44078da005e52e58263a3a8e032015291c8ad271c75d24ae"
+  },
+  "helper_objects": 53,
+  "helper_objects_bytes": 4544736,
+  "native_dependency_archives": {
+    "libatomic.a": {
+      "bytes": 23636,
+      "sha256": "a3ab0057d29984b8411360781fb80940c20131b8a56370906bfd3122959db491"
+    },
+    "libdl.a": {
+      "bytes": 8,
+      "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+    },
+    "libffi-call.a": {
+      "bytes": 24400,
+      "sha256": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf"
+    },
+    "libgio-2.0.a": {
+      "bytes": 4553700,
+      "sha256": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a"
+    },
+    "libglib-2.0.a": {
+      "bytes": 2393502,
+      "sha256": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425"
+    },
+    "libgmodule-2.0.a": {
+      "bytes": 17446,
+      "sha256": "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b"
+    },
+    "libgobject-2.0.a": {
+      "bytes": 767232,
+      "sha256": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d"
+    },
+    "libicudata.a": {
+      "bytes": 2958452,
+      "sha256": "a31798d7615934d1f0ecbbd3b9a3c33d996266d6c728382f86002157a9aa4293"
+    },
+    "libicui18n.a": {
+      "bytes": 7549344,
+      "sha256": "ba9f8a5c00b3b3564cdc875ca9f3a694b34058994fbaabdc748e62680969521b"
+    },
+    "libicuuc.a": {
+      "bytes": 3786992,
+      "sha256": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435"
+    },
+    "libpcre2-8.a": {
+      "bytes": 585834,
+      "sha256": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed"
+    },
+    "libz.a": {
+      "bytes": 143430,
+      "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
+    }
+  },
+  "qemu": {
+    "kernel": {
+      "bytes": 4953728,
+      "sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd"
+    },
+    "memory_mib": 256,
+    "network": "none",
+    "root_archive_sha256": "ae0cf6cf474414d12e6ab12bf3495463d0b24ea420a1ce1302776c19c29eb4f0",
+    "runs": [
+      {
+        "duration_s": 6.67,
+        "elf": {
+          "bytes": 27418592,
+          "sha256": "b0f79830f1a00576125920d5afe0ba99c942cba34687a7f3890e5f0a8288f2fd"
+        },
+        "exit_code": 0,
+        "forbidden_hits": [],
+        "iso": {
+          "bytes": 33165312,
+          "sha256": "e8a892b91f048ada7dfe63986485f4951db0a188a1cfb634212f241c7964be9e"
+        },
+        "kind": "initial",
+        "markers": 5,
+        "missing_markers": [],
+        "native_threads_created": 3,
+        "serial_log": {
+          "bytes": 6043,
+          "sha256": "5c8c4ea43c98c8e065441b4937e5c7bee2fa8b4fb0989cdb07ce70fe1468a012"
+        },
+        "unimplemented_syscall_numbers": [
+          "1145307140",
+          "1145307165",
+          "1145307217",
+          "1145307252",
+          "1145307272",
+          "1145307301",
+          "1145307366",
+          "1145307396",
+          "1145307407",
+          "1145307445"
+        ],
+        "warnings": [
+          "(process:2): GLib-WARNING **: 07:37:42.642: getpwuid_r(): failed due to unknown user id (4294967258)",
+          "(process:2): GLib-WARNING **: 07:37:42.702: Could not find home directory: $HOME is not set, and user database could not be read."
+        ]
+      },
+      {
+        "duration_s": 3.82,
+        "elf": {
+          "bytes": 27418592,
+          "sha256": "b0f79830f1a00576125920d5afe0ba99c942cba34687a7f3890e5f0a8288f2fd"
+        },
+        "exit_code": 0,
+        "forbidden_hits": [],
+        "iso": {
+          "bytes": 33165312,
+          "sha256": "577ea89f5df9850d6fcd415b3fb8e9e13d8386dfaa2f4b9631beac7e7db50268"
+        },
+        "kind": "incremental replay",
+        "markers": 5,
+        "missing_markers": [],
+        "native_threads_created": 3,
+        "serial_log": {
+          "bytes": 6043,
+          "sha256": "818e86f64e797698fd2e143ce7130f56d5e669762cd38315140094e43e4fd208"
+        },
+        "unimplemented_syscall_numbers": [
+          "1145307140",
+          "1145307165",
+          "1145307217",
+          "1145307252",
+          "1145307272",
+          "1145307301",
+          "1145307366",
+          "1145307396",
+          "1145307407",
+          "1145307445"
+        ],
+        "warnings": [
+          "(process:2): GLib-WARNING **: 07:38:25.469: getpwuid_r(): failed due to unknown user id (4294967258)",
+          "(process:2): GLib-WARNING **: 07:38:25.482: Could not find home directory: $HOME is not set, and user database could not be read."
+        ]
+      }
+    ],
+    "trusted_entropy": true
+  },
+  "scope": "WPE WebKit 2.54.5 upstream JSCOnly C_LOOP static native x86-64 with genuine GLib WTF loop; only trusted local synthetic JS and timers. No full WebCore, WPE, DOM, page, network, JIT, Wasm, or full platform qualification.",
+  "witness_object": {
+    "bytes": 13056,
+    "sha256": "ffa9b7215028881a889b92ad561dac21eda0582f808e64b7851a7159daae03c1"
+  }
+}

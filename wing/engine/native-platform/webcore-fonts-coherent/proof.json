@@ -1,0 +1,72 @@
+{
+  "compile_exit": 0,
+  "objects": {
+    "Font.o": {
+      "bytes": 64640,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "8f5105f1af998e3344c30fd812418c6ce1de23308093b63ad9a8add03a437e38"
+    },
+    "FontCache.o": {
+      "bytes": 111880,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "560b6586b3343263342488558a6429abc59b836d1b5e535ecfa5135647197ccb"
+    },
+    "FontCacheSkia.o": {
+      "bytes": 36816,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "9cf0af0b482c757f3c5a05af8cb7a199dcffd85a901bffc20e834e0d85181028"
+    },
+    "FontCascadeCache.o": {
+      "bytes": 41184,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "4c99a62c33e5f1262c3143e556b4d65ae0da7b7874a8df3c46d48d9dd6426348"
+    },
+    "FontCascadeDescription.o": {
+      "bytes": 23416,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "6b0b9734cbb8db041b504a0f508f7e5018546c18d87843caeabe44d56df26e5c"
+    },
+    "FontCascadeFonts.o": {
+      "bytes": 77888,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "1c30c2e1e2f204adff8264ea40eb1dc51d098404690a61790bdbd50f4e224ea6"
+    },
+    "FontDescription.o": {
+      "bytes": 9680,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "65dafe641bfa8a6fc79ee567d9f5162eabe5af7c3a63441fb6aeecbaab5ae5db"
+    },
+    "FontPlatformData.o": {
+      "bytes": 9472,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "26c12c798ba7c4fd80e067e73172184c1643dfb1560a5cac459048a4782ff10b"
+    },
+    "FontPlatformDataSkia.o": {
+      "bytes": 20704,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "452f00c074e6b816e90f094894e440964beaed674663b5bed6485d8d36e61501"
+    },
+    "FontRanges.o": {
+      "bytes": 12160,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "39503958fd23cbcd9cf0f8847d2ab6255728b7a4a58a3d08d2ef8efe2aa2ccd7"
+    },
+    "MainThreadSharedTimer.o": {
+      "bytes": 14208,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "2f55091a4168181b5ae2599a8e4eb519668b254d3c4e5825de9eecffb076f740"
+    },
+    "ThreadTimers.o": {
+      "bytes": 8200,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "ea7aec63bbe59b194bd9ad8b9d5d6be248e2da4031320eaa608ea2f70a8f0b76"
+    },
+    "Timer.o": {
+      "bytes": 19352,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "ca6c714cbcf94c8739fe585269711f4949251f1095064be2fec3bbc565bcdfef"
+    }
+  },
+  "runtime_tested": false,
+  "scope": "matching coherent native DOM GLib JSC/AT-SPI compile-only"
+}

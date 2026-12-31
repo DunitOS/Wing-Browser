@@ -1,0 +1,132 @@
+{
+  "distinct_undefined_symbols": 709,
+  "exact_input_manifest_sha256": "060bca632a96fc3aea0cffbf6bcc032c8cbc9f07a10d7366cbd9b56b72ba0b23",
+  "exit_code": 1,
+  "first_20_errors": [
+    "WebCore::InspectorInstrumentationPublic::s_frontendCounter",
+    "WebCore::EventListenerMap::EventListenerMap()",
+    "WebCore::ShadowRoot::serializeNode(WebCore::Node::CloningOperation) const",
+    "WebCore::SpeculationRules::create()",
+    "WebCore::FrameSelection::FrameSelection(WebCore::Document*)",
+    "WebCore::InspectorInstrumentation::instrumentingAgents(WebCore::Document&)",
+    "WebCore::InspectorInstrumentation::addEventListenersToNodeImpl(WebCore::InstrumentingAgents&, WebCore::Node&)",
+    "WebCore::Style::Scope::collectXSLTransforms()",
+    "WebCore::XSLTProcessor::transformToString(WebCore::Node&, WTF::String&, WTF::String&, WTF::String&)",
+    "WebCore::XSLTProcessor::createDocumentFromSource(WTF::String const&, WTF::String const&, WTF::String const&, WebCore::Node*, WebCore::LocalFrame*)",
+    "WebCore::XSLTProcessor::~XSLTProcessor()",
+    "WebCore::FrameLoader::checkCompleted()",
+    "WebCore::FrameLoader::checkLoadComplete(WebCore::LoadWillContinueInAnotherProcess)",
+    "WebCore::DocumentSharedObjectPool::~DocumentSharedObjectPool()",
+    "WebCore::Page::~Page()",
+    "WebCore::Event::create(WTF::AtomString const&, WebCore::EventCanBubble, WebCore::EventIsCancelable, WebCore::EventIsComposed)",
+    "WebCore::Event::setTarget(WTF::RefPtr<WebCore::EventTarget, WTF::RawPtrTraits<WebCore::EventTarget>, WTF::DefaultRefDerefTraits<WebCore::EventTarget>>&&)",
+    "WebCore::SecurityOrigin::shouldIgnoreHost(WTF::URL const&)",
+    "WebCore::SecurityContext::securityOrigin() const",
+    "WebCore::SecurityOrigin::create(WTF::URL const&)"
+  ],
+  "largest_symbol_groups": [
+    [
+      "WebCore:Style",
+      64
+    ],
+    [
+      "WebCore:HTMLElement",
+      26
+    ],
+    [
+      "WebCore:InspectorInstrumentation",
+      19
+    ],
+    [
+      "WebCore:FrameLoader",
+      18
+    ],
+    [
+      "WebCore:AXObjectCache",
+      11
+    ],
+    [
+      "WebCore:RenderObject",
+      11
+    ],
+    [
+      "WebCore:SecurityOrigin",
+      11
+    ],
+    [
+      "WebCore:LocalFrameView",
+      11
+    ],
+    [
+      "WebCore:LocalDOMWindow",
+      10
+    ],
+    [
+      "WebCore:SecurityContext",
+      10
+    ],
+    [
+      "WebCore:Page",
+      9
+    ],
+    [
+      "WebCore:EventLoopTaskGroup",
+      9
+    ],
+    [
+      "WebCore:DocumentFontLoader",
+      8
+    ],
+    [
+      "WebCore:EventTarget",
+      8
+    ],
+    [
+      "WebCore:HTMLScriptRunner",
+      8
+    ],
+    [
+      "WebCore:LocalFrameViewLayoutContext",
+      8
+    ],
+    [
+      "WebCore:ShadowRoot",
+      8
+    ],
+    [
+      "WebCore:CustomElementReactionQueue",
+      8
+    ],
+    [
+      "WebCore:ResizeObserver",
+      7
+    ],
+    [
+      "WebCore:HTMLParserScheduler",
+      7
+    ],
+    [
+      "WebCore:HTMLInputElement",
+      6
+    ],
+    [
+      "WebCore:LocalFrame",
+      6
+    ],
+    [
+      "WebCore:ContentSecurityPolicy",
+      6
+    ],
+    [
+      "WebCore:ScriptController",
+      6
+    ],
+    [
+      "WebCore:RenderTreeUpdater",
+      6
+    ]
+  ],
+  "link_log_sha256": "2ee03473d6deae2bbbf7595cdaa8782c5a8feeeae323c4c295f8dbfcb28d1a72",
+  "scope": "actual local static detached HTMLDocument link attempt, not full WPE, no runtime",
+  "undefined_symbol_reports": 710
+}

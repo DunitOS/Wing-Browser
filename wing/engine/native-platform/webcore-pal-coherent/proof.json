@@ -1,0 +1,187 @@
+{
+  "coherent_profile": "GLib WTF/GLib event loop, genuine GLib JSC private headers, native AT-SPI, native Soup and HarfBuzz, generated upstream IDL and JS builtins, native libxml2 and libxslt, Release C++23, actual PAL include roots and BUILDING_PAL=1",
+  "coherent_profile_sha256": "9d4a7e0fb974187c2521a4eaad1840e9ed9c076566e85f4ed59d5ec09898981c",
+  "compile_complete": true,
+  "libxslt_header_sha256": "ec96c58c7720a1381e4b0b380ce175fdbb018779d8fb3a4065d049686c9061ba",
+  "native_icu_ucnv_header_sha256": "69d0b8ad7c111db4d11b894ed54dbb12013a154df9fcbbf76135549282aec6cd",
+  "native_objects_failed": 0,
+  "native_objects_passed": 14,
+  "objects": {
+    "PALEncodingTables": {
+      "bytes": 54560,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "f0c898c8ab1c1c60974ef35d1236a56b02849f69326963515efb61f07d20e3fd",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.cpp",
+      "source_sha256": "d496d93503c24b6a9043a5781fd730beb8c7ab492fbe86d9f2f01e40938a02d4",
+      "warnings": []
+    },
+    "PALTextCodec": {
+      "bytes": 1576,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "786b9089b573e1662240127fabcd3ecb5e2bd6375d5bf0e5ec42a77871fd2e2a",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextCodec.cpp",
+      "source_sha256": "de16c9197117b5680a6cd87dff447dc75afcc30031a2e613e9cb53b0d12ff37f",
+      "warnings": []
+    },
+    "PALTextCodecCJK": {
+      "bytes": 108856,
+      "compile": "pass",
+      "diagnostic_bytes": 8119,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "0f7b51d0811a91c96321586bc8eb97b35acb1ac8d80d74924db69a0538fb0ea9",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextCodecCJK.cpp",
+      "source_sha256": "3c38b240be9c72a1156f31cbcd9af9457da4fdbd2fb3afce52336298c395286c",
+      "warnings": [
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextCodecCJK.cpp:1052:52: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]",
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.h:118:17: warning: comparing values of different Unicode code unit types 'char32_t' and 'decltype(std::begin(collection)->first)' (aka 'char16_t') may compare different code points [-Wcharacter-conversion]",
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.h:122:49: warning: comparing values of different Unicode code unit types 'char32_t' and 'char16_t' may compare different code points [-Wcharacter-conversion]",
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.h:61:24: warning: comparing values of different Unicode code unit types 'char16_t' and 'char32_t' may compare different code points [-Wcharacter-conversion]",
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.h:129:17: warning: comparing values of different Unicode code unit types 'char32_t' and 'decltype(std::begin(collection)->first)' (aka 'char16_t') may compare different code points [-Wcharacter-conversion]",
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.h:61:24: warning: comparing values of different Unicode code unit types 'char32_t' and 'char16_t' may compare different code points [-Wcharacter-conversion]",
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.h:118:17: warning: comparing values of different Unicode code unit types 'char32_t' and 'decltype(std::begin(collection)->first)' (aka 'char16_t') may compare different code points [-Wcharacter-conversion]",
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.h:122:49: warning: comparing values of different Unicode code unit types 'char32_t' and 'char16_t' may compare different code points [-Wcharacter-conversion]",
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.h:129:17: warning: comparing values of different Unicode code unit types 'char32_t' and 'decltype(std::begin(collection)->first)' (aka 'char16_t') may compare different code points [-Wcharacter-conversion]"
+      ]
+    },
+    "PALTextCodecICU": {
+      "bytes": 25704,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "0d5ed50447ff299ae0fad2ebcd38889b0ab0a5252cf942cba66854d2cc4bbdd0",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextCodecICU.cpp",
+      "source_sha256": "774c468282467b1354d69cccb44994be04f32f7be2941ccf61d00649c1cb58c3",
+      "warnings": []
+    },
+    "PALTextCodecLatin1": {
+      "bytes": 22392,
+      "compile": "pass",
+      "diagnostic_bytes": 458,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "a2a16ba5e2c50b8cb0b0fdbedd3f99ac559080a139e6fe0d19cb3ff4a4671b66",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextCodecLatin1.cpp",
+      "source_sha256": "7ea95f05568b771c187051a9a5cbb8462fe059d6887a9285095937461e54ccef",
+      "warnings": [
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextCodecLatin1.cpp:213:46: warning: comparing values of different Unicode code unit types 'value_type' (aka 'char16_t') and 'char32_t' may compare different code points [-Wcharacter-conversion]"
+      ]
+    },
+    "PALTextCodecReplacement": {
+      "bytes": 6912,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "b9c553006ff3737083de1b001ea4749c740656d46d028aec916f3524a2b0b77a",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextCodecReplacement.cpp",
+      "source_sha256": "1ba7953adb170914f8c3cdbe06536acb4997ba7c86153194abe28f20964c626f",
+      "warnings": []
+    },
+    "PALTextCodecSingleByte": {
+      "bytes": 62400,
+      "compile": "pass",
+      "diagnostic_bytes": 2804,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "98646c1b7e936b284084de0b5a5eea61e2863d53a0cca07e5620edfc44351fe8",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextCodecSingleByte.cpp",
+      "source_sha256": "997d1d8035190628e333c9eb968123b1c928fecdbae2a24b677cc67013a87afd",
+      "warnings": [
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.h:118:17: warning: comparing values of different Unicode code unit types 'char32_t' and 'decltype(std::begin(collection)->first)' (aka 'char16_t') may compare different code points [-Wcharacter-conversion]",
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.h:122:49: warning: comparing values of different Unicode code unit types 'char32_t' and 'char16_t' may compare different code points [-Wcharacter-conversion]",
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/EncodingTables.h:61:24: warning: comparing values of different Unicode code unit types 'char16_t' and 'char32_t' may compare different code points [-Wcharacter-conversion]"
+      ]
+    },
+    "PALTextCodecUTF16": {
+      "bytes": 12288,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "3b57642ba8a615de3d65b1d8f485a9c87fc4074f9ccaf73eac3374496f828d6e",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextCodecUTF16.cpp",
+      "source_sha256": "3a474ffad0e7eddab6721316e63b6021b98dcfd409284eaf46cdeaca6e5e4fb9",
+      "warnings": []
+    },
+    "PALTextCodecUTF8": {
+      "bytes": 17688,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "21c6011e58cfd238dbd5ece82d039f8279fd838a4c4ec3e71007a07975d6bcfa",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextCodecUTF8.cpp",
+      "source_sha256": "ec6904c81dce8cb65232ad83e3ae844be4c8eb520120f591a85eeeee6d47d018",
+      "warnings": []
+    },
+    "PALTextCodecUserDefined": {
+      "bytes": 9920,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "edffaf2eec7c50298ed67e46570415988382e44a54977f6d6c9f87eb411fa52f",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextCodecUserDefined.cpp",
+      "source_sha256": "8cfbbf989631654e32f459e9be3463921c2cfa251a41cc77885ed3dff96b9ed1",
+      "warnings": []
+    },
+    "PALTextEncoding": {
+      "bytes": 34048,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "fe954119d0f080118064b8c8e2303ab0b72aba9a7c89c515b602b113f0b9b796",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextEncoding.cpp",
+      "source_sha256": "aa1f5ef3f07e603bc89dd6d210b7fde1687e03f1944d6560c15e0d2e58f9273c",
+      "warnings": []
+    },
+    "PALTextEncodingDetectorICU": {
+      "bytes": 2760,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "78e46e509e771244cf7230bc2bcd42d21cfd0422a26234c2d2ae4a2ca11b769f",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextEncodingDetectorICU.cpp",
+      "source_sha256": "77cd8491fd0815eec3501aa7d59534ed5265807c58a0b14d41f3ec38b1efc922",
+      "warnings": []
+    },
+    "PALTextEncodingRegistry": {
+      "bytes": 46424,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "da04a543ef9f0e408342b53045de4e0808b0a66bcc7831d21159721dba9d963b",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/text/TextEncodingRegistry.cpp",
+      "source_sha256": "2eeee988d46977096ba0ba4f616d1b499e4fb0c56677bdc3072ef52cbc74798a",
+      "warnings": []
+    },
+    "PALThreadGlobalData": {
+      "bytes": 2752,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "69d5d0995a4bbe8799c25a03c9be08ad7165e26a495f8832538645010edcb08f",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/PAL/pal/ThreadGlobalData.cpp",
+      "source_sha256": "7c73f7299c1eddf239374d7c876c5a0768d38d21484195eaaf41c8a729cd6f03",
+      "warnings": []
+    }
+  },
+  "runtime_tested": false,
+  "scope": "real upstream WPE WebKit 2.54.5 PAL ThreadGlobalData, text codecs, encoding registry and detection; compile-only, no native browser or page claim",
+  "symbol_inventory_not_link": {
+    "absent_from_object_union": [],
+    "direct_pal_refs_in_html_units": [
+      "PAL::TextEncoding::TextEncoding(WTF::StringView)",
+      "PAL::newTextCodec(PAL::TextEncoding const&)",
+      "PAL::Latin1Encoding()",
+      "PAL::TextEncoding::encode(WTF::StringView, PAL::UnencodableHandling, PAL::NFCNormalize) const"
+    ],
+    "provided_by_object_union": [
+      "PAL::TextEncoding::TextEncoding(WTF::StringView)",
+      "PAL::newTextCodec(PAL::TextEncoding const&)",
+      "PAL::Latin1Encoding()",
+      "PAL::TextEncoding::encode(WTF::StringView, PAL::UnencodableHandling, PAL::NFCNormalize) const"
+    ],
+    "remaining_direct_pal_undefined": [
+      "PAL::threadGlobalDataSingleton()"
+    ]
+  }
+}
