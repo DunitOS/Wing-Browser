@@ -1,0 +1,98 @@
+{
+  "version": "WPE WebKit 2.54.5",
+  "scope": "Standalone Release C++23 PAL streaming codecs; not full TextEncodingRegistry or browser",
+  "source_archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "guest_ram_mib": 256,
+  "nic": "disabled",
+  "source_sha256": {
+    "EncodingTables.cpp": "d496d93503c24b6a9043a5781fd730beb8c7ab492fbe86d9f2f01e40938a02d4",
+    "TextCodec.cpp": "de16c9197117b5680a6cd87dff447dc75afcc30031a2e613e9cb53b0d12ff37f",
+    "TextCodecCJK.cpp": "3c38b240be9c72a1156f31cbcd9af9457da4fdbd2fb3afce52336298c395286c",
+    "TextCodecLatin1.cpp": "7ea95f05568b771c187051a9a5cbb8462fe059d6887a9285095937461e54ccef",
+    "TextCodecReplacement.cpp": "1ba7953adb170914f8c3cdbe06536acb4997ba7c86153194abe28f20964c626f",
+    "TextCodecSingleByte.cpp": "997d1d8035190628e333c9eb968123b1c928fecdbae2a24b677cc67013a87afd",
+    "TextCodecUTF16.cpp": "3a474ffad0e7eddab6721316e63b6021b98dcfd409284eaf46cdeaca6e5e4fb9",
+    "TextCodecUTF8.cpp": "ec6904c81dce8cb65232ad83e3ae844be4c8eb520120f591a85eeeee6d47d018",
+    "TextCodecUserDefined.cpp": "8cfbbf989631654e32f459e9be3463921c2cfa251a41cc77885ed3dff96b9ed1"
+  },
+  "library_sha256": {
+    "libWTF.a": "cb8661e8cdd2420c7acad908a5477a0b3e6adf95e8e4c7bd858f511268b175e5",
+    "libbmalloc.a": "9747830ef522cbc8f92588c46db2f39ffc527c5208e083c818329c3ae0214427",
+    "libicui18n.a": "ba9f8a5c00b3b3564cdc875ca9f3a694b34058994fbaabdc748e62680969521b",
+    "libicuuc.a": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435",
+    "libatomic.a": "a3ab0057d29984b8411360781fb80940c20131b8a56370906bfd3122959db491",
+    "libdl.a": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+  },
+  "object_data_and_elf_sha256": {
+    "EncodingTables.o": "f0c898c8ab1c1c60974ef35d1236a56b02849f69326963515efb61f07d20e3fd",
+    "TextCodec.o": "786b9089b573e1662240127fabcd3ecb5e2bd6375d5bf0e5ec42a77871fd2e2a",
+    "TextCodecCJK.o": "8653e6d4a0585ae42344af468823de4fbfcab378dd9491b48baa0d2078773002",
+    "TextCodecLatin1.o": "e9361628be1b0ba68cd296f145ac0fb9d2aa833a87291e111fef8e587c32961f",
+    "TextCodecReplacement.o": "b9c553006ff3737083de1b001ea4749c740656d46d028aec916f3524a2b0b77a",
+    "TextCodecSingleByte.o": "98646c1b7e936b284084de0b5a5eea61e2863d53a0cca07e5620edfc44351fe8",
+    "TextCodecUTF16.o": "3b57642ba8a615de3d65b1d8f485a9c87fc4074f9ccaf73eac3374496f828d6e",
+    "TextCodecUTF8.o": "7aa4fd72f653b79939f8fc9ee30367c4f6e9e749a0ee9b2c19cca08f548c9110",
+    "TextCodecUserDefined.o": "edffaf2eec7c50298ed67e46570415988382e44a54977f6d6c9f87eb411fa52f",
+    "witness.o": "57d2788a4ca32213f75b98d3a29d995332c0be24883c7268d7c9ec2c6c13f6c5",
+    "codec-native": "41a09c57e93cfdb6a203120b9d7d18b26057b1a7ca4d7da310bc08b763231a04",
+    "profile/icudt79l.dat": "37fe8f3f1e937b28dca80f15d1b011793878fb78f68493c5833dd984680e8dce",
+    "profile/libicudata.a": "af1910ce58ac5d78169ffd6b637568ac912c2778931a9e3184f52c2c1af4646e"
+  },
+  "icu_profile": {
+    "full_data_sha256": "208a8392975e81a351fd9e3759f7a2c7a5659c97ef258c7a7435e2d9c31a61ce",
+    "previous_base_data_sha256": "c2788bf8e8d07fb1869367bb92e79b11e22143f5499f935e7b90ff661e35b5c3",
+    "kept_items": 225,
+    "actual_converter_items": 190,
+    "bytes": 8115600,
+    "dependency_checking": true
+  },
+  "initial_result": {
+    "ok": false,
+    "reason": "Old reduced ICU profile lacked converter resources; native jis0208() count assertion fault; full assertions retained",
+    "missing_markers": [
+      "[PAL-CODEC] checks=257",
+      "[PAL-CODEC] native codecs PASS",
+      "[EXEC] /app/codec-native returned code=0"
+    ]
+  },
+  "replay_identical": true,
+  "witness_size_bytes": 9200536,
+  "checks_each": 262,
+  "native_runs": [
+    {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "markers_checked": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "commands": [
+        {
+          "command": "exec /app/codec-native",
+          "serial_output": "\n[EXEC] loading /app/codec-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[STDOUT] [PAL-CODEC] checks=262\n[STDOUT] \n[STDOUT] [PAL-CODEC] native codecs PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/codec-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.42,
+          "timed_out": false
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "markers_checked": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "commands": [
+        {
+          "command": "exec /app/codec-native",
+          "serial_output": "\n[EXEC] loading /app/codec-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[STDOUT] [PAL-CODEC] checks=262\n[STDOUT] \n[STDOUT] [PAL-CODEC] native codecs PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/codec-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.4,
+          "timed_out": false
+        }
+      ]
+    }
+  ]
+}

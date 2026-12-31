@@ -1,0 +1,164 @@
+{
+  "version": "WPE WebKit 2.54.5",
+  "scope": "Release native compile/link probe, no runtime claim",
+  "compile_only_source_objects": 25,
+  "witness_object": true,
+  "objects": {
+    "CachedResourceRequestInitiatorTypes.o": {
+      "first": "1ccedf8dd87521c0ceff4dbd4bff95c1cd519bd89e0542dc990e0a551202cc18",
+      "replay": "1ccedf8dd87521c0ceff4dbd4bff95c1cd519bd89e0542dc990e0a551202cc18",
+      "identical": true
+    },
+    "CommonAtomStrings.o": {
+      "first": "1c9f1c25ca3c72f4571bde65421296ab0fbad3fdf671cca346f8c5d693d281fe",
+      "replay": "1c9f1c25ca3c72f4571bde65421296ab0fbad3fdf671cca346f8c5d693d281fe",
+      "identical": true
+    },
+    "EventNames.o": {
+      "first": "cdcaba46044dca405c4c470ac265de9f48c1476075f705a85e9af0819b50a8c4",
+      "replay": "cdcaba46044dca405c4c470ac265de9f48c1476075f705a85e9af0819b50a8c4",
+      "identical": true
+    },
+    "FontCache.o": {
+      "first": "45f48deea57790b0d2fe1269bd969e1d8732ab36da9fd6a9f0b80faf8c9fc6bb",
+      "replay": "45f48deea57790b0d2fe1269bd969e1d8732ab36da9fd6a9f0b80faf8c9fc6bb",
+      "identical": true
+    },
+    "FontCascadeFonts.o": {
+      "first": "dea2567fce037125e34a7fbc9042478525487c0d2f16bbf580e672cd3ac3e5af",
+      "replay": "ab751d34c20eccf6d346c4de80815264a67b18bdc3f40304f4980aed4ea740b3",
+      "identical": false
+    },
+    "FontCustomPlatformDataSkia.o": {
+      "first": "3f9b8a039b1baa156053f4d1494e7801832f2a3a7f0959ca9176ebf5768c918f",
+      "replay": "3f9b8a039b1baa156053f4d1494e7801832f2a3a7f0959ca9176ebf5768c918f",
+      "identical": true
+    },
+    "HTMLNames.o": {
+      "first": "0949bd7e8495a095d361aa24a088cc5bda1e0c97e9e9e9196c767c5abd8d54dd",
+      "replay": "0949bd7e8495a095d361aa24a088cc5bda1e0c97e9e9e9196c767c5abd8d54dd",
+      "identical": true
+    },
+    "MIMETypeRegistry.o": {
+      "first": "c7b8a7d6a575f3fcb4018491574b6744f4a55de7331268efc7cee9a18d5514d0",
+      "replay": "c7b8a7d6a575f3fcb4018491574b6744f4a55de7331268efc7cee9a18d5514d0",
+      "identical": true
+    },
+    "MainThreadSharedTimer.o": {
+      "first": "d120db7747988c20e4173c49c5e14e69a110b86b8c8c6068a5030c21c31fb6ec",
+      "replay": "d120db7747988c20e4173c49c5e14e69a110b86b8c8c6068a5030c21c31fb6ec",
+      "identical": true
+    },
+    "MathMLNames.o": {
+      "first": "d13cdc1b29cc03e2cbd772c0c53525359bd6327347b714fa20ccd492d77ff2ee",
+      "replay": "d13cdc1b29cc03e2cbd772c0c53525359bd6327347b714fa20ccd492d77ff2ee",
+      "identical": true
+    },
+    "Namespace.o": {
+      "first": "36b45d722f60c9f0eceaeebfa1c8d2a0378ecadca03bd1d71ec43ff825594221",
+      "replay": "36b45d722f60c9f0eceaeebfa1c8d2a0378ecadca03bd1d71ec43ff825594221",
+      "identical": true
+    },
+    "NodeName.o": {
+      "first": "b63e6fe4e31d19849e849637ab4d25e53450974ad81770f83d75026de5b7d32c",
+      "replay": "b63e6fe4e31d19849e849637ab4d25e53450974ad81770f83d75026de5b7d32c",
+      "identical": true
+    },
+    "PALTextCodecICU.o": {
+      "first": "e691bd6bba5a3437c328a7c90c2fec3803d4aba939adbeedfeea1fe688ccab5c",
+      "replay": "e691bd6bba5a3437c328a7c90c2fec3803d4aba939adbeedfeea1fe688ccab5c",
+      "identical": true
+    },
+    "PALThreadGlobalData.o": {
+      "first": "69d5d0995a4bbe8799c25a03c9be08ad7165e26a495f8832538645010edcb08f",
+      "replay": "69d5d0995a4bbe8799c25a03c9be08ad7165e26a495f8832538645010edcb08f",
+      "identical": true
+    },
+    "QualifiedName.o": {
+      "first": "5a4013512694ab62f975b2c4f35fda81efb9218c040f20189af0cef18f320107",
+      "replay": "5a4013512694ab62f975b2c4f35fda81efb9218c040f20189af0cef18f320107",
+      "identical": true
+    },
+    "QualifiedNameCache.o": {
+      "first": "92e3fb209e3a8b2a2ef726b3e212521dcb8d020ce4eb7739f4bdae7415fb31e1",
+      "replay": "92e3fb209e3a8b2a2ef726b3e212521dcb8d020ce4eb7739f4bdae7415fb31e1",
+      "identical": true
+    },
+    "SVGNames.o": {
+      "first": "aaf22f2066895f58bd15f2fb9dd811fe5b9cdf25a1a827c1099a6f5fb1409083",
+      "replay": "aaf22f2066895f58bd15f2fb9dd811fe5b9cdf25a1a827c1099a6f5fb1409083",
+      "identical": true
+    },
+    "SkiaHarfBuzzFont.o": {
+      "first": "7982caa5867031586d54cfb73ee1a9ba8edf6a3a2253d1c28151a5b958e08653",
+      "replay": "7982caa5867031586d54cfb73ee1a9ba8edf6a3a2253d1c28151a5b958e08653",
+      "identical": true
+    },
+    "SkiaSystemFallbackFontCache.o": {
+      "first": "8ec91ef1759080dcaf7435a1db4c2385e547b6a6069729e1d2539333e3c90226",
+      "replay": "8ec91ef1759080dcaf7435a1db4c2385e547b6a6069729e1d2539333e3c90226",
+      "identical": true
+    },
+    "TagName.o": {
+      "first": "3606c63450d1b68a651595f45ec8c6b291b47ea75619628f1c086d96e3ef6f3e",
+      "replay": "3606c63450d1b68a651595f45ec8c6b291b47ea75619628f1c086d96e3ef6f3e",
+      "identical": true
+    },
+    "ThreadTimers.o": {
+      "first": "705305bd8c6e637bb542978d64ef5ec9ebc74ca9f8d6e8c6433bc4245d1c7774",
+      "replay": "705305bd8c6e637bb542978d64ef5ec9ebc74ca9f8d6e8c6433bc4245d1c7774",
+      "identical": true
+    },
+    "Timer.o": {
+      "first": "ca6c714cbcf94c8739fe585269711f4949251f1095064be2fec3bbc565bcdfef",
+      "replay": "ca6c714cbcf94c8739fe585269711f4949251f1095064be2fec3bbc565bcdfef",
+      "identical": true
+    },
+    "XLinkNames.o": {
+      "first": "43e49814a17b7a2344bffd2703cffeaf801f3297a49b935a01f4c8b233e6da5b",
+      "replay": "43e49814a17b7a2344bffd2703cffeaf801f3297a49b935a01f4c8b233e6da5b",
+      "identical": true
+    },
+    "XMLNSNames.o": {
+      "first": "a0b2f38773b1fc520ef2e3c15bab8f2274e7d548db7639628b2eff259ec8025d",
+      "replay": "a0b2f38773b1fc520ef2e3c15bab8f2274e7d548db7639628b2eff259ec8025d",
+      "identical": true
+    },
+    "XMLNames.o": {
+      "first": "d2390413c848472646422209d9a1e5df1273ec9a37aefa74a9fa1a89fbde9e1f",
+      "replay": "d2390413c848472646422209d9a1e5df1273ec9a37aefa74a9fa1a89fbde9e1f",
+      "identical": true
+    },
+    "qname-witness.o": {
+      "first": "82787750790798aa5e29aa6d243d6ac19972a168478bcd199392a517b5d79328",
+      "replay": "82787750790798aa5e29aa6d243d6ac19972a168478bcd199392a517b5d79328",
+      "identical": true
+    }
+  },
+  "identical_objects": 25,
+  "nonidentical_object": "FontCascadeFonts.o (embedded source header path differs)",
+  "font_compile_error": "CachedResource.h:30:10: fatal error: 'WebCore/ResourceError.h' file not found",
+  "link_exit_code": 1,
+  "unresolved_symbols_first_and_replay": [
+    "WebCore::DisplayList::DisplayList::~DisplayList()",
+    "WebCore::Font::~Font()",
+    "WebCore::FontCache::platformPurgeInactiveFontData()",
+    "WebCore::FontCascadeCache::clearShapedTextCaches()",
+    "WebCore::FontCascadeCache::pruneSystemFallbackFonts()",
+    "WebCore::FontCascadeCache::pruneUnreferencedEntries()",
+    "WebCore::FontFamilyName::FontFamilyName()",
+    "WebCore::FontPlatformData::FontPlatformData(WTF::HashTableDeletedValueType)",
+    "WebCore::FontPlatformData::FontPlatformData(WebCore::FontPlatformData const&)",
+    "WebCore::FontPlatformData::FontPlatformData(float, bool, bool, WebCore::FontOrientation, WebCore::FontWidthVariant, WebCore::TextRenderingMode, WebCore::FontCustomPlatformData const*)",
+    "WebCore::FontRanges::~FontRanges()",
+    "WebCore::GlyphPage::s_count",
+    "WebCore::SkiaHarfBuzzFontCache::remove(unsigned int)",
+    "WebCore::SystemFontDatabase::SystemFontDatabase()",
+    "WebCore::add(WTF::Hasher&, WebCore::FontFamilyName const&)",
+    "WebCore::add(WTF::Hasher&, WebCore::FontFeatureValues const&)",
+    "WebCore::add(WTF::Hasher&, WebCore::FontVariantAlternates const&)",
+    "WebCore::operator==(WebCore::FontFamilyName const&, WebCore::FontFamilyName const&)"
+  ],
+  "executable_produced": false,
+  "native_execution": false
+}
