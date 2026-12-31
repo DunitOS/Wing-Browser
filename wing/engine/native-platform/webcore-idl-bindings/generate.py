@@ -24,7 +24,7 @@ for m in re.finditer(r'(?m)^\s*(?:set\(|list\(APPEND )WebCore_(' + '|'.join(name
 assert len(inputs) == len(set(inputs)), 'Duplicate inputs'
 (OUT / 'idl-files.txt').write_text(''.join(f'{p}\n' for p in inputs))
 config = (COHERENT / 'coherent-profile' / 'cmakeconfig.h').read_text()
-defines = ' '.join(sorted(set(re.findall(r'^#define (ENABLE_\w+) 1$', config, re.M))))
+defines = 'LANGUAGE_JAVASCRIPT ' + ' '.join(sorted(set(re.findall(r'^#define (ENABLE_\w+) 1$', config, re.M))))
 (OUT / 'features.txt').write_text(defines+'\n')
 scripts=WC/'bindings/scripts'
 common=['--defines',defines,'--idlFileNamesList',str(OUT/'idl-files.txt'),'--idlAttributesFile',str(scripts/'IDLAttributes.json')]

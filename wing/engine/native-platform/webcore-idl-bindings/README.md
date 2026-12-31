@@ -24,3 +24,13 @@ missing. See `generation-proof.json` for hashes.
 These are genuinely generated sources, not stand-in headers. This change
 only records generation and reproduction; it does not claim DOM linking,
 JavaScript binding runtime, a native web page, or network readiness.
+
+## WebCore JS builtins
+
+The production CMake list contains 17 source inputs. Run
+`python3 generate-builtins.py "$WEBKIT_NATIVE_WORK/wpewebkit-2.54.5/Source/WebCore" "$BUILTINS_OUTPUT"`
+to invoke the genuine JavaScriptCore generator for each source and the shared
+wrappers, including `WebCoreJSBuiltins.h`. Two independent runs produced all
+38 files byte-identically; `builtins-proof.json` records their hashes. The
+exact IDL language define `LANGUAGE_JAVASCRIPT` was also included in the
+successful second pair of IDL-generation runs, with unchanged key JS hashes.
