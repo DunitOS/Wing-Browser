@@ -1,0 +1,1484 @@
+diff --git a/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml b/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml
+index f0e43a5fafad4bfc65e0fe94177ca35ade6493a0..fccbc761b7d954f5ba8b9896b88517959472ca1c 100644
+--- a/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml
++++ b/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml
+@@ -121,8 +121,10 @@ AcceleratedCompositingEnabled:
+     WebKitLegacy:
+       default: true
+     WebKit:
++      "OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)": false
+       default: true
+     WebCore:
++      "OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)": false
+       default: true
+
+ AcceleratedCompositingForFixedPositionEnabled:
+@@ -3812,8 +3814,10 @@ HardwareAccelerationEnabled:
+     WebKitLegacy:
+       default: true
+     WebKit:
++      "OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)": false
+       default: true
+     WebCore:
++      "OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)": false
+       default: true
+
+ HeadingOffsetEnabled:
+diff --git a/Source/WebKit/Platform/IPC/Connection.h b/Source/WebKit/Platform/IPC/Connection.h
+index 915dc5e5b2bcb663749ad8310acb93ae074dc768..2ffadfe3fd3531215e885c83034a2bf15ff23605 100644
+--- a/Source/WebKit/Platform/IPC/Connection.h
++++ b/Source/WebKit/Platform/IPC/Connection.h
+@@ -31,6 +31,9 @@
+ #include "ConnectionHandle.h"
+ #include "Decoder.h"
+ #include "MessageNames.h"
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++#include "DunitFrameGeometry.h"
++#endif
+ #include "MessageReceiveQueueMap.h"
+ #include "MessageReceiver.h"
+ #include "ReceiverMatcher.h"
+@@ -377,6 +380,34 @@ public:
+     void NODELETE setOnlySendMessagesAsDispatchWhenWaitingForSyncReplyWhenProcessingSuchAMessage(bool);
+     void NODELETE setShouldExitOnSyncMessageSendFailure(bool);
+
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    // Set on the actual Web/UI parent connection before opening it. All other
++    // connections remain attachment-free. The selected receiver is established
++    // by the installed surface, not by an arbitrary incoming packet.
++    enum class DunitFrameRole : uint8_t { None, Producer, Consumer };
++    void setDunitFrameRole(DunitFrameRole role)
++    {
++        RELEASE_ASSERT(!m_isConnected && m_dunitFrameRole == DunitFrameRole::None && role != DunitFrameRole::None);
++        RELEASE_ASSERT(m_isServer == (role == DunitFrameRole::Consumer));
++        m_dunitFrameRole = role;
++    }
++    bool selectDunitFrameSurface(uint64_t surface)
++    {
++        Locker locker { m_dunitFrameLock };
++        return m_dunitFrameRole != DunitFrameRole::None && m_dunitFrameCredits.select(surface);
++    }
++    bool isDunitFrameSurface(uint64_t surface, DunitFrameRole role) const
++    {
++        Locker locker { m_dunitFrameLock };
++        return surface && m_dunitFrameRole == role && m_dunitFrameCredits.surface() == surface;
++    }
++    void retireDunitFrameSurface(uint64_t surface)
++    {
++        Locker locker { m_dunitFrameLock };
++        m_dunitFrameCredits.retire(surface);
++    }
++#endif
++
+     // The set callback will be called on the connection work queue when the connection is closed,
+     // before didCall is called on the client thread. Must be called before the connection is opened.
+     // In the future we might want a more generic way to handle sync or async messages directly
+@@ -780,6 +811,32 @@ private:
+     GSocketMonitor m_writeSocketMonitor;
+     Vector<UnixFileDescriptor> m_fileDescriptors;
+     bool m_hasPendingOutputMessage { false };
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    DunitFrameRole m_dunitFrameRole { DunitFrameRole::None };
++    mutable Lock m_dunitFrameLock;
++    DunitFrameCreditState m_dunitFrameCredits WTF_GUARDED_BY_LOCK(m_dunitFrameLock);
++    uint64_t dunitFrameSurface() const
++    {
++        Locker locker { m_dunitFrameLock };
++        return m_dunitFrameCredits.surface();
++    }
++    bool reserveDunitFrameCredit(uint64_t surface)
++    {
++        Locker locker { m_dunitFrameLock };
++        return m_dunitFrameCredits.reserve(surface);
++    }
++    void cancelDunitFrameAdmission(uint64_t surface)
++    {
++        Locker locker { m_dunitFrameLock };
++        m_dunitFrameCredits.cancel(surface);
++    }
++    bool installDunitFrameCredit(DunitFrameCredit credit)
++    {
++        Locker locker { m_dunitFrameLock };
++        return m_dunitFrameCredits.install(credit);
++    }
++    gssize receiveDunitFrameAwareMessage(GError**);
++#endif
+ #if OS(ANDROID)
+     bool sendOutgoingHardwareBuffers();
+     bool receiveIncomingHardwareBuffers();
+diff --git a/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp b/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp
+index 0d363c18ca5ce8887dd6c647b77a59d32d818e84..a161051129fdb107ecb2cbc148d656b54a188310 100644
+--- a/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp
++++ b/Source/WebKit/Platform/IPC/glib/ConnectionGLib.cpp
+@@ -32,6 +32,17 @@
+ #include "UnixMessage.h"
+ #if OS(DUNIT)
+ #include "DunitInlineMessage.h"
++#if ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++#include "DunitFrameGeometry.h"
++#include "ArgumentCoders.h"
++#include "RendererBufferIdentifier.h"
++#include <array>
++#include <cerrno>
++#include <climits>
++#include <dunit/syscall.h>
++#include <fcntl.h>
++#include <unistd.h>
++#endif
+ #endif
+ #include <gio/gio.h>
+ #include <gio/gunixconnection.h>
+@@ -97,6 +108,154 @@ private:
+
+ static_assert(sizeof(MessageInfo) + sizeof(AttachmentInfo) * s_attachmentMaxAmount <= s_messageMaxSize, "s_messageMaxSize is too small.");
+
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++// Only the registered Web/UI surface's generated chunk message may carry
++// one typed immutable attachment. No SCM_RIGHTS or generic FD conversion.
++static std::optional<DunitFrameCredit> dunitFrameChunkCredit(std::span<const uint8_t> body, uint64_t surface, uint32_t sealedSize)
++{
++    auto decoder = Decoder::create(body, { });
++    if (!surface || !decoder || decoder->isSyncMessage()
++        || decoder->messageName() != MessageName::AcceleratedBackingStore_DunitSHMChunk
++        || decoder->destinationID() != surface)
++        return std::nullopt;
++    // Decode the real generated argument prefix, not a second invented wire
++    // format. The repeated surface binds queued worker and UI dispatch.
++    auto bodySurface = decoder->decode<uint64_t>();
++    auto renderer = decoder->decode<WebKit::RendererBufferIdentifier>();
++    auto generation = decoder->decode<uint64_t>();
++    auto width = decoder->decode<uint32_t>();
++    auto height = decoder->decode<uint32_t>();
++    auto stride = decoder->decode<uint32_t>();
++    auto total = decoder->decode<uint32_t>();
++    auto offset = decoder->decode<uint32_t>();
++    auto length = decoder->decode<uint32_t>();
++    if (!bodySurface || *bodySurface != surface || !renderer || !generation || !*generation
++        || !width || !height || !stride || !total || !offset || !length || *length != sealedSize)
++        return std::nullopt;
++    DunitFrameLayout layout { *width, *height, *stride, *total };
++    if (!layout.isChunk(*offset, *length, *offset))
++        return std::nullopt;
++    return DunitFrameCredit { surface, renderer->toUInt64(), *generation, *offset + *length };
++}
++
++static std::optional<DunitFrameCredit> dunitFrameAckCredit(Decoder& decoder)
++{
++    if (!decoder.destinationID() || decoder.isSyncMessage() || decoder.messageName() != MessageName::AcceleratedSurface_DunitSHMChunkAck)
++        return std::nullopt;
++    auto renderer = decoder.decode<WebKit::RendererBufferIdentifier>();
++    auto generation = decoder.decode<uint64_t>();
++    auto nextOffset = decoder.decode<uint32_t>();
++    if (!renderer || !generation || !*generation || !nextOffset || !*nextOffset || *nextOffset > DunitFrameLayout::maximumBytes)
++        return std::nullopt;
++    return DunitFrameCredit { decoder.destinationID(), renderer->toUInt64(), *generation, *nextOffset };
++}
++
++static uint32_t dunitSealedChunkSize(const UnixFileDescriptor& descriptor)
++{
++    if (!descriptor || fcntl(descriptor.value(), F_GETFD) != FD_CLOEXEC)
++        return 0;
++    auto bytes = syscall(SYS_SEALED_BUFFER_OP, 1L, static_cast<long>(descriptor.value()), 0L, 0L, 0L, 0L);
++    return bytes > 0 && bytes <= DunitFrameLayout::chunkBytes ? static_cast<uint32_t>(bytes) : 0;
++}
++
++static gssize dunitPacketError(GError** error)
++{
++    return dunitInlineFailure(error, g_io_error_from_errno(errno), "Native local packet operation failed");
++}
++
++// The one ConnectionGLib reader probes the ordinary op first. EOPNOTSUPP
++// means a sealed message has not been consumed. Only a selected consumer
++// may use op4, and its canonical envelope and generated destination are
++// checked before the real Decoder is handed that immutable descriptor.
++IGNORE_CLANG_WARNINGS_BEGIN("unsafe-buffer-usage")
++gssize Connection::receiveDunitFrameAwareMessage(GError** error)
++{
++    ASSERT(m_dunitFrameRole == DunitFrameRole::Consumer);
++    auto surface = dunitFrameSurface();
++    auto buffer = m_readBuffer.mutableSpan();
++    if (g_cancellable_is_cancelled(m_cancellable.get()))
++        return dunitInlineFailure(error, G_IO_ERROR_CANCELLED, "Cancelled IPC receive");
++    if (buffer.size() < dunitInlineMessageMaxSize || !m_fileDescriptors.isEmpty())
++        return dunitInlineFailure(error, G_IO_ERROR_INVALID_ARGUMENT, "Invalid native receive state");
++    auto fd = static_cast<long>(g_socket_get_fd(m_socket.get()));
++    auto read = syscall(SYS_LOCAL_PACKET_OP, 2L, fd, buffer.data(), static_cast<long>(dunitInlineMessageMaxSize), 0L, 0L);
++    UnixFileDescriptor sealed;
++    uint32_t sealedSize = 0;
++    if (read < 0 && errno == EOPNOTSUPP) {
++        // Unlike the honest producer's one-credit state, this gate protects
++        // the UI from a compromised WebProcess. Reserve before dequeueing
++        // the attachment, so the app decoder queue cannot accumulate FDs.
++        if (!reserveDunitFrameCredit(surface))
++            return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Unselected or excess native frame credit");
++        uint32_t received = UINT32_MAX;
++        read = syscall(SYS_LOCAL_PACKET_OP, 4L, fd, buffer.data(), static_cast<long>(dunitInlineMessageMaxSize), 0L, &received);
++        if (read <= 0)
++            cancelDunitFrameAdmission(surface);
++        else {
++            if (received >= INT_MAX)
++                return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Invalid native sealed descriptor");
++            sealed = UnixFileDescriptor { static_cast<int>(received), UnixFileDescriptor::Adopt };
++            sealedSize = dunitSealedChunkSize(sealed);
++            if (!sealedSize)
++                return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Not a bounded immutable attachment");
++        }
++    }
++    if (read < 0)
++        return dunitPacketError(error);
++    if (!read)
++        return 0;
++    auto metadataBytes = sealed ? sizeof(AttachmentInfo) : 0;
++    auto prefixBytes = sizeof(MessageInfo) + metadataBytes;
++    if (static_cast<size_t>(read) < prefixBytes || static_cast<size_t>(read) > dunitInlineMessageMaxSize)
++        return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Truncated native frame packet");
++    MessageInfo canonical(static_cast<size_t>(read) - prefixBytes, sealed ? 1 : 0);
++    if (std::memcmp(buffer.data(), &canonical, sizeof canonical))
++        return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Noncanonical native frame header");
++    auto body = buffer.subspan(prefixBytes, static_cast<size_t>(read) - prefixBytes);
++    if (sealed) {
++        AttachmentInfo attachment;
++        auto credit = dunitFrameChunkCredit(body, surface, sealedSize);
++        if (std::memcmp(buffer.data() + sizeof canonical, &attachment, sizeof attachment) || !credit
++            || !installDunitFrameCredit(*credit))
++            return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Unexpected native frame attachment, destination or credit");
++        m_fileDescriptors.append(WTF::move(sealed));
++    } else {
++        // Never allow an attachmentless chunk into the app decoder queue.
++        auto decoder = Decoder::create(body, { });
++        if (decoder && decoder->messageName() == MessageName::AcceleratedBackingStore_DunitSHMChunk)
++            return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Native frame chunk lacks sealed descriptor");
++    }
++    m_readBuffer.shrink(read);
++    return read;
++}
++
++static gssize sendDunitFrameMessage(GSocket* socket, const MessageInfo& info, std::span<const uint8_t> body,
++    const UnixFileDescriptor& sealed, uint64_t surface, GCancellable* cancellable, GError** error)
++{
++    if (g_cancellable_is_cancelled(cancellable))
++        return dunitInlineFailure(error, G_IO_ERROR_CANCELLED, "Cancelled IPC send");
++    constexpr size_t prefixBytes = sizeof(MessageInfo) + sizeof(AttachmentInfo);
++    if (info.attachmentCount() != 1 || info.isBodyOutOfLine() || info.bodySize() != body.size()
++        || body.size() > dunitInlineMessageMaxSize - prefixBytes
++        || !dunitFrameChunkCredit(body, surface, dunitSealedChunkSize(sealed)))
++        return dunitInlineFailure(error, G_IO_ERROR_INVALID_DATA, "Invalid typed native frame message");
++    std::array<uint8_t, dunitInlineMessageMaxSize> packet { };
++    MessageInfo canonical(body.size(), 1);
++    AttachmentInfo attachment;
++    std::memcpy(packet.data(), &canonical, sizeof canonical);
++    std::memcpy(packet.data() + sizeof canonical, &attachment, sizeof attachment);
++    std::memcpy(packet.data() + prefixBytes, body.data(), body.size());
++    auto size = prefixBytes + body.size();
++    auto written = syscall(SYS_LOCAL_PACKET_OP, 3L, static_cast<long>(g_socket_get_fd(socket)), packet.data(), static_cast<long>(size), 0L, static_cast<long>(sealed.value()));
++    if (written < 0)
++        return dunitPacketError(error);
++    if (static_cast<size_t>(written) != size)
++        return dunitInlineFailure(error, G_IO_ERROR_FAILED, "Non-atomic typed native packet send");
++    return written;
++}
++IGNORE_CLANG_WARNINGS_END
++#endif
++
+ void Connection::platformInitialize(Identifier&& identifier)
+ {
+     GUniqueOutPtr<GError> error;
+@@ -115,6 +274,12 @@ void Connection::platformInitialize(Identifier&& identifier)
+
+ void Connection::platformInvalidate()
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    {
++        Locker locker { m_dunitFrameLock };
++        m_dunitFrameCredits.close();
++    }
++#endif
+     GUniqueOutPtr<GError> error;
+     g_socket_close(m_socket.get(), &error.outPtr());
+     if (error)
+@@ -314,7 +479,12 @@ void Connection::readyReadHandler()
+         m_fileDescriptors.shrink(0);
+
+         GUniqueOutPtr<GError> error;
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++        auto bytesRead = m_dunitFrameRole == DunitFrameRole::Consumer ? receiveDunitFrameAwareMessage(&error.outPtr())
++            : readBytesFromSocket(m_socket.get(), m_readBuffer, m_fileDescriptors, m_cancellable.get(), &error.outPtr());
++#else
+         auto bytesRead = readBytesFromSocket(m_socket.get(), m_readBuffer, m_fileDescriptors, m_cancellable.get(), &error.outPtr());
++#endif
+         if (bytesRead < 0) {
+             if (g_error_matches(error.get(), G_IO_ERROR, G_IO_ERROR_WOULD_BLOCK))
+                 return;
+@@ -348,10 +518,18 @@ void Connection::readyReadHandler()
+         }
+ #endif // OS(ANDROID)
+
+-        if (auto decoder = createMessageDecoder())
++        if (auto decoder = createMessageDecoder()) {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++            if (decoder->messageName() == MessageName::AcceleratedBackingStore_DunitSHMChunk && m_dunitFrameRole != DunitFrameRole::Consumer) {
++                connectionDidClose();
++                return;
++            }
++#endif
+             processIncomingMessage(makeUniqueRefFromNonNullUniquePtr(WTF::move(decoder)));
+-        else
++        } else {
+             connectionDidClose();
++            return;
++        }
+     }
+ }
+
+@@ -406,6 +584,21 @@ bool Connection::sendOutgoingMessage(UniqueRef<Encoder>&& encoder)
+     }
+
+ #if OS(DUNIT)
++#if ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    if (encoder->messageName() == MessageName::AcceleratedBackingStore_DunitSHMChunk && outputMessage.attachments().isEmpty()) {
++        connectionDidClose();
++        return false;
++    }
++    if (!outputMessage.attachments().isEmpty()) {
++        if (m_dunitFrameRole != DunitFrameRole::Producer || !dunitFrameSurface()
++            || encoder->messageName() != MessageName::AcceleratedBackingStore_DunitSHMChunk
++            || encoder->destinationID() != dunitFrameSurface()
++            || outputMessage.attachments().size() != 1) {
++            connectionDidClose();
++            return false;
++        }
++    } else
++#endif
+     if (!outputMessage.attachments().isEmpty() || outputMessage.bodySize() > dunitInlineMessageMaxSize - sizeof(MessageInfo))
+         return false;
+ #else
+@@ -431,10 +624,54 @@ bool Connection::sendOutputMessage(UnixMessage&& outputMessage)
+     auto& messageInfo = outputMessage.messageInfo();
+     const auto& attachments = outputMessage.attachments();
+ #if OS(DUNIT)
+-    if (!attachments.isEmpty())
+-        return false;
+     GUniqueOutPtr<GError> error;
+-    auto bytesWritten = sendDunitInlineMessage(m_socket.get(), messageInfo, outputMessage.body(), m_cancellable.get(), &error.outPtr());
++    gssize bytesWritten;
++#if ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    std::optional<DunitFrameCredit> dunitAck;
++    if (attachments.isEmpty()) {
++        auto decoder = Decoder::create(outputMessage.body(), { });
++        if (decoder && decoder->messageName() == MessageName::AcceleratedSurface_DunitSHMChunkAck) {
++            dunitAck = dunitFrameAckCredit(*decoder);
++            if (!dunitAck || m_dunitFrameRole != DunitFrameRole::Consumer) {
++                connectionDidClose();
++                return false;
++            }
++        }
++    }
++    if (dunitAck) {
++        bool invalidCredit = false;
++        {
++            // Serialize validation, nonblocking wire ACK and release with UI
++            // surface retirement. EAGAIN keeps credit until the normal write
++            // monitor retries; no callback or connection-close under the lock.
++            Locker locker { m_dunitFrameLock };
++            if (dunitAck->surface != m_dunitFrameCredits.surface())
++                return true; // old ACK queued before terminal retirement
++            if (!m_dunitFrameCredits.matches(*dunitAck))
++                invalidCredit = true;
++            else {
++                bytesWritten = sendDunitInlineMessage(m_socket.get(), messageInfo, outputMessage.body(), m_cancellable.get(), &error.outPtr());
++                if (bytesWritten >= 0)
++                    RELEASE_ASSERT(m_dunitFrameCredits.release(*dunitAck));
++            }
++        }
++        if (invalidCredit) {
++            connectionDidClose();
++            return false;
++        }
++    } else if (!attachments.isEmpty()) {
++        if (m_dunitFrameRole != DunitFrameRole::Producer || attachments.size() != 1) {
++            connectionDidClose();
++            return false;
++        }
++        bytesWritten = sendDunitFrameMessage(m_socket.get(), messageInfo, outputMessage.body(), attachments[0], dunitFrameSurface(), m_cancellable.get(), &error.outPtr());
++    } else
++#endif
++    {
++        if (!attachments.isEmpty())
++            return false;
++        bytesWritten = sendDunitInlineMessage(m_socket.get(), messageInfo, outputMessage.body(), m_cancellable.get(), &error.outPtr());
++    }
+ #else
+     GOutputVector outputVector[3];
+     int outputVectorLength = 0;
+@@ -531,6 +768,10 @@ bool Connection::sendOutputMessage(UnixMessage&& outputMessage)
+
+     if (m_isConnected)
+         RELEASE_LOG_ERROR(IPC, "Error sending IPC message on socket %d in process %d: %s", g_socket_get_fd(m_socket.get()), getpid(), error->message);
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    if (!attachments.isEmpty() || dunitAck)
++        connectionDidClose();
++#endif
+     return false;
+ }
+ IGNORE_CLANG_WARNINGS_END
+diff --git a/Source/WebKit/Platform/IPC/glib/DunitFrameGeometry.h b/Source/WebKit/Platform/IPC/glib/DunitFrameGeometry.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..0c99a8e74102a7875ae1212522467b96de0e3036
+--- /dev/null
++++ b/Source/WebKit/Platform/IPC/glib/DunitFrameGeometry.h
+@@ -0,0 +1,119 @@
++#pragma once
++#include <cstdint>
++#include <optional>
++
++namespace IPC {
++struct DunitFrameLayout {
++    static constexpr uint32_t maximumDimension = 2048;
++    static constexpr uint32_t maximumBytes = 8 * 1024 * 1024;
++    static constexpr uint32_t chunkBytes = 65536;
++
++    uint32_t width { 0 };
++    uint32_t height { 0 };
++    uint32_t stride { 0 };
++    uint32_t total { 0 };
++
++    constexpr bool isValid() const
++    {
++        // Bounds precede multiplication, including on an untrusted peer.
++        return width && height && width <= maximumDimension && height <= maximumDimension
++            && stride == width * 4 && total == stride * height && total <= maximumBytes;
++    }
++    constexpr uint32_t nextLength(uint32_t offset) const
++    {
++        if (!isValid() || offset >= total)
++            return 0;
++        return total - offset < chunkBytes ? total - offset : chunkBytes;
++    }
++    constexpr bool isChunk(uint32_t offset, uint32_t length, uint32_t expectedOffset) const
++    {
++        return offset == expectedOffset && length && length == nextLength(offset);
++    }
++    constexpr bool operator==(const DunitFrameLayout&) const = default;
++};
++struct DunitFrameCredit {
++    uint64_t surface;
++    uint64_t rendererBuffer;
++    uint64_t generation;
++    uint32_t nextOffset;
++    constexpr bool operator==(const DunitFrameCredit&) const = default;
++};
++
++// Connection owns this state under its dedicated lock. Admission is reserved
++// before op4; it stays occupied from actual sealed receive through UI copy,
++// unmap/close, and until the matching ACK is successfully sent by the same
++// Connection work queue. A compromised peer cannot build a decoder FD queue.
++class DunitFrameCreditState {
++public:
++    uint64_t surface() const { return m_surface; }
++    bool select(uint64_t surface)
++    {
++        if (m_closed || !surface)
++            return false;
++        // A genuine repeat is intercepted by the existing owner/connection
++        // check before registration. A second owner must not claim even the
++        // same active number. Retired IDs cannot be reselected either.
++        if (m_surface || surface <= m_lastSelected)
++            return false;
++        m_surface = m_lastSelected = surface;
++        return true;
++    }
++    void retire(uint64_t surface)
++    {
++        if (!surface || m_surface != surface)
++            return;
++        // A queued old Decoder may retain its scoped FD until dispatch/drop.
++        // If retirement precedes the wire ACK, make this connection terminal
++        // for frame selection rather than admitting another surface over a
++        // still-owned attachment. Between-frame retirement remains reusable.
++        if (m_admission || m_credit)
++            m_closed = true;
++        m_surface = m_admission = 0;
++        m_credit.reset();
++    }
++    void close()
++    {
++        m_surface = m_admission = 0;
++        m_credit.reset();
++        m_closed = true;
++    }
++    bool reserve(uint64_t surface)
++    {
++        if (!surface || m_surface != surface || m_admission || m_credit)
++            return false;
++        m_admission = surface;
++        return true;
++    }
++    void cancel(uint64_t surface)
++    {
++        if (m_admission == surface)
++            m_admission = 0;
++    }
++    bool install(DunitFrameCredit credit)
++    {
++        if (!credit.surface || !credit.rendererBuffer || !credit.generation || !credit.nextOffset
++            || m_surface != credit.surface || m_admission != credit.surface || m_credit)
++            return false;
++        m_admission = 0;
++        m_credit = credit;
++        return true;
++    }
++    bool matches(const DunitFrameCredit& credit) const
++    {
++        return m_surface == credit.surface && m_credit && *m_credit == credit;
++    }
++    bool release(const DunitFrameCredit& credit)
++    {
++        if (!matches(credit))
++            return false;
++        m_credit.reset();
++        return true;
++    }
++private:
++    uint64_t m_surface { 0 };
++    uint64_t m_lastSelected { 0 };
++    uint64_t m_admission { 0 };
++    std::optional<DunitFrameCredit> m_credit;
++    bool m_closed { false };
++};
++} // namespace IPC
+diff --git a/Source/WebKit/UIProcess/WebProcessProxy.cpp b/Source/WebKit/UIProcess/WebProcessProxy.cpp
+index 0944cce0770043d6664b6e1f66fb0411bfa327c8..1e2a110a21e977391951e70fecb657af7d240fe6 100644
+--- a/Source/WebKit/UIProcess/WebProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/WebProcessProxy.cpp
+@@ -715,6 +715,9 @@ bool WebProcessProxy::shouldSendPendingMessage(const IPC::Encoder& encoder)
+
+ void WebProcessProxy::connectionWillOpen(IPC::Connection& connection)
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    connection.setDunitFrameRole(IPC::Connection::DunitFrameRole::Consumer);
++#endif
+     ASSERT(&this->connection() == &connection);
+
+     // Throttling IPC messages coming from the WebProcesses so that the UIProcess stays responsive, even
+diff --git a/Source/WebKit/UIProcess/glib/AcceleratedBackingStore.messages.in b/Source/WebKit/UIProcess/glib/AcceleratedBackingStore.messages.in
+index 1f6dc1d35743def84909f82f2e707f3b63910513..4d0b12597725b327a1812ee2664e807691b0d9a4 100644
+--- a/Source/WebKit/UIProcess/glib/AcceleratedBackingStore.messages.in
++++ b/Source/WebKit/UIProcess/glib/AcceleratedBackingStore.messages.in
+@@ -28,6 +28,11 @@
+ messages -> AcceleratedBackingStore {
+     DidCreateDMABufBuffer(WebKit::RendererBufferIdentifier id, WebCore::DMABufBufferAttributes dmaBufAttributes, WebKit::RendererBufferFormat::Usage usage)
+     DidCreateSHMBuffer(WebKit::RendererBufferIdentifier id, WebCore::ShareableBitmapHandle handle)
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    // Selected native CPU surface only. One immutable native attachment and
++    // one outstanding credit, never a generic FD or reusable mutable bitmap.
++    DunitSHMChunk(uint64_t surface, WebKit::RendererBufferIdentifier id, uint64_t generation, uint32_t width, uint32_t height, uint32_t stride, uint32_t total, uint32_t offset, uint32_t length, UnixFileDescriptor sealed)
++#endif
+
+ #if OS(ANDROID)
+     DidCreateAndroidBuffer(WebKit::RendererBufferIdentifier id, RefPtr<AHardwareBuffer> androidBuffer)
+diff --git a/Source/WebKit/UIProcess/wpe/AcceleratedBackingStore.cpp b/Source/WebKit/UIProcess/wpe/AcceleratedBackingStore.cpp
+index 4c9c2679735b17dba8b9aa10979e2fa60a521d20..893188d45ccf6fb31893a8a10da03a1020465aaf 100644
+--- a/Source/WebKit/UIProcess/wpe/AcceleratedBackingStore.cpp
++++ b/Source/WebKit/UIProcess/wpe/AcceleratedBackingStore.cpp
+@@ -32,6 +32,14 @@
+ #include "ViewSnapshotStore.h"
+ #include "WebPageProxy.h"
+ #include "WebProcessProxy.h"
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++#include "Connection.h"
++#include <cstring>
++#include <dunit/syscall.h>
++#include <fcntl.h>
++#include <sys/mman.h>
++#include <unistd.h>
++#endif
+ #include <WebCore/ShareableBitmap.h>
+ #include <wpe/wpe-platform.h>
+ #include <wtf/TZoneMallocInlines.h>
+@@ -68,9 +76,14 @@ AcceleratedBackingStore::AcceleratedBackingStore(WebPageProxy& webPage, WPEView*
+     })
+     , m_legacyMainFrameProcess(webPage.legacyMainFrameProcess())
+ {
+-    g_signal_connect(m_wpeView.get(), "buffer-rendered", G_CALLBACK(+[](WPEView*, WPEBuffer*, gpointer userData) {
++    g_signal_connect(m_wpeView.get(), "buffer-rendered", G_CALLBACK(+[](WPEView*, WPEBuffer* buffer, gpointer userData) {
+         auto& backingStore = *static_cast<AcceleratedBackingStore*>(userData);
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++        backingStore.dunitBufferRendered(buffer);
++#else
++        UNUSED_PARAM(buffer);
+         backingStore.bufferRendered();
++#endif
+     }), this);
+     g_signal_connect(m_wpeView.get(), "buffer-released", G_CALLBACK(+[](WPEView*, WPEBuffer* buffer, gpointer userData) {
+         auto& backingStore = *static_cast<AcceleratedBackingStore*>(userData);
+@@ -85,18 +98,48 @@ AcceleratedBackingStore::AcceleratedBackingStore(WebPageProxy& webPage, WPEView*
+ AcceleratedBackingStore::~AcceleratedBackingStore()
+ {
+     if (m_surfaceID) {
+-        if (RefPtr legacyMainFrameProcess = m_legacyMainFrameProcess.get())
++        if (RefPtr legacyMainFrameProcess = m_legacyMainFrameProcess.get()) {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++            if (legacyMainFrameProcess->hasConnection() && legacyMainFrameProcess->connection().uniqueID().toUInt64() == m_dunitConnectionID)
++                legacyMainFrameProcess->connection().retireDunitFrameSurface(m_surfaceID);
++#endif
+             legacyMainFrameProcess->removeMessageReceiver(Messages::AcceleratedBackingStore::messageReceiverName(), m_surfaceID);
++        }
+     }
+     g_signal_handlers_disconnect_by_data(m_wpeView.get(), this);
+ }
+
+ void AcceleratedBackingStore::updateSurfaceID(uint64_t surfaceID)
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    if (m_surfaceID == surfaceID) {
++        if (!surfaceID)
++            return;
++        if (m_webPage) {
++            auto& current = m_webPage->legacyMainFrameProcess();
++            if (m_legacyMainFrameProcess.get() == &current && current.hasConnection()
++                && current.connection().uniqueID().toUInt64() == m_dunitConnectionID)
++                return;
++        }
++        // Surface IDs are process-local. An equal number after a connection
++        // replacement is still a new generation namespace.
++    }
++#else
+     if (m_surfaceID == surfaceID)
+         return;
++#endif
+
+     if (m_surfaceID) {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++        dunitClearBuffers();
++        m_dunitLastGeneration = 0;
++        if (RefPtr legacyMainFrameProcess = m_legacyMainFrameProcess.get()) {
++            if (legacyMainFrameProcess->hasConnection() && legacyMainFrameProcess->connection().uniqueID().toUInt64() == m_dunitConnectionID)
++                legacyMainFrameProcess->connection().retireDunitFrameSurface(m_surfaceID);
++            legacyMainFrameProcess->removeMessageReceiver(Messages::AcceleratedBackingStore::messageReceiverName(), m_surfaceID);
++        }
++        m_dunitConnectionID = 0;
++#else
+         if (m_pendingBuffer) {
+             frameDone();
+             m_pendingBuffer = nullptr;
+@@ -106,17 +149,42 @@ void AcceleratedBackingStore::updateSurfaceID(uint64_t surfaceID)
+         m_bufferIDs.clear();
+         if (RefPtr legacyMainFrameProcess = m_legacyMainFrameProcess.get())
+             legacyMainFrameProcess->removeMessageReceiver(Messages::AcceleratedBackingStore::messageReceiverName(), m_surfaceID);
++#endif
+     }
+
+     m_surfaceID = surfaceID;
+     if (m_surfaceID && m_webPage) {
+         m_legacyMainFrameProcess = m_webPage->legacyMainFrameProcess();
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++        auto process = protect(*m_legacyMainFrameProcess);
++        // Claim the single connection role BEFORE MessageReceiverMap::add;
++        // its duplicate assertion is not a release-build security boundary.
++        // Refusal must not overwrite/remove the existing owner's receiver.
++        if (!process->hasConnection() || !process->connection().selectDunitFrameSurface(m_surfaceID)) {
++            m_surfaceID = 0;
++            m_dunitConnectionID = 0;
++            if (process->hasConnection())
++                process->connection().markCurrentlyDispatchedMessageAsInvalid("Non-monotonic or multiple Dunit surface selection"_s);
++            return;
++        }
++        m_dunitConnectionID = process->connection().uniqueID().toUInt64();
++        process->addMessageReceiver(Messages::AcceleratedBackingStore::messageReceiverName(), m_surfaceID, *this);
++        // Only after the UI registered this exact selected surface can the
++        // WebProcess publish a typed frame. This orders worker/main setup.
++        process->send(Messages::AcceleratedSurface::DunitFrameTransportReady(), m_surfaceID);
++#else
+         protect(*m_legacyMainFrameProcess)->addMessageReceiver(Messages::AcceleratedBackingStore::messageReceiverName(), m_surfaceID, *this);
++#endif
+     }
+ }
+
+ void AcceleratedBackingStore::didChangeBufferConfiguration(uint32_t bufferCount)
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    UNUSED_PARAM(bufferCount);
++    dunitRejectMessage();
++    return;
++#endif
+     m_targetBufferCount = bufferCount;
+ }
+
+@@ -138,6 +206,10 @@ void AcceleratedBackingStore::notifyBufferConfigurationIfNeeded()
+
+ void AcceleratedBackingStore::didCreateDMABufBuffer(RendererBufferIdentifier id, WebCore::DMABufBufferAttributes&& dmaBufAttributes, RendererBufferFormat::Usage usage)
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    dunitRejectMessage();
++    return;
++#endif
+     Vector<int> fileDescriptors;
+     fileDescriptors.reserveInitialCapacity(dmaBufAttributes.fds.size());
+     for (auto& fd : dmaBufAttributes.fds)
+@@ -152,6 +224,10 @@ void AcceleratedBackingStore::didCreateDMABufBuffer(RendererBufferIdentifier id,
+
+ void AcceleratedBackingStore::didCreateSHMBuffer(RendererBufferIdentifier id, WebCore::ShareableBitmap::Handle&& handle)
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    dunitRejectMessage();
++    return;
++#endif
+     auto bitmap = WebCore::ShareableBitmap::create(WTF::move(handle), WebCore::SharedMemory::Protection::ReadOnly);
+     if (!bitmap)
+         return;
+@@ -185,6 +261,10 @@ void AcceleratedBackingStore::didCreateAndroidBuffer(RendererBufferIdentifier id
+
+ void AcceleratedBackingStore::didDestroyBuffer(RendererBufferIdentifier id)
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    dunitRejectMessage();
++    return;
++#endif
+     if (auto buffer = m_buffers.take(id))
+         m_bufferIDs.remove(buffer.get());
+
+@@ -193,6 +273,10 @@ void AcceleratedBackingStore::didDestroyBuffer(RendererBufferIdentifier id)
+
+ void AcceleratedBackingStore::frame(RendererBufferIdentifier bufferID, Rects&& damageRects, WTF::UnixFileDescriptor&& renderingFenceFD)
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    dunitRejectMessage();
++    return;
++#endif
+     ASSERT(!m_pendingBuffer);
+     auto* buffer = m_buffers.get(bufferID);
+     if (!buffer) {
+@@ -209,11 +293,193 @@ void AcceleratedBackingStore::frame(RendererBufferIdentifier bufferID, Rects&& d
+         m_fenceMonitor.addFileDescriptor(WTF::move(renderingFenceFD));
+ }
+
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++void AcceleratedBackingStore::dunitRejectMessage()
++{
++    m_dunitAssembly.reset();
++    if (RefPtr process = m_legacyMainFrameProcess.get(); process && process->hasConnection() && process->connection().uniqueID().toUInt64() == m_dunitConnectionID)
++        process->connection().markCurrentlyDispatchedMessageAsInvalid("Invalid Dunit native frame generation/message"_s);
++}
++
++void AcceleratedBackingStore::dunitNotifyBuffers()
++{
++    Vector<WPEBuffer*, 2> buffers;
++    for (auto& value : m_buffers.values())
++        buffers.append(value.get());
++    auto span = buffers.mutableSpan();
++    wpe_view_buffers_changed(m_wpeView.get(), span.data(), span.size());
++}
++
++void AcceleratedBackingStore::dunitClearBuffers()
++{
++    // Dropping previous generations never claims they were presented. The
++    // WPEView may still own its independently retained committed GBytes.
++    m_dunitAssembly.reset();
++    m_dunitAwaitingPresentation = nullptr;
++    m_pendingBuffer = nullptr;
++    m_committedBuffer = nullptr;
++    m_pendingDamageRects = { };
++    m_dunitGenerations.clear();
++    m_bufferIDs.clear();
++    m_buffers.clear();
++    dunitNotifyBuffers();
++}
++
++IGNORE_CLANG_WARNINGS_BEGIN("unsafe-buffer-usage")
++void AcceleratedBackingStore::dunitSHMChunk(IPC::Connection& connection, uint64_t surface, RendererBufferIdentifier id, uint64_t generation, uint32_t width, uint32_t height, uint32_t stride, uint32_t total, uint32_t offset, uint32_t length, UnixFileDescriptor&& sealed)
++{
++    RefPtr process = m_legacyMainFrameProcess.get();
++    // The worker authenticated the envelope's destination before queuing.
++    // Re-check the actual connection and explicit surface at main-thread
++    // dispatch, because a surface/process may have retired in between.
++    if (!process || !process->hasConnection(connection) || surface != m_surfaceID
++        || connection.uniqueID().toUInt64() != m_dunitConnectionID
++        || !connection.isDunitFrameSurface(surface, IPC::Connection::DunitFrameRole::Consumer))
++        return; // the scoped sealed descriptor closes; no ACK to a new surface
++    IPC::DunitFrameLayout layout { width, height, stride, total };
++    if (!m_surfaceID || !layout.isValid() || !generation || !sealed || fcntl(sealed.value(), F_GETFD) != FD_CLOEXEC
++        || syscall(SYS_SEALED_BUFFER_OP, 1L, static_cast<long>(sealed.value()), 0L, 0L, 0L, 0L) != static_cast<long>(length)
++        || m_dunitAwaitingPresentation || m_pendingBuffer || m_buffers.contains(id)) {
++        dunitRejectMessage();
++        return;
++    }
++    if (!m_dunitAssembly) {
++        if (generation != m_dunitLastGeneration + 1 || offset || m_buffers.size() >= 2 || !layout.isChunk(offset, length, 0)) {
++            dunitRejectMessage();
++            return;
++        }
++        m_dunitAssembly.emplace(DunitAssembly { layout, id, generation, 0, { } });
++        if (!m_dunitAssembly->pixels.tryReserveCapacity(total)) {
++            dunitRejectMessage();
++            return;
++        }
++        m_dunitAssembly->pixels.resize(total);
++    }
++    auto& assembly = *m_dunitAssembly;
++    if (assembly.id != id || assembly.generation != generation || assembly.layout != layout || !layout.isChunk(offset, length, assembly.offset)) {
++        dunitRejectMessage();
++        return;
++    }
++    auto* mapped = mmap(nullptr, length, PROT_READ, MAP_SHARED, sealed.value(), 0);
++    sealed = { };
++    if (mapped == MAP_FAILED) {
++        dunitRejectMessage();
++        return;
++    }
++    std::memcpy(assembly.pixels.mutableSpan().data() + offset, mapped, length);
++    if (munmap(mapped, length)) {
++        dunitRejectMessage();
++        return;
++    }
++    assembly.offset += length;
++    // The chunk credit is returned only after close, readonly map, bounded
++    // copy and unmap. It is not presentation or permission to send all chunks.
++    if (!process->send(Messages::AcceleratedSurface::DunitSHMChunkAck(id, generation, assembly.offset), m_surfaceID)) {
++        dunitRejectMessage();
++        return;
++    }
++    if (assembly.offset != total)
++        return;
++
++    auto owner = makeUnique<Vector<uint8_t>>(WTF::move(assembly.pixels));
++    GRefPtr<GBytes> bytes = adoptGRef(g_bytes_new_with_free_func(owner->span().data(), owner->size(), [](gpointer data) {
++        delete static_cast<Vector<uint8_t>*>(data);
++    }, owner.get()));
++    (void)owner.release();
++    m_dunitAssembly.reset();
++    m_dunitLastGeneration = generation;
++    // GBytes owns the full immutable UI-local generation. No mutable mapping
++    // is published or read by the UI before complete ordered assembly.
++    GRefPtr<WPEBuffer> buffer = adoptGRef(WPE_BUFFER(wpe_buffer_shm_new(wpe_view_get_display(m_wpeView.get()), static_cast<int>(width), static_cast<int>(height), WPE_PIXEL_FORMAT_ARGB8888, bytes.get(), stride)));
++    if (!buffer) {
++        process->send(Messages::AcceleratedSurface::DunitSHMRejected(id, generation), m_surfaceID);
++        return;
++    }
++    m_bufferIDs.add(buffer.get(), id);
++    m_dunitGenerations.add(buffer.get(), generation);
++    m_buffers.add(id, buffer);
++    m_pendingBuffer = WTF::move(buffer);
++    dunitNotifyBuffers();
++    dunitRenderPendingFrame();
++}
++IGNORE_CLANG_WARNINGS_END
++
++void AcceleratedBackingStore::dunitRenderPendingFrame()
++{
++    if (!m_pendingBuffer)
++        return;
++    RefPtr process = m_legacyMainFrameProcess.get();
++    if (!process || !process->hasConnection() || process->connection().uniqueID().toUInt64() != m_dunitConnectionID) {
++        dunitClearBuffers();
++        return;
++    }
++    RELEASE_ASSERT(!m_dunitAwaitingPresentation);
++    auto buffer = m_pendingBuffer;
++    auto id = m_bufferIDs.getOptional(buffer.get());
++    auto generation = m_dunitGenerations.get(buffer.get());
++    RELEASE_ASSERT(id && generation);
++    bool geometryMatches = wpe_view_get_toplevel(m_wpeView.get()) && wpe_view_get_scale(m_wpeView.get()) == 1.0
++        && wpe_buffer_get_width(buffer.get()) == wpe_view_get_width(m_wpeView.get())
++        && wpe_buffer_get_height(buffer.get()) == wpe_view_get_height(m_wpeView.get());
++    GUniqueOutPtr<GError> error;
++    if (geometryMatches) {
++        m_dunitAwaitingPresentation = buffer;
++        if (wpe_view_render_buffer(m_wpeView.get(), buffer.get(), nullptr, 0, &error.outPtr())) {
++            m_committedBuffer = WTF::move(m_pendingBuffer);
++            return;
++        }
++        // A real false return is not a buffer-rendered callback. The native
++        // Wing view can reject provisional, stale-size or failed SDK draws.
++        RELEASE_ASSERT(m_dunitAwaitingPresentation.get() == buffer.get());
++        m_dunitAwaitingPresentation = nullptr;
++    }
++    if (error)
++        g_warning("Dunit frame not presented: %s", error->message);
++    m_pendingBuffer = nullptr;
++    m_dunitGenerations.remove(buffer.get());
++    m_bufferIDs.remove(buffer.get());
++    m_buffers.remove(*id);
++    dunitNotifyBuffers();
++    process->send(Messages::AcceleratedSurface::DunitSHMRejected(*id, generation), m_surfaceID);
++}
++
++void AcceleratedBackingStore::dunitBufferRendered(WPEBuffer* buffer)
++{
++    if (m_dunitAwaitingPresentation.get() != buffer)
++        return; // callback from a retired surface; no positive acknowledgment
++    auto id = m_bufferIDs.getOptional(buffer);
++    auto generation = m_dunitGenerations.get(buffer);
++    RELEASE_ASSERT(id && generation);
++    m_dunitAwaitingPresentation = nullptr;
++    if (RefPtr process = m_legacyMainFrameProcess.get(); process && process->hasConnection() && process->connection().uniqueID().toUInt64() == m_dunitConnectionID)
++        process->send(Messages::AcceleratedSurface::DunitSHMPresented(*id, generation), m_surfaceID);
++}
++
++void AcceleratedBackingStore::dunitBufferReleased(WPEBuffer* buffer)
++{
++    auto id = m_bufferIDs.getOptional(buffer);
++    auto generation = m_dunitGenerations.get(buffer);
++    if (!id || !generation)
++        return; // resize/retire discarded this generation, do not release another
++    RELEASE_ASSERT(m_dunitAwaitingPresentation.get() != buffer && m_pendingBuffer.get() != buffer);
++    GRefPtr<WPEBuffer> protectedBuffer = buffer;
++    m_bufferIDs.remove(buffer);
++    m_dunitGenerations.remove(buffer);
++    m_buffers.remove(*id);
++    auto releaseFence = UnixFileDescriptor { wpe_buffer_take_release_fence(protectedBuffer.get()), UnixFileDescriptor::Adopt };
++    RELEASE_ASSERT_WITH_MESSAGE(!releaseFence, "Native Dunit CPU WPE must not export a GL release fence");
++    dunitNotifyBuffers();
++    if (RefPtr process = m_legacyMainFrameProcess.get(); process && process->hasConnection() && process->connection().uniqueID().toUInt64() == m_dunitConnectionID)
++        process->send(Messages::AcceleratedSurface::DunitSHMReleased(*id, generation), m_surfaceID);
++}
++#endif
++
+ static Expected<SkImageInfo, String> getImageInfoFromBuffer(const  GRefPtr<WPEBuffer>& buffer)
+ {
+     auto width = wpe_buffer_get_width(buffer.get());
+     auto height = wpe_buffer_get_height(buffer.get());
+
++#if !(OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT))
+     if (WPE_IS_BUFFER_DMA_BUF(buffer.get())) {
+         auto* dmaBuffer = WPE_BUFFER_DMA_BUF(buffer.get());
+         SkAlphaType alphaType = kPremul_SkAlphaType;
+@@ -221,6 +487,7 @@ static Expected<SkImageInfo, String> getImageInfoFromBuffer(const  GRefPtr<WPEBu
+             alphaType = kOpaque_SkAlphaType;
+         return SkImageInfo::Make(width, height, kBGRA_8888_SkColorType, alphaType, SkColorSpace::MakeSRGB());
+     }
++#endif
+
+     if (WPE_IS_BUFFER_SHM(buffer.get())) {
+         SkAlphaType alphaType = kPremul_SkAlphaType;
+@@ -278,6 +545,10 @@ Expected<Ref<ViewSnapshot>, String> AcceleratedBackingStore::takeSnapshot(std::o
+
+ void AcceleratedBackingStore::renderPendingBuffer()
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    dunitRenderPendingFrame();
++    return;
++#endif
+     if (!wpe_view_get_toplevel(m_wpeView.get()))
+         return;
+
+@@ -311,6 +582,10 @@ void AcceleratedBackingStore::bufferRendered()
+
+ void AcceleratedBackingStore::bufferReleased(WPEBuffer* buffer)
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    dunitBufferReleased(buffer);
++    return;
++#endif
+     if (auto id = m_bufferIDs.getOptional(buffer)) {
+         auto releaseFence = UnixFileDescriptor { wpe_buffer_take_release_fence(buffer), UnixFileDescriptor::Adopt };
+
+diff --git a/Source/WebKit/UIProcess/wpe/AcceleratedBackingStore.h b/Source/WebKit/UIProcess/wpe/AcceleratedBackingStore.h
+index 15e62ee2800ac3d8537223c6581d4face00f136c..2d0aaea1f8ba6d994de05527957f8bf1881b6a1f 100644
+--- a/Source/WebKit/UIProcess/wpe/AcceleratedBackingStore.h
++++ b/Source/WebKit/UIProcess/wpe/AcceleratedBackingStore.h
+@@ -30,6 +30,9 @@
+ #include "MessageReceiver.h"
+ #include "RendererBufferDescription.h"
+ #include "RendererBufferIdentifier.h"
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++#include "DunitFrameGeometry.h"
++#endif
+ #include <WebCore/DMABufBufferAttributes.h>
+ #include <WebCore/IntRect.h>
+ #include <WebCore/IntSize.h>
+@@ -99,6 +102,27 @@ private:
+     void toplevelChanged();
+
+     void notifyBufferConfigurationIfNeeded();
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    void dunitSHMChunk(IPC::Connection&, uint64_t surface, RendererBufferIdentifier, uint64_t generation, uint32_t width, uint32_t height, uint32_t stride, uint32_t total, uint32_t offset, uint32_t length, UnixFileDescriptor&&);
++    void dunitClearBuffers();
++    void dunitRejectMessage();
++    void dunitNotifyBuffers();
++    void dunitRenderPendingFrame();
++    void dunitBufferRendered(WPEBuffer*);
++    void dunitBufferReleased(WPEBuffer*);
++    struct DunitAssembly {
++        IPC::DunitFrameLayout layout;
++        RendererBufferIdentifier id;
++        uint64_t generation;
++        uint32_t offset { 0 };
++        Vector<uint8_t> pixels;
++    };
++    std::optional<DunitAssembly> m_dunitAssembly;
++    uint64_t m_dunitLastGeneration { 0 };
++    uint64_t m_dunitConnectionID { 0 };
++    HashMap<WPEBuffer*, uint64_t> m_dunitGenerations;
++    GRefPtr<WPEBuffer> m_dunitAwaitingPresentation;
++#endif
+
+     WeakPtr<WebPageProxy> m_webPage;
+     GRefPtr<WPEView> m_wpeView;
+diff --git a/Source/WebKit/UIProcess/wpe/WebPreferencesWPE.cpp b/Source/WebKit/UIProcess/wpe/WebPreferencesWPE.cpp
+index 9b688ad328317fea4fd96ce66e9714bad8f0f937..d15b3f49be8f95cd91ea6b6195fdf79c7f5e3b96 100644
+--- a/Source/WebKit/UIProcess/wpe/WebPreferencesWPE.cpp
++++ b/Source/WebKit/UIProcess/wpe/WebPreferencesWPE.cpp
+@@ -30,9 +30,18 @@ namespace WebKit {
+
+ void WebPreferences::platformInitializeStore()
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    // Deliberately selected CPU-only WPE profile; the WPE port normally
++    // overrides generated defaults to force accelerated compositing.
++    setHardwareAccelerationEnabled(false);
++    setAcceleratedCompositingEnabled(false);
++    setForceCompositingMode(false);
++    setThreadedScrollingEnabled(false);
++#else
+     setAcceleratedCompositingEnabled(true);
+     setForceCompositingMode(true);
+     setThreadedScrollingEnabled(true);
++#endif
+ }
+
+ } // namespace WebKit
+diff --git a/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.cpp b/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.cpp
+index 9220be1e638cd56d96c4ab87c55bfb1864bf4ee3..a3c9c4b3bea918c40dfbd87a43b5d4df2901f422 100644
+--- a/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.cpp
++++ b/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.cpp
+@@ -41,6 +41,10 @@
+ #include <array>
+ #include <fcntl.h>
+ #include <unistd.h>
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++#include <climits>
++#include <dunit/syscall.h>
++#endif
+ #include <wtf/SafeStrerror.h>
+ #include <wtf/SystemTracing.h>
+ #include <wtf/TZoneMallocInlines.h>
+@@ -404,6 +408,142 @@ AcceleratedSurface::RenderTargetEGLImage::~RenderTargetEGLImage()
+ }
+ #endif // USE(GBM) || OS(ANDROID)
+
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++std::unique_ptr<AcceleratedSurface::RenderTarget> AcceleratedSurface::RenderTargetDunitSHM::create(AcceleratedSurface& surface, const IntSize& size)
++{
++    RELEASE_ASSERT_WITH_MESSAGE(!surface.usesGL() && surface.useSkia(), "Dunit visual profile requires real non-composited CPU Skia");
++    if (size.width() <= 0 || size.height() <= 0 || size.width() > static_cast<int>(IPC::DunitFrameLayout::maximumDimension) || size.height() > static_cast<int>(IPC::DunitFrameLayout::maximumDimension))
++        return nullptr;
++    auto width = static_cast<uint32_t>(size.width());
++    auto height = static_cast<uint32_t>(size.height());
++    IPC::DunitFrameLayout layout { width, height, width * 4, width * height * 4 };
++    if (!layout.isValid())
++        return nullptr;
++    auto target = makeUnique<RenderTargetDunitSHM>(surface, size, layout);
++    if (!target->m_skiaSurface || !target->m_pixels.tryReserveCapacity(layout.total))
++        return nullptr;
++    target->m_pixels.resize(layout.total);
++    return target;
++}
++
++AcceleratedSurface::RenderTargetDunitSHM::RenderTargetDunitSHM(AcceleratedSurface& surface, const IntSize& size, IPC::DunitFrameLayout layout)
++    : RenderTarget(surface, size)
++    , m_layout(layout)
++{
++    auto info = SkImageInfo::Make(size.width(), size.height(), kBGRA_8888_SkColorType, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
++    auto properties = FontRenderOptions::singleton().createSurfaceProps();
++    m_skiaSurface = SkSurfaces::Raster(info, m_layout.stride, &properties);
++}
++
++void AcceleratedSurface::RenderTargetDunitSHM::didRenderFrame()
++{
++    // Capture only after the actual NonCompositedFrameRenderer drew the DOM
++    // into this target. The target/snapshot remain locked through transport.
++    auto info = SkImageInfo::Make(m_size.width(), m_size.height(), kBGRA_8888_SkColorType, kPremul_SkAlphaType, SkColorSpace::MakeSRGB());
++    RELEASE_ASSERT_WITH_MESSAGE(m_skiaSurface && m_skiaSurface->readPixels(info, m_pixels.mutableSpan().data(), m_layout.stride, 0, 0), "Dunit CPU raster readPixels failed");
++}
++
++void AcceleratedSurface::RenderTargetDunitSHM::sendFrame(Vector<IntRect, 1>&&)
++{
++    m_surface->beginDunitFrame(*this);
++}
++
++void AcceleratedSurface::beginDunitFrame(RenderTargetDunitSHM& target)
++{
++    RELEASE_ASSERT(!m_dunitFrameTarget && !m_dunitExpectedAck);
++    RELEASE_ASSERT(++m_dunitGeneration);
++    m_dunitFrameTarget = &target;
++    m_dunitOffset = 0;
++    if (!m_dunitFrameTimeout)
++        m_dunitFrameTimeout = makeUnique<RunLoop::Timer>(RunLoop::currentSingleton(), "AcceleratedSurface::DunitFrameTimeout"_s, this, &AcceleratedSurface::dunitFrameTimedOut);
++    m_dunitFrameTimeout->startOneShot(30_s);
++    if (m_dunitTransportReady)
++        sendDunitChunk();
++}
++
++void AcceleratedSurface::dunitFrameTransportReady()
++{
++    RELEASE_ASSERT(!m_dunitTransportReady);
++    m_dunitTransportReady = true;
++    if (m_dunitFrameTarget)
++        sendDunitChunk();
++}
++
++void AcceleratedSurface::sendDunitChunk()
++{
++    RELEASE_ASSERT(m_dunitFrameTarget && m_dunitTransportReady && !m_dunitExpectedAck);
++    auto layout = m_dunitFrameTarget->layout();
++    auto length = layout.nextLength(m_dunitOffset);
++    RELEASE_ASSERT(length);
++    auto pixels = m_dunitFrameTarget->pixels().subspan(m_dunitOffset, length);
++    auto sealed = syscall(SYS_SEALED_BUFFER_OP, 0L, pixels.data(), static_cast<long>(pixels.size()), 0L, 0L, 0L);
++    RELEASE_ASSERT_WITH_MESSAGE(sealed >= 0 && sealed < INT_MAX, "Dunit native sealed frame snapshot failed");
++    m_dunitExpectedAck = m_dunitOffset + length;
++    // Exactly one outstanding sealed copy. ConnectionGLib owns the queue,
++    // handles EAGAIN with its existing write monitor, and owns the descriptor.
++    auto result = WebProcess::singleton().parentProcessConnection()->send(Messages::AcceleratedBackingStore::DunitSHMChunk(surfaceID(), m_dunitFrameTarget->id(), m_dunitGeneration, layout.width, layout.height, layout.stride, layout.total, m_dunitOffset, length, UnixFileDescriptor { static_cast<int>(sealed), UnixFileDescriptor::Adopt }), surfaceID());
++    RELEASE_ASSERT_WITH_MESSAGE(result == IPC::Error::NoError, "Dunit native frame submission failed");
++    m_dunitFrameTimeout->startOneShot(30_s);
++}
++
++void AcceleratedSurface::dunitSHMChunkAck(RendererBufferIdentifier id, uint64_t generation, uint32_t nextOffset)
++{
++    RELEASE_ASSERT(m_dunitFrameTarget && m_dunitExpectedAck && id == m_dunitFrameTarget->id() && generation == m_dunitGeneration && nextOffset == m_dunitExpectedAck);
++    m_dunitOffset = nextOffset;
++    m_dunitExpectedAck = 0;
++    m_dunitFrameTimeout->startOneShot(30_s);
++    if (m_dunitOffset < m_dunitFrameTarget->layout().total)
++        sendDunitChunk();
++}
++
++void AcceleratedSurface::dunitSHMPresented(RendererBufferIdentifier id, uint64_t generation)
++{
++    RELEASE_ASSERT(m_dunitFrameTarget && !m_dunitExpectedAck && id == m_dunitFrameTarget->id() && generation == m_dunitGeneration && m_dunitOffset == m_dunitFrameTarget->layout().total);
++    RELEASE_ASSERT(m_dunitPresentedGenerations.add(id, generation).isNewEntry);
++    m_dunitFrameTimeout->stop();
++    m_dunitFrameTarget = nullptr;
++    m_dunitOffset = 0;
++    // This completion corresponds only to the actual WPE buffer-rendered
++    // signal, not to an accepted packet or an assembled-but-undrawn image.
++    if (m_frameCompleteHandler)
++        m_frameCompleteHandler();
++}
++
++void AcceleratedSurface::dunitSHMReleased(RendererBufferIdentifier id, uint64_t generation)
++{
++    // A real resize destroys the previous swapchain, so a delayed release
++    // for a retired ID is harmless; it can never release a different target.
++    auto it = m_dunitPresentedGenerations.find(id);
++    if (it == m_dunitPresentedGenerations.end())
++        return;
++    RELEASE_ASSERT(it->value == generation);
++    m_dunitPresentedGenerations.remove(it);
++    m_swapChain.releaseTarget(id, { });
++}
++
++void AcceleratedSurface::dunitSHMRejected(RendererBufferIdentifier id, uint64_t generation)
++{
++    RELEASE_ASSERT(m_dunitFrameTarget && !m_dunitExpectedAck && id == m_dunitFrameTarget->id() && generation == m_dunitGeneration && m_dunitOffset == m_dunitFrameTarget->layout().total);
++    m_dunitFrameTimeout->stop();
++#if ENABLE(DAMAGE_TRACKING)
++    m_damageTracker.didPresent(*m_dunitFrameTarget, TargetContents::Invalid);
++#endif
++    m_dunitFrameTarget = nullptr;
++    m_dunitOffset = 0;
++    m_swapChain.releaseTarget(id, { });
++    // A rejected provisional/resize presentation releases the renderer's
++    // scheduling wait, but is NOT a successful FrameDone or page display.
++    WTFLogAlways("Dunit frame generation %llu was not presented", static_cast<unsigned long long>(generation));
++    if (m_frameCompleteHandler)
++        m_frameCompleteHandler();
++}
++
++void AcceleratedSurface::dunitFrameTimedOut()
++{
++    RELEASE_ASSERT_WITH_MESSAGE(!m_dunitFrameTarget, "Dunit native frame credit/presentation timed out");
++}
++#endif
++
+ std::unique_ptr<AcceleratedSurface::RenderTarget> AcceleratedSurface::RenderTargetSHMImage::create(AcceleratedSurface& surface, const IntSize& size)
+ {
+     RefPtr buffer = ShareableBitmap::create({ size });
+@@ -589,6 +729,9 @@ AcceleratedSurface::SwapChain::SwapChain(AcceleratedSurface& surface)
+     : m_surface(surface)
+ {
+ #if PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    RELEASE_ASSERT_WITH_MESSAGE(!m_surface->usesGL() && m_surface->useSkia(), "Dunit CPU visual profile cannot enter the GL/composited route");
++#endif
+     if (!m_surface->hardwareAccelerationEnabled()) {
+         m_type = Type::SharedMemory;
+         return;
+@@ -769,8 +912,12 @@ std::unique_ptr<AcceleratedSurface::RenderTarget> AcceleratedSurface::SwapChain:
+     case Type::Texture:
+         return RenderTargetTexture::create(m_surface.get(), m_size);
+     case Type::SharedMemory:
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++        return RenderTargetDunitSHM::create(m_surface.get(), m_size);
++#else
+         return RenderTargetSHMImage::create(m_surface.get(), m_size);
+ #endif
++#endif
+ #if USE(WPE_RENDERER)
+     case Type::WPEBackend:
+         ASSERT_NOT_REACHED();
+@@ -798,7 +945,7 @@ AcceleratedSurface::RenderTarget* AcceleratedSurface::SwapChain::nextTarget()
+             m_initialTargetsCreated = true;
+         }
+
+-#if ENABLE(WPE_PLATFORM)
++#if ENABLE(WPE_PLATFORM) && !(OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT))
+         WebProcess::singleton().parentProcessConnection()->send(Messages::AcceleratedBackingStore::DidChangeBufferConfiguration(m_lockedTargets.size() + targetsToCreate), m_surface->surfaceID());
+ #endif
+
+@@ -807,7 +954,7 @@ AcceleratedSurface::RenderTarget* AcceleratedSurface::SwapChain::nextTarget()
+                 m_freeTargets.append(WTF::move(target));
+         }
+
+-#if ENABLE(WPE_PLATFORM)
++#if ENABLE(WPE_PLATFORM) && !(OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT))
+         if (m_freeTargets.size() != targetsToCreate)
+             WebProcess::singleton().parentProcessConnection()->send(Messages::AcceleratedBackingStore::DidChangeBufferConfiguration(m_lockedTargets.size() + m_freeTargets.size()), m_surface->surfaceID());
+ #endif
+@@ -839,7 +986,13 @@ void AcceleratedSurface::SwapChain::releaseTarget(RendererBufferIdentifier targe
+
+ void AcceleratedSurface::SwapChain::reset()
+ {
+-#if ENABLE(WPE_PLATFORM)
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    RELEASE_ASSERT(!m_surface->m_dunitFrameTarget);
++    m_surface->m_dunitPresentedGenerations.clear();
++    // A renderer resize retires only its own targets. Completed immutable
++    // UI buffers remain owned until actual release; no untrusted wire reset
++    // can discard or restart a partially assembled generation.
++#elif ENABLE(WPE_PLATFORM)
+     WebProcess::singleton().parentProcessConnection()->send(Messages::AcceleratedBackingStore::DidChangeBufferConfiguration(0), m_surface->surfaceID());
+ #endif
+
+@@ -854,7 +1007,7 @@ void AcceleratedSurface::SwapChain::releaseUnusedBuffers()
+     ASSERT(m_type != Type::WPEBackend);
+ #endif
+
+-#if ENABLE(WPE_PLATFORM)
++#if ENABLE(WPE_PLATFORM) && !(OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT))
+     WebProcess::singleton().parentProcessConnection()->send(Messages::AcceleratedBackingStore::DidChangeBufferConfiguration(m_lockedTargets.size()), m_surface->surfaceID());
+ #endif
+
+@@ -1023,6 +1176,9 @@ void AcceleratedSurface::didCreateCompositingRunLoop(RunLoop& runLoop)
+
+     m_compositingRunLoop = &runLoop;
+ #if PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    RELEASE_ASSERT(WebProcess::singleton().parentProcessConnection()->selectDunitFrameSurface(m_id));
++#endif
+     WebProcess::singleton().parentProcessConnection()->addMessageReceiver(runLoop, *this, Messages::AcceleratedSurface::messageReceiverName(), m_id);
+ #endif
+ }
+@@ -1038,6 +1194,10 @@ void AcceleratedSurface::willDestroyCompositingRunLoop()
+
+     m_compositingRunLoop = nullptr;
+ #if PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    WebProcess::singleton().parentProcessConnection()->retireDunitFrameSurface(m_id);
++    m_dunitTransportReady = false;
++#endif
+     WebProcess::singleton().parentProcessConnection()->removeMessageReceiver(Messages::AcceleratedSurface::messageReceiverName(), m_id);
+ #endif
+ }
+@@ -1045,6 +1205,12 @@ void AcceleratedSurface::willDestroyCompositingRunLoop()
+ void AcceleratedSurface::willDestroyGLContext()
+ {
+     m_releaseUnusedBuffersTimer = nullptr;
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    m_dunitFrameTimeout = nullptr;
++    m_dunitFrameTarget = nullptr;
++    m_dunitExpectedAck = 0;
++    m_dunitOffset = 0;
++#endif
+     m_pendingFrameNotifyTargets.clear();
+     m_target = nullptr;
+     m_swapChain.reset();
+@@ -1089,6 +1255,9 @@ void AcceleratedSurface::willRenderFrame(const IntSize& size)
+     }
+
+     m_target = m_swapChain.nextTarget();
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    RELEASE_ASSERT_WITH_MESSAGE(m_target && m_target->skiaSurface(), "Dunit visual profile could not allocate a bounded real CPU raster target");
++#endif
+     if (m_target)
+         m_target->willRenderFrame();
+
+@@ -1161,6 +1330,9 @@ void AcceleratedSurface::didRenderFrame(TargetContents targetContents)
+     UNUSED_PARAM(targetContents);
+ #endif
+
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    RELEASE_ASSERT_WITH_MESSAGE(targetContents == TargetContents::Valid, "Dunit native frame has no completed raster");
++#endif
+     m_target->didRenderFrame();
+     m_pendingFrameNotifyTargets.insert(0, { m_target, WTF::move(damageRects) });
+     m_target = nullptr;
+@@ -1186,6 +1358,9 @@ const std::optional<Damage>& AcceleratedSurface::renderTargetDamage()
+ #if PLATFORM(GTK) || ENABLE(WPE_PLATFORM)
+ void AcceleratedSurface::releaseBuffer(RendererBufferIdentifier targetID, UnixFileDescriptor&& releaseFence)
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    RELEASE_ASSERT_WITH_MESSAGE(false, "Legacy buffer release is not valid for Dunit immutable frame generations");
++#endif
+ #if USE(WPE_RENDERER)
+     ASSERT(m_swapChain.type() != SwapChain::Type::WPEBackend);
+ #endif
+@@ -1195,6 +1370,9 @@ void AcceleratedSurface::releaseBuffer(RendererBufferIdentifier targetID, UnixFi
+
+ void AcceleratedSurface::frameDone()
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    RELEASE_ASSERT_WITH_MESSAGE(false, "Legacy FrameDone is not a Dunit immutable frame presentation");
++#endif
+     if (m_frameCompleteHandler)
+         m_frameCompleteHandler();
+ }
+diff --git a/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.h b/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.h
+index 9d81f6b2052d6e3b3f6925828722f1ae94f5b69d..5154653d6b541fda9436bd67fc84298883c90cb5 100644
+--- a/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.h
++++ b/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.h
+@@ -29,6 +29,10 @@
+
+ #include "MessageReceiver.h"
+ #include "RendererBufferIdentifier.h"
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++#include "DunitFrameGeometry.h"
++#include <wtf/HashMap.h>
++#endif
+ #include <WebCore/Color.h>
+ #include <WebCore/CoordinatedCompositionReason.h>
+ #include <WebCore/DMABufBuffer.h>
+@@ -315,6 +319,31 @@ private:
+     };
+ #endif // USE(GBM) || OS(ANDROID)
+
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    // These are actual Skia CPU render targets owned by the WebProcess, not
++    // writable cross-process SharedMemory or the old reusable bitmap handle.
++    class RenderTargetDunitSHM final : public RenderTarget {
++    public:
++        static std::unique_ptr<RenderTarget> create(AcceleratedSurface&, const WebCore::IntSize&);
++        RenderTargetDunitSHM(AcceleratedSurface&, const WebCore::IntSize&, IPC::DunitFrameLayout);
++        void didRenderFrame() override;
++        void sendFrame(Vector<WebCore::IntRect, 1>&&) override;
++        IPC::DunitFrameLayout layout() const { return m_layout; }
++        std::span<const uint8_t> pixels() const { return m_pixels.span(); }
++    private:
++        IPC::DunitFrameLayout m_layout;
++        Vector<uint8_t> m_pixels;
++    };
++    void beginDunitFrame(RenderTargetDunitSHM&);
++    void sendDunitChunk();
++    void dunitFrameTransportReady();
++    void dunitSHMChunkAck(RendererBufferIdentifier, uint64_t generation, uint32_t nextOffset);
++    void dunitSHMPresented(RendererBufferIdentifier, uint64_t generation);
++    void dunitSHMReleased(RendererBufferIdentifier, uint64_t generation);
++    void dunitSHMRejected(RendererBufferIdentifier, uint64_t generation);
++    void dunitFrameTimedOut();
++#endif
++
+     class RenderTargetSHMImage final : public RenderTargetShareableBuffer {
+     public:
+         static std::unique_ptr<RenderTarget> create(AcceleratedSurface&, const WebCore::IntSize&);
+@@ -491,6 +520,15 @@ private:
+     std::optional<WebCore::Color> m_backgroundColor WTF_GUARDED_BY_LOCK(m_backgroundColorLock);
+     SwapChain m_swapChain;
+     RenderTarget* m_target { nullptr };
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    RenderTargetDunitSHM* m_dunitFrameTarget { nullptr };
++    uint64_t m_dunitGeneration { 0 };
++    uint32_t m_dunitOffset { 0 };
++    uint32_t m_dunitExpectedAck { 0 };
++    bool m_dunitTransportReady { false };
++    std::unique_ptr<RunLoop::Timer> m_dunitFrameTimeout;
++    HashMap<RendererBufferIdentifier, uint64_t> m_dunitPresentedGenerations;
++#endif
+     Vector<std::pair<RenderTarget*, Vector<WebCore::IntRect, 1>>, 1> m_pendingFrameNotifyTargets;
+     bool m_isVisible { false };
+     bool m_useExplicitSync { false };
+diff --git a/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.messages.in b/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.messages.in
+index 7b9a5355f8f1bb29c40e08a3e7c98782733fcd17..dd68541a5560cb6a5d7319dba5479b7ed1d98db9 100644
+--- a/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.messages.in
++++ b/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.messages.in
+@@ -28,4 +28,11 @@
+ messages -> AcceleratedSurface {
+     ReleaseBuffer(WebKit::RendererBufferIdentifier id, UnixFileDescriptor releaseFence)
+     FrameDone()
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    DunitFrameTransportReady()
++    DunitSHMChunkAck(WebKit::RendererBufferIdentifier id, uint64_t generation, uint32_t nextOffset)
++    DunitSHMPresented(WebKit::RendererBufferIdentifier id, uint64_t generation)
++    DunitSHMReleased(WebKit::RendererBufferIdentifier id, uint64_t generation)
++    DunitSHMRejected(WebKit::RendererBufferIdentifier id, uint64_t generation)
++#endif
+ }
+diff --git a/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/DrawingAreaCoordinatedGraphicsGLib.cpp b/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/DrawingAreaCoordinatedGraphicsGLib.cpp
+index 4ae6d03ae4ce03c3b4d2cc82ba08f9a2858474ef..a33d2637a51515f850ce8f1581989e2be63a846c 100644
+--- a/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/DrawingAreaCoordinatedGraphicsGLib.cpp
++++ b/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/DrawingAreaCoordinatedGraphicsGLib.cpp
+@@ -151,6 +151,9 @@ void DrawingAreaCoordinatedGraphics::updatePreferences(const WebPreferencesStore
+ bool DrawingAreaCoordinatedGraphics::enterAcceleratedCompositingModeIfNeeded()
+ {
+     Ref webPage = m_webPage;
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    RELEASE_ASSERT_WITH_MESSAGE(!webPage->corePage()->settings().acceleratedCompositingEnabled() && !webPage->corePage()->settings().hardwareAccelerationEnabled(), "Dunit opt-in visual profile supports only real non-composited CPU rendering");
++#endif
+     if (webPage->corePage()->settings().acceleratedCompositingEnabled())
+         m_renderer = LayerTreeHost::create(webPage.get());
+     else
+diff --git a/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/NonCompositedFrameRenderer.cpp b/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/NonCompositedFrameRenderer.cpp
+index 73726e301d7f4709248e350c504bf3f0460d341e..0ce8cf2fc5f2fd33ad182cf1d69e98917719ce7b 100644
+--- a/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/NonCompositedFrameRenderer.cpp
++++ b/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/NonCompositedFrameRenderer.cpp
+@@ -174,7 +174,13 @@ void NonCompositedFrameRenderer::scheduleRenderingUpdate()
+
+ bool NonCompositedFrameRenderer::canUpdateRendering() const
+ {
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    // First visual profile permits one immutable transfer at a time. Avoid a
++    // resize/reset freeing the locked raster during an outstanding credit.
++    return !m_pendingNotifyFrame && !m_isWaitingForFrameComplete;
++#else
+     return !m_pendingNotifyFrame;
++#endif
+ }
+
+ void NonCompositedFrameRenderer::updateRendering()
+diff --git a/Source/WebKit/WebProcess/WebProcess.cpp b/Source/WebKit/WebProcess/WebProcess.cpp
+index a2e5585db6a430aad1812e6db04e6382812ccf72..d4d7823d4fae2c967f599a20005d6069c59633ec 100644
+--- a/Source/WebKit/WebProcess/WebProcess.cpp
++++ b/Source/WebKit/WebProcess/WebProcess.cpp
+@@ -441,6 +441,9 @@ void WebProcess::initializeProcess(const AuxiliaryProcessInitializationParameter
+ void WebProcess::initializeConnection(IPC::Connection* connection)
+ {
+     AuxiliaryProcess::initializeConnection(connection);
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
++    connection->setDunitFrameRole(IPC::Connection::DunitFrameRole::Producer);
++#endif
+
+ // Do not call exit in background queue for GTK and WPE because we need to ensure
+ // resources like EGL displays are released in the main thread before exiting.
+diff --git a/Source/cmake/OptionsWPE.cmake b/Source/cmake/OptionsWPE.cmake
+index 0946744946bb2f35bc9d55c516e241c390f4c05e..c767374ca3a9bdba0969052a9473e065d9da28a8 100644
+--- a/Source/cmake/OptionsWPE.cmake
++++ b/Source/cmake/OptionsWPE.cmake
+@@ -103,6 +103,7 @@ WEBKIT_OPTION_DEFINE(ENABLE_DOCUMENTATION "Whether to generate documentation." P
+ WEBKIT_OPTION_DEFINE(ENABLE_INTROSPECTION "Whether to enable GObject introspection." PUBLIC ON)
+ WEBKIT_OPTION_DEFINE(ENABLE_JOURNALD_LOG "Whether to enable journald logging" PUBLIC ON)
+ WEBKIT_OPTION_DEFINE(ENABLE_WPE_PLATFORM "Whether to enable the WPEPlatform library" PUBLIC ON)
++WEBKIT_OPTION_DEFINE(ENABLE_DUNIT_CPU_FRAME_TRANSPORT "Selected native Dunit CPU WPEPlatform frame transport (no legacy renderer)." PRIVATE OFF)
+ WEBKIT_OPTION_DEFINE(ENABLE_WPE_PLATFORM_DRM "Whether to enable support for DRM platform" PUBLIC ON)
+ WEBKIT_OPTION_DEFINE(ENABLE_WPE_PLATFORM_HEADLESS "Whether to enable support for headless platform" PUBLIC ON)
+ WEBKIT_OPTION_DEFINE(ENABLE_WPE_PLATFORM_WAYLAND "Whether to enable support for Wayland platform" PUBLIC ON)
+@@ -164,6 +165,10 @@ include(GStreamerDependencies)
+
+ WEBKIT_OPTION_END()
+
++if (ENABLE_DUNIT_CPU_FRAME_TRANSPORT AND (NOT CMAKE_SYSTEM_NAME STREQUAL "Dunit" OR NOT ENABLE_WPE_PLATFORM OR ENABLE_WPE_LEGACY_API))
++    message(FATAL_ERROR "Dunit CPU frame transport requires the selected native non-legacy WPEPlatform profile")
++endif ()
++
+ if (NOT ENABLE_WPE_PLATFORM AND NOT ENABLE_WPE_LEGACY_API)
+     message(FATAL_ERROR "At least one of ENABLE_WPE_PLATFORM or ENABLE_WPE_LEGACY_API needs to be enabled")
+ endif ()
