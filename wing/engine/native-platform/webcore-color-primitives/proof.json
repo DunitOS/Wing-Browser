@@ -1,0 +1,80 @@
+{
+  "version": "WPE WebKit 2.54.5",
+  "scope": "Standalone Release C++23 color primitives; no graphics backend, full WebCore, WPE or page rendering",
+  "source_archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "guest_ram_mib": 256,
+  "nic": "disabled",
+  "source_sha256": {
+    "Color.cpp": "5151cb502f89d460ba0c70c1d40bf6c8aa948d2f89b6524942a80598190d1f7d",
+    "ColorBlending.cpp": "5e125612e1fb6196984d3802ae38992dbfd874d64ef3f2f619235ce4b67a1fbb",
+    "ColorConversion.cpp": "197acfa9ab98a20c1a4d27312d75b85b4f09bbd55862d5686198f1a74d5e17a2",
+    "ColorInterpolation.cpp": "7077524c5198723ea9fd33e140fdba3cd1984a5200e4709b8288ef27cd0387cf",
+    "ColorInterpolationMethod.cpp": "3f3a3f214735de95f85b5bf69f4eb38b428e30e0fa7f12267628d6cdcebe6558",
+    "ColorLuminance.cpp": "915b775c2184892eeb4f4d93c86ca601648083e8709a15ab8c1ab6ad76cee722",
+    "ColorSerialization.cpp": "951e2581d34cf397bcb3c70e8cac0ef1419d83bb38dd953c97554c62d6cb8e20",
+    "ColorSpace.cpp": "2e51f5106580d428875a207ab3e345ccada7f0d808d2063c57844e50ce321ef1",
+    "ColorUtilities.cpp": "ae5dede79ba0076f4c9ee5611c46b4c84660e933f5d33981c889f48f31da3b4e"
+  },
+  "library_sha256": {
+    "libWTF.a": "cb8661e8cdd2420c7acad908a5477a0b3e6adf95e8e4c7bd858f511268b175e5",
+    "libbmalloc.a": "9747830ef522cbc8f92588c46db2f39ffc527c5208e083c818329c3ae0214427",
+    "libicui18n.a": "ba9f8a5c00b3b3564cdc875ca9f3a694b34058994fbaabdc748e62680969521b",
+    "libicuuc.a": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435",
+    "libicudata.a": "a31798d7615934d1f0ecbbd3b9a3c33d996266d6c728382f86002157a9aa4293",
+    "libatomic.a": "a3ab0057d29984b8411360781fb80940c20131b8a56370906bfd3122959db491",
+    "libdl.a": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+  },
+  "object_and_elf_sha256": {
+    "Color.o": "862a9f81fd3cff929f8edc3c3a5d61fd89a4e47bfd0db46ef0676bbfce584b01",
+    "ColorBlending.o": "4519b3fa0bbcc72cfb8cad3c0a3cdde520637573e27ee7b87077aa9468dbc743",
+    "ColorConversion.o": "34bdbabe15f3d241fc44ca87b7fdd389311301749eb1ca3f360dccdd44466156",
+    "ColorInterpolation.o": "1682ee5ca91d3192731f614f4241fa5c692b6d893ddd32a232bb6590a8fe2b9c",
+    "ColorInterpolationMethod.o": "a37471f3bf761fcbe5db473a552df7b3b6302a421fc5294de79fe5632b0d5a8a",
+    "ColorLuminance.o": "b8f268c7b17e83b9590b5483ac6967e18174c8eb3b12bdc72f2e1988af1832a6",
+    "ColorSerialization.o": "0e9bd359724898fa2e0317a6f221feb46a6a801799dfa07979dca73df97016ed",
+    "ColorSpace.o": "09b2580c4080e4b816499437a9bc615f10e3d8ac961b3853d0f3c2322d58d0e5",
+    "ColorUtilities.o": "7bbc40e2b68969fe01f2419b9b62a4fc02f3e8e73784d4f0272ba795e8338dfc",
+    "witness.o": "07f9e7ff2d593cf9fd825f856b9ca1c733d369a56ffadd54765ae5388772a631",
+    "color-native": "9146b6b1deffe24a8205a06e012fb84b4657aa69951a188f654976cd2a124e76"
+  },
+  "replay_identical": true,
+  "witness_size_bytes": 1210824,
+  "checks_each": 1557,
+  "native_runs": [
+    {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "markers_checked": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "commands": [
+        {
+          "command": "exec /app/color-native",
+          "serial_output": "\n[EXEC] loading /app/color-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] [WC-COLOR] checks=1557\n[STDOUT] \n[STDOUT] [WC-COLOR] native color PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/color-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.26,
+          "timed_out": false
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "markers_checked": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "commands": [
+        {
+          "command": "exec /app/color-native",
+          "serial_output": "\n[EXEC] loading /app/color-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] [WC-COLOR] checks=1557\n[STDOUT] \n[STDOUT] [WC-COLOR] native color PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/color-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.15,
+          "timed_out": false
+        }
+      ]
+    }
+  ]
+}
