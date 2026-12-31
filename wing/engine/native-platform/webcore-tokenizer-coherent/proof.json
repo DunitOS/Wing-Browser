@@ -1,0 +1,74 @@
+{
+  "coherent_profile": "GLib WTF/GLib event loop, genuine GLib JSC private headers, native AT-SPI, native Soup and HarfBuzz, generated upstream IDL and JS builtins, native libxml2 and libxslt, Release C++23",
+  "coherent_profile_sha256": "9d4a7e0fb974187c2521a4eaad1840e9ed9c076566e85f4ed59d5ec09898981c",
+  "compile_complete": true,
+  "libxslt_header_sha256": "ec96c58c7720a1381e4b0b380ce175fdbb018779d8fb3a4065d049686c9061ba",
+  "native_objects_failed": 0,
+  "native_objects_passed": 6,
+  "objects": {
+    "HTMLEntityParser": {
+      "bytes": 17536,
+      "compile": "pass",
+      "diagnostic_bytes": 413,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "16fe3e441c2ac6c5f292993e41ef749e26d8d90a300b26e782152a0cc4391685",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/html/parser/HTMLEntityParser.cpp",
+      "source_sha256": "d03f001d780cb8cb82c15cb6dd4ab83cc4960766620f43cfd6ef8e9e78bb2ed5",
+      "warnings": [
+        "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/html/parser/HTMLEntityParser.cpp:77:33: warning: implicit conversion from 'char32_t' to 'char16_t' may lose precision and change the meaning of the represented code unit [-Wcharacter-conversion]"
+      ]
+    },
+    "HTMLEntitySearch": {
+      "bytes": 4192,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "f6cd2f70b9f4d3203db458be09452125e2036861155ec62590d1d9a0163105f1",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/html/parser/HTMLEntitySearch.cpp",
+      "source_sha256": "4b8c64acc8394c216d6578ee27ea233fd43c15a7b3c61e23f27209ad63cda083",
+      "warnings": []
+    },
+    "HTMLEntityTable": {
+      "bytes": 31840,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "a68adbe7aca97f105041dae14ea6374ca76eb5ddbfeb3d169b151a13bb1874db",
+      "source": "webcore-dom-integration-work/generated/HTMLEntityTable.cpp",
+      "source_sha256": "719b71fe737976eeb8f5653788a8d13aaa292e039a059614d2d47a8f1c11da3c",
+      "warnings": []
+    },
+    "HTMLParserOptions": {
+      "bytes": 2736,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "1480e91c13257f18210851d2d99295c5694f79772718d9f3f466c818758a5fd1",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/html/parser/HTMLParserOptions.cpp",
+      "source_sha256": "3e67b994f7c0cdf6c6e9e8e90c2f596a1894a2da244c98fc156a59d0f4ec1084",
+      "warnings": []
+    },
+    "HTMLTokenizer": {
+      "bytes": 123496,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "5ab941b2f675b42a1bc59160d6dd01664ddce8d7d9ef6c250e553ffeb08aa1e8",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/html/parser/HTMLTokenizer.cpp",
+      "source_sha256": "7aa2af5145f4d7f6e2f46aa66795c284e4d5b05b34defe94dad6838904a4514e",
+      "warnings": []
+    },
+    "SegmentedString": {
+      "bytes": 16984,
+      "compile": "pass",
+      "diagnostic_bytes": 0,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "13175715c79621103aa0d00391535c38596048074307c949b96bdec1643b7763",
+      "source": "webkit-native-work/wpewebkit-2.54.5/Source/WebCore/platform/text/SegmentedString.cpp",
+      "source_sha256": "2d25775e51144dd91841dbf42f72b09b8f2c13db8cf25bc832c1abc7a3933aaf",
+      "warnings": []
+    }
+  },
+  "runtime_tested": false,
+  "scope": "real upstream WPE WebKit 2.54.5 HTML tokenizer/options/entity table and SegmentedString compilation only; no linked DOM or rendered page claim"
+}

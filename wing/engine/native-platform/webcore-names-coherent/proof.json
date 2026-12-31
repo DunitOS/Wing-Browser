@@ -1,0 +1,135 @@
+{
+  "generated_replay_matches": 22,
+  "generated_sha256": {
+    "EventNames.cpp": "5253341aa3647cf97261239eabc10c6d046dc08f1a03db0a26344ba4e20c1545",
+    "EventNames.h": "948694f173517f72d6940786795332905889f0a087b53c4286e6dc7b4ea2b62f",
+    "HTMLNames.cpp": "fec7ac9e7dfbb7889b4be8e0e0efde58d59b50a3a36a5cbbbd0d812df870bbfa",
+    "HTMLNames.h": "b40c9d0ba625d946034a604b7bd246d62041d8759bad14a4dcb96ec9d634885f",
+    "MathMLNames.cpp": "00029aa029e374ab259f8121b984476bf57f7e6ebaf23df3f86b0acac86bd36d",
+    "MathMLNames.h": "a634e2e7b133d181275bda676a764fb22035da42a54db414e3bc91c1279b7e62",
+    "Namespace.cpp": "50949045d550d2d7e6f90b8353a05dde692198d9e3386028b1a4197cee2f640f",
+    "Namespace.h": "83fbae3dc05d2ec7b1d7f0de9a0ea38accd6bfc2dbd05f9ded093482070a9f97",
+    "NodeName.cpp": "a6c17cc2ad5f88042977507ebbd08018d1de2b9001b9938796f239add46f6155",
+    "NodeName.h": "5121daeb1732c120973028786384fa5a75342dcdf9968d40e277b34fc8d6c87e",
+    "SVGNames.cpp": "05bc138e4b4538d382696b76df6c54d91bcb0707871ab76ff426c8d745ebb8f3",
+    "SVGNames.h": "13f5be60a24913944a6e15750fe938ebf63aed24524b51566a6ad87b659145f6",
+    "TagName.cpp": "e1e870e3b3aceb0cf64c55905bfefc7740b5ed96dec39417a0693821eec4b538",
+    "TagName.h": "11f249558c5aede70ddeb87d425576f7267f6eb5a91f91ed1ce3b85d9c6fcadb",
+    "WebKitFontFamilyNames.cpp": "2817094d907837391d80ee6b2474cbfbaab0c093743c8816e2ef6b35c24fb595",
+    "WebKitFontFamilyNames.h": "d0e92bc5ef680378a321caa56a3d8328b056fb486918c86900416e8214f81c24",
+    "XLinkNames.cpp": "51d78256feee2ade071a4eeb74c185c052b7ab0d7aea42c6588f43c038aff68a",
+    "XLinkNames.h": "0915b41ff5bccfaeec57470ae30cba83bfacb7a0b618ffe318f29fd65f3d62d1",
+    "XMLNSNames.cpp": "fbdced6b4c69128ee86953549ea08a3da3cb3a8a24057434cde0bfded200e5a0",
+    "XMLNSNames.h": "f1720e5f5112c5d4852b8bb711a0f168e0c8519ad2bb371a721e393f8cf46915",
+    "XMLNames.cpp": "41330ef702232be5250414fadf3b96cf4d32810338a89b19a04dc6b646297652",
+    "XMLNames.h": "4540ba8b0bc369f69c568894abf43fe74489b193748dbb50fa0b712b38f8c184"
+  },
+  "objects": {
+    "CommonAtomStrings": {
+      "bytes": 12376,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "1c9f1c25ca3c72f4571bde65421296ab0fbad3fdf671cca346f8c5d693d281fe",
+      "status": "compiled"
+    },
+    "EventNames": {
+      "bytes": 187648,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "cdcaba46044dca405c4c470ac265de9f48c1476075f705a85e9af0819b50a8c4",
+      "status": "compiled"
+    },
+    "HTMLNames": {
+      "bytes": 412512,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "0949bd7e8495a095d361aa24a088cc5bda1e0c97e9e9e9196c767c5abd8d54dd",
+      "status": "compiled"
+    },
+    "MathMLNames": {
+      "bytes": 67280,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "d13cdc1b29cc03e2cbd772c0c53525359bd6327347b714fa20ccd492d77ff2ee",
+      "status": "compiled"
+    },
+    "Namespace": {
+      "bytes": 1848,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "36b45d722f60c9f0eceaeebfa1c8d2a0378ecadca03bd1d71ec43ff825594221",
+      "status": "compiled"
+    },
+    "NodeName": {
+      "bytes": 321856,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "b63e6fe4e31d19849e849637ab4d25e53450974ad81770f83d75026de5b7d32c",
+      "status": "compiled"
+    },
+    "QualifiedName": {
+      "bytes": 8360,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "b3213943fc44d48c74824cb2777b4c1e734d32a01a6a912eedc0ed06d7b2cf8d",
+      "status": "compiled"
+    },
+    "QualifiedNameCache": {
+      "bytes": 10408,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "99cb269c281e425f7ce9cc3ec29c0abb1c90440935c0b416e9464470f5181c5d",
+      "status": "compiled"
+    },
+    "SVGNames": {
+      "bytes": 204656,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "aaf22f2066895f58bd15f2fb9dd811fe5b9cdf25a1a827c1099a6f5fb1409083",
+      "status": "compiled"
+    },
+    "TagName": {
+      "bytes": 89768,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "3606c63450d1b68a651595f45ec8c6b291b47ea75619628f1c086d96e3ef6f3e",
+      "status": "compiled"
+    },
+    "ThreadGlobalData": {
+      "bytes": 30456,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "2759f1b4279f469237815771993d0480b68650da33baf0023e282a69cfe9a64b",
+      "status": "compiled"
+    },
+    "WebKitFontFamilyNames": {
+      "bytes": 8176,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "33696a93df6e5f93f11ac3ec21c5d36bd5a65acaa709b255865b5f66e901b563",
+      "status": "compiled"
+    },
+    "XLinkNames": {
+      "bytes": 6672,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "43e49814a17b7a2344bffd2703cffeaf801f3297a49b935a01f4c8b233e6da5b",
+      "status": "compiled"
+    },
+    "XMLNSNames": {
+      "bytes": 2920,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "a0b2f38773b1fc520ef2e3c15bab8f2274e7d548db7639628b2eff259ec8025d",
+      "status": "compiled"
+    },
+    "XMLNames": {
+      "bytes": 3520,
+      "elf_type": "ET_REL",
+      "machine": "EM_X86_64",
+      "sha256": "d2390413c848472646422209d9a1e5df1273ec9a37aefa74a9fa1a89fbde9e1f",
+      "status": "compiled"
+    }
+  },
+  "scope": "coherent AT-SPI GLib DOM profile compile-only, no native link/runtime"
+}

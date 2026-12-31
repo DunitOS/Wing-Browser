@@ -1,0 +1,172 @@
+{
+  "compiled_names_object_count": 15,
+  "scope": "Static exact direct mangled-symbol matches among actual compiled ET_REL objects; no link, no reachability or native execution claim",
+  "targets": {
+    "ProcessWarming": {
+      "direct_strong_refs": 22,
+      "matched_to_actual_native_objects": {
+        "WebCore::HTMLNames::init()": [
+          "webcore-names-coherent-work/objects/HTMLNames.o"
+        ],
+        "WebCore::MathMLNames::init()": [
+          "webcore-names-coherent-work/objects/MathMLNames.o"
+        ],
+        "WebCore::QualifiedName::init()": [
+          "webcore-names-coherent-work/objects/QualifiedName.o"
+        ],
+        "WebCore::SVGNames::init()": [
+          "webcore-names-coherent-work/objects/SVGNames.o"
+        ],
+        "WebCore::WebKitFontFamilyNames::init()": [
+          "webcore-names-coherent-work/objects/WebKitFontFamilyNames.o"
+        ],
+        "WebCore::XLinkNames::init()": [
+          "webcore-names-coherent-work/objects/XLinkNames.o"
+        ],
+        "WebCore::XMLNSNames::init()": [
+          "webcore-names-coherent-work/objects/XMLNSNames.o"
+        ],
+        "WebCore::XMLNames::init()": [
+          "webcore-names-coherent-work/objects/XMLNames.o"
+        ],
+        "WebCore::initializeCommonAtomStrings()": [
+          "webcore-names-coherent-work/objects/CommonAtomStrings.o"
+        ],
+        "WebCore::initializeTagNameStrings()": [
+          "webcore-names-coherent-work/objects/TagName.o"
+        ]
+      },
+      "not_in_current_object_set": [
+        "WTF::StringImpl::destroy(WTF::StringImpl*)",
+        "WTF::defaultLanguage(WTF::ShouldMinimizeLanguages)",
+        "WTF::fastFree(void*)",
+        "WebCore::FontCache::collectPrewarmInformation() const",
+        "WebCore::FontCache::forCurrentThread()",
+        "WebCore::FontCache::prewarm(WebCore::FontCachePrewarmInformation&&)",
+        "WebCore::FontCache::prewarmGlobally()",
+        "WebCore::MQ::Features::allSchemas()",
+        "WebCore::Style::UserAgentStyle::initDefaultStyleSheet()",
+        "WebCore::commonVMSlow()",
+        "WebCore::g_commonVMOrNull",
+        "abort"
+      ]
+    },
+    "ProcessWarming.initializeNames.function_relocations": {
+      "direct_strong_refs": 10,
+      "matched_to_actual_native_objects": {
+        "WebCore::HTMLNames::init()": [
+          "webcore-names-coherent-work/objects/HTMLNames.o"
+        ],
+        "WebCore::MathMLNames::init()": [
+          "webcore-names-coherent-work/objects/MathMLNames.o"
+        ],
+        "WebCore::QualifiedName::init()": [
+          "webcore-names-coherent-work/objects/QualifiedName.o"
+        ],
+        "WebCore::SVGNames::init()": [
+          "webcore-names-coherent-work/objects/SVGNames.o"
+        ],
+        "WebCore::WebKitFontFamilyNames::init()": [
+          "webcore-names-coherent-work/objects/WebKitFontFamilyNames.o"
+        ],
+        "WebCore::XLinkNames::init()": [
+          "webcore-names-coherent-work/objects/XLinkNames.o"
+        ],
+        "WebCore::XMLNSNames::init()": [
+          "webcore-names-coherent-work/objects/XMLNSNames.o"
+        ],
+        "WebCore::XMLNames::init()": [
+          "webcore-names-coherent-work/objects/XMLNames.o"
+        ],
+        "WebCore::initializeCommonAtomStrings()": [
+          "webcore-names-coherent-work/objects/CommonAtomStrings.o"
+        ],
+        "WebCore::initializeTagNameStrings()": [
+          "webcore-names-coherent-work/objects/TagName.o"
+        ]
+      },
+      "not_in_current_object_set": []
+    },
+    "witness": {
+      "direct_strong_refs": 32,
+      "matched_to_actual_native_objects": {
+        "WebCore::Document::body() const": [
+          "webcore-idl-bindings-work/probe-glib-xslt/Document.o"
+        ],
+        "WebCore::Document::doctype() const": [
+          "webcore-idl-bindings-work/probe-glib-xslt/Document.o"
+        ],
+        "WebCore::Document::setMarkupUnsafe(WTF::String const&, WTF::OptionSet<WebCore::ParserContentPolicy, (WTF::ConcurrencyTag)0>)": [
+          "webcore-idl-bindings-work/probe-glib-xslt/Document.o"
+        ],
+        "WebCore::Element::getAttribute(WebCore::QualifiedName const&) const": [
+          "webcore-idl-bindings-work/probe-glib/Element.o"
+        ],
+        "WebCore::HTMLDocument::HTMLDocument(WebCore::LocalFrame*, WebCore::Settings const&, WTF::URL const&, std::__1::optional<WebCore::ProcessQualified<WTF::UUID> >, WTF::OptionSet<WebCore::DocumentClass, (WTF::ConcurrencyTag)0>, WTF::OptionSet<WebCore::Document::ConstructionFlag, (WTF::ConcurrencyTag)0>)": [
+          "webcore-idl-bindings-work/probe-glib/HTMLDocument.o"
+        ],
+        "WebCore::HTMLNames::bodyTag": [
+          "webcore-names-coherent-work/objects/HTMLNames.o"
+        ],
+        "WebCore::HTMLNames::htmlTag": [
+          "webcore-names-coherent-work/objects/HTMLNames.o"
+        ],
+        "WebCore::HTMLNames::mainTag": [
+          "webcore-names-coherent-work/objects/HTMLNames.o"
+        ],
+        "WebCore::HTMLNames::pTag": [
+          "webcore-names-coherent-work/objects/HTMLNames.o"
+        ],
+        "WebCore::HTMLNames::tableTag": [
+          "webcore-names-coherent-work/objects/HTMLNames.o"
+        ],
+        "WebCore::HTMLNames::tbodyTag": [
+          "webcore-names-coherent-work/objects/HTMLNames.o"
+        ],
+        "WebCore::HTMLNames::tdTag": [
+          "webcore-names-coherent-work/objects/HTMLNames.o"
+        ],
+        "WebCore::HTMLNames::titleAttr": [
+          "webcore-names-coherent-work/objects/HTMLNames.o"
+        ],
+        "WebCore::HTMLNames::trTag": [
+          "webcore-names-coherent-work/objects/HTMLNames.o"
+        ],
+        "WebCore::Node::removedLastRef()": [
+          "webcore-idl-bindings-work/probe-glib/Node.o"
+        ],
+        "WebCore::Node::textContent(bool) const": [
+          "webcore-idl-bindings-work/probe-glib/Node.o"
+        ],
+        "WebCore::ProcessWarming::initializeNames()": [
+          "webcore-dom-witness-work/support/ProcessWarming.o"
+        ],
+        "WebCore::ScriptExecutionContext::addToContextsMap()": [
+          "webcore-dom-witness-work/support-public/ScriptExecutionContext.o"
+        ],
+        "WebCore::Settings::create(WebCore::Page*)": [
+          "webcore-dom-witness-work/support/Settings.o"
+        ],
+        "WebCore::Settings::setLoadsImagesAutomatically(bool)": [
+          "webcore-dom-witness-work/support/Settings.o"
+        ],
+        "WebCore::TreeScope::getElementById(WTF::AtomString const&) const": [
+          "webcore-dom-witness-work/support-public/TreeScope.o"
+        ]
+      },
+      "not_in_current_object_set": [
+        "JSC::initialize()",
+        "WTF::AtomStringImpl::addLiteral(std::__1::span<unsigned char const, 18446744073709551615ul>)",
+        "WTF::StringImpl::createWithoutCopyingNonEmpty(std::__1::span<unsigned char const, 18446744073709551615ul>)",
+        "WTF::StringImpl::destroy(WTF::StringImpl*)",
+        "WTF::URL::URL(WTF::String&&, WTF::URLTextEncoding const*)",
+        "WTF::emptyAtomData",
+        "WTF::equal(WTF::StringImpl const*, std::__1::span<unsigned char const, 18446744073709551615ul>)",
+        "WTF::fastMalloc(unsigned long)",
+        "WTF::initializeMainThread()",
+        "printf",
+        "puts"
+      ]
+    }
+  }
+}
