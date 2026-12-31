@@ -1,0 +1,47 @@
+{
+  "description": "Actual static selected role refuses same-size tampered sealed CA before backend/TCP grant ACK; ordinary real mutable defaults and seal negative controls retained, no production authority claim.",
+  "run": {
+    "trusted_entropy": true,
+    "actions": [
+      {
+        "wait_marker": "[INIT] WING-COHORT: reaped actual roles=3; private endpoints closed",
+        "timeout": 120
+      }
+    ]
+  },
+  "required": [
+    "[INIT] start: PID 1 userspace service manager",
+    "[NET] packet queue driver=e1000",
+    "[INIT] netd: network grant delivered",
+    "[NETD] nic0 DHCPv4 enabled",
+    "[INIT] WING-COHORT: sealed UI started; awaits exact selection",
+    "trusted=ready source=virtio",
+    "WING_TRUST_UI ordinary sealed CA mutation and module path creation denied",
+    "WING_TRUST_UI actual writable default CA config and module cache changed",
+    "WING_TRUST_BASELINE actual mutable default OpenSSL configuration read",
+    "WING_TRUST_BASELINE actual mutable default CA accepted decoy leaf",
+    "WING_TRUST_UI actual baselines reaped, mutable poison config restored",
+    "WING_TRUST_NETWORK sealed CA or pre-init trust refused before backend and grant ACK",
+    "WING_TRUST_UI tampered sealed CA selected role refused before READY",
+    "[INIT] WING-COHORT: reaped actual roles=3; private endpoints closed"
+  ],
+  "forbidden": [
+    "WING_TRUST_FAIL",
+    "WING_COHORT_FIXTURE_FAIL",
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[INIT] PANIC in init",
+    "[INIT] netd: faulted",
+    "[INIT] netd: restart",
+    "WING-COHORT: endpoint close failed; retaining owner for retry",
+    "retirement deadline exceeded; retaining actual child ownership for cleanup",
+    "WING-COHORT: authentic Network role ACK; selected children ready",
+    "WING_COHORT_FIXTURE NET actual TCP socket opened and closed",
+    "WING_COHORT_FIXTURE NET actual scoped grant accepted",
+    "WING_COHORT_FIXTURE UI actual selected auxiliary replies",
+    "WING_TRUST_NETWORK no mutable config; exact sealed CA hash and module isolation",
+    "WING_TRUST_NETWORK real valid certificate accepted; wrong expired unrelated mutable CA rejected",
+    "WING_TRUST_NETWORK real sealed default and per-session TLS database identical",
+    "WING_TRUST_NETWORK strict trust ready before authentic scoped ACK"
+  ]
+}

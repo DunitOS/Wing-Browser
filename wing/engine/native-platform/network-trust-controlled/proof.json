@@ -1,0 +1,787 @@
+{
+  "actual_test_network_elf_sha256": "278e95cd08fa1f80a42d4bd67d68db5c8000049ee86e6616da566e3386603c3d",
+  "actual_test_network_link_map_sha256": "f3f3e77bcc55e0c6a5049c8e88d64f6f28dbe6c762b7e69c58cd291475c554d5",
+  "cases": {
+    "positive": {
+      "embedded_exact_files": {
+        "/app/init": {
+          "sha256": "0d73d424e1d5da204e9c30793679e8604374dc99603398073f2138615e3dc520",
+          "size": 115584
+        },
+        "/boot/kernel.elf": {
+          "sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+          "size": 4997728
+        },
+        "/data/wing-trust/decoy-ca.pem": {
+          "sha256": "a5d2c040151519f766867387b2bc6f91bc93a4f3b661853ba3264f5e6aca63c6",
+          "size": 664
+        },
+        "/data/wing-trust/decoy-leaf.pem": {
+          "sha256": "2df7808ff0c15cfb14f3012d8c4b07cc400fee01a1f1cce3ab39c6b56b1551ab",
+          "size": 709
+        },
+        "/data/wing-trust/expired.pem": {
+          "sha256": "5d94f79de8e2b0899c75b6edc597f197ab6df4a04c569ff303d72f7736e585a4",
+          "size": 2289
+        },
+        "/data/wing-trust/untrusted.pem": {
+          "sha256": "5ed28045091d4cf675226096af3efc237cb6752b5363766362a8b98619866683",
+          "size": 668
+        },
+        "/data/wing-trust/valid.pem": {
+          "sha256": "80eacbf3bc06f7c3ac91528c3ea05d4b66d801b5ad948e51339c780ceaa2876f",
+          "size": 668
+        },
+        "/data/wing-trust/wrong.pem": {
+          "sha256": "f2a952e5f8b25cb076c36486ff08e76f57d26dec1b577174f31c2b8d1d41abee",
+          "size": 660
+        },
+        "/system/boot-services/native-wing-cohort.conf": {
+          "sha256": "326e87a67e635b8bc5de94810119137527f8f34d4bda505940a147725dc454e3",
+          "size": 128
+        },
+        "/system/boot-services/netd.toml": {
+          "sha256": "a1caf9c20fbe6809173a8272f29789ffe558ecd97b0c2d83f8835cd419635a32",
+          "size": 211
+        },
+        "/system/boot-services/wing-trust/ca.pem": {
+          "sha256": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+          "size": 615
+        },
+        "/system/etc/ssl/cert.pem": {
+          "sha256": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+          "size": 615
+        },
+        "/system/etc/ssl/openssl.cnf": {
+          "sha256": "3e178a3355a5319a9566ffbf5d2d1093b70340337455c8d0ae9aaf83b6b535af",
+          "size": 36
+        },
+        "/system/lib/gio/modules/giomodule.cache": {
+          "sha256": "9c7be38a2bb5a9299f2b67e108ff1d0fd32d554bf301ef4158b84a6e8006b0cb",
+          "size": 34
+        },
+        "/system/libexec/netd": {
+          "sha256": "76aecdc64e9530d1fcabfa927886b60ace181e834c59da5a471d1d789b74f022",
+          "size": 379992
+        },
+        "/system/libexec/wing-fixture-net": {
+          "sha256": "278e95cd08fa1f80a42d4bd67d68db5c8000049ee86e6616da566e3386603c3d",
+          "size": 9628960
+        },
+        "/system/libexec/wing-fixture-ui": {
+          "sha256": "fe4910b8a8eb485635f6052a60702ea89a2b6e3ace5f8922b88b7d73190c2556",
+          "size": 76960
+        },
+        "/system/libexec/wing-fixture-web": {
+          "sha256": "e801ccf59a7e7070238c86f1ef945a4c05d8d019a0ccea969a8ce8acd1074193",
+          "size": 72184
+        },
+        "/system/libexec/wing-trust-baseline": {
+          "sha256": "507e1185f4bf33390dc32b32bb517e6d0354909278237b7dc4f268b937fea02f",
+          "size": 8868960
+        },
+        "/system/share/network/defaults.toml": {
+          "sha256": "cb825b92919aacbd5eef19442662d3a87967670a285df96090482d9e3e394cb5",
+          "size": 125
+        }
+      },
+      "forbidden_hits": [],
+      "harness_exit": 0,
+      "iso_sha256": "c875d67d430b8aa7a7c621c4225cae44d7271b8d14e6dd7aeab0d3ae7c29b45b",
+      "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+      "marker_manifest_sha256": "80fd38af7ad2e81b36756d0f517167d25d1174633f8d6042efcaa79560a5b65a",
+      "missing_markers": [],
+      "observed_markers": [
+        "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1 trusted=ready source=virtio",
+        "[STDOUT] [INIT] WING-COHORT: sealed UI started; awaits exact selection",
+        "[STDOUT] WING_TRUST_UI ordinary sealed CA mutation and module path creation denied",
+        "[STDOUT] WING_TRUST_UI actual writable default CA config and module cache changed",
+        "[STDOUT] WING_TRUST_BASELINE actual mutable default OpenSSL configuration read",
+        "[WAIT] pid=5 kind=0 code=0",
+        "[STDOUT] WING_TRUST_BASELINE actual mutable default CA accepted decoy leaf",
+        "[WAIT] pid=6 kind=0 code=0",
+        "[STDOUT] WING_TRUST_UI actual baselines reaped, mutable poison config restored",
+        "[STDOUT] WING_COHORT_FIXTURE UI exact replacement environment",
+        "[STDOUT] WING_COHORT_FIXTURE UI own three typed endpoints, network denied",
+        "[STDOUT] WING_COHORT_FIXTURE WEB exact replacement environment",
+        "[STDOUT] WING_COHORT_FIXTURE WEB own two typed endpoints, network denied",
+        "[STDOUT] [INIT] WING-COHORT: two actual auxiliary children started; scope=2 delivered only to NetworkProcess role",
+        "[STDOUT] WING_TRUST_NETWORK no mutable config; exact sealed CA hash and module isolation",
+        "[STDOUT] WING_TRUST_NETWORK real valid certificate accepted; wrong expired unrelated mutable CA rejected",
+        "[STDOUT] WING_TRUST_NETWORK real sealed default and per-session TLS database identical",
+        "[STDOUT] WING_TRUST_NETWORK strict trust ready before authentic scoped ACK",
+        "[STDOUT] WING_COHORT_FIXTURE NET exact replacement environment",
+        "[STDOUT] WING_COHORT_FIXTURE NET actual TCP socket opened and closed",
+        "[STDOUT] WING_COHORT_FIXTURE NET actual scoped grant accepted, UDP denied, ACK sent",
+        "[STDOUT] [INIT] WING-COHORT: authentic Network role ACK; selected children ready",
+        "[STDOUT] WING_COHORT_FIXTURE NET actual web peer framing",
+        "[STDOUT] WING_COHORT_FIXTURE WEB actual network peer framing",
+        "[STDOUT] WING_COHORT_FIXTURE UI actual selected auxiliary replies",
+        "[WAIT] pid=7 kind=0 code=-9",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=Web kind=0 code=-9",
+        "[WAIT] pid=8 kind=0 code=-9",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=Network kind=0 code=-9",
+        "[STDOUT] WING_COHORT_FIXTURE UI observed real auxiliary reaping",
+        "[WAIT] pid=3 kind=0 code=0",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=UI kind=0 code=0",
+        "[STDOUT] [INIT] WING-COHORT: reaped actual roles=3; private endpoints closed",
+        "[STDOUT] [NETD] DHCP bound 10.0.2.15"
+      ],
+      "observed_unsupported_syscall_sentinels": [
+        {
+          "count": 10,
+          "names": [
+            "__NR_brk"
+          ],
+          "number": 1145307140
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getuid"
+          ],
+          "number": 1145307217
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getgid"
+          ],
+          "number": 1145307219
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_geteuid"
+          ],
+          "number": 1145307222
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getegid"
+          ],
+          "number": 1145307223
+        }
+      ],
+      "raw_serial_sha256": "b21e67f7f483ebba9087dca5629defbb336c5dfb01d58bb9b5e6f1cceca920cb",
+      "reaps": {
+        "Network": {
+          "code": -9,
+          "kind": 0
+        },
+        "UI": {
+          "code": 0,
+          "kind": 0
+        },
+        "Web": {
+          "code": -9,
+          "kind": 0
+        }
+      },
+      "root_archive_sha256": "345b4ed32794bd2f1723e840b06c1bef7f7b6a43d0962e7de438e6e4c078e125",
+      "status": "passed"
+    },
+    "tamper": {
+      "cause": "Actual trust digest refusal before backend/TCP/ACK and Network exit17; ordinary positive Web fixture incorrectly expected data after refusal and emitted generic fixture failure.",
+      "embedded_exact_files": {
+        "/app/init": {
+          "sha256": "0d73d424e1d5da204e9c30793679e8604374dc99603398073f2138615e3dc520",
+          "size": 115584
+        },
+        "/boot/kernel.elf": {
+          "sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+          "size": 4997728
+        },
+        "/data/wing-trust/decoy-ca.pem": {
+          "sha256": "a5d2c040151519f766867387b2bc6f91bc93a4f3b661853ba3264f5e6aca63c6",
+          "size": 664
+        },
+        "/data/wing-trust/decoy-leaf.pem": {
+          "sha256": "2df7808ff0c15cfb14f3012d8c4b07cc400fee01a1f1cce3ab39c6b56b1551ab",
+          "size": 709
+        },
+        "/data/wing-trust/expired.pem": {
+          "sha256": "5d94f79de8e2b0899c75b6edc597f197ab6df4a04c569ff303d72f7736e585a4",
+          "size": 2289
+        },
+        "/data/wing-trust/untrusted.pem": {
+          "sha256": "5ed28045091d4cf675226096af3efc237cb6752b5363766362a8b98619866683",
+          "size": 668
+        },
+        "/data/wing-trust/valid.pem": {
+          "sha256": "80eacbf3bc06f7c3ac91528c3ea05d4b66d801b5ad948e51339c780ceaa2876f",
+          "size": 668
+        },
+        "/data/wing-trust/wrong.pem": {
+          "sha256": "f2a952e5f8b25cb076c36486ff08e76f57d26dec1b577174f31c2b8d1d41abee",
+          "size": 660
+        },
+        "/system/boot-services/native-wing-cohort.conf": {
+          "sha256": "326e87a67e635b8bc5de94810119137527f8f34d4bda505940a147725dc454e3",
+          "size": 128
+        },
+        "/system/boot-services/netd.toml": {
+          "sha256": "a1caf9c20fbe6809173a8272f29789ffe558ecd97b0c2d83f8835cd419635a32",
+          "size": 211
+        },
+        "/system/boot-services/wing-trust/ca.pem": {
+          "sha256": "7ebadc0327d1cb768371871d78c43bea03e367f8c0635438d2f15266ae4e2b70",
+          "size": 615
+        },
+        "/system/etc/ssl/cert.pem": {
+          "sha256": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+          "size": 615
+        },
+        "/system/etc/ssl/openssl.cnf": {
+          "sha256": "3e178a3355a5319a9566ffbf5d2d1093b70340337455c8d0ae9aaf83b6b535af",
+          "size": 36
+        },
+        "/system/lib/gio/modules/giomodule.cache": {
+          "sha256": "9c7be38a2bb5a9299f2b67e108ff1d0fd32d554bf301ef4158b84a6e8006b0cb",
+          "size": 34
+        },
+        "/system/libexec/netd": {
+          "sha256": "76aecdc64e9530d1fcabfa927886b60ace181e834c59da5a471d1d789b74f022",
+          "size": 379992
+        },
+        "/system/libexec/wing-fixture-net": {
+          "sha256": "278e95cd08fa1f80a42d4bd67d68db5c8000049ee86e6616da566e3386603c3d",
+          "size": 9628960
+        },
+        "/system/libexec/wing-fixture-ui": {
+          "sha256": "10baf181d45568b112a7122758895a70a6cf5a8ee47203fb3d2f73d07222236b",
+          "size": 77024
+        },
+        "/system/libexec/wing-fixture-web": {
+          "sha256": "e801ccf59a7e7070238c86f1ef945a4c05d8d019a0ccea969a8ce8acd1074193",
+          "size": 72184
+        },
+        "/system/libexec/wing-trust-baseline": {
+          "sha256": "507e1185f4bf33390dc32b32bb517e6d0354909278237b7dc4f268b937fea02f",
+          "size": 8868960
+        },
+        "/system/share/network/defaults.toml": {
+          "sha256": "cb825b92919aacbd5eef19442662d3a87967670a285df96090482d9e3e394cb5",
+          "size": 125
+        }
+      },
+      "forbidden_hits": [
+        "WING_COHORT_FIXTURE_FAIL"
+      ],
+      "harness_exit": 1,
+      "iso_sha256": "88cd307b4a3589259cc5965db654a11f170b3b8f364361747461af380c9681cd",
+      "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+      "marker_manifest_sha256": "3f3adda7936310d0c3f21bbc5433f2145faa6fca7573f52a4d27a833bee1a089",
+      "missing_markers": [],
+      "observed_markers": [
+        "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1 trusted=ready source=virtio",
+        "[STDOUT] [INIT] WING-COHORT: sealed UI started; awaits exact selection",
+        "[STDOUT] WING_TRUST_UI ordinary sealed CA mutation and module path creation denied",
+        "[STDOUT] WING_TRUST_UI actual writable default CA config and module cache changed",
+        "[STDOUT] WING_TRUST_BASELINE actual mutable default OpenSSL configuration read",
+        "[WAIT] pid=5 kind=0 code=0",
+        "[STDOUT] WING_TRUST_BASELINE actual mutable default CA accepted decoy leaf",
+        "[WAIT] pid=6 kind=0 code=0",
+        "[STDOUT] WING_TRUST_UI actual baselines reaped, mutable poison config restored",
+        "[STDOUT] WING_COHORT_FIXTURE WEB exact replacement environment",
+        "[STDOUT] WING_COHORT_FIXTURE WEB own two typed endpoints, network denied",
+        "[STDOUT] [INIT] WING-COHORT: two actual auxiliary children started; scope=2 delivered only to NetworkProcess role",
+        "[STDOUT] WING_TRUST_NETWORK sealed CA or pre-init trust refused before backend and grant ACK",
+        "[STDOUT] WING_COHORT_FIXTURE_FAIL role=2 line=105 errno=13",
+        "[WAIT] pid=7 kind=0 code=1",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=Web kind=0 code=1",
+        "[WAIT] pid=8 kind=0 code=17",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=Network kind=0 code=17",
+        "[STDOUT] WING_TRUST_UI tampered sealed CA selected role refused before READY",
+        "[WAIT] pid=3 kind=0 code=0",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=UI kind=0 code=0",
+        "[STDOUT] [INIT] WING-COHORT: reaped actual roles=3; private endpoints closed",
+        "[STDOUT] [NETD] DHCP bound 10.0.2.15"
+      ],
+      "observed_unsupported_syscall_sentinels": [
+        {
+          "count": 10,
+          "names": [
+            "__NR_brk"
+          ],
+          "number": 1145307140
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getuid"
+          ],
+          "number": 1145307217
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getgid"
+          ],
+          "number": 1145307219
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_geteuid"
+          ],
+          "number": 1145307222
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getegid"
+          ],
+          "number": 1145307223
+        }
+      ],
+      "raw_serial_sha256": "3f3f3a621164773d40be84194f30e83a9a74eddde00aaae15b36715ae25b1f01",
+      "root_archive_sha256": "54a736a859dff4176ef47bb0dcb5afcbdb23e6b76feef53862a87013991f3350",
+      "status": "failed strict negative harness"
+    },
+    "tamper-web-eof": {
+      "cause": "Negative-specific Web fixture incorrectly requested POLLHUP|POLLERR in poll input; pinned native poll.c rejects with EOPNOTSUPP (95), HUP/ERR are output revents. Web exited1, PID1 retired Network -9 before its hash refusal. No TCP/ACK. No ABI change or removed forbidden marker.",
+      "embedded_exact_files": {
+        "/app/init": {
+          "sha256": "0d73d424e1d5da204e9c30793679e8604374dc99603398073f2138615e3dc520",
+          "size": 115584
+        },
+        "/boot/kernel.elf": {
+          "sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+          "size": 4997728
+        },
+        "/data/wing-trust/decoy-ca.pem": {
+          "sha256": "a5d2c040151519f766867387b2bc6f91bc93a4f3b661853ba3264f5e6aca63c6",
+          "size": 664
+        },
+        "/data/wing-trust/decoy-leaf.pem": {
+          "sha256": "2df7808ff0c15cfb14f3012d8c4b07cc400fee01a1f1cce3ab39c6b56b1551ab",
+          "size": 709
+        },
+        "/data/wing-trust/expired.pem": {
+          "sha256": "5d94f79de8e2b0899c75b6edc597f197ab6df4a04c569ff303d72f7736e585a4",
+          "size": 2289
+        },
+        "/data/wing-trust/untrusted.pem": {
+          "sha256": "5ed28045091d4cf675226096af3efc237cb6752b5363766362a8b98619866683",
+          "size": 668
+        },
+        "/data/wing-trust/valid.pem": {
+          "sha256": "80eacbf3bc06f7c3ac91528c3ea05d4b66d801b5ad948e51339c780ceaa2876f",
+          "size": 668
+        },
+        "/data/wing-trust/wrong.pem": {
+          "sha256": "f2a952e5f8b25cb076c36486ff08e76f57d26dec1b577174f31c2b8d1d41abee",
+          "size": 660
+        },
+        "/system/boot-services/native-wing-cohort.conf": {
+          "sha256": "326e87a67e635b8bc5de94810119137527f8f34d4bda505940a147725dc454e3",
+          "size": 128
+        },
+        "/system/boot-services/netd.toml": {
+          "sha256": "a1caf9c20fbe6809173a8272f29789ffe558ecd97b0c2d83f8835cd419635a32",
+          "size": 211
+        },
+        "/system/boot-services/wing-trust/ca.pem": {
+          "sha256": "7ebadc0327d1cb768371871d78c43bea03e367f8c0635438d2f15266ae4e2b70",
+          "size": 615
+        },
+        "/system/etc/ssl/cert.pem": {
+          "sha256": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+          "size": 615
+        },
+        "/system/etc/ssl/openssl.cnf": {
+          "sha256": "3e178a3355a5319a9566ffbf5d2d1093b70340337455c8d0ae9aaf83b6b535af",
+          "size": 36
+        },
+        "/system/lib/gio/modules/giomodule.cache": {
+          "sha256": "9c7be38a2bb5a9299f2b67e108ff1d0fd32d554bf301ef4158b84a6e8006b0cb",
+          "size": 34
+        },
+        "/system/libexec/netd": {
+          "sha256": "76aecdc64e9530d1fcabfa927886b60ace181e834c59da5a471d1d789b74f022",
+          "size": 379992
+        },
+        "/system/libexec/wing-fixture-net": {
+          "sha256": "278e95cd08fa1f80a42d4bd67d68db5c8000049ee86e6616da566e3386603c3d",
+          "size": 9628960
+        },
+        "/system/libexec/wing-fixture-ui": {
+          "sha256": "10baf181d45568b112a7122758895a70a6cf5a8ee47203fb3d2f73d07222236b",
+          "size": 77024
+        },
+        "/system/libexec/wing-fixture-web": {
+          "sha256": "f94b85de193893544c2679d0852219df2e616019e97da2068a19e59cf0ed91c1",
+          "size": 72304
+        },
+        "/system/libexec/wing-trust-baseline": {
+          "sha256": "507e1185f4bf33390dc32b32bb517e6d0354909278237b7dc4f268b937fea02f",
+          "size": 8868960
+        },
+        "/system/share/network/defaults.toml": {
+          "sha256": "cb825b92919aacbd5eef19442662d3a87967670a285df96090482d9e3e394cb5",
+          "size": 125
+        }
+      },
+      "forbidden_hits": [
+        "WING_COHORT_FIXTURE_FAIL"
+      ],
+      "harness_exit": 1,
+      "iso_sha256": "a565bf0ee3ba0514b3069346620bc49ada2aed74d2c755f123c8526a396804ab",
+      "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+      "marker_manifest_sha256": "67786fcdca8d2db963b94f279e742848525a85791b5c5dc425361c7290d209fe",
+      "missing_markers": [
+        "WING_TRUST_NETWORK sealed CA or pre-init trust refused before backend and grant ACK",
+        "WING_TRUST_WEB actual selected peer EOF, no data or network authority",
+        "[INIT] WING-COHORT: reaped role=Network kind=0 code=17",
+        "[INIT] WING-COHORT: reaped role=Web kind=0 code=0"
+      ],
+      "observed_markers": [
+        "[STDOUT] [INIT] WING-COHORT: sealed UI started; awaits exact selection",
+        "[STDOUT] WING_TRUST_UI ordinary sealed CA mutation and module path creation denied",
+        "[STDOUT] WING_TRUST_UI actual writable default CA config and module cache changed",
+        "[STDOUT] WING_TRUST_BASELINE actual mutable default OpenSSL configuration read",
+        "[WAIT] pid=5 kind=0 code=0",
+        "[STDOUT] WING_TRUST_BASELINE actual mutable default CA accepted decoy leaf",
+        "[WAIT] pid=6 kind=0 code=0",
+        "[STDOUT] WING_TRUST_UI actual baselines reaped, mutable poison config restored",
+        "[STDOUT] WING_COHORT_FIXTURE_FAIL role=2 line=12 errno=95",
+        "[STDOUT] [INIT] WING-COHORT: two actual auxiliary children started; scope=2 delivered only to NetworkProcess role",
+        "[WAIT] pid=7 kind=0 code=1",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=Web kind=0 code=1",
+        "[STDOUT] WING_TRUST_UI tampered sealed CA selected role refused before READY",
+        "[WAIT] pid=8 kind=0 code=-9",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=Network kind=0 code=-9",
+        "[WAIT] pid=3 kind=0 code=0",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=UI kind=0 code=0",
+        "[STDOUT] [INIT] WING-COHORT: reaped actual roles=3; private endpoints closed"
+      ],
+      "observed_unsupported_syscall_sentinels": [
+        {
+          "count": 10,
+          "names": [
+            "__NR_brk"
+          ],
+          "number": 1145307140
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getuid"
+          ],
+          "number": 1145307217
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getgid"
+          ],
+          "number": 1145307219
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_geteuid"
+          ],
+          "number": 1145307222
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getegid"
+          ],
+          "number": 1145307223
+        }
+      ],
+      "raw_serial_sha256": "39d74f19880d928db5b0d54554295aeca5fcdb57664bd76f0a6b6d5cd556153e",
+      "root_archive_sha256": "9b5ceaffdc61d17d7a96e77ea6301c5f75b0f9972074d5656911547d7f04d4eb",
+      "status": "failed strict negative harness"
+    },
+    "tamper-web-nativepoll": {
+      "embedded_exact_files": {
+        "/app/init": {
+          "sha256": "0d73d424e1d5da204e9c30793679e8604374dc99603398073f2138615e3dc520",
+          "size": 115584
+        },
+        "/boot/kernel.elf": {
+          "sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+          "size": 4997728
+        },
+        "/data/wing-trust/decoy-ca.pem": {
+          "sha256": "a5d2c040151519f766867387b2bc6f91bc93a4f3b661853ba3264f5e6aca63c6",
+          "size": 664
+        },
+        "/data/wing-trust/decoy-leaf.pem": {
+          "sha256": "2df7808ff0c15cfb14f3012d8c4b07cc400fee01a1f1cce3ab39c6b56b1551ab",
+          "size": 709
+        },
+        "/data/wing-trust/expired.pem": {
+          "sha256": "5d94f79de8e2b0899c75b6edc597f197ab6df4a04c569ff303d72f7736e585a4",
+          "size": 2289
+        },
+        "/data/wing-trust/untrusted.pem": {
+          "sha256": "5ed28045091d4cf675226096af3efc237cb6752b5363766362a8b98619866683",
+          "size": 668
+        },
+        "/data/wing-trust/valid.pem": {
+          "sha256": "80eacbf3bc06f7c3ac91528c3ea05d4b66d801b5ad948e51339c780ceaa2876f",
+          "size": 668
+        },
+        "/data/wing-trust/wrong.pem": {
+          "sha256": "f2a952e5f8b25cb076c36486ff08e76f57d26dec1b577174f31c2b8d1d41abee",
+          "size": 660
+        },
+        "/system/boot-services/native-wing-cohort.conf": {
+          "sha256": "326e87a67e635b8bc5de94810119137527f8f34d4bda505940a147725dc454e3",
+          "size": 128
+        },
+        "/system/boot-services/netd.toml": {
+          "sha256": "a1caf9c20fbe6809173a8272f29789ffe558ecd97b0c2d83f8835cd419635a32",
+          "size": 211
+        },
+        "/system/boot-services/wing-trust/ca.pem": {
+          "sha256": "7ebadc0327d1cb768371871d78c43bea03e367f8c0635438d2f15266ae4e2b70",
+          "size": 615
+        },
+        "/system/etc/ssl/cert.pem": {
+          "sha256": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+          "size": 615
+        },
+        "/system/etc/ssl/openssl.cnf": {
+          "sha256": "3e178a3355a5319a9566ffbf5d2d1093b70340337455c8d0ae9aaf83b6b535af",
+          "size": 36
+        },
+        "/system/lib/gio/modules/giomodule.cache": {
+          "sha256": "9c7be38a2bb5a9299f2b67e108ff1d0fd32d554bf301ef4158b84a6e8006b0cb",
+          "size": 34
+        },
+        "/system/libexec/netd": {
+          "sha256": "76aecdc64e9530d1fcabfa927886b60ace181e834c59da5a471d1d789b74f022",
+          "size": 379992
+        },
+        "/system/libexec/wing-fixture-net": {
+          "sha256": "278e95cd08fa1f80a42d4bd67d68db5c8000049ee86e6616da566e3386603c3d",
+          "size": 9628960
+        },
+        "/system/libexec/wing-fixture-ui": {
+          "sha256": "10baf181d45568b112a7122758895a70a6cf5a8ee47203fb3d2f73d07222236b",
+          "size": 77024
+        },
+        "/system/libexec/wing-fixture-web": {
+          "sha256": "c3c54fdf2000c4aa857c5a4fc8dab76e86d7c35efb35e960811500c42d166f51",
+          "size": 72304
+        },
+        "/system/libexec/wing-trust-baseline": {
+          "sha256": "507e1185f4bf33390dc32b32bb517e6d0354909278237b7dc4f268b937fea02f",
+          "size": 8868960
+        },
+        "/system/share/network/defaults.toml": {
+          "sha256": "cb825b92919aacbd5eef19442662d3a87967670a285df96090482d9e3e394cb5",
+          "size": 125
+        }
+      },
+      "forbidden_hits": [],
+      "harness_exit": 0,
+      "iso_sha256": "5b3e3d856ccd0df6a76ba88641f8f1d3ba1266957780dfe05dd559187d9bde04",
+      "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+      "marker_manifest_sha256": "67786fcdca8d2db963b94f279e742848525a85791b5c5dc425361c7290d209fe",
+      "missing_markers": [],
+      "observed_markers": [
+        "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1 trusted=ready source=virtio",
+        "[STDOUT] [INIT] WING-COHORT: sealed UI started; awaits exact selection",
+        "[STDOUT] WING_TRUST_UI ordinary sealed CA mutation and module path creation denied",
+        "[STDOUT] WING_TRUST_UI actual writable default CA config and module cache changed",
+        "[STDOUT] WING_TRUST_BASELINE actual mutable default OpenSSL configuration read",
+        "[WAIT] pid=5 kind=0 code=0",
+        "[STDOUT] WING_TRUST_BASELINE actual mutable default CA accepted decoy leaf",
+        "[WAIT] pid=6 kind=0 code=0",
+        "[STDOUT] WING_TRUST_UI actual baselines reaped, mutable poison config restored",
+        "[STDOUT] [INIT] WING-COHORT: two actual auxiliary children started; scope=2 delivered only to NetworkProcess role",
+        "[STDOUT] WING_TRUST_NETWORK sealed CA or pre-init trust refused before backend and grant ACK",
+        "[STDOUT] WING_TRUST_WEB actual selected peer EOF, no data or network authority",
+        "[WAIT] pid=7 kind=0 code=0",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=Web kind=0 code=0",
+        "[WAIT] pid=8 kind=0 code=17",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=Network kind=0 code=17",
+        "[STDOUT] WING_TRUST_UI tampered sealed CA selected role refused before READY",
+        "[WAIT] pid=3 kind=0 code=0",
+        "[STDOUT] [INIT] WING-COHORT: reaped role=UI kind=0 code=0",
+        "[STDOUT] [INIT] WING-COHORT: reaped actual roles=3; private endpoints closed",
+        "[STDOUT] [NETD] DHCP bound 10.0.2.15"
+      ],
+      "observed_unsupported_syscall_sentinels": [
+        {
+          "count": 10,
+          "names": [
+            "__NR_brk"
+          ],
+          "number": 1145307140
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getuid"
+          ],
+          "number": 1145307217
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getgid"
+          ],
+          "number": 1145307219
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_geteuid"
+          ],
+          "number": 1145307222
+        },
+        {
+          "count": 4,
+          "names": [
+            "__NR_getegid"
+          ],
+          "number": 1145307223
+        }
+      ],
+      "raw_serial_sha256": "731723c1b59e3f41aac06e553db0b4437f4ff0cf2e462a8de1e0997ef46d6979",
+      "reaps": {
+        "Network": {
+          "code": 17,
+          "kind": 0
+        },
+        "UI": {
+          "code": 0,
+          "kind": 0
+        },
+        "Web": {
+          "code": 0,
+          "kind": 0
+        }
+      },
+      "root_archive_sha256": "3b2d5013210027155c2541dde22c0ee01750c3331c6b106a0ebbfbe6fc05df06",
+      "status": "passed strict negative"
+    }
+  },
+  "corrected_feature_init_sha256": "0d73d424e1d5da204e9c30793679e8604374dc99603398073f2138615e3dc520",
+  "date": "2026-12-31",
+  "fixture_init_array": {
+    "actual_network_elf_constructors": [
+      {
+        "address": "0x401780",
+        "archive_member": "libgobject-2.0.a(gtype.c.o)",
+        "symbol": "gobject_init_ctor"
+      },
+      {
+        "address": "0x401970",
+        "archive_member": "libglib-2.0.a(glib-init.c.o)",
+        "symbol": "glib_init_ctor"
+      }
+    ],
+    "scope": "Actual static test ELF has only these two init_array entries; positive control demonstrates decoy config ignored. Final real WebKit static role .init_array and full pre-main/crypto call graph are not attested by this fixture."
+  },
+  "format": 1,
+  "limitations": [
+    "Actual PID1 delivers existing scope2 grant to selected static fixture Network before its trust guard. The child does not use/select that grant for TCP or issue ready ACK until actual trust initialization succeeds. Tamper demonstrates refusal exit17/no actual TCP/ACK, NOT withheld grant delivery. No new authority or UI/Web grant.",
+    "Stock Live MemFS seals all archive-backed /system/boot-services descendants and ancestor system rename. Explicit actual ordinary mutation/creation denied in both successful controls. Do not generalize to installed boot policy or mutable dynamic dependency closure.",
+    "OpenSSL 3.5.10 automatic config RUN_ONCE is sticky only when NO_LOAD_CONFIG happens first. Actual original GIO default reads mutable X509_STORE_set_default_paths, explicit file-backed DB loads only pinned path. Later explicit CONF_modules_load_file/OSSL_LIB_CTX_load_config would be separate policy; real WebKit early constructors, provider and all selected IPC/session/TLS settings need separate audit.",
+    "Actual current GLib g_check_setuid uses getauxval(AT_SECURE). AT_SECURE zero is module-path override precondition, not proof of POSIX identity or authority. Real unsupported UID/GID calls remain (see per-run counts); OpenSSL fallback UID/GID comparison cannot attest security. No fake identity. brk diagnostics have actual mallocng mmap fallback.",
+    "Actual positive controlled verification uses real Dunit CA1 and stock cert fixtures, plus independently generated local decoy CA and leaf. Test-only public PEM bytes included, no private keys or production roots installed. Existing genuine public bundle only pinned/compile/staged candidate.",
+    "Final real linked WPE static Network role, authenticated app-level Web/Network peer protocol, strict TLS IPC admission, immutable dynamic closure if dynamic, actual public HTTPS/page/render/media/screenshot are separate gates."
+  ],
+  "musl_gitlink": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+  "native_facade_object_sha256": "55a8b733db8fbc343a6f9fad69dc69de117ebb58ebdadf1963991e7d8d7c58b5",
+  "native_sdk_libc_sha256": "eb29b923b8aa88ef19c141c26805a790a09a7e25929e4aa4237f76b35d2fcd53",
+  "os_exact_env_published_commit": "4383845bdfcfce1953cf0ca70bbd445d3cd2f291",
+  "public_ca_candidate": {
+    "actual_download_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+    "actual_stage_public_ca_script_exit": 0,
+    "candidate_sealed_file_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+    "certificate_count": 113,
+    "license": "MPL-2.0",
+    "no_test_ca_in_production": true,
+    "official_source": "https://curl.se/ca/cacert.pem (curl CA Extract Mozilla public bundle dated December 3 2026)",
+    "scope": "Official bytes/hash/count, host PEM parse and exact non-activating isolated archive candidate path only; no native public verification or trust store installation.",
+    "sidecar_actual_digest_match": true,
+    "size": 189475,
+    "upstream_sidecar_sha256": "abdc9f28737f185fd8390d63b2efa9f089339b482bfffaccddd538c2c1d314cf"
+  },
+  "scope": "Native controlled static selected role trust fixture only. No production selected WebKit NetworkProcess, browser, real Internet or global trust authorization.",
+  "source_builder_replay": {
+    "actual_embedded_overlay_files_byte_identical": {
+      "positive": {
+        "/app/init": "0d73d424e1d5da204e9c30793679e8604374dc99603398073f2138615e3dc520",
+        "/data/wing-trust/decoy-ca.pem": "a5d2c040151519f766867387b2bc6f91bc93a4f3b661853ba3264f5e6aca63c6",
+        "/data/wing-trust/decoy-leaf.pem": "2df7808ff0c15cfb14f3012d8c4b07cc400fee01a1f1cce3ab39c6b56b1551ab",
+        "/data/wing-trust/expired.pem": "5d94f79de8e2b0899c75b6edc597f197ab6df4a04c569ff303d72f7736e585a4",
+        "/data/wing-trust/untrusted.pem": "5ed28045091d4cf675226096af3efc237cb6752b5363766362a8b98619866683",
+        "/data/wing-trust/valid.pem": "80eacbf3bc06f7c3ac91528c3ea05d4b66d801b5ad948e51339c780ceaa2876f",
+        "/data/wing-trust/wrong.pem": "f2a952e5f8b25cb076c36486ff08e76f57d26dec1b577174f31c2b8d1d41abee",
+        "/system/boot-services/native-wing-cohort.conf": "326e87a67e635b8bc5de94810119137527f8f34d4bda505940a147725dc454e3",
+        "/system/boot-services/netd.toml": "a1caf9c20fbe6809173a8272f29789ffe558ecd97b0c2d83f8835cd419635a32",
+        "/system/boot-services/wing-trust/ca.pem": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+        "/system/etc/ssl/cert.pem": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+        "/system/etc/ssl/openssl.cnf": "3e178a3355a5319a9566ffbf5d2d1093b70340337455c8d0ae9aaf83b6b535af",
+        "/system/lib/gio/modules/giomodule.cache": "9c7be38a2bb5a9299f2b67e108ff1d0fd32d554bf301ef4158b84a6e8006b0cb",
+        "/system/libexec/netd": "76aecdc64e9530d1fcabfa927886b60ace181e834c59da5a471d1d789b74f022",
+        "/system/libexec/wing-fixture-net": "278e95cd08fa1f80a42d4bd67d68db5c8000049ee86e6616da566e3386603c3d",
+        "/system/libexec/wing-fixture-ui": "fe4910b8a8eb485635f6052a60702ea89a2b6e3ace5f8922b88b7d73190c2556",
+        "/system/libexec/wing-fixture-web": "e801ccf59a7e7070238c86f1ef945a4c05d8d019a0ccea969a8ce8acd1074193",
+        "/system/libexec/wing-trust-baseline": "507e1185f4bf33390dc32b32bb517e6d0354909278237b7dc4f268b937fea02f",
+        "/system/share/network/defaults.toml": "cb825b92919aacbd5eef19442662d3a87967670a285df96090482d9e3e394cb5"
+      },
+      "tamper": {
+        "/app/init": "0d73d424e1d5da204e9c30793679e8604374dc99603398073f2138615e3dc520",
+        "/data/wing-trust/decoy-ca.pem": "a5d2c040151519f766867387b2bc6f91bc93a4f3b661853ba3264f5e6aca63c6",
+        "/data/wing-trust/decoy-leaf.pem": "2df7808ff0c15cfb14f3012d8c4b07cc400fee01a1f1cce3ab39c6b56b1551ab",
+        "/data/wing-trust/expired.pem": "5d94f79de8e2b0899c75b6edc597f197ab6df4a04c569ff303d72f7736e585a4",
+        "/data/wing-trust/untrusted.pem": "5ed28045091d4cf675226096af3efc237cb6752b5363766362a8b98619866683",
+        "/data/wing-trust/valid.pem": "80eacbf3bc06f7c3ac91528c3ea05d4b66d801b5ad948e51339c780ceaa2876f",
+        "/data/wing-trust/wrong.pem": "f2a952e5f8b25cb076c36486ff08e76f57d26dec1b577174f31c2b8d1d41abee",
+        "/system/boot-services/native-wing-cohort.conf": "326e87a67e635b8bc5de94810119137527f8f34d4bda505940a147725dc454e3",
+        "/system/boot-services/netd.toml": "a1caf9c20fbe6809173a8272f29789ffe558ecd97b0c2d83f8835cd419635a32",
+        "/system/boot-services/wing-trust/ca.pem": "7ebadc0327d1cb768371871d78c43bea03e367f8c0635438d2f15266ae4e2b70",
+        "/system/etc/ssl/cert.pem": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+        "/system/etc/ssl/openssl.cnf": "3e178a3355a5319a9566ffbf5d2d1093b70340337455c8d0ae9aaf83b6b535af",
+        "/system/lib/gio/modules/giomodule.cache": "9c7be38a2bb5a9299f2b67e108ff1d0fd32d554bf301ef4158b84a6e8006b0cb",
+        "/system/libexec/netd": "76aecdc64e9530d1fcabfa927886b60ace181e834c59da5a471d1d789b74f022",
+        "/system/libexec/wing-fixture-net": "278e95cd08fa1f80a42d4bd67d68db5c8000049ee86e6616da566e3386603c3d",
+        "/system/libexec/wing-fixture-ui": "10baf181d45568b112a7122758895a70a6cf5a8ee47203fb3d2f73d07222236b",
+        "/system/libexec/wing-fixture-web": "c3c54fdf2000c4aa857c5a4fc8dab76e86d7c35efb35e960811500c42d166f51",
+        "/system/libexec/wing-trust-baseline": "507e1185f4bf33390dc32b32bb517e6d0354909278237b7dc4f268b937fea02f",
+        "/system/share/network/defaults.toml": "cb825b92919aacbd5eef19442662d3a87967670a285df96090482d9e3e394cb5"
+      }
+    },
+    "exit": 0,
+    "host_gcc_runtime_member_count": 0,
+    "native_elf_checks": true,
+    "production_pin_object_compile_only": true,
+    "production_pin_object_sha256": "8af82e36ac15d0e05d7d75ef299e6b3df0144e3196207709508ec499c8624c6c",
+    "scope": "Every actual embedded overlay file of final positive and final corrected negative byte-identical to independent source builder output; no rebuilt kernel/ISO equality claim."
+  },
+  "source_sha256": {
+    "README.md": "3cbbd770d72378e781d65aeaa23a22f185c016a00c3110f2e04d3d9d36ee3085",
+    "build.sh": "73b3bd474c2115ecc9dec3c3ed751615d5b6e1cd23b225e16d05124576cd4d63",
+    "dunit-network-trust.c": "d5aa8fba9947b24d38e14641a1fe3068c9ee5a310cd8f387e4c10d1b06072237",
+    "dunit-network-trust.h": "a3011fd151515b940dfb4a77bc3859bb750ed25b9bb118973b90a0db5265efcc",
+    "inputs.json": "c0f84db230c047a1eda5069c7e63191ab66704f4c9a0c49fa73c89beecd3226b",
+    "positive-markers.json": "80fd38af7ad2e81b36756d0f517167d25d1174633f8d6042efcaa79560a5b65a",
+    "stage-public-ca.sh": "4f48b082332e42e512afb6bbf399d821d2070cf61d7522e308a0e93bc028c98c",
+    "tamper-first-failed-markers.json": "3f3adda7936310d0c3f21bbc5433f2145faa6fca7573f52a4d27a833bee1a089",
+    "tamper-markers.json": "67786fcdca8d2db963b94f279e742848525a85791b5c5dc425361c7290d209fe",
+    "test-public/decoy-ca.pem": "a5d2c040151519f766867387b2bc6f91bc93a4f3b661853ba3264f5e6aca63c6",
+    "test-public/decoy-extensions.cnf": "22b318d15bed7752a7e8bba396abf3d7cc7d1a522d51d265a44d419cf3329ef9",
+    "test-public/decoy-leaf.pem": "2df7808ff0c15cfb14f3012d8c4b07cc400fee01a1f1cce3ab39c6b56b1551ab",
+    "test-public/generate-decoy.sh": "60d2400c768d2ecf577cf65e56936611370f8995c456babd61a15a2c57e56543",
+    "trust-baseline.c": "28b2cb1949e22cd22b4e191a30969c314f9e92e50d81b3c072c42cfaf694ea2d",
+    "trust-cohort-network.c": "74a9e21acad5e485ffa38f5f1d86f34e5cb090aa6d446611c2e874433fce222f",
+    "trust-cohort-ui.c": "5b2266513219177fe832a9bca04059c8d33c809969e795bdad987cc58baa67c6",
+    "trust-cohort-web-tamper.c": "4e3bc306b7b7410cccf69f1c9a4470f049553cd401a70032138e9809fd3ee519",
+    "verify-chain.h": "c59802377959edc41410fd5b2fba553214bc94bc99dca36a686430185e6898b9"
+  },
+  "status": "passed",
+  "wing_publication_base": "a608572de3208031ebc7b0ef394170cb31558f22"
+}

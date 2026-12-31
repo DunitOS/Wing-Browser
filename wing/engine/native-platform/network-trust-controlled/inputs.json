@@ -1,0 +1,154 @@
+{
+  "exact_test_outputs": {
+    "positive-overlay/app/init": "0d73d424e1d5da204e9c30793679e8604374dc99603398073f2138615e3dc520",
+    "positive-overlay/data/wing-trust/decoy-ca.pem": "a5d2c040151519f766867387b2bc6f91bc93a4f3b661853ba3264f5e6aca63c6",
+    "positive-overlay/data/wing-trust/decoy-leaf.pem": "2df7808ff0c15cfb14f3012d8c4b07cc400fee01a1f1cce3ab39c6b56b1551ab",
+    "positive-overlay/data/wing-trust/expired.pem": "5d94f79de8e2b0899c75b6edc597f197ab6df4a04c569ff303d72f7736e585a4",
+    "positive-overlay/data/wing-trust/untrusted.pem": "5ed28045091d4cf675226096af3efc237cb6752b5363766362a8b98619866683",
+    "positive-overlay/data/wing-trust/valid.pem": "80eacbf3bc06f7c3ac91528c3ea05d4b66d801b5ad948e51339c780ceaa2876f",
+    "positive-overlay/data/wing-trust/wrong.pem": "f2a952e5f8b25cb076c36486ff08e76f57d26dec1b577174f31c2b8d1d41abee",
+    "positive-overlay/system/boot-services/native-wing-cohort.conf": "326e87a67e635b8bc5de94810119137527f8f34d4bda505940a147725dc454e3",
+    "positive-overlay/system/boot-services/wing-trust/ca.pem": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+    "positive-overlay/system/etc/ssl/cert.pem": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+    "positive-overlay/system/etc/ssl/openssl.cnf": "3e178a3355a5319a9566ffbf5d2d1093b70340337455c8d0ae9aaf83b6b535af",
+    "positive-overlay/system/lib/gio/modules/giomodule.cache": "9c7be38a2bb5a9299f2b67e108ff1d0fd32d554bf301ef4158b84a6e8006b0cb",
+    "positive-overlay/system/libexec/wing-fixture-net": "278e95cd08fa1f80a42d4bd67d68db5c8000049ee86e6616da566e3386603c3d",
+    "positive-overlay/system/libexec/wing-fixture-ui": "fe4910b8a8eb485635f6052a60702ea89a2b6e3ace5f8922b88b7d73190c2556",
+    "positive-overlay/system/libexec/wing-fixture-web": "e801ccf59a7e7070238c86f1ef945a4c05d8d019a0ccea969a8ce8acd1074193",
+    "positive-overlay/system/libexec/wing-trust-baseline": "507e1185f4bf33390dc32b32bb517e6d0354909278237b7dc4f268b937fea02f",
+    "production-trust.o": "8af82e36ac15d0e05d7d75ef299e6b3df0144e3196207709508ec499c8624c6c",
+    "tamper-overlay/app/init": "0d73d424e1d5da204e9c30793679e8604374dc99603398073f2138615e3dc520",
+    "tamper-overlay/data/wing-trust/decoy-ca.pem": "a5d2c040151519f766867387b2bc6f91bc93a4f3b661853ba3264f5e6aca63c6",
+    "tamper-overlay/data/wing-trust/decoy-leaf.pem": "2df7808ff0c15cfb14f3012d8c4b07cc400fee01a1f1cce3ab39c6b56b1551ab",
+    "tamper-overlay/data/wing-trust/expired.pem": "5d94f79de8e2b0899c75b6edc597f197ab6df4a04c569ff303d72f7736e585a4",
+    "tamper-overlay/data/wing-trust/untrusted.pem": "5ed28045091d4cf675226096af3efc237cb6752b5363766362a8b98619866683",
+    "tamper-overlay/data/wing-trust/valid.pem": "80eacbf3bc06f7c3ac91528c3ea05d4b66d801b5ad948e51339c780ceaa2876f",
+    "tamper-overlay/data/wing-trust/wrong.pem": "f2a952e5f8b25cb076c36486ff08e76f57d26dec1b577174f31c2b8d1d41abee",
+    "tamper-overlay/system/boot-services/native-wing-cohort.conf": "326e87a67e635b8bc5de94810119137527f8f34d4bda505940a147725dc454e3",
+    "tamper-overlay/system/boot-services/wing-trust/ca.pem": "7ebadc0327d1cb768371871d78c43bea03e367f8c0635438d2f15266ae4e2b70",
+    "tamper-overlay/system/etc/ssl/cert.pem": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+    "tamper-overlay/system/etc/ssl/openssl.cnf": "3e178a3355a5319a9566ffbf5d2d1093b70340337455c8d0ae9aaf83b6b535af",
+    "tamper-overlay/system/lib/gio/modules/giomodule.cache": "9c7be38a2bb5a9299f2b67e108ff1d0fd32d554bf301ef4158b84a6e8006b0cb",
+    "tamper-overlay/system/libexec/wing-fixture-net": "278e95cd08fa1f80a42d4bd67d68db5c8000049ee86e6616da566e3386603c3d",
+    "tamper-overlay/system/libexec/wing-fixture-ui": "10baf181d45568b112a7122758895a70a6cf5a8ee47203fb3d2f73d07222236b",
+    "tamper-overlay/system/libexec/wing-fixture-web": "c3c54fdf2000c4aa857c5a4fc8dab76e86d7c35efb35e960811500c42d166f51",
+    "tamper-overlay/system/libexec/wing-trust-baseline": "507e1185f4bf33390dc32b32bb517e6d0354909278237b7dc4f268b937fea02f"
+  },
+  "format": 1,
+  "ordered_native_link_archives": [
+    {
+      "name": "libsoup-3.0-candidate-nodebug.a",
+      "sha256": "279cb7630db7debc62ddce19a8fe4b2eb3a1c0724a0e0b2e15c2a37ea5543fcb",
+      "size": 1645634
+    },
+    {
+      "name": "libgioopenssl-candidate-nodebug.a",
+      "sha256": "ab27565eafdf060f67b3bf98e713d3ebaeb321420b496781878913d95c307a98",
+      "size": 297582
+    },
+    {
+      "name": "libssl.a",
+      "sha256": "c7db36f6da732915685b45d3dac396b06d9b64df94529bd5b119eade5e111b1b",
+      "size": 1948968
+    },
+    {
+      "name": "libcrypto.a",
+      "sha256": "610912d3ab43aa3f8d4266a75e332180e1c65e868f19a1291ad1b1256e9f5e76",
+      "size": 9733302
+    },
+    {
+      "name": "libgio-2.0.a",
+      "sha256": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+      "size": 4553700
+    },
+    {
+      "name": "libgobject-2.0.a",
+      "sha256": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+      "size": 767232
+    },
+    {
+      "name": "libgmodule-2.0.a",
+      "sha256": "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b",
+      "size": 17446
+    },
+    {
+      "name": "libglib-2.0.a",
+      "sha256": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+      "size": 2393502
+    },
+    {
+      "name": "libffi-call.a",
+      "sha256": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf",
+      "size": 24400
+    },
+    {
+      "name": "libpcre2-8.a",
+      "sha256": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+      "size": 585834
+    },
+    {
+      "name": "libz.a",
+      "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+      "size": 143430
+    },
+    {
+      "name": "libnghttp2.a",
+      "sha256": "f997391d598dfbf3bf3b8464d3a2879ad15267e6b7ce328f1f9f3a52ef5290a3",
+      "size": 368036
+    },
+    {
+      "name": "libsqlite3.a",
+      "sha256": "12f48dd58e6c5097bfea49a0710cdaad50a5e18f1183d1c104da5e988364d1ac",
+      "size": 1856990
+    },
+    {
+      "name": "libpsl.a",
+      "sha256": "ce84096c418657b1054badecca66df9a75dd17f33da5970a56b3abb92c5f97c6",
+      "size": 80244
+    },
+    {
+      "name": "libicuuc.a",
+      "sha256": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435",
+      "size": 3786992
+    },
+    {
+      "name": "libicudata.a",
+      "sha256": "0fb30f9583288c3e7bffd06e945f840fdfa3b3f41139bc6b8b2c0cac369beac9",
+      "size": 33558868
+    },
+    {
+      "name": "libc++.a",
+      "sha256": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39",
+      "size": 1844518
+    },
+    {
+      "name": "libc++abi.a",
+      "sha256": "ae6fec1c62d92153f81074df3fb2945c51db8c2fce8034fa449456ef784e459b",
+      "size": 707732
+    },
+    {
+      "name": "libunwind.a",
+      "sha256": "e6ea0898d5f4bc31c1dd1fcd448398fa97a97667bfe9e22476fa8fdd64e58803",
+      "size": 125418
+    },
+    {
+      "name": "libatomic.a",
+      "sha256": "74aabdc78d5679ea6a229850c939ab3057572fb88d250d3cacd77f662542528c",
+      "size": 23204
+    },
+    {
+      "name": "libclang_rt.builtins-x86_64.a",
+      "sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+      "size": 233936
+    }
+  ],
+  "production_public_ca": {
+    "candidate_only": true,
+    "certificates": 113,
+    "license": "MPL-2.0",
+    "size": 189475,
+    "source": "https://curl.se/ca/cacert.pem (curl CA Extract Mozilla bundle dated Dec 3 2026, actual upstream sidecar SHA256 matched at acquisition)",
+    "source_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12"
+  },
+  "scope": "Exact isolated native developer trust fixtures, not production activation or public HTTPS"
+}
