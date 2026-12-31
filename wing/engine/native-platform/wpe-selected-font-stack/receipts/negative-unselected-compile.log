@@ -1,0 +1,4 @@
+OUT/dunit-selected-main-stack.cpp:4:2: error: "Dunit selected executable stack request requires the native private cohort profile"
+    4 | #error "Dunit selected executable stack request requires the native private cohort profile"
+      |  ^
+1 error generated.

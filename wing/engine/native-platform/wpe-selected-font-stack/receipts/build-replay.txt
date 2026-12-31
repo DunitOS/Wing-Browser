@@ -1,0 +1,24 @@
+libfontconfig.a: OK
+libfreetype.a: OK
+libexpat.a: OK
+libz.a: OK
+libglib-2.0.a: OK
+libpcre2-8.a: OK
+target-cc: OK
+target-cxx: OK
+abi/include/dunit/main-stack.h: OK
+assets/fonts/DejaVuSans.ttf: OK
+assets/fonts/DejaVuSansMono.ttf: OK
+assets/fonts/DejaVu-LICENSE.txt: OK
+[ELF] OK OUT/font-profile-check loads=4 symbols=6820
+[ELF] OK OUT/main-stack-note-witness loads=4 symbols=194
+[DUNIT-SELECTED-STACK] PASS OUT/main-stack-note-witness note_phdr=8 requested=1048576 sha256=465e58bd0c39119db33f9d9c2cea50d4c9b0b67b6d3123bba733f65f9611460a
+font-profile-check: OK
+dunit-selected-main-stack.o: OK
+main-stack-note-witness: OK
+no-note-negative: OK
+duplicate-note-negative: OK
+overlay.sha256: OK
+negative-tampered.sha256: OK
+negative-missing.sha256: OK
+Exact native probes and three immutable developer overlays built. Guest execution uses the official DunitOS QEMU harness separately.

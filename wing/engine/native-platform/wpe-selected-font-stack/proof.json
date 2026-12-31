@@ -1,0 +1,148 @@
+{
+  "scope": "native standalone selected visual font profile, no full WebKit/GUI/page; executable-only stack note metadata host-link gate, main-stack guest witness not executed",
+  "target": "x86_64-unknown-dunit, actual native Dunit musl, Clang/LLD 23.1.5",
+  "os_commit": "868e9823d0c42a07306f1f6e85285a196ccbe063",
+  "musl_gitlink": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+  "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+  "fontconfig_upstream_version": "2.19.0",
+  "fontconfig_upstream_archive_sha256": "726aa8ef573c08ae3a721ed537dea45070bd23f531b369a5b65034f4e3553227",
+  "asset_history_commit": "6468330d595b34e7cfd1b6bc5880ee0a36bfa669",
+  "font_assets": {
+    "DejaVuSans.ttf": {
+      "bytes": 759720,
+      "sha256": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c"
+    },
+    "DejaVuSansMono.ttf": {
+      "bytes": 343140,
+      "sha256": "b5babc084554ebdd142fe099d8b7c573ff161738bca913723d3e84f5c3df1c78"
+    },
+    "DejaVu-LICENSE.txt": {
+      "bytes": 8816,
+      "sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93"
+    }
+  },
+  "font_linked_elf": {
+    "bytes": 2626808,
+    "sha256": "aaee84d92a10e1c3a8d6773a51dc270d997bc5fbc64c4e7faa94a6d4fa71e7e1",
+    "official_elf_check": "PASS 4 LOAD 6820 symbols",
+    "type": "ET_EXEC static"
+  },
+  "font_guest": {
+    "official_harness_all_three_exit": 0,
+    "stock_default": {
+      "FcInit_result": 1,
+      "config": "missing",
+      "system_fonts": 0,
+      "app_fonts": 0
+    },
+    "positive": {
+      "iso_sha256": "48501e4bff6cc4ca533fe6211da7db752d746442698bb8304a45b0b6ef0f57eb",
+      "archive_sha256": "ee725ba990ef32878cdab583fe29654a5c8a6a36642cd688a6c284d3ac251fb5",
+      "serial_sha256": "a696a7c18514b5bcd67a2a5d6e4246ee084e0d345c78846411683edc2ea963b2",
+      "glyph_pixels": {
+        "DejaVu Sans": 245,
+        "DejaVu Sans Mono": 211
+      },
+      "fnv64": {
+        "DejaVu Sans": "27f81be142074274",
+        "DejaVu Sans Mono": "b3bc2d3a4147f965"
+      },
+      "stock_default_exit": 0,
+      "profile_exit": 0,
+      "vfs_clean_both": true
+    },
+    "negative_tampered": {
+      "iso_sha256": "6aaa66723bd35ed96f911dab5afccdba1dfaa5f8688bc8005ae0ee41f18b7b8d",
+      "archive_sha256": "45a380240ba6696f95efdeb905283a6dc7fe3c1fb1a8e1927681c1fe117c2a23",
+      "serial_sha256": "f16f3cb383ec2ca45b13f0544e26b84ac528011410c049d48cb6a289e899024a",
+      "tampered_mono_sha256": "0fff79b4b00c66186e4be59ee2863d190fcf05e1471bb7bef2e7d95729d62e9f",
+      "same_size": 343140,
+      "guest_exit": 0,
+      "vfs_clean": true
+    },
+    "negative_missing": {
+      "iso_sha256": "424765d41fa39f5570c4e92f057c49042a330fcbd955a8af1344a840275bcfef",
+      "archive_sha256": "8243520985e12c5d9c523e704a02ea96901d8d69d4242a5b5782dd6a5e53ec76",
+      "serial_sha256": "ec0cd424e63fb33b0c8aba32f1b5a2c18577a08b975cc4ee12b4abe85f965a1c",
+      "mono_asset": "ABSENT",
+      "guest_exit": 0,
+      "vfs_clean": true
+    },
+    "all_missing_forbidden_markers": [],
+    "sentinel_diagnostics_retained": {
+      "1145307140": "native musl unsupported brk",
+      "1145307204": "native musl unsupported readlink"
+    }
+  },
+  "stack_note_link": {
+    "abi_header_sha256": "f725daee537e2a08f5ae0b5e09cd788664d3a2f03b8fc8d40708b71577c6f266",
+    "actual_note_object_sha256": "ed65de535c6862e087cc01b1a767694753e8bd48f3083525039b21523baed032",
+    "actual_et_exec_sha256": "465e58bd0c39119db33f9d9c2cea50d4c9b0b67b6d3123bba733f65f9611460a",
+    "bytes": 45552,
+    "official_elf_check": "PASS 4 LOAD 194 symbols",
+    "actual_notes": 1,
+    "type_hex": "0x4453544b",
+    "name": "DUNIT\\0",
+    "namesz": 6,
+    "descsz": 16,
+    "version": 1,
+    "reserved": 0,
+    "requested_bytes": 1048576,
+    "gnu_stack": "RW non-executing",
+    "unselected_compile_exit": 1,
+    "negative_controls": {
+      "none": {
+        "sha256": "662917c21c62cd933faccbf4fdcc2ce138f626a8c9c7378ce9fdd512a2165480",
+        "recognized_notes": 0,
+        "verifier_rejected": true
+      },
+      "duplicate": {
+        "sha256": "a4c73a2929b75be8fab4c70e9645f4d70e453801fdcaccef63cbd54bfa7eac20",
+        "recognized_notes": 2,
+        "verifier_rejected": true
+      }
+    },
+    "guest_witness": "not executed"
+  },
+  "replay_build_clean_output_exit": 0,
+  "replay_exact_all_five_elf_object_hashes": true,
+  "replay_exact_three_overlay_manifests": true,
+  "raw_log_hashes_before_host_path_normalization": {
+    "note-object-readelf.log": "75ad5129ed39cf3510fc08bfe46d88570ac2a7680e64658c4489970ac35b6dd5",
+    "note-executable-readelf.log": "75ad5129ed39cf3510fc08bfe46d88570ac2a7680e64658c4489970ac35b6dd5",
+    "note-executable-phdr.log": "013bcba197602aa4cc00210cf92b145827cc71a4d5e09ea1527608f3c7a8c39e",
+    "note-verifier-positive.log": "c4b77e6d0f46dce5debdfd0d599294867b6261c4f16775e236e07d1685e71a0d",
+    "note-verifier-negative.log": "f5371ba20952ad925dd3aed2e87564701310ce01f54e659465e67d0e0ba007e9",
+    "negative-unselected-compile.log": "127a7c9eddf1a695cc350832e65397e344a61aeab2df14b6c98db6769799fdab",
+    "publication-build-replay.log": "faa2b0582eaa8958abcfaf0e831f55cbb3a69142c1ee83665ae3b30bbd6970a7",
+    "qemu-positive-command": "c9d412d5edae24124e08115b5d88ca213af03cf2f6336156640c6a96d841a978",
+    "qemu-negative-tampered-command": "32a2d10b83fe678d665ceeae24c51e59ef476d264f248fff34820f176b9a7e09",
+    "qemu-negative-missing-command": "c26059377d0634793ed85c87c67b66abe692946cbfd49f42fac330752b2ff302"
+  },
+  "files_sha256": {
+    "README.md": "7d0e51e0059a595f2f64b75b356004ce80c7ba026409ba8e2434a4a6e8e03dd5",
+    "build-probes.sh": "7d6f06910e5384a884bb0d78be0c5c5fd6e0223d7c83b68ad4123b4442479d56",
+    "dunit-selected-main-stack.cpp": "45985ea0572d83f44e94bbdb649cba16a9cedc262b01e6c49bf3296ba3f40b35",
+    "dunit-wing-fonts.c": "8709548061f918b6c20b32c78f5bfc69bd28fb8ae84784a22b80548601cdfb58",
+    "dunit-wing-fonts.h": "08b5db09b56c3b535a9242c8b06c366c042c34f9533073b7678bc88f5e872fa3",
+    "font-profile-check.c": "784917787584a7b0f68d1844114eb6992d211d6936970c936a117c2a024e4296",
+    "main-stack-note-witness.c": "51193d6cca587bab0527ffcacce75380cedabf73dda3d7ffc3348554e63060ef",
+    "negative-missing-markers.json": "3c95ca8df19126a7a048599567989a6a7bf275c36f10a1b69c7cadbe9933be2b",
+    "negative-tampered-markers.json": "5517a6a51621fcaf66817696ebbd5d1fbd34ccb6695a94e76969a213e85c5b21",
+    "positive-markers.json": "3b176f52e4800e9808866ae93506705660c49f63f14434128af75c343fa100a1",
+    "receipts/build-replay.txt": "f2cb3fd2a55ba0126dd68588d0433787c8cb7294918dbe2827d1a7690cf18d50",
+    "receipts/font-negative-missing-command.txt": "4c54e5dce16e13e8984020311fc406b3299abc720b0a3f73b1bdd45c2010f5ee",
+    "receipts/font-negative-missing.txt": "9fa850268f5d209acd1aa0051eabf8c943b2e5ab7e0ff3cd4339b75445746521",
+    "receipts/font-negative-tampered-command.txt": "2d445141d89b93b8b987ba136aea8c0a0976f0bfd0ef1d7779259435487c3f02",
+    "receipts/font-negative-tampered.txt": "749c7ffd38ba90105f358d6b96b59b3d128cdeb826ef52c01975aa08099bd5ee",
+    "receipts/font-positive-command.txt": "16645eb470f36be296bf52cf8bdeede7d01c12e33f3cb6b391ccbd6f1585ea20",
+    "receipts/font-positive.txt": "e05b0b76d09cf3cbe5c8df43a7369d8eeb7a9f6b2bce68390b3354c8a2e0cd38",
+    "receipts/negative-unselected-compile.log": "afbca1c976ba9660d1d4b7b74838cff22ce6f75c80d2a275ddb7a5a6c7b323cf",
+    "receipts/note-executable-phdr.log": "7e5bbfe18a5852cda971c5a78237eecb6e68e06677c242e04f657f1aecfe10b0",
+    "receipts/note-executable-readelf.log": "9ac6a1b437d65bbc3c4c4301d7450653ad4639d5021f391b8ac9c2269583ee63",
+    "receipts/note-object-readelf.log": "9ac6a1b437d65bbc3c4c4301d7450653ad4639d5021f391b8ac9c2269583ee63",
+    "receipts/note-verifier-negative.log": "668491510b10e5f2a81b1117697fc4a8229331ab685f36ce3a22965fdb64188b",
+    "receipts/note-verifier-positive.log": "5354aca30b6b49099a55ccaee75535adc8ab2a965cb7e1c7993b7a0b4fafafe1",
+    "verify-selected-main-stack.py": "9a3cab53241233ed3534a658de14df74b950d73643dac0bb8247f58be115442b"
+  }
+}

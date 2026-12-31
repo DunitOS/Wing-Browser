@@ -1,0 +1,36 @@
+{
+  "description": "Actual native selected font profile fails closed on missing exact sealed font input before Fontconfig parsing; no WebKit claim",
+  "run": {
+    "cmd": [
+      "exec /app/wing_font_profile reject"
+    ],
+    "command_actions": {
+      "exec /app/wing_font_profile reject": [
+        {
+          "wait_marker": "WING_FONT_PROFILE_REJECT: missing or changed exact sealed font input",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "[EXEC] /app/wing_font_profile returned code=0",
+          "timeout": 40
+        }
+      ]
+    },
+    "trusted_entropy": true
+  },
+  "required": [
+    "[TERM-007] Starting main loop",
+    "trusted=ready source=virtio",
+    "[EXEC] /app/wing_font_profile returned code=0",
+    "[PROCESS-RUN] VFS handles clean",
+    "WING_FONT_PROFILE_REJECT: missing or changed exact sealed font input"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[PROCESS-RUN] VFS handles leaked",
+    "assertion failed",
+    "WING_FONT_PROFILE_PASS: sealed exact fonts, actual default Fontconfig matching, Latin/Cyrillic raster",
+    "WING_FONT_MATCH family="
+  ]
+}

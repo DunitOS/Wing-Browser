@@ -1,0 +1,26 @@
+Exact native selected font context positive PASS: stock-default diagnostic separate from actual sealed DejaVu Sans/Mono, real Fontconfig and FreeType Latin/Cyrillic raster; NOT WebKit/page/rendering proof.
+ISO SHA256 48501e4bff6cc4ca533fe6211da7db752d746442698bb8304a45b0b6ef0f57eb
+Live archive 3911227 ee725ba990ef32878cdab583fe29654a5c8a6a36642cd688a6c284d3ac251fb5
+/app/wing_font_profile 2626808 aaee84d92a10e1c3a8d6773a51dc270d997bc5fbc64c4e7faa94a6d4fa71e7e1 EXACT MATCH
+/system/boot-services/wing-fonts/DejaVu-LICENSE.txt 8816 7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93 EXACT MATCH
+/system/boot-services/wing-fonts/DejaVuSans.ttf 759720 6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c EXACT MATCH
+/system/boot-services/wing-fonts/DejaVuSansMono.ttf 343140 b5babc084554ebdd142fe099d8b7c573ff161738bca913723d3e84f5c3df1c78 EXACT MATCH
+/boot/kernel.elf 4997728 77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af EXACT MATCH
+Harness exit: 0 Serial SHA256 a696a7c18514b5bcd67a2a5d6e4246ee084e0d345c78846411683edc2ea963b2 Missing [] Forbidden []
+Marker file SHA 3b176f52e4800e9808866ae93506705660c49f63f14434128af75c343fa100a1
+[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1 trusted=ready source=virtio
+[EXEC] loading /app/wing_font_profile
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] WING_FONT_STOCK_DEFAULT result=1 config=missing system=0 app=0
+[EXEC] /app/wing_font_profile returned code=0
+[PROCESS-RUN] VFS handles clean
+[EXEC] loading /app/wing_font_profile
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307204
+[STDOUT] WING_FONT_MATCH family=DejaVu Sans real_file=/system/boot-services/wing-fonts/DejaVuSans.ttf glyph_pixels=245 fnv=27f81be142074274
+[STDOUT] WING_FONT_MATCH family=DejaVu Sans Mono real_file=/system/boot-services/wing-fonts/DejaVuSansMono.ttf glyph_pixels=211 fnv=b3bc2d3a4147f965
+WING_FONT_PROFILE_PASS: sealed exact fonts, actual default Fontconfig matching, Latin/Cyrillic raster
+[EXEC] /app/wing_font_profile returned code=0
+[PROCESS-RUN] VFS handles clean

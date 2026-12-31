@@ -1,0 +1,28 @@
+
+Elf file type is EXEC (Executable file)
+Entry point 0x202000
+There are 9 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000200040 0x0000000000200040 0x0001f8 0x0001f8 R   0x8
+  LOAD           0x000000 0x0000000000200000 0x0000000000200000 0x001064 0x001064 R   0x1000
+  LOAD           0x002000 0x0000000000202000 0x0000000000202000 0x005f7e 0x005f7e R E 0x1000
+  LOAD           0x008000 0x0000000000208000 0x0000000000208000 0x000020 0x001000 RW  0x1000
+  LOAD           0x009000 0x0000000000209000 0x0000000000209000 0x00010c 0x000b80 RW  0x1000
+  GNU_RELRO      0x008000 0x0000000000208000 0x0000000000208000 0x000020 0x001000 R   0x1
+  GNU_EH_FRAME   0x001008 0x0000000000201008 0x0000000000201008 0x000014 0x000014 R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0
+  NOTE           0x000238 0x0000000000200238 0x0000000000200238 0x000024 0x000024 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00
+   01     .note.dunit.stack .rodata .eh_frame_hdr .eh_frame
+   02     .text .init .fini
+   03     .got .got.plt .relro_padding
+   04     .data .bss
+   05     .got .got.plt .relro_padding
+   06     .eh_frame_hdr
+   07
+   08     .note.dunit.stack

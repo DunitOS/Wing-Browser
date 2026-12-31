@@ -1,0 +1,17 @@
+Native exact sealed Fontconfig/FreeType fixture rejection negative-tampered (not WebKit renderer/site qualification)
+ISO SHA256 6aaa66723bd35ed96f911dab5afccdba1dfaa5f8688bc8005ae0ee41f18b7b8d
+Live archive 3911227 45a380240ba6696f95efdeb905283a6dc7fe3c1fb1a8e1927681c1fe117c2a23 10 entries
+Kernel 4997728 77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af
+/app/wing_font_profile 2626808 aaee84d92a10e1c3a8d6773a51dc270d997bc5fbc64c4e7faa94a6d4fa71e7e1 EXACT MATCH
+/system/boot-services/wing-fonts/DejaVu-LICENSE.txt 8816 7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93 EXACT MATCH
+/system/boot-services/wing-fonts/DejaVuSans.ttf 759720 6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c EXACT MATCH
+/system/boot-services/wing-fonts/DejaVuSansMono.ttf 343140 0fff79b4b00c66186e4be59ee2863d190fcf05e1471bb7bef2e7d95729d62e9f EXACT MATCH
+Harness exit: 0 Serial SHA256 f16f3cb383ec2ca45b13f0544e26b84ac528011410c049d48cb6a289e899024a Missing [] Forbidden []
+Marker file SHA 5517a6a51621fcaf66817696ebbd5d1fbd34ccb6695a94e76969a213e85c5b21
+[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1 trusted=ready source=virtio
+[EXEC] loading /app/wing_font_profile
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] WING_FONT_PROFILE_REJECT: missing or changed exact sealed font input
+[EXEC] /app/wing_font_profile returned code=0
+[PROCESS-RUN] VFS handles clean

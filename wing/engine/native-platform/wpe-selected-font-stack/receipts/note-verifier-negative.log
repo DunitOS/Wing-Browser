@@ -1,0 +1,2 @@
+[DUNIT-SELECTED-STACK] FAIL OUT/no-note-negative: wanted exactly one Dunit stack note, got 0
+[DUNIT-SELECTED-STACK] FAIL OUT/duplicate-note-negative: wanted exactly one Dunit stack note, got 2

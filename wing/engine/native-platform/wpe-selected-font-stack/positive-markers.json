@@ -1,0 +1,50 @@
+{
+  "description": "Actual native selected font profile with stock default diagnostic and real sealed original DejaVu Sans/Sans Mono default Fontconfig/FreeType Latin and Cyrillic glyphs, not WebKit or page",
+  "run": {
+    "cmd": [
+      "exec /app/wing_font_profile stock-default",
+      "exec /app/wing_font_profile"
+    ],
+    "command_actions": {
+      "exec /app/wing_font_profile stock-default": [
+        {
+          "wait_marker": "config=missing system=0 app=0",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "[EXEC] /app/wing_font_profile returned code=0",
+          "timeout": 40
+        }
+      ],
+      "exec /app/wing_font_profile": [
+        {
+          "wait_marker": "WING_FONT_PROFILE_PASS: sealed exact fonts, actual default Fontconfig matching, Latin/Cyrillic raster",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "[EXEC] /app/wing_font_profile returned code=0",
+          "timeout": 40
+        }
+      ]
+    },
+    "trusted_entropy": true
+  },
+  "required": [
+    "[TERM-007] Starting main loop",
+    "trusted=ready source=virtio",
+    "[EXEC] /app/wing_font_profile returned code=0",
+    "[PROCESS-RUN] VFS handles clean",
+    "WING_FONT_STOCK_DEFAULT result=",
+    "config=missing system=0 app=0",
+    "WING_FONT_MATCH family=DejaVu Sans real_file=/system/boot-services/wing-fonts/DejaVuSans.ttf",
+    "WING_FONT_MATCH family=DejaVu Sans Mono real_file=/system/boot-services/wing-fonts/DejaVuSansMono.ttf",
+    "WING_FONT_PROFILE_PASS: sealed exact fonts, actual default Fontconfig matching, Latin/Cyrillic raster"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[PROCESS-RUN] VFS handles leaked",
+    "assertion failed",
+    "WING_FONT_PROFILE_REJECT: missing or changed exact sealed font input"
+  ]
+}
