@@ -1,0 +1,140 @@
+{
+  "version": "WPE WebKit 2.54.5",
+  "scope": "Standalone Release C++23 WebCore-to-Skia CPU raster bridge; no full WebCore, WPE or page rendering",
+  "source_archive_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "guest_ram_mib": 256,
+  "nic": "disabled",
+  "isolated_cmake_config_sha256": "1bd8abfabd8c6a1e31666d9c813bd0052568995ab128bd7448742d4653099e3e",
+  "source_sha256": {
+    "platform/graphics/transforms/AffineTransform.cpp": "8a777313d63204a278997f2977075296d2502776c173c96a3b50feb6dc2ae9dd",
+    "platform/graphics/Color.cpp": "5151cb502f89d460ba0c70c1d40bf6c8aa948d2f89b6524942a80598190d1f7d",
+    "platform/graphics/ColorBlending.cpp": "5e125612e1fb6196984d3802ae38992dbfd874d64ef3f2f619235ce4b67a1fbb",
+    "platform/graphics/ColorConversion.cpp": "197acfa9ab98a20c1a4d27312d75b85b4f09bbd55862d5686198f1a74d5e17a2",
+    "platform/graphics/ColorLuminance.cpp": "915b775c2184892eeb4f4d93c86ca601648083e8709a15ab8c1ab6ad76cee722",
+    "platform/graphics/ColorSerialization.cpp": "951e2581d34cf397bcb3c70e8cac0ef1419d83bb38dd953c97554c62d6cb8e20",
+    "platform/graphics/skia/ColorSkia.cpp": "aa9db82e4d757228b216b1877973fbba143e55735a80c62e04de772c941c0746",
+    "platform/graphics/ColorSpace.cpp": "2e51f5106580d428875a207ab3e345ccada7f0d808d2063c57844e50ce321ef1",
+    "platform/graphics/skia/ColorSpaceSkia.cpp": "399d9507b105fb2541791f3109331181fd2f033da9b9b9e8ccfe4c429ea11ffc",
+    "platform/graphics/ColorUtilities.cpp": "ae5dede79ba0076f4c9ee5611c46b4c84660e933f5d33981c889f48f31da3b4e",
+    "platform/graphics/CornerRadii.cpp": "9a717d188d603b9125a518ab299e5c9f2f7eb9c6a6de61bcd18bc2df4d248899",
+    "platform/graphics/FloatPoint.cpp": "89cabeaefdf2e5aed386d4f978a46ede846575b17abf0e06290bf575dbc2fb76",
+    "platform/graphics/FloatPoint3D.cpp": "43e299176db0140261f5e9872fa0701cedccb17c827a102b966d9c48e696a65b",
+    "platform/graphics/FloatQuad.cpp": "17abf52877d5da113b6fca6c565f0c3b08c23dce49e9f3cf74ae3360e6f46999",
+    "platform/graphics/FloatRect.cpp": "dccb47112078e319e2310ea224731033e8e92e83c2302ea3055a21b4e9a19163",
+    "platform/graphics/skia/FloatRectSkia.cpp": "77e356438194c72d4f549a133dad8583fa6d4b21f67660c431867f2f89d2a8be",
+    "platform/graphics/FloatRoundedRect.cpp": "c5f7a0bc4d5f7207598b20c53db1f843b66e95d21925b0e5f6475d3bcdb35f0d",
+    "platform/graphics/skia/FloatRoundedRectSkia.cpp": "62b0ac7af4c254d4d3585cbcf624501e8005688303bae86985548c3a8f2b32fc",
+    "platform/graphics/FloatSize.cpp": "11d06f3d4f4c0ca18e51c684f0c3b6c5cd02b91c564794dbda8bfe4620f46daa",
+    "platform/graphics/IntPoint.cpp": "c0108d238271f62b558e77d71636c9dd0c61b8331abddf2dc210d503eeeebe5c",
+    "platform/graphics/IntRect.cpp": "7eb5a64487ed418e6c6b0e3693f06f909761150ff83076c30e3d1b081e47312c",
+    "platform/graphics/skia/IntRectSkia.cpp": "0a13cd216d8a0d6affafa7f7d28d6d3fbc750c2980ee9629dedeb94bb7f8fd2b",
+    "platform/graphics/IntSize.cpp": "e9a38d637a5128b91c412f56c82e9b5de83bfcb489e31077b3fd298cd0060fdc",
+    "platform/graphics/transforms/TransformationMatrix.cpp": "71d2be2381e595d1b10a8825ba680ec224f1949e7a8a1ead34525bbdab92a57d",
+    "platform/graphics/skia/TransformationMatrixSkia.cpp": "9ad94d22e3a7d01793447720d59c335aba4a285addcaf8f0363753e3f9b45207"
+  },
+  "library_sha256": {
+    "libSkiaCPU.a": "52b00308d31421d4547b1d78912caf8eeb0a8fa233186d76a35a87f3c4a372a7",
+    "libfontconfig.a": "038eaca53db91bd2bea5e33ef178d06f9050e5b781a0b888e3299dde5f6ba912",
+    "libfreetype.a": "918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806",
+    "libharfbuzz.a": "46620cda5a60ec3b3a33d9616d7c37478e366ba9fa30b816694d4417f5cd161d",
+    "libjpeg.a": "3c6500057bc0f6532a1667235f81e721b136ecb2bdebcbae57ac833ce9f898ae",
+    "libpng.a": "057ffcbf162bb958365f519392acea03c0211120fa7699f346cbb2b1caf90572",
+    "libexpat.a": "d44cdaa6a46f52c626b8252d8d0e1883af84c536a2de2019123135253fe0ad9d",
+    "libz.a": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+    "libWTF.a": "cb8661e8cdd2420c7acad908a5477a0b3e6adf95e8e4c7bd858f511268b175e5",
+    "libbmalloc.a": "9747830ef522cbc8f92588c46db2f39ffc527c5208e083c818329c3ae0214427",
+    "libicui18n.a": "ba9f8a5c00b3b3564cdc875ca9f3a694b34058994fbaabdc748e62680969521b",
+    "libicuuc.a": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435",
+    "libicudata.a": "a31798d7615934d1f0ecbbd3b9a3c33d996266d6c728382f86002157a9aa4293",
+    "libatomic.a": "a3ab0057d29984b8411360781fb80940c20131b8a56370906bfd3122959db491",
+    "libdl.a": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+  },
+  "object_and_elf_sha256": {
+    "AffineTransform.o": "7c37d9c42bfb9d1e9f5491a0808294b725a831ce760bb673abae3254ff8a1476",
+    "Color.o": "862a9f81fd3cff929f8edc3c3a5d61fd89a4e47bfd0db46ef0676bbfce584b01",
+    "ColorBlending.o": "4519b3fa0bbcc72cfb8cad3c0a3cdde520637573e27ee7b87077aa9468dbc743",
+    "ColorConversion.o": "913abf3a5e0924b9ba94baef01fb7dc8db75d3d7aeb70c9f6ed8de735841718d",
+    "ColorLuminance.o": "b8f268c7b17e83b9590b5483ac6967e18174c8eb3b12bdc72f2e1988af1832a6",
+    "ColorSerialization.o": "0e9bd359724898fa2e0317a6f221feb46a6a801799dfa07979dca73df97016ed",
+    "ColorSkia.o": "e762af6c9c14bd2426d34d5fcdf60a718db4cc56b1688c04ba37132a790837af",
+    "ColorSpace.o": "09b2580c4080e4b816499437a9bc615f10e3d8ac961b3853d0f3c2322d58d0e5",
+    "ColorSpaceSkia.o": "818346f3e1e365e8868c49120297cdf0b927b0eabfeeb2a8a06c701900fda231",
+    "ColorUtilities.o": "7bbc40e2b68969fe01f2419b9b62a4fc02f3e8e73784d4f0272ba795e8338dfc",
+    "CornerRadii.o": "379a8fe3317de871a895fad9a4c7a6ead680b3d7c43f9f4caa7da6768ad35278",
+    "FloatPoint.o": "b09fe472aeaded8188cbef414357f84731b1b6800ea1b5956d1b14c600968349",
+    "FloatPoint3D.o": "97e23b8391e7d0f65bb73a832069e21a8aa93fb5d7cb1d221fd6174fc2008286",
+    "FloatQuad.o": "a0456fd91be67cd73f0a83fb49ca00b2afd72cba9a136a072329f3bf768d77ba",
+    "FloatRect.o": "53ba295feb75fe688eac1765ed4eb4aef70c53ffb07e9ecd1443910a2e1eb0bf",
+    "FloatRectSkia.o": "344a4a21bc746e27ed78f27d37f5bd92fec6b4c133176f86554f7f8d2011afbe",
+    "FloatRoundedRect.o": "51a462da2aad3195124ec4e6bcccb0e35efb146af79f49e6fba3a7a7e0987bf8",
+    "FloatRoundedRectSkia.o": "2f728927332976eca928ec9e666c00464a2ca5dc5bcded8b113e81fb6d8fd64e",
+    "FloatSize.o": "8f6e1ee0df26151006aa1765417395ea4c4de69c599391b30c783acd4960b854",
+    "IntPoint.o": "f915a56c48c55589daa62e51efe92c53581771aede299889ab73ac36db5470b4",
+    "IntRect.o": "d88aced88f8af7002d99a7209a28fc84eb6309495425a6291c654820c0ba814f",
+    "IntRectSkia.o": "59ef427623f4f726508ad0992b25814afeeccf5d2e347d0a3e2c97ed5190f6cd",
+    "IntSize.o": "0ba23fb16a91283f3f0523b26414434cecb0018609ad5aacad2664471a26477e",
+    "TransformationMatrix.o": "385233264c2f34c3e986784be8c6043bf82b7e37c997954e50abb2e86ad8bade",
+    "TransformationMatrixSkia.o": "cb4706eb20ae85fc9d49bccb4f52b06470e922d65ef30c89dbfffcc770784533",
+    "witness.o": "4c576c5d45ada2b4023dc613fbd10a5ca2a9be2ab0003c1de26f985f88195f06",
+    "bridge-native": "9f05bd4a58e4f50e9035ea3b104180e763575c41b3995b7131e9b610d3442c01"
+  },
+  "replay_identical": true,
+  "witness_size_bytes": 3381824,
+  "checks_each": 595,
+  "native_runs": [
+    {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "markers_checked": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "commands": [
+        {
+          "command": "exec /app/bridge-native",
+          "serial_output": "\n[EXEC] loading /app/bridge-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[STDOUT] [WC-SKIA] checks=595\n[STDOUT] \n[STDOUT] [WC-SKIA] WebCore raster PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/bridge-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.24,
+          "timed_out": false
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "reason": "completed",
+      "booted": true,
+      "exit_code": 0,
+      "markers_checked": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "commands": [
+        {
+          "command": "exec /app/bridge-native",
+          "serial_output": "\n[EXEC] loading /app/bridge-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[SYSCALL] invalid syscall number: 1145307301\n[STDOUT] [WC-SKIA] checks=595\n[STDOUT] \n[STDOUT] [WC-SKIA] WebCore raster PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/bridge-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+          "duration_s": 2.33,
+          "timed_out": false
+        }
+      ]
+    }
+  ],
+  "compile_only": {
+    "not_linked_or_run": true,
+    "objects": {
+      "platform/graphics/skia/FontPlatformDataSkia.cpp": {
+        "source_sha256": "217feebc1846ff43206060a017a6fbbe003d57beccacecaf3d469f7d0682af2e",
+        "object_sha256": "fb888d371348b7419ff747d3794674a573022e1d02250b05aa170d1749d915cf"
+      },
+      "platform/ThreadGlobalData.cpp": {
+        "source_sha256": "0c295fac15b3c97e29fc66c11cf3f07c5fd498f741bbe9eb238ae14d4aa44a73",
+        "object_sha256": "2759f1b4279f469237815771993d0480b68650da33baf0023e282a69cfe9a64b"
+      },
+      "platform/text/TextSpacing.cpp": {
+        "source_sha256": "70ae65999589da45d0a14f8101ccb820772397a418f25b14001274f763846222",
+        "object_sha256": "150f7eac2dab1b227911c8e0e84140abb78ad7633599719b97b4ce8de5b4b65d"
+      }
+    },
+    "generated_css_keyword_header_sha256": "26ba3a5766895accaffd635e29347f126a881053b1e5cce9ac3927ebb6e8307f",
+    "replay_identical": true
+  }
+}
