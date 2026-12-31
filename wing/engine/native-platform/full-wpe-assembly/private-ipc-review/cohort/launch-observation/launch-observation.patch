@@ -1,0 +1,191 @@
+--- a/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
+@@ -117,6 +117,9 @@
+ 
+ AuxiliaryProcessProxy::~AuxiliaryProcessProxy()
+ {
++#if OS(DUNIT)
++    retireDunitCohortObservation();
++#endif
+     if (state() != State::Terminated)
+         platformStartConnectionTerminationWatchdog();
+ 
+@@ -205,8 +208,36 @@
+     platformGetLaunchOptions(launchOptions);
+ }
+ 
++#if OS(DUNIT)
++void AuxiliaryProcessProxy::observeDunitCohort(const std::shared_ptr<Wing::NativeIPC::PrivateCohort>& cohort, Wing::NativeIPC::Role role)
++{
++    RELEASE_ASSERT(isMainRunLoop());
++    RELEASE_ASSERT(!m_processLauncher && !m_connection);
++    RELEASE_ASSERT(m_dunitCohortObservation.expired());
++    m_dunitCohortObservation = cohort;
++    m_dunitCohortRole = role;
++}
++
++void AuxiliaryProcessProxy::retireDunitCohortObservation()
++{
++    if (auto cohort = m_dunitCohortObservation.lock()) {
++        RELEASE_ASSERT(isMainRunLoop());
++        cohort->retire();
++    }
++    m_dunitCohortObservation.reset();
++}
++#endif
++
+ void AuxiliaryProcessProxy::connect()
+ {
++#if OS(DUNIT)
++    if (auto cohort = m_dunitCohortObservation.lock()) {
++        // Only record the ordinary selected proxy's actual launch attempt.
++        // Admission remains separate from this observation.
++        if (!cohort->beginLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64()))
++            retireDunitCohortObservation();
++    }
++#endif
+     ASSERT(!m_processLauncher);
+     m_processStart = MonotonicTime::now();
+     ProcessLauncher::LaunchOptions launchOptions { m_processIdentifier };
+@@ -216,6 +247,9 @@
+ 
+ void AuxiliaryProcessProxy::terminate()
+ {
++#if OS(DUNIT)
++    retireDunitCohortObservation();
++#endif
+     RELEASE_LOG(Process, "AuxiliaryProcessProxy::terminate: PID=%d", processID());
+ 
+     if (state() != State::Terminated)
+@@ -419,8 +453,12 @@
+     if (launchTime > 1_s)
+         RELEASE_LOG_FAULT(Process, "%s process (%p) took %f seconds to launch", processName().characters(), this, launchTime.value());
+     
+-    if (!connectionIdentifier)
++    if (!connectionIdentifier) {
++#if OS(DUNIT)
++        retireDunitCohortObservation();
++#endif
+         return;
++    }
+ 
+ #if PLATFORM(MAC) && USE(RUNNINGBOARD)
+     enum class LifetimeActivityState { None, Background, Foreground };
+@@ -456,6 +494,15 @@
+         });
+     });
+ 
++#if OS(DUNIT)
++    // The ordinary launcher callback must match this exact proxy and its
++    // real control connection. No content message can report readiness.
++    if (auto cohort = m_dunitCohortObservation.lock()) {
++        if (!launcher || launcher != m_processLauncher.get() || m_connection.get() != connection.get()
++            || !cohort->confirmLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64()))
++            retireDunitCohortObservation();
++    }
++#endif
+     drainPendingMessages(*connection);
+ 
+ #if USE(RUNNINGBOARD)
+@@ -506,6 +553,9 @@
+ 
+ void AuxiliaryProcessProxy::shutDownProcess()
+ {
++#if OS(DUNIT)
++    retireDunitCohortObservation();
++#endif
+     auto scopeExit = WTF::makeScopeExit([protectedThis = Ref { *this }] {
+         protect(protectedThis->throttler())->didDisconnectFromProcess();
+     });
+--- a/Source/WebKit/UIProcess/AuxiliaryProcessProxy.h
++++ b/Source/WebKit/UIProcess/AuxiliaryProcessProxy.h
+@@ -26,6 +26,9 @@
+ #pragma once
+ 
+ #include "Connection.h"
++#if OS(DUNIT)
++#include "DunitPrivateCohort.h"
++#endif
+ #include "MessageReceiverMap.h"
+ #include "ProcessLauncher.h"
+ #include "ProcessThrottler.h"
+@@ -264,6 +267,9 @@
+ protected:
+     // ProcessLauncher::Client
+     void didFinishLaunching(ProcessLauncher*, IPC::Connection::Identifier&&) override;
++#if OS(DUNIT)
++    void retireDunitCohortObservation();
++#endif
+ 
+     bool dispatchMessage(IPC::Connection&, IPC::Decoder&);
+     bool dispatchSyncMessage(IPC::Connection&, IPC::Decoder&, UniqueRef<IPC::Encoder>&);
+@@ -306,6 +312,13 @@
+     InitializationActivityAndGrant initializationActivityAndGrant();
+ 
+ private:
++#if OS(DUNIT)
++    friend class DunitPrivateProxySelection;
++    // The weak observer owns no launch or IPC authority.
++    void observeDunitCohort(const std::shared_ptr<Wing::NativeIPC::PrivateCohort>&, Wing::NativeIPC::Role);
++    std::weak_ptr<Wing::NativeIPC::PrivateCohort> m_dunitCohortObservation;
++    Wing::NativeIPC::Role m_dunitCohortRole { Wing::NativeIPC::Role::Web };
++#endif
+     virtual void connectionWillOpen(IPC::Connection&);
+     virtual void processWillShutDown(IPC::Connection&) = 0;
+     void outgoingMessageQueueIsGrowingLarge();
+--- a/Source/WebKit/UIProcess/DunitPrivateProxySelection.h
++++ b/Source/WebKit/UIProcess/DunitPrivateProxySelection.h
+@@ -40,16 +40,18 @@
+             || candidate->m_web->processID() || candidate->m_network->processID()
+             || candidate->m_web->state() != AuxiliaryProcessProxy::State::Terminated
+             || candidate->m_network->state() != AuxiliaryProcessProxy::State::Terminated
+-            || !candidate->m_state.prepare(candidate->m_web->coreProcessIdentifier().toUInt64(),
++            || !candidate->m_state->prepare(candidate->m_web->coreProcessIdentifier().toUInt64(),
+                 candidate->m_network->coreProcessIdentifier().toUInt64()))
+             return nullptr;
++        candidate->m_web->observeDunitCohort(candidate->m_state, Wing::NativeIPC::Role::Web);
++        candidate->m_network->observeDunitCohort(candidate->m_state, Wing::NativeIPC::Role::Network);
+         return candidate;
+     }
+ 
+     ~DunitPrivateProxySelection()
+     {
+         RELEASE_ASSERT(RunLoop::isMain());
+-        m_state.retire();
++        m_state->retire();
+     }
+ 
+     DunitPrivateProxySelection(const DunitPrivateProxySelection&) = delete;
+@@ -72,7 +74,7 @@
+     Ref<WebsiteDataStore> m_store;
+     Ref<WebProcessProxy> m_web;
+     Ref<NetworkProcessProxy> m_network;
+-    Wing::NativeIPC::PrivateCohort m_state;
++    std::shared_ptr<Wing::NativeIPC::PrivateCohort> m_state { std::make_shared<Wing::NativeIPC::PrivateCohort>() };
+ };
+ 
+ } // namespace WebKit
+--- a/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
+@@ -510,6 +510,9 @@
+ 
+ void NetworkProcessProxy::networkProcessDidTerminate(ProcessTerminationReason reason)
+ {
++#if OS(DUNIT)
++    retireDunitCohortObservation();
++#endif
+     Ref protectedThis { *this };
+ 
+     if (RefPtr downloadProxyMap = m_downloadProxyMap.get())
+--- a/Source/WebKit/UIProcess/WebProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/WebProcessProxy.cpp
+@@ -1474,6 +1474,9 @@
+ 
+ void WebProcessProxy::processDidTerminateOrFailedToLaunch(ProcessTerminationReason reason)
+ {
++#if OS(DUNIT)
++    retireDunitCohortObservation();
++#endif
+     WEBPROCESSPROXY_RELEASE_LOG_ERROR(Process, "processDidTerminateOrFailedToLaunch: reason=%" PUBLIC_LOG_STRING, processTerminationReasonToString(reason).characters());
+ 
+     // Protect ourselves, as the call to shutDown() below may otherwise cause us
