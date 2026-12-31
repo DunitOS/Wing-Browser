@@ -1,0 +1,104 @@
+{
+  "actual_affected_objects": {
+    "count": 5,
+    "log_sha256": "cac1470ab3544d3c40e0b62b6f05fac5f6f0f1e67f70d27048790d2c9575d088",
+    "ninja_exit": 0,
+    "sha256": {
+      "AvailableMemory.cpp.o": "9fb568e8de3e09946321e658d343c593a03382e29d0fcd529f4de73237dc1df8",
+      "MemoryPressureHandler.cpp.o": "1afdd71cfbb0c3b58d6c6dd82ffae1512bd86fe6fb8da64cbef23aee665b0d80",
+      "generic/MemoryFootprintGeneric.cpp.o": "1ad9668e65f1bcc55b048f08d76a2519f0a040617eab399e56301001283ad0f0",
+      "posix/ThreadingPOSIX.cpp.o": "7788230a23046b9326fb5a05b3b95d6d00a7a74fc61c55babb2d935c6ebd9973",
+      "unix/MemoryPressureHandlerUnix.cpp.o": "01760dacd077b86f27177861c06f2ac733330f8866069e454d2b493329347a11"
+    },
+    "type": "x86-64 ET_REL"
+  },
+  "actual_corrected_graph": {
+    "CMAKE_SYSTEM_NAME": "Dunit",
+    "CMakeCache_sha256": "7d36e3cbd4a205e4c70539c50aee8485c60825c79a7841f617deb33a7f50e52b",
+    "CMakeSystem_sha256": "6689c155fa2519137b1397a3dde6ab90d337c8503395bb2d585186551fc943b1",
+    "Dunit_periodic_memory_monitor": "actual enabled; no produced native pressure-event source",
+    "WTF_object_compile_commands": 187,
+    "build_ninja_sha256": "025711ca1896c59436bb5fd0be0debdd62df9ad28d5fd8711648c508e4b29c7c",
+    "compile_commands_count": 2491,
+    "compile_commands_sha256": "86650449c941fd6e2971490670920073dbf854ebbf0c6ff12924314f21d98d17",
+    "excluded_actual_sources": [
+      "ResourceUsageThreadLinux",
+      "WebMemorySamplerLinux",
+      "MemoryPressureMonitor.cpp",
+      "CurrentProcessMemoryStatus.cpp",
+      "HighPriorityThreads.cpp",
+      "MemoryFootprintLinux.cpp"
+    ],
+    "incremental_configure_and_generate_exit": 0,
+    "other_OS_source_selection_unchanged": true,
+    "selected_actual_sources": [
+      "generic/MemoryFootprintGeneric.cpp",
+      "unix/MemoryPressureHandlerUnix.cpp",
+      "AvailableMemory.cpp",
+      "posix/ThreadingPOSIX.cpp"
+    ]
+  },
+  "actual_old_compile_failure": {
+    "diagnostics": [
+      "linux/CurrentProcessMemoryStatus.h and .cpp unknown ProcessMemoryStatus",
+      "linux/HighPriorityThreads.cpp updateSchedulingAttributes private",
+      "linux/HighPriorityThreads.cpp Thread::id absent"
+    ],
+    "log_sha256": "19e899b7fc62a77ca5f18f2d34eb9f144e6140a677e99c6a1ed7e98860712f07",
+    "ninja_exit": 1
+  },
+  "actual_partial_native_relocatable_link": {
+    "actual_defined": [
+      "WTF::memoryStatus()",
+      "WTF::memoryFootprint()",
+      "WTF::MemoryPressureHandler::respondToMemoryPressure(WTF::Critical, WTF::Synchronous)",
+      "WTF::Thread::initializeSchedulingAttributes()"
+    ],
+    "actual_defined_inventory_sha256": "138f08791321e2e67a1ef6dfb50b339b0c4b65ea2a114da54c4288d3ff58d84b",
+    "actual_undefined_inventory_sha256": "517d6e2a1430869d8e246bf95cc5ca8c320d752556f3197a88fde348cfd83c79",
+    "ld_lld_exit": 0,
+    "no_unresolved_selected_memory_or_Linux_priority_symbols": true,
+    "scope": "partial actual relocation link among five objects; other WTF/native dependencies are still required; not executable or runtime",
+    "sha256": "bd77816efdac2be1387046734be952e090781683d98cbdd1268a960bccdda40b",
+    "type": "x86-64 ET_REL"
+  },
+  "actual_whole_WTF_target": {
+    "command": "ninja -C <same-build> -j3 WTF",
+    "elapsed_seconds": 18,
+    "log_sha256": "5896629162ebe28b0bc57762d706839d312df54f25021aad9fa096964db4a871",
+    "ninja_exit": 0,
+    "remaining_actual_actions": 8,
+    "scope": "whole WTF OBJECT target compile gate, not separate final library or browser"
+  },
+  "base_Wing_commit": "bba77a1fa88ea98807749a4fc10b382e13f296e4",
+  "continued_build": "Actual larger original IPC/WebKit/WPE graph resumed after WTF target pass; not complete at receipt cutoff.",
+  "previous_modern_visual_receipt_sha256": "42a5c42f692a9873486d4c7e5c783230bdea9cb816db88655fd324ae23b94936",
+  "scope": "Actual Dunit WTF source-selection correction after successful modern visual CMake generation and real Linux-only compile failure. Verified affected native objects, partial relocatable symbol closure and complete WTF object target. Not whole WebKit/WPE link, memory-pressure notification/runtime, priority or browser qualification.",
+  "semantics": {
+    "existing_native_memory_fixture": "../../memory-telemetry/proof.json separately qualifies actual original telemetry witness, not new memory-pressure handler runtime.",
+    "native_memory_footprint": "Existing genuine OS(DUNIT) AvailableMemory::memoryStatus() uses caller-only ProcessMemoryStats version 1 (owned+borrowed resident leaf mappings), not unique physical RSS or res+swap; generic MemoryFootprint delegates to actual memoryStatus. Use this same real metric for existing before/after holdoff delta; periodic policy and thresholds unchanged.",
+    "notification": "Actual Unix holdoff timer and release behavior selected; native pressure event entry point remains only original OS-specific declaration/definition, no fabricated Dunit event.",
+    "rss_logger": "Returns unavailable via existing optional interface for Linux RSS/res+swap pair; does not invent duplicate/zero metrics.",
+    "scheduling": "All actual HighPriorityThreads consumers OS(LINUX)-guarded. Dunit preserves existing ordinary POSIX scheduling and no fake RealTimeKit high priority boost."
+  },
+  "source_patch_sha256": "d7a8406024e3e20247fd50007d598c90e652f0b6cc5b0c419402b02fce07019f",
+  "upstream_four_exact_preimages_and_applied_postimages": {
+    "Source/WTF/wtf/MemoryPressureHandler.cpp": {
+      "applied_postimage_sha256": "33bd147f2ba9220a263ce787e861d92501048298e16a1f24b19f999bfafd810e",
+      "upstream_preimage_sha256": "611e6cd3ad44d02090e39271839243d4c42e5b405c61d253c91beb559cfccd50"
+    },
+    "Source/WTF/wtf/MemoryPressureHandler.h": {
+      "applied_postimage_sha256": "8bfc84917427df03c7942f1b21499872a4623a039992fb3fd4518108d4e4bb87",
+      "upstream_preimage_sha256": "efe74437c965be8cde2e79ff1f3d017a9b1d8a260c94fab1989feaa75ab86e62"
+    },
+    "Source/WTF/wtf/PlatformWPE.cmake": {
+      "applied_postimage_sha256": "e1e2e292ccffb0c45e255166bd6db134343eaa75685d06f6e36fafde1bfd4fa8",
+      "upstream_preimage_sha256": "232f27e40950eb87176a34127b20531e7de1043230e1e4bba5e1cb3b62bf7fa5"
+    },
+    "Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp": {
+      "applied_postimage_sha256": "236058a189794810b93c1b31135ebecf1bb8b57325bc4c936ec8fce8390cd1b6",
+      "upstream_preimage_sha256": "16bbd64fdd909a5a0ea1e8e61f34ea2e48672d0d65b127bb388cf4685ae1c8e8"
+    }
+  },
+  "upstream_source_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c"
+}

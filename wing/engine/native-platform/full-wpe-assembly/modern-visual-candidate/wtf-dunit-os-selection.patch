@@ -1,0 +1,104 @@
+--- a/Source/WTF/wtf/PlatformWPE.cmake
++++ b/Source/WTF/wtf/PlatformWPE.cmake
+@@ -37,7 +37,18 @@
+     unix/UniStdExtrasUnix.cpp
+ )
+ 
+-if (ANDROID)
++if (CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++    # Dunit has native process memory telemetry and ordinary POSIX threads,
++    # not Linux /proc RSS or RealTimeKit scheduling services.
++    list(REMOVE_ITEM WTF_SOURCES
++        linux/CurrentProcessMemoryStatus.cpp
++        linux/HighPriorityThreads.cpp
++    )
++    list(APPEND WTF_SOURCES
++        generic/MemoryFootprintGeneric.cpp
++        unix/MemoryPressureHandlerUnix.cpp
++    )
++elseif (ANDROID)
+     list(APPEND WTF_SOURCES
+         generic/MemoryFootprintGeneric.cpp
+         generic/MemoryPressureHandlerGeneric.cpp
+@@ -83,6 +94,14 @@
+     unix/UnixFileDescriptor.h
+ )
+ 
++if (CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++    list(REMOVE_ITEM WTF_PUBLIC_HEADERS
++        linux/CurrentProcessMemoryStatus.h
++        linux/HighPriorityThreads.h
++        linux/ProcessMemoryFootprint.h
++    )
++endif ()
++
+ list(APPEND WTF_LIBRARIES
+     GLib::Gio
+     Threads::Threads
+--- a/Source/WTF/wtf/MemoryPressureHandler.h
++++ b/Source/WTF/wtf/MemoryPressureHandler.h
+@@ -268,7 +268,7 @@
+     HANDLE m_lowMemoryWaitHandle { nullptr };
+ #endif
+ 
+-#if (OS(LINUX) || OS(FREEBSD) || OS(HAIKU) || OS(QNX)) && !OS(ANDROID)
++#if (OS(LINUX) || OS(FREEBSD) || OS(HAIKU) || OS(QNX) || OS(DUNIT)) && !OS(ANDROID)
+     RunLoop::Timer m_holdOffTimer;
+     bool m_holdOffDueToCritical { false };
+     void holdOffTimerFired();
+--- a/Source/WTF/wtf/MemoryPressureHandler.cpp
++++ b/Source/WTF/wtf/MemoryPressureHandler.cpp
+@@ -67,7 +67,7 @@
+ }
+ 
+ MemoryPressureHandler::MemoryPressureHandler()
+-#if (OS(LINUX) || OS(FREEBSD) || OS(HAIKU) || OS(QNX)) && !OS(ANDROID)
++#if (OS(LINUX) || OS(FREEBSD) || OS(HAIKU) || OS(QNX) || OS(DUNIT)) && !OS(ANDROID)
+     : m_holdOffTimer(RunLoop::mainSingleton(), "MemoryPressureHandler::HoldOffTimer"_s, this, &MemoryPressureHandler::holdOffTimerFired)
+ #elif OS(WINDOWS)
+     : m_windowsMeasurementTimer(RunLoop::mainSingleton(), "MemoryPressureHandler::WindowsMeasurementTimer"_s, this, &MemoryPressureHandler::windowsMeasurementTimerFired)
+--- a/Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp
++++ b/Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp
+@@ -64,6 +64,9 @@
+ static const size_t s_minimumBytesFreedToUseMinimumHoldOffTime = 1 * MB;
+ static const unsigned s_holdOffMultiplier = 20;
+ 
++// This native event entry point is only declared for the existing platforms
++// with a notification producer. Dunit does not advertise a Linux event source.
++#if OS(LINUX) || OS(FREEBSD) || OS(HAIKU) || OS(QNX)
+ void MemoryPressureHandler::triggerMemoryPressureEvent(bool isCritical)
+ {
+     if (m_holdOffTimer.isActive() && isCritical && !m_holdOffDueToCritical) {
+@@ -88,6 +91,7 @@
+ 
+     setMemoryPressureStatus(SystemMemoryPressureStatus::Normal);
+ }
++#endif
+ 
+ void MemoryPressureHandler::install()
+ {
+@@ -123,6 +127,11 @@
+     ProcessMemoryStatus memoryStatus;
+     currentProcessMemoryStatus(memoryStatus);
+     return (memoryStatus.resident - memoryStatus.shared);
++#elif OS(DUNIT)
++    // Existing native memoryStatus() reports conservative owned + borrowed
++    // resident leaf mappings, not Linux private RSS or unique physical pages.
++    // Use this actual footprint for the hold-off decision's before/after delta.
++    return memoryFootprint();
+ #elif OS(FREEBSD)
+     static size_t pageSize = sysconf(_SC_PAGE_SIZE);
+     struct kinfo_proc info;
+@@ -180,6 +189,12 @@
+     ProcessMemoryStatus memoryStatus;
+     currentProcessMemoryStatus(memoryStatus);
+     return MemoryUsage { memoryStatus.resident - memoryStatus.shared, memoryStatus.resident };
++#elif OS(DUNIT)
++    // The upstream logger labels these two metrics resident and resident+swap.
++    // Dunit's native leaf-mapping count is neither pair; report unavailable
++    // instead of inventing or conflating RSS/swap. Release/hold-off uses the
++    // genuine memoryFootprint() above.
++    return std::nullopt;
+ #else
+     return MemoryUsage {processMemoryUsage(), memoryFootprint()};
+ #endif
