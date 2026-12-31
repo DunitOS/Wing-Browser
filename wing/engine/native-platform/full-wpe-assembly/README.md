@@ -52,3 +52,38 @@ filesystem, then finds authentic GLib, HarfBuzz, ICU, JPEG, Epoxy, LibGcrypt
 and Soup3. It ends at the mandatory Tasn1_LIBRARY requirement; no Ninja build
 graph was generated. See `full-configure-proof.json`. No feature probe was
 forced and no mandatory package substituted.
+
+## Add the qualified Tasn1 package to a selected prefix
+
+The historical stage and PIC replacement scripts deliberately refused Tasn1
+while it was unqualified. Keep that evidence immutable. The existing
+Dunit-PB `libtasn1` 4.21.0 recipe and native receipt (`c8207c8`) now provide
+an exact qualified archive, header, pkg-config metadata and license set. The
+current musl `ecf96b8` rebuild produced those same five file identities.
+
+Use the separate extension on a selected native prefix that does not contain
+Tasn1. The declared resume root must contain both input stages and the new
+output's parent. It copies selected files, including valid internal per-file
+links, to a new regular-file prefix; it checks all five package digests and
+refuses outside-root links, extra package artifacts, duplicate Tasn1 or an
+existing output. The original prefix and historical receipts stay unchanged.
+
+```sh
+python3 add-qualified-tasn1.py "$RESUME_ROOT" "$BASE_PREFIX" \
+  "$TASN1_STAGE" "$FRESH_PREFIX"
+python3 test-add-qualified-tasn1.py "$RESUME_ROOT" "$BASE_PREFIX" "$TASN1_STAGE"
+```
+
+A fresh 2026-12-31 bounded replay used an authentic native zlib-only base
+and the rebuilt receipt-matching Tasn1 stage, not the unavailable historical
+full dependency prefix. The extension's exact identities, repeat, duplicate,
+tamper, root escape and overwrite gates passed. The existing
+`../tasn1-integration/replay.sh` then passed its real target-only original
+WPE finder, both static link routes and whole-archive PIC link against the
+extended prefix (assembly log SHA256
+`7984acc269d49f53bd21ef8b3b2c3408675886fc63c2a886178092b82edc7d7b`, finder log
+SHA256 `5d47d67a7569e2d96331ff014bc9e02d013cc87ad65f7f0396ccf8f6d3f20058`).
+This qualifies the extension and the selected dependency;
+it does **not** establish a complete WPE dependency prefix, top-level build,
+shared runtime or browser page. Apply the same separate extension to the
+fully reconstructed PIC dependency stage before retrying the full configure.
