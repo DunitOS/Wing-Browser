@@ -1,0 +1,19 @@
+{
+  "byte_identical": 3255,
+  "generated_cpp": 1621,
+  "generated_headers": 1620,
+  "idl_inputs": 1732,
+  "inventory": 3256,
+  "relocated": [
+    "supplemental_dependency.tmp"
+  ],
+  "sha256": {
+    "JSCustomElementRegistry.cpp": "d227daed8a11ac397738816da99a11c5285af0e8f520e78fa28dcd398b178a2d",
+    "JSCustomElementRegistry.h": "91bf8b9265dbe7ff05d727a1a751b1bfdc2784ad2f43684a772477380f948f00",
+    "JSDOMWindow.cpp": "c305f2ec5d638f0713086e6d1c3f606a3143ac50fe214c267dc3ef085947d7ca",
+    "JSDOMWindow.h": "a6ece3cf326bd683a6d04ee165543dcb3d46d2358ada07b1a4e6e8cc1a4f7fce",
+    "JSNode.cpp": "cea60ffd36daaab4ab90fd4eedf5abf7de4a10c4ec285674e78660126fbb201f",
+    "JSNode.h": "9c6c448cb225450b1a63628135513f5a56fd04f0e106b0946a6955feee7662f8"
+  },
+  "supplemental_targets": 1620
+}
