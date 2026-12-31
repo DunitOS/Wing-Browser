@@ -1,0 +1,5 @@
+--- a/Source/ThirdParty/skia/include/private/SkFeatures.h
++++ b/Source/ThirdParty/skia/include/private/SkFeatures.h
+@@ -26 +26 @@
+-    #elif defined(linux) || defined(__linux) || defined(__FreeBSD__) || \
++    #elif defined(__DUNIT__) || defined(linux) || defined(__linux) || defined(__FreeBSD__) || \

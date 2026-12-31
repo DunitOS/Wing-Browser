@@ -1,0 +1,381 @@
+diff --git a/tools/net_wing_visual_transport.py b/tools/net_wing_visual_transport.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b8db2c5ea8e36668d17c79569290c14cf6c93761
+--- /dev/null
++++ b/tools/net_wing_visual_transport.py
+@@ -0,0 +1,186 @@
++"""One isolated E1000 HTTP content peer for native Wing acceptance.
++
++This is not a renderer, proxy, DNS authority or Internet path. It serves only
++an exact bounded developer HTML file and one same-origin JS fetch resource.
++Reuse the official peer's Ethernet/TCP frame encoding; strict HTTP and final
++TCP acknowledgement counts, and drain to remote EOF on QEMU shutdown.
++"""
++from __future__ import annotations
++
++import hashlib
++import socket
++import struct
++from pathlib import Path
++from threading import Event
++
++from net_http_transport import HTTP_HOST, HTTP_PORT, GUEST, MSS, host_tcp_http
++from net_dhcp_transport import ARP, BROADCAST_MAC, IPV4
++from net_dns_transport import parse_tcp
++from net_live_transport import ACK, FIN, PSH, SYN, advance
++from net_static_transport import arp, ethernet
++from net_test_transport import EthernetPeer, GUEST_MAC, HOST_MAC
++
++RST = 0x04
++DOCUMENT = "/wing-local.html"
++RESOURCE = "/wing-resource.txt"
++RESOURCE_BYTES = b"WING_NATIVE_RESOURCE_OK\n"
++STATIC_PROBES = tuple(ethernet(BROADCAST_MAC, GUEST_MAC, ARP,
++    arp(1, GUEST_MAC, src, bytes(6), GUEST)) for src in (bytes(4), GUEST))
++HTTP_ARP = ethernet(BROADCAST_MAC, GUEST_MAC, ARP,
++    arp(1, GUEST_MAC, GUEST, bytes(6), HTTP_HOST))
++
++
++def need(ok: bool, message: str) -> None:
++    if not ok:
++        raise ValueError(message)
++
++
++def parse_request(buf: bytearray) -> str | None:
++    need(len(buf) <= 16384, "oversize Wing HTTP request")
++    end = buf.find(b"\r\n\r\n")
++    if end < 0:
++        return None
++    need(end + 4 == len(buf), "unexpected request body or pipelined Wing HTTP request")
++    lines=buf[:end].decode("ascii", errors="strict").split("\r\n")
++    fields=lines[0].split(" ")
++    need(len(fields)==3 and fields[0]=="GET" and fields[2] in {"HTTP/1.1","HTTP/1.0"},"non-GET/direct HTTP request")
++    path=fields[1]
++    need(path in {DOCUMENT,RESOURCE,"/favicon.ico"},"unauthorized Wing fixture target")
++    headers={}
++    for line in lines[1:]:
++        name, sep, value=line.partition(":")
++        need(bool(sep and name and not name[0].isspace()),"invalid HTTP header")
++        name=name.lower(); value=value.strip()
++        need(not any(ord(c)<32 or ord(c)==127 for c in value),"invalid HTTP field")
++        need(name not in {"proxy-authorization","proxy-connection","transfer-encoding"},"proxy/transfer body forbidden")
++        if name in {"host","content-length"}:
++            need(name not in headers,"duplicate HTTP identity/body length")
++            headers[name]=value
++    need(headers.get("host") in {"192.0.2.2","192.0.2.2:80"} and headers.get("content-length","0")=="0","unexpected HTTP host/body")
++    buf.clear()
++    return path
++
++
++class Observation:
++    def __init__(self, html: bytes, html_sha: str, expected: int):
++        need(expected in {1,2},"one headless or two interactive document requests only")
++        need(0<len(html)<=32768 and hashlib.sha256(html).hexdigest()==html_sha,"changed or oversize Wing HTML")
++        self.html=html; self.html_sha=html_sha; self.expected=expected
++        self.link=False
++        self.requests={DOCUMENT:0,RESOURCE:0,"/favicon.ico":0}
++        self.replies={name:0 for name in self.requests}
++    def response(self,path:str)->bytes:
++        self.requests[path]+=1
++        need(self.requests[path] <= (self.expected*2 if path=="/favicon.ico" else self.expected), "unexpected duplicate page/resource request")
++        if path==DOCUMENT:
++            status="200 OK"; ctype="text/html; charset=utf-8"; body=self.html
++        elif path==RESOURCE:
++            need(self.requests[DOCUMENT]>=self.requests[RESOURCE],"resource fetched before actual document request")
++            status="200 OK"; ctype="text/plain; charset=utf-8"; body=RESOURCE_BYTES
++        elif path=="/favicon.ico":
++            status="204 No Content"; ctype="image/x-icon"; body=b""
++        else: raise ValueError("unexpected fixture path")
++        return (f"HTTP/1.1 {status}\r\nContent-Type: {ctype}\r\nContent-Length: {len(body)}\r\nCache-Control: no-store\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\n\r\n".encode("ascii")+body)
++    def acked(self,path:str)->None:
++        self.replies[path]+=1
++        need(self.replies[path]<=self.requests[path],"duplicate completed response")
++    def complete(self)->bool:
++        return (self.link and self.requests[DOCUMENT]==self.replies[DOCUMENT]==self.expected
++            and self.requests[RESOURCE]==self.replies[RESOURCE]==self.expected)
++    def verify(self)->dict:
++        need(self.complete() and self.requests==self.replies,"incomplete acknowledged page/resource responses")
++        return {"native_guest_static_probe":self.link,"local_http_document_requests":self.requests[DOCUMENT],"local_http_document_acked_replies":self.replies[DOCUMENT],"same_origin_resource_requests":self.requests[RESOURCE],"same_origin_resource_acked_replies":self.replies[RESOURCE],"favicon_requests":self.requests["/favicon.ico"],"html_sha256":self.html_sha,"resource_sha256":hashlib.sha256(RESOURCE_BYTES).hexdigest()}
++
++
++class NetWingVisualPeer(EthernetPeer):
++    def __init__(self,workdir:Path,html:Path,html_sha:str,expected:int):
++        super().__init__(workdir)
++        need(html.is_file() and not html.is_symlink() and html.stat().st_size<=32768,"invalid controlled HTML input")
++        self.observation=Observation(html.read_bytes(),html_sha,expected)
++        self._done=Event(); self._drained=Event()
++    def wait_complete(self,timeout:float)->bool:
++        return self._done.wait(timeout) and self.observation.complete() and not self.errors
++    def wait_drained(self,timeout:float)->bool:
++        return self._drained.wait(timeout)
++    def _exchange(self,connection:socket.socket)->None:
++        conns={}; next_isn=0x70000001
++        try:
++            while not self._stop.is_set():
++                head=self._read(connection,4)
++                if head is None:
++                    if not self._stop.is_set(): self._drained.set()
++                    return
++                length,=struct.unpack("!I",head)
++                need(60<=length<=1514,"invalid Wing Ethernet frame length")
++                frame=self._read(connection,length)
++                need(frame is not None,"truncated Wing Ethernet frame")
++                self._packets+=1; self._bytes+=length
++                eth=frame[12:14]
++                if eth==ARP:
++                    if frame in STATIC_PROBES:
++                        self.observation.link=True; continue
++                    need(frame==HTTP_ARP,"unexpected ARP destination on isolated Wing link")
++                    self._send(connection,ethernet(GUEST_MAC,HOST_MAC,ARP,arp(2,HOST_MAC,HTTP_HOST,GUEST_MAC,GUEST)))
++                    continue
++                need(eth==IPV4 and frame[23]==6,"non-TCP traffic on isolated Wing content link (no DNS/public route)")
++                dst,sport,dport,seq,ack,flags,data=parse_tcp(frame)
++                need(dst==HTTP_HOST and dport==HTTP_PORT,"unauthorized TCP destination")
++                if flags&SYN:
++                    need(not data and not(flags&(ACK|FIN|RST)) and ack==0,"noncanonical SYN on fixture")
++                    old=conns.get(sport)
++                    if old is not None:
++                        if old["client_isn"]==seq and not old.get("path"):
++                            self._send(connection,host_tcp_http(sport,old["isn"],old["recv"],SYN|ACK)); continue
++                        need(old["acknowledged"] and old["client_fin"] and old["client_isn"]!=seq,"unretired TCP flow cannot reuse port")
++                        conns.pop(sport)
++                    need(len(conns)<16 and next_isn<0x70110001,"too many fixture connections")
++                    isn=next_isn; next_isn+=0x10000
++                    c={"client_isn":seq,"isn":isn,"recv":advance(seq,1),"send":advance(isn,1),"buf":bytearray(),"path":None,"established":False,"acknowledged":False,"client_fin":False}
++                    conns[sport]=c
++                    self._send(connection,host_tcp_http(sport,isn,c["recv"],SYN|ACK)); continue
++                c=conns.get(sport)
++                need(c is not None,"unowned TCP flow on isolated fixture")
++                if flags&RST:
++                    need(c["path"] is None or c["acknowledged"],"RST before complete fixture reply ACK")
++                    conns.pop(sport); continue
++                need(flags&ACK and c["isn"]+1<=ack<=c["send"],"invalid TCP ACK for owned reply")
++                if not c["established"]:
++                    need(seq==c["recv"] and ack==c["send"],"missing actual exact TCP handshake acknowledgment")
++                    c["established"]=True
++                if c["path"] is not None and ack==c["send"] and not c["acknowledged"]:
++                    need(seq==c["recv"] or (c["client_fin"] and advance(seq,1)==c["recv"]),"final reply ACK has unexpected guest sequence")
++                    c["acknowledged"]=True; self.observation.acked(c["path"])
++                    if self.observation.complete(): self._done.set()
++                if data:
++                    # Guest ISN arithmetic wraps, unlike our small controlled
++                    # host reply sequence range. Accept wholly old retransmit
++                    # only; overlaps or new out-of-order bytes fail closed.
++                    if ((c["recv"]-advance(seq,len(data)))&0xffffffff)<0x80000000:
++                        self._send(connection,host_tcp_http(sport,c["send"],c["recv"],ACK))
++                    else:
++                        need(seq==c["recv"] and c["path"] is None,"unexpected out-of-order/additional HTTP data")
++                        c["recv"]=advance(seq,len(data)); c["buf"].extend(data)
++                        self._send(connection,host_tcp_http(sport,c["send"],c["recv"],ACK))
++                        path=parse_request(c["buf"])
++                        if path is not None:
++                            c["path"]=path
++                            reply=self.observation.response(path)
++                            for offset in range(0,len(reply),MSS):
++                                part=reply[offset:offset+MSS]; last=offset+len(part)==len(reply)
++                                self._send(connection,host_tcp_http(sport,c["send"],c["recv"],PSH|ACK|(FIN if last else 0),part))
++                                c["send"]=advance(c["send"],len(part)+int(last))
++                if flags&FIN:
++                    if not c["client_fin"]:
++                        need(advance(seq,len(data))==c["recv"] and c["path"] is not None,"premature/out-of-order FIN")
++                        c["recv"]=advance(c["recv"],1); c["client_fin"]=True
++                    self._send(connection,host_tcp_http(sport,c["send"],c["recv"],ACK))
++                    # Keep flow record until stream EOF so harmless duplicate
++                    # FIN/ACK is recognized. Total fixture flows are bounded.
++        finally:
++            self._done.set()
++    def _finish_exchange(self)->dict:
++        drained=self._drained.is_set()
++        if not drained: self.errors.append("isolated Wing content link did not drain to clean EOF")
++        try: return {**self.observation.verify(),"stream_drained":drained}
++        except ValueError as error:
++            self.errors.append(str(error)); return {"stream_drained":drained,"requests":self.observation.requests,"replies":self.observation.replies}
+diff --git a/tools/qemu_test.py b/tools/qemu_test.py
+index 3176005e2618dc10670fe3cfba3b9f024c181e01..3fa1f23f9b18eb622514c790a61259d3facf1a57 100644
+--- a/tools/qemu_test.py
++++ b/tools/qemu_test.py
+@@ -962,6 +962,12 @@ def run(args: argparse.Namespace) -> RunResult:
+     net_link_recovery = bool(getattr(args, "net_link_recovery", False) or run_defaults.get("net_link_recovery"))
+     net_dhcp_link_recovery = bool(getattr(args, "net_dhcp_link_recovery", False) or run_defaults.get("net_dhcp_link_recovery"))
+     net_http = bool(getattr(args, "net_http", False) or run_defaults.get("net_http"))
++    net_wing_visual = bool(getattr(args, "net_wing_visual", False))
++    wing_visual_html = getattr(args, "wing_visual_html", None)
++    wing_visual_sha = getattr(args, "wing_visual_html_sha256", None)
++    wing_visual_count = getattr(args, "wing_visual_count", None)
++    if not net_wing_visual and any(v is not None for v in (wing_visual_html, wing_visual_sha, wing_visual_count)):
++        raise ValueError("Wing visual content parameters require --net-wing-visual")
+     net_https = bool(getattr(args, "net_https", False) or run_defaults.get("net_https"))
+     net_ipv6 = bool(getattr(args, "net_ipv6", False) or run_defaults.get("net_ipv6"))
+     net_acceptance = bool(getattr(args, "net_acceptance", False) or run_defaults.get("net_acceptance"))
+@@ -971,7 +977,7 @@ def run(args: argparse.Namespace) -> RunResult:
+     viewer_identity = getattr(args, "net_browser_private_viewer_identity_sha256", None)
+     if (worker_sha256 is not None or viewer_identity is not None) and not browser_private:
+         raise ValueError("private fixture digests require --net-browser-private")
+-    peers = sum((net_test, net_live, net_dhcp, net_dhcp_dns, net_static, net_socket, net_dns, net_probe, net_dns_posix, net_listen, net_listen_posix, net_reno, net_reliability, net_link_recovery, net_dhcp_link_recovery, net_http, net_https, net_ipv6, net_acceptance, net_browser, bool(browser_private)))
++    peers = sum((net_test, net_live, net_dhcp, net_dhcp_dns, net_static, net_socket, net_dns, net_probe, net_dns_posix, net_listen, net_listen_posix, net_reno, net_reliability, net_link_recovery, net_dhcp_link_recovery, net_http, net_wing_visual, net_https, net_ipv6, net_acceptance, net_browser, bool(browser_private)))
+     if peers > 1:
+         raise ValueError("choose one network test peer")
+     if peers and block_commands:
+@@ -982,6 +988,11 @@ def run(args: argparse.Namespace) -> RunResult:
+     if nic_model is not None and not peers:
+         raise ValueError("--net-nic-model requires an isolated network test peer")
+     nic_model = nic_model or "e1000"
++    if net_wing_visual:
++        if (nic_model != "e1000" or not args.iso or args.build or args.uefi or not args.workdir
++                or args.scratch_disk or not wing_visual_html or not wing_visual_sha
++                or wing_visual_count not in (1, 2)):
++            raise ValueError("Wing visual peer requires explicit prebuilt BIOS developer ISO, isolated E1000, exact content pin and one or two loads")
+     if net_test and nic_model != "e1000":
+         raise ValueError("--net-test requires the 82540EM (e1000) NIC")
+     extra_args = list(args.qemu_arg or [])
+@@ -1133,6 +1144,9 @@ def run(args: argparse.Namespace) -> RunResult:
+             elif net_https:
+                 from net_https_transport import NetHttpsPeer
+                 peer = NetHttpsPeer(workdir)
++            elif net_wing_visual:
++                from net_wing_visual_transport import NetWingVisualPeer
++                peer = NetWingVisualPeer(workdir, Path(wing_visual_html), wing_visual_sha, wing_visual_count)
+             elif net_http:
+                 from net_http_transport import NetHttpPeer
+                 peer = NetHttpPeer(workdir)
+@@ -1354,6 +1368,13 @@ def run(args: argparse.Namespace) -> RunResult:
+                                 0, hard_deadline)
+             if not peer.wait_complete(remaining()):
+                 raise RuntimeError("private browser peer did not verify its expected wire exchange")
++        elif net_wing_visual:
++            # The actual selected native UI must receive ordinary input and
++            # navigate before this isolated peer can finish its real exchanges.
++            run_command_actions(qmp, serial, run_defaults.get("actions", []),
++                                0, hard_deadline)
++            if not peer.wait_complete(remaining()):
++                raise RuntimeError("Wing visual peer did not verify document and resource response ACKs")
+         elif net_ipv6 or net_link_recovery or net_dhcp_link_recovery:
+             # Carrier recovery peers finish after actual QMP link actions.
+             run_command_actions(qmp, serial, run_defaults.get("actions", []),
+@@ -1421,6 +1442,9 @@ def run(args: argparse.Namespace) -> RunResult:
+         serial.pump()
+         qmp.close()
+         if peer is not None:
++            if net_wing_visual and (proc.poll() != 0 or not peer.wait_drained(2.0)):
++                result.ok = False
++                result.reason += "; Wing visual peer lacks clean emulator exit and remote EOF"
+             if browser_private:
+                 # The peer still owns an open reader: consume queued frames to
+                 # remote EOF before its local stop() builds the final receipt.
+@@ -1624,6 +1648,11 @@ def main() -> int:
+                         help="ordinary isolated stock-netd multi-MiB TCP, UDP, DNS and reconnect acceptance")
+     parser.add_argument("--net-reno", action="store_true",
+                         help="verify TCP Reno slow start and fast retransmit over isolated E1000")
++    parser.add_argument("--net-wing-visual", action="store_true",
++                        help="explicit isolated native Wing local HTTP document/resource content peer")
++    parser.add_argument("--wing-visual-html", type=Path, help="exact bounded local HTML content fixture")
++    parser.add_argument("--wing-visual-html-sha256", help="expected SHA256 of the local HTML fixture")
++    parser.add_argument("--wing-visual-count", type=int, choices=(1, 2), help="one headless or two interactive actual page loads")
+     parser.add_argument("--net-http", action="store_true",
+                         help="verify bounded HTTP/1.1 client over isolated E1000")
+     parser.add_argument("--net-https", action="store_true",
+diff --git a/tools/test_net_wing_visual_transport_host.py b/tools/test_net_wing_visual_transport_host.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0c08bd75292b9b3534a3165fb25a7e35bff0b3f8
+--- /dev/null
++++ b/tools/test_net_wing_visual_transport_host.py
+@@ -0,0 +1,99 @@
++"""Host-only protocol checks; these are not guest/WebKit/HTTP runtime proof."""
++import hashlib
++from pathlib import Path
++import socket
++import struct
++import tempfile
++import unittest
++
++from net_dhcp_transport import IPV4, ipv4
++from net_live_transport import ACK, FIN, PSH, SYN, advance, pseudo
++from net_static_transport import ethernet
++from net_test_transport import GUEST_MAC, HOST_MAC, checksum
++from net_wing_visual_transport import (NetWingVisualPeer, Observation,
++    parse_request, DOCUMENT, RESOURCE, RESOURCE_BYTES, GUEST, HTTP_HOST, HTTP_PORT, STATIC_PROBES, HTTP_ARP)
++from test_net_socket_transport import send,receive
++
++
++def guest_tcp(sport,seq,ack,flags,data=b""):
++    hdr=struct.pack("!HHIIBBHHH",sport,HTTP_PORT,seq,ack,0x50,flags,16384,0,0)+data
++    ck=checksum(pseudo(GUEST,HTTP_HOST,6,len(hdr))+hdr)
++    return ethernet(HOST_MAC,GUEST_MAC,IPV4,ipv4(6,GUEST,HTTP_HOST,hdr[:16]+struct.pack("!H",ck)+hdr[18:]))
++
++
++def host_tcp(frame):
++    assert frame[:14]==GUEST_MAC+HOST_MAC+IPV4 and frame[26:34]==HTTP_HOST+GUEST
++    total=int.from_bytes(frame[16:18],"big")
++    segment=frame[34:14+total]
++    assert checksum(pseudo(HTTP_HOST,GUEST,6,len(segment))+segment)==0
++    _,_,seq,ack,off,flags,_,_,_=struct.unpack("!HHIIBBHHH",segment[:20])
++    return seq,ack,flags,segment[(off>>4)*4:]
++
++
++def request(path):
++    return f"GET {path} HTTP/1.1\r\nHost: 192.0.2.2\r\nConnection: close\r\n\r\n".encode()
++
++class PureChecks(unittest.TestCase):
++    def test_fragment_and_exact_path(self):
++        data=bytearray(request(DOCUMENT)[:12]);self.assertIsNone(parse_request(data))
++        data.extend(request(DOCUMENT)[12:]);self.assertEqual(parse_request(data),DOCUMENT);self.assertEqual(data,b"")
++    def test_path_proxy_body_header_negatives(self):
++        for raw in (request("https://www.youtube.com/"),request("/other"),request(DOCUMENT)+b"x",
++                    request(DOCUMENT).replace(b"192.0.2.2",b"google.com"),
++                    request(DOCUMENT).replace(b"Host:",b"Proxy-Authorization:"),
++                    request(DOCUMENT).replace(b"Connection: close",b"Content-Length: 1"),
++                    request(DOCUMENT).replace(b"Connection: close",b"Host: 192.0.2.2")):
++            with self.subTest(raw=raw),self.assertRaises(ValueError):parse_request(bytearray(raw))
++    def test_content_pin_and_exact_count(self):
++        html=b"<html>host-only input</html>";h=hashlib.sha256(html).hexdigest()
++        with self.assertRaises(ValueError):Observation(html,"0"*64,1)
++        o=Observation(html,h,1)
++        with self.assertRaises(ValueError):o.response(RESOURCE)
++        o=Observation(html,h,1);o.link=True
++        self.assertTrue(o.response(DOCUMENT).endswith(html))
++        self.assertTrue(o.response(RESOURCE).endswith(RESOURCE_BYTES))
++        self.assertFalse(o.complete());o.acked(DOCUMENT);o.acked(RESOURCE);self.assertTrue(o.complete())
++        with self.assertRaises(ValueError):o.response(DOCUMENT)
++
++class RealHostLink(unittest.TestCase):
++    def setUp(self):
++        self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
++        self.html=b"<html>"+b"x"*1900+b"</html>"
++        self.path=self.root/"page.html";self.path.write_bytes(self.html)
++        self.p=NetWingVisualPeer(self.root,self.path,hashlib.sha256(self.html).hexdigest(),1)
++        self.p.start()
++        self.c=socket.create_connection(tuple([self.p.endpoint.split(":")[0],int(self.p.endpoint.split(":")[1])]),timeout=3)
++    def tearDown(self):
++        self.c.close();self.p.stop();self.temp.cleanup()
++    def flow(self,sport,path,seq):
++        send(self.c,guest_tcp(sport,seq,0,SYN));s,g,flags,_=host_tcp(receive(self.c))
++        self.assertEqual(flags,SYN|ACK);self.assertEqual(g,advance(seq,1));h=advance(s,1)
++        send(self.c,guest_tcp(sport,g,h,ACK))
++        raw=request(path);parts=[raw[:9],raw[9:]]
++        for part in parts:
++            send(self.c,guest_tcp(sport,g,h,ACK|PSH,part));g=advance(g,len(part))
++            self.assertEqual(host_tcp(receive(self.c)),(h,g,ACK,b""))
++        body=b""
++        while True:
++            s,a,flags,data=host_tcp(receive(self.c));self.assertEqual((s,a),(h,g));body+=data
++            h=advance(h,len(data)+bool(flags&FIN))
++            if flags&FIN:break
++        send(self.c,guest_tcp(sport,g,h,ACK|FIN));g=advance(g,1)
++        self.assertEqual(host_tcp(receive(self.c)),(h,g,ACK,b""))
++        return body
++    def test_real_host_framed_content_and_final_ack_wrap(self):
++        send(self.c,STATIC_PROBES[0]);send(self.c,STATIC_PROBES[1]);send(self.c,HTTP_ARP);receive(self.c)
++        self.assertTrue(self.flow(49152,DOCUMENT,0xfffffff0).endswith(self.html))
++        self.assertTrue(self.flow(49153,RESOURCE,0xabcdef00).endswith(RESOURCE_BYTES))
++        self.assertTrue(self.p.wait_complete(3))
++        self.c.shutdown(socket.SHUT_WR);self.assertTrue(self.p.wait_drained(3))
++        result=self.p.stop();self.assertTrue(result["ok"],result["errors"])
++        self.assertEqual(result["local_http_document_acked_replies"],1)
++        self.assertEqual(result["same_origin_resource_acked_replies"],1)
++    def test_wrong_ack_fails_closed(self):
++        send(self.c,STATIC_PROBES[0]);send(self.c,guest_tcp(49152,100,0,SYN))
++        s,g,_,_=host_tcp(receive(self.c));send(self.c,guest_tcp(49152,g,s+2,ACK))
++        self.assertFalse(self.p.wait_complete(3))
++        self.c.close();self.assertFalse(self.p.stop()["ok"])
++
++if __name__=="__main__":unittest.main()

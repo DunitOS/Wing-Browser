@@ -1,0 +1,4 @@
+--- a/Source/WebKit/WPEPlatform/wpe/WPESettings.cpp
++++ b/Source/WebKit/WPEPlatform/wpe/WPESettings.cpp
+@@ -29,0 +30 @@
++#include <vector>

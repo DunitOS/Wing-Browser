@@ -1,0 +1,4 @@
+--- a/Source/WTF/wtf/PrintStream.cpp
++++ b/Source/WTF/wtf/PrintStream.cpp
+@@ -29,0 +30 @@
++#include <wchar.h>

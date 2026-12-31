@@ -1,0 +1,4 @@
+--- a/Source/ThirdParty/libsysprof-capture/sysprof-capture-util-private.h
++++ b/Source/ThirdParty/libsysprof-capture/sysprof-capture-util-private.h
+@@ -63,0 +64 @@
++#include <stdint.h>

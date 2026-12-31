@@ -1,0 +1,92 @@
+{
+  "exact_original_archive_sha256": "fbdd7646e669f3221bc8f8a2806131d2d1c92c5614c8853313aabec7a0a7c37a",
+  "invalid_syscall_diagnostics_retained": {
+    "1145307140": 6,
+    "1145307204": 2,
+    "1145307217": 8,
+    "1145307222": 2,
+    "1145307252": 1,
+    "1145307264": 2,
+    "1145307272": 8,
+    "1145307366": 1,
+    "1145307396": 847,
+    "1145307407": 2,
+    "1145307445": 3
+  },
+  "marker_excerpt_path_replacement_only": {
+    "original_sha256": "4f8d8337b429bfa54eb69a03d2dc1e57e9030af64a798191934907e19c92efc4",
+    "publication_sha256": "2d6c3de5aa1c340b090c1239d32805a85b6d972a252bdf6a233cbd8b9c358058"
+  },
+  "note": "JSON paths are sanitized for publication. Raw original receipt/serial/PPM identities above remain authoritative; excerpt is explicitly selected, not full raw.",
+  "original_artifact_hashes": {
+    "before.ppm": {
+      "bytes": 6220817,
+      "sha256": "cf54fdbaa2b4e3bd22e3f1937f92d6848c780fd706cc35ca191fa571ebef5a08"
+    },
+    "clicked.ppm": {
+      "bytes": 6220817,
+      "sha256": "46def4a9e771b7a0999fc14562673e55e0681fd7dc963f0848dddf0de773db6b"
+    },
+    "closed.ppm": {
+      "bytes": 6220817,
+      "sha256": "226801a8f8b358e1d537dee1b7a78397d736bbc73319e0d9c103a7603c005c15"
+    },
+    "command.json": {
+      "bytes": 973,
+      "sha256": "78c9bbff08b3e6b9e20cbf48e20fbd788c9445c47baafee9b6b8570151f177c8"
+    },
+    "harness.stdout": {
+      "bytes": 10222,
+      "sha256": "757963947d2c801e95789840f4c7a28fc98e8b86be979f4ff0d4c4dcae76375c"
+    },
+    "harness/net-peer.json": {
+      "bytes": 552,
+      "sha256": "b77fa2e9db804019df47da2dc5b490edb925e0379f637c3b23e1552d67a22f53"
+    },
+    "harness/qemu-serial.full.log": {
+      "bytes": 55973,
+      "sha256": "b0564a3f108bbfb4293e7185c60ca2dc348f4b03aed27280cb42451bf7b88076"
+    },
+    "harness/qemu-serial.log": {
+      "bytes": 57078,
+      "sha256": "9e36ad61e5f400c252c21b19622c8596c4fe7110aa010de23732bbdf69a16885"
+    },
+    "identity-sealed.json": {
+      "bytes": 3867,
+      "sha256": "95ee0d79edf141a8848bf9c34a35bf5b8d4ccd2efd4f5e8c14d9999ae1c371a3"
+    },
+    "key.ppm": {
+      "bytes": 6220817,
+      "sha256": "06a0bb0e20b1019e054812a86cb65466654468575dcfc43a3a8ec05f4e6fb0ad"
+    },
+    "markers.json": {
+      "bytes": 12367,
+      "sha256": "4f8d8337b429bfa54eb69a03d2dc1e57e9030af64a798191934907e19c92efc4"
+    },
+    "paired-final-prelaunch.json": {
+      "bytes": 16340,
+      "sha256": "34cfd84dbb33a193ec2189cf29f352f8b7326a19d89c45cc57f082c8c9a16fad"
+    },
+    "ready.ppm": {
+      "bytes": 6220817,
+      "sha256": "e1e525206056acaf3634bbb66f89198d24519007a7d7652d8de442c8ba4416af"
+    },
+    "receipt.json": {
+      "bytes": 6976,
+      "sha256": "75003c002c21935b4bde1175205c4dab7566dd8ba6b053beb75044709bd23a2f"
+    },
+    "reload.ppm": {
+      "bytes": 6220817,
+      "sha256": "5414165b709559968e6105847f4ca8a7f4989eb2e8386d076fc75837cbe7fb99"
+    }
+  },
+  "scope": "exact prior controlled native KVM page gate; no public-site stability/media qualification",
+  "strict_harness": {
+    "exit": 0,
+    "forbidden": 22,
+    "forbidden_hits": 0,
+    "independent_wrapper_exit": 0,
+    "missing": 0,
+    "required": 29
+  }
+}

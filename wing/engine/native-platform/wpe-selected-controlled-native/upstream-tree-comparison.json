@@ -1,0 +1,20 @@
+{
+  "official_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "official_members_files_and_symlinks": 39115,
+  "official_unique_files_and_symlinks": 39114,
+  "official_duplicate_file_entries_in_order": [
+    [
+      "Source/WebKit/Resources/wpe/wpe-theme.css",
+      "37813ec43856d3773483539a95c088d010cdaed14b1effbd28f423297be9d96a",
+      "37813ec43856d3773483539a95c088d010cdaed14b1effbd28f423297be9d96a"
+    ]
+  ],
+  "duplicate_semantics": "standard tar last member wins; compared final extracted version",
+  "actual_files_and_symlinks": 39135,
+  "changed_existing": 75,
+  "new_files": 21,
+  "removed_files": [],
+  "type_changes": [],
+  "mode_changes": [],
+  "all_unchanged_files_content_checked": true
+}

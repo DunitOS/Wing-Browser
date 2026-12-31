@@ -8,6 +8,12 @@ autobins = false
 [lib]
 crate-type = ["staticlib"]
 
+[features]
+# Explicit disposable acceptance build only; no URI/frame traces in ordinary builds.
+acceptance-trace = []
+# Exact selected GUI fixture only; ordinary SDK bootstrap contract unchanged.
+private-wing-dwm-cohort-fixture = ["dunit/private-wing-dwm-cohort-fixture"]
+
 # tools/build.sh stages this crate under DUNIT_OS/build/wing.
 [dependencies]
 dunit = { path = "../../runtime/dunit", features = ["gui"] }

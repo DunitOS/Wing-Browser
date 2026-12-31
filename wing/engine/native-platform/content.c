@@ -1,5 +1,10 @@
 #include "content.h"
 #include "keymap.h"
+#ifdef WING_ACCEPTANCE_TRACE
+#include "embed/native-load.h"
+#include <inttypes.h>
+#include <stdio.h>
+#endif
 
 typedef struct {
     WPEDisplay parent;
@@ -12,6 +17,10 @@ typedef struct {
     gboolean connected,visible,focused,in_present,inside,presentation_blocked;
     double x,y;
     WPEModifiers key_mods,buttons;
+#ifdef WING_ACCEPTANCE_TRACE
+    uint64_t trace_serial, trace_frame;
+    uint32_t trace_phase;
+#endif
 } WingDisplay;
 typedef struct {WPEDisplayClass parent;} WingDisplayClass;
 typedef struct {WPEToplevel parent;} WingToplevel;
@@ -84,6 +93,17 @@ static gboolean render(WPEView *v,WPEBuffer *b,const WPERectangle *damage,
                             "Wing content SHM bounds invalid");
         return FALSE;
     }
+#ifdef WING_ACCEPTANCE_TRACE
+    /* Hash exactly the visible incoming ARGB rows, not stride padding. This
+     * is observation only, never a renderer or a substitute SDK frame. Compute
+     * while WPEBuffer still owns its borrowed GBytes. */
+    uint64_t trace_hash=UINT64_C(14695981039346656037);
+    const uint8_t *trace_src=p;
+    for (int y=0;y<h;++y) for (size_t x=0;x<(size_t)w*4u;++x) {
+        trace_hash^=trace_src[(size_t)y*stride+x];
+        trace_hash*=UINT64_C(1099511628211);
+    }
+#endif
     /* The only presentation path: actual existing Wing SDK Window owner.
      * Its callback may not recurse into WPE or retain these borrowed bytes. */
     d->in_present=TRUE;
@@ -100,7 +120,20 @@ static gboolean render(WPEView *v,WPEBuffer *b,const WPERectangle *damage,
         view->committed=g_object_ref(b);
     }
     /* Callback contract: actual FRAME_DONE for this exact web-content copy. */
+#ifdef WING_ACCEPTANCE_TRACE
+    uint64_t trace_serial=d->trace_serial,trace_frame=++d->trace_frame;
+    uint32_t trace_phase=d->trace_phase;
+#endif
     wpe_view_buffer_rendered(v,b);
+#ifdef WING_ACCEPTANCE_TRACE
+    if (!trace_serial || (trace_phase!=WING_LOAD_COMMITTED && trace_phase!=WING_LOAD_FINISHED))
+        fprintf(stdout,"WING-ACCEPT failure event=present-without-commit\n");
+    else
+        fprintf(stdout,"WING-ACCEPT present serial=%" PRIu64 " frame=%" PRIu64
+            " phase=%" PRIu32 " width=%d height=%d stride=%zu hash=%016" PRIx64 "\n",
+            trace_serial,trace_frame,trace_phase,w,h,stride,trace_hash);
+    fflush(stdout);
+#endif
     return TRUE;
 }
 static void wing_view_class_init(WingViewClass *c) {
@@ -189,8 +222,19 @@ gboolean wing_content_resize(WPEDisplay *display,uint32_t w,uint32_t h) {
  * into WebKit, starts a draw, or changes the lifetime of an input buffer. */
 void wing_content_block_presentation(WPEDisplay *display,gboolean blocked) {
     WingDisplay *d=owner(display);
-    if (d) d->presentation_blocked=!!blocked;
+    if (d) {
+        d->presentation_blocked=!!blocked;
+#ifdef WING_ACCEPTANCE_TRACE
+        if (blocked) { d->trace_serial=0; d->trace_phase=0; }
+#endif
+    }
 }
+#ifdef WING_ACCEPTANCE_TRACE
+void wing_content_trace_commit(WPEDisplay *display,uint64_t serial,uint32_t phase) {
+    WingDisplay *d=owner(display);
+    if (d) { d->trace_serial=serial; d->trace_phase=phase; }
+}
+#endif
 void wing_content_visible(WPEDisplay *display,gboolean visible) {
     WingDisplay *d=owner(display);
     if (!d || d->in_present) return;

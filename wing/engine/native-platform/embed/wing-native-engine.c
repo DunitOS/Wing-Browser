@@ -5,12 +5,24 @@
 #include <glib.h>
 #include <wpe/webkit.h>
 #include <string.h>
+#ifdef WING_ACCEPTANCE_TRACE
+#include <inttypes.h>
+#include <stdio.h>
+#endif
+
+#if defined(WING_DUNIT_SELECTED_UI)
+/* Private same-process selected static entry, no additional Rust ABI. */
+extern WebKitNetworkSession *wing_dunit_selected_session_new(void);
+#endif
 
 struct WingNativeEngine {
     GThread *owner_thread;
     GMainContext *context;
     WPEDisplay *display;
     WebKitWebView *view;
+#if defined(WING_DUNIT_SELECTED_UI)
+    WebKitNetworkSession *session;
+#endif
     gboolean busy;
     WingLoad load;
     gchar *committed_uri;
@@ -19,6 +31,54 @@ struct WingNativeEngine {
 /* The WPE UI process has singleton settings/screen managers. Do not create a
  * second active/native display or reopen the process's SDK owner. */
 static gint claimed;
+
+#ifdef WING_ACCEPTANCE_TRACE
+/* Explicit test-build only. Hex framing prevents untrusted page title/URI
+ * characters from injecting a success marker. Do not log browsing history in
+ * the ordinary build; reject unrepresentably long trace fields in the test. */
+#define WING_TRACE_FIELD 512u
+static void trace_init(const char *stage)
+{
+    fputs(stage,stdout); fflush(stdout);
+}
+static void trace_hex(const gchar *text,char output[WING_TRACE_FIELD*2u+1u])
+{
+    static const char digits[]="0123456789abcdef";
+    if (!text || !*text) { strcpy(output,"-"); return; }
+    size_t n=strnlen(text,WING_TRACE_FIELD+1u);
+    if (n>WING_TRACE_FIELD) { strcpy(output,"overflow"); return; }
+    for (size_t i=0;i<n;++i) {
+        unsigned char c=(unsigned char)text[i];
+        output[2u*i]=digits[c>>4]; output[2u*i+1u]=digits[c&15u];
+    }
+    output[2u*n]='\0';
+}
+static void trace_title(WingNativeEngine *engine)
+{
+    if (!engine->committed_uri || (engine->load.phase!=WING_LOAD_COMMITTED && engine->load.phase!=WING_LOAD_FINISHED)) return;
+    char uri[WING_TRACE_FIELD*2u+1u], title[WING_TRACE_FIELD*2u+1u];
+    trace_hex(engine->committed_uri,uri);
+    trace_hex(webkit_web_view_get_title(engine->view),title);
+    fprintf(stdout,"WING-ACCEPT title value=%s uri=%s serial=%" PRIu64 "\n",title,uri,engine->load.serial);
+    fflush(stdout);
+}
+static void trace_load(WingNativeEngine *engine,const char *phase)
+{
+    char uri[WING_TRACE_FIELD*2u+1u], title[WING_TRACE_FIELD*2u+1u];
+    trace_hex(engine->committed_uri,uri);
+    trace_hex(engine->committed_uri?webkit_web_view_get_title(engine->view):NULL,title);
+    fprintf(stdout,"WING-ACCEPT load phase=%s uri=%s serial=%" PRIu64 " title=%s\n",
+        phase,uri,engine->load.serial,title);
+    fflush(stdout);
+    trace_title(engine);
+}
+static void title_changed(GObject *view,GParamSpec *spec,gpointer data)
+{
+    (void)spec;
+    WingNativeEngine *engine=data;
+    if (view==G_OBJECT(engine->view)) trace_title(engine);
+}
+#endif
 
 /* Capture the location only at an actual main-frame commit/finish. Reading
  * a later provisional URI from get_uri() must not rewrite chrome for the
@@ -31,6 +91,9 @@ static void capture_location(WingNativeEngine *engine)
         engine->committed_uri = g_strdup(uri);
     /* GLib may dispatch a frame before Rust next polls state. Do not copy
      * a frame from an unrepresentable committed location into chrome. */
+#ifdef WING_ACCEPTANCE_TRACE
+    if (engine->committed_uri) wing_content_trace_commit(engine->display,engine->load.serial,engine->load.phase);
+#endif
     wing_content_block_presentation(engine->display, !engine->committed_uri);
 }
 
@@ -44,17 +107,34 @@ static void load_changed(WebKitWebView *view, WebKitLoadEvent event, gpointer da
         wing_content_block_presentation(engine->display, TRUE);
         g_clear_pointer(&engine->committed_uri, g_free);
         wing_load_start(&engine->load);
+#ifdef WING_ACCEPTANCE_TRACE
+        if (engine->load.phase==WING_LOAD_STARTED) trace_load(engine,"started");
+#endif
         break;
     case WEBKIT_LOAD_REDIRECTED: break; /* provisional URI, not a document */
     case WEBKIT_LOAD_COMMITTED:
         wing_load_commit(&engine->load);
-        if (engine->load.phase == WING_LOAD_COMMITTED)
+        if (engine->load.phase == WING_LOAD_COMMITTED) {
             capture_location(engine);
+#ifdef WING_ACCEPTANCE_TRACE
+            trace_load(engine,"committed");
+#endif
+        }
         break;
     case WEBKIT_LOAD_FINISHED:
         wing_load_finish(&engine->load);
-        if (engine->load.phase == WING_LOAD_FINISHED)
+        if (engine->load.phase == WING_LOAD_FINISHED) {
             capture_location(engine);
+#ifdef WING_ACCEPTANCE_TRACE
+            trace_load(engine,"finished");
+#endif
+        }
+#ifdef WING_ACCEPTANCE_TRACE
+        else if (engine->load.phase==WING_LOAD_FAILED) {
+            fprintf(stdout,"WING-ACCEPT failure event=finished-without-commit serial=%" PRIu64 "\n",engine->load.serial);
+            fflush(stdout);
+        }
+#endif
         break;
     }
 }
@@ -72,6 +152,10 @@ static gboolean load_failed(WebKitWebView *view, WebKitLoadEvent event,
      * Conservatively fail an active load instead of trying to guess that
      * an asynchronous cancellation belonged to an older request. */
     wing_load_fail(&engine->load);
+#ifdef WING_ACCEPTANCE_TRACE
+    fprintf(stdout,"WING-ACCEPT failure event=load-failed serial=%" PRIu64 " code=%d\n",engine->load.serial,error?error->code:0);
+    fflush(stdout);
+#endif
     if (engine->load.phase == WING_LOAD_FAILED)
         wing_content_block_presentation(engine->display, TRUE);
     /* Native chrome supplies the error; don't load a substitute document.
@@ -87,6 +171,10 @@ static void web_process_terminated(WebKitWebView *view,
     if (view == engine->view) {
         engine->load.phase = WING_LOAD_TERMINATED;
         wing_content_block_presentation(engine->display, TRUE);
+#ifdef WING_ACCEPTANCE_TRACE
+        fprintf(stdout,"WING-ACCEPT failure event=web-process-terminated serial=%" PRIu64 " reason=%d\n",engine->load.serial,(int)reason);
+        fflush(stdout);
+#endif
     }
 }
 
@@ -133,6 +221,20 @@ WingNativeEngine *wing_native_engine_new(void *owner, WingNativePresent present,
     engine->owner_thread = g_thread_self();
     engine->context = g_main_context_ref(g_main_context_default());
     engine->busy = TRUE;
+#if defined(WING_DUNIT_SELECTED_UI)
+#ifdef WING_ACCEPTANCE_TRACE
+    trace_init("WING-INIT native-session begin\n");
+#endif
+    engine->session = wing_dunit_selected_session_new();
+    if (!engine->session || !webkit_network_session_is_ephemeral(engine->session)
+        || webkit_network_session_get_tls_errors_policy(engine->session) != WEBKIT_TLS_ERRORS_POLICY_FAIL) {
+        set_error(error, error_capacity, "Selected ephemeral strict network session unavailable");
+        goto fail;
+    }
+#ifdef WING_ACCEPTANCE_TRACE
+    trace_init("WING-INIT native-session ready\n");
+#endif
+#endif
 
     /* Take the explicit native display only. Never use wpe_display_get_default
      * or construct a separate WPE-created GUI surface. */
@@ -140,24 +242,48 @@ WingNativeEngine *wing_native_engine_new(void *owner, WingNativePresent present,
         set_error(error, error_capacity, "Another WPE primary display already exists");
         goto fail;
     }
+#ifdef WING_ACCEPTANCE_TRACE
+    trace_init("WING-INIT display-create begin\n");
+#endif
     engine->display = wing_content_display_new(&sink, keymap, keymap_length,
         width, height, &detail);
     if (!engine->display || !wpe_display_connect(engine->display, &detail)) {
         set_error(error, error_capacity, detail ? detail->message : "Native WPE display connect failed");
         goto fail;
     }
+#ifdef WING_ACCEPTANCE_TRACE
+    trace_init("WING-INIT display-connect ready\n");
+#endif
     wing_content_block_presentation(engine->display, TRUE);
     wpe_display_set_primary(engine->display);
+#ifdef WING_ACCEPTANCE_TRACE
+    trace_init("WING-INIT display-primary returned\n");
+#endif
 
     /* Upstream WPE 2.0 WebKitWebView:display is construct-only. Its actual
      * ViewPlatform constructor creates the one WPEView from this display.
      * Creating a WPEView before this would consume the adapter's one-view slot. */
+#ifdef WING_ACCEPTANCE_TRACE
+    trace_init("WING-INIT webview-create begin\n");
+#endif
     engine->view = WEBKIT_WEB_VIEW(g_object_new(WEBKIT_TYPE_WEB_VIEW,
+#if defined(WING_DUNIT_SELECTED_UI)
+        "network-session", engine->session,
+#endif
         "display", engine->display, NULL));
     if (!engine->view || webkit_web_view_get_display(engine->view) != engine->display) {
         set_error(error, error_capacity, "WebKit did not retain the explicit native display");
         goto fail;
     }
+#if defined(WING_DUNIT_SELECTED_UI)
+    if (webkit_web_view_get_network_session(engine->view) != engine->session) {
+        set_error(error, error_capacity, "WebKit did not retain the selected native session");
+        goto fail;
+    }
+#endif
+#ifdef WING_ACCEPTANCE_TRACE
+    trace_init("WING-INIT webview-identity ready\n");
+#endif
     WPEView *wpe_view = webkit_web_view_get_wpe_view(engine->view);
     if (!wpe_view || wpe_view_get_display(wpe_view) != engine->display ||
         !wpe_view_get_toplevel(wpe_view) || !wpe_view_get_mapped(wpe_view)) {
@@ -167,6 +293,10 @@ WingNativeEngine *wing_native_engine_new(void *owner, WingNativePresent present,
     g_signal_connect(engine->view, "load-changed", G_CALLBACK(load_changed), engine);
     g_signal_connect(engine->view, "load-failed", G_CALLBACK(load_failed), engine);
     g_signal_connect(engine->view, "web-process-terminated", G_CALLBACK(web_process_terminated), engine);
+#ifdef WING_ACCEPTANCE_TRACE
+    g_signal_connect(engine->view,"notify::title",G_CALLBACK(title_changed),engine);
+    fputs("WING-ACCEPT engine-mapped\n",stdout); fflush(stdout);
+#endif
     engine->busy = FALSE;
     g_clear_error(&detail);
     return engine;
@@ -174,6 +304,9 @@ WingNativeEngine *wing_native_engine_new(void *owner, WingNativePresent present,
 fail:
     g_clear_error(&detail);
     g_clear_object(&engine->view);
+#if defined(WING_DUNIT_SELECTED_UI)
+    g_clear_object(&engine->session);
+#endif
     g_clear_object(&engine->display);
     g_main_context_unref(engine->context);
     g_free(engine);
@@ -194,7 +327,14 @@ int wing_native_engine_resize(WingNativeEngine *engine, uint32_t width, uint32_t
 {
     if (!enter(engine))
         return -1;
-    return leave(engine, wing_content_resize(engine->display, width, height) ? 0 : -1);
+    gboolean resized=wing_content_resize(engine->display,width,height);
+#ifdef WING_ACCEPTANCE_TRACE
+    if (resized) {
+        fprintf(stdout,"WING-ACCEPT resize width=%" PRIu32 " height=%" PRIu32 " serial=%" PRIu64 "\n",width,height,engine->load.serial);
+        fflush(stdout);
+    }
+#endif
+    return leave(engine,resized?0:-1);
 }
 
 int wing_native_engine_visible(WingNativeEngine *engine, int visible)
@@ -247,6 +387,10 @@ int wing_native_engine_reload(WingNativeEngine *engine)
     wing_content_block_presentation(engine->display, TRUE);
     wing_load_request(&engine->load);
     webkit_web_view_reload(engine->view);
+#ifdef WING_ACCEPTANCE_TRACE
+    fprintf(stdout,"WING-ACCEPT reload-request serial=%" PRIu64 "\n",engine->load.serial);
+    fflush(stdout);
+#endif
     return leave(engine, 0);
 }
 
@@ -364,6 +508,9 @@ int wing_native_engine_close(WingNativeEngine *engine)
     g_clear_pointer(&engine->committed_uri, g_free);
     webkit_web_view_stop_loading(engine->view);
     g_clear_object(&engine->view);
+#if defined(WING_DUNIT_SELECTED_UI)
+    g_clear_object(&engine->session);
+#endif
     g_clear_object(&engine->display);
     g_main_context_unref(engine->context);
     g_free(engine);

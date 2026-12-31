@@ -1,0 +1,6 @@
+{
+  "new": [
+    "Source/WebKit/NetworkProcess/soup/DunitPrivateNetworkSupervisorIdentity.h"
+  ],
+  "removed": []
+}

@@ -1,0 +1,276 @@
+{
+  "actual_lifecycle": {
+    "actual_ui_pid": 6,
+    "clean_actual_ui_reap": true,
+    "committed_exact_uri": "http://192.0.2.2/wing-local.html",
+    "connection": 1,
+    "expected_dwm_pid": 3,
+    "frame_counts": [
+      4,
+      2
+    ],
+    "nav_serials": [
+      1,
+      2
+    ],
+    "phase_content_hashes": [
+      "27a7f5bdff977441",
+      "a7282883141211df",
+      "d61e3d3e0927371a"
+    ]
+  },
+  "actual_qmp_captures": {
+    "before": {
+      "sha256": "cf54fdbaa2b4e3bd22e3f1937f92d6848c780fd706cc35ca191fa571ebef5a08",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "clicked": {
+      "actual_css_pixels": {
+        "background": {
+          "bounds": [
+            92,
+            126,
+            1530,
+            896
+          ],
+          "sampled_pixels": 116218
+        },
+        "pad": {
+          "bounds": [
+            266,
+            220,
+            1358,
+            802
+          ],
+          "sampled_pixels": 158257
+        },
+        "signature": {
+          "bounds": [
+            136,
+            150,
+            306,
+            194
+          ],
+          "sampled_pixels": 1978
+        }
+      },
+      "sha256": "46def4a9e771b7a0999fc14562673e55e0681fd7dc963f0848dddf0de773db6b",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "closed": {
+      "sha256": "226801a8f8b358e1d537dee1b7a78397d736bbc73319e0d9c103a7603c005c15",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "key": {
+      "actual_css_pixels": {
+        "background": {
+          "bounds": [
+            92,
+            126,
+            1530,
+            896
+          ],
+          "sampled_pixels": 114536
+        },
+        "pad": {
+          "bounds": [
+            266,
+            220,
+            1358,
+            802
+          ],
+          "sampled_pixels": 157618
+        },
+        "signature": {
+          "bounds": [
+            136,
+            150,
+            306,
+            194
+          ],
+          "sampled_pixels": 1978
+        }
+      },
+      "sha256": "06a0bb0e20b1019e054812a86cb65466654468575dcfc43a3a8ec05f4e6fb0ad",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "ready": {
+      "actual_css_pixels": {
+        "background": {
+          "bounds": [
+            92,
+            126,
+            1530,
+            896
+          ],
+          "sampled_pixels": 116218
+        },
+        "pad": {
+          "bounds": [
+            266,
+            220,
+            1358,
+            802
+          ],
+          "sampled_pixels": 156865
+        },
+        "signature": {
+          "bounds": [
+            136,
+            150,
+            306,
+            194
+          ],
+          "sampled_pixels": 1978
+        }
+      },
+      "sha256": "e1e525206056acaf3634bbb66f89198d24519007a7d7652d8de442c8ba4416af",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "reload": {
+      "actual_css_pixels": {
+        "background": {
+          "bounds": [
+            92,
+            126,
+            1530,
+            896
+          ],
+          "sampled_pixels": 116218
+        },
+        "pad": {
+          "bounds": [
+            266,
+            220,
+            1358,
+            802
+          ],
+          "sampled_pixels": 156841
+        },
+        "signature": {
+          "bounds": [
+            136,
+            150,
+            306,
+            194
+          ],
+          "sampled_pixels": 1978
+        }
+      },
+      "sha256": "5414165b709559968e6105847f4ca8a7f4989eb2e8386d076fc75837cbe7fb99",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "visual_status": "controlled actual HTML/CSS/JS pixel constraints passed; independent QMP screenshots retained"
+  },
+  "command": [
+    "/usr/bin/python3",
+    "$PRIVATE_KVM_CACHE/os-harness-local/tools/qemu_test.py",
+    "--iso",
+    "$PRIVATE_KVM_CACHE/cpu-webprocess-v4-local-iso/wing-native-visual-dev.iso",
+    "--image-profile",
+    "minimal",
+    "--accel",
+    "kvm",
+    "--cpus",
+    "4",
+    "--mem",
+    "6G",
+    "--qmp-transport",
+    "stdio",
+    "--markers-file",
+    "$PRIVATE_KVM_CACHE/cpu-webprocess-v4-local-kvm-run-04/markers.json",
+    "--workdir",
+    "$PRIVATE_KVM_CACHE/cpu-webprocess-v4-local-kvm-run-04/harness",
+    "--boot-timeout",
+    "120",
+    "--timeout",
+    "600",
+    "--post-boot-delay",
+    "0",
+    "--cmd-timeout",
+    "30",
+    "--json",
+    "--net-wing-visual",
+    "--wing-visual-html",
+    "$PRIVATE_KVM_CACHE/package/runbook/wing-local.html",
+    "--wing-visual-html-sha256",
+    "c05cebab3b029ded430f0598d4aa1a5e09f647d593f0a0a4d5ada0a8a4194fc0",
+    "--wing-visual-count",
+    "2"
+  ],
+  "exact_identity": {
+    "ca_sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12",
+    "iso_sha256": "e78806b5dc280541e10d0b0f3b8447adca244f4faf494fd1bd4b10e29d6798b2",
+    "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+    "launcher_index": 0,
+    "roles": {
+      "dwm": {
+        "bytes": 2501264,
+        "path": "/system/libexec/wing-native-dwm",
+        "sha256": "fa570b00f4ad75af2b59b22d4d6b0ef3099a43552e5360036c2ab2a23749f197"
+      },
+      "init": {
+        "bytes": 137456,
+        "path": "/app/init",
+        "sha256": "88694103e715ee044ef51f803a659408973f4e17c2f36ccab3bc3ec4dd384055"
+      },
+      "network": {
+        "bytes": 149116688,
+        "path": "/system/libexec/wing-native-network",
+        "sha256": "83ac83f484b9c80ac8eb4fc21453357ccdb8b2c7a9b7e8f7770f3f9226c374fe"
+      },
+      "ui": {
+        "bytes": 159469768,
+        "path": "/system/libexec/wing-native-ui",
+        "sha256": "e586cca77b7cf4553c7f639ea0bc607af54677a29922f1fe792ac132b7f799bd"
+      },
+      "web": {
+        "bytes": 157472512,
+        "path": "/system/libexec/wing-native-web",
+        "sha256": "1cde8c8efc451439fbe6b22882651868ec4a6a9d8b9e6629e223bdbc4d63a03c"
+      }
+    },
+    "root_archive_sha256": "ea6b0a9385ff22aa0126b09e95436760faa2b881297636631ed608524dc2837d"
+  },
+  "execution": "local bounded native page PASS",
+  "expected_committed_uri": "http://192.0.2.2/wing-local.html",
+  "harness_exit_code": 0,
+  "isolated_peer_receipt": {
+    "bytes": 2916,
+    "errors": [],
+    "favicon_requests": 0,
+    "html_sha256": "c05cebab3b029ded430f0598d4aa1a5e09f647d593f0a0a4d5ada0a8a4194fc0",
+    "local_http_document_acked_replies": 2,
+    "local_http_document_requests": 2,
+    "native_guest_static_probe": true,
+    "ok": true,
+    "packets": 26,
+    "resource_sha256": "c9f04ce8a061e34783b7092c5ad46e72cbe905048cdaae1432aecccba567fe03",
+    "responses": 19,
+    "same_origin_resource_acked_replies": 2,
+    "same_origin_resource_requests": 2,
+    "stream_drained": true,
+    "transport": "localhost-tcp-qemu-socket"
+  },
+  "mode": "local",
+  "schema": "wing-native-acceptance-v1",
+  "serial_sha256": "b0564a3f108bbfb4293e7185c60ca2dc348f4b03aed27280cb42451bf7b88076"
+}

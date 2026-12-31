@@ -1,0 +1,19 @@
+--- a/Source/WTF/wtf/PlatformOS.h
++++ b/Source/WTF/wtf/PlatformOS.h
+@@ -109,0 +110,5 @@
++/* OS(DUNIT) - DunitOS */
++#if defined(__DUNIT__)
++#define WTF_OS_DUNIT 1
++#endif
++
+@@ -137,0 +143 @@
++    || OS(DUNIT)            \
+--- a/Source/cmake/WebKitCommon.cmake
++++ b/Source/cmake/WebKitCommon.cmake
+@@ -200 +200,5 @@
+-    if (UNIX)
++    if (CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++        set(WTF_OS_DUNIT 1)
++        # Use the POSIX source-portability paths, not the Linux ABI.
++        set(WTF_OS_UNIX 1)
++    elseif (UNIX)

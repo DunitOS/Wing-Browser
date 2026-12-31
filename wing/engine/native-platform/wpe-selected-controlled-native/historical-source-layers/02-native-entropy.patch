@@ -1,0 +1,33 @@
+--- a/Source/WTF/wtf/RandomDevice.cpp
++++ b/Source/WTF/wtf/RandomDevice.cpp
+@@ -29,0 +30 @@
++#include <algorithm>
+@@ -54 +55 @@
+-#if !OS(DARWIN) && !OS(FUCHSIA) && OS(UNIX)
++#if !OS(DARWIN) && !OS(FUCHSIA) && !OS(DUNIT) && OS(UNIX)
+@@ -66 +67,3 @@
+-#if !OS(DARWIN) && !OS(FUCHSIA) && !OS(WINDOWS)
++#if OS(DUNIT)
++RandomDevice::RandomDevice() = default;
++#elif !OS(DARWIN) && !OS(FUCHSIA) && !OS(WINDOWS)
+@@ -79 +82,3 @@
+-#if !OS(DARWIN) && !OS(FUCHSIA) && !OS(WINDOWS)
++#if OS(DUNIT)
++RandomDevice::~RandomDevice() = default;
++#elif !OS(DARWIN) && !OS(FUCHSIA) && !OS(WINDOWS)
+@@ -93,0 +99,9 @@
++#elif OS(DUNIT)
++    // Native Dunit getentropy only. It delegates to the trusted getrandom
++    // contract and fails closed if no cryptographic entropy is available.
++    while (!buffer.empty()) {
++        constexpr size_t maximumRequest = 256;
++        auto count = std::min(buffer.size(), maximumRequest);
++        RELEASE_ASSERT(!getentropy(buffer.data(), count));
++        buffer = buffer.subspan(count);
++    }
+--- a/Source/bmalloc/bmalloc/CryptoRandom.cpp
++++ b/Source/bmalloc/bmalloc/CryptoRandom.cpp
+@@ -118,0 +119,3 @@
++#elif defined(__DUNIT__)
++    // Native strict entropy provider; no device or compatibility fallback.
++    RELEASE_BASSERT(!getentropy(randomness, length));

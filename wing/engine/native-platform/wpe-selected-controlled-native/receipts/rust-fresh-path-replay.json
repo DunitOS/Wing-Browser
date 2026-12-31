@@ -1,0 +1,21 @@
+{
+  "actual_exact_previous_seal_stage_replay": {
+    "all_11_exact_UI_inputs": "PASS",
+    "exit": 0,
+    "not_fresh_rust_rebuild": true,
+    "same_qualified_seal_sha256": "2874b736bc83d63e0638536cdfc014f6b8ec24845b94a2af3d64f2a378b89132"
+  },
+  "actual_fresh_other_root_replay": {
+    "bytes": 2302408,
+    "cargo_release_exit": 0,
+    "exact_stage_pin_exit": 1,
+    "sealed_export_and_16_undefined_imports_match": true,
+    "sha256": "4ba7536a392a2b9fe66440bf73e2d997ce6157cbda641a5b5ec982ef90f2a2b4"
+  },
+  "historical_selected_seal": {
+    "bytes": 2302128,
+    "sha256": "2874b736bc83d63e0638536cdfc014f6b8ec24845b94a2af3d64f2a378b89132"
+  },
+  "note": "Rust panic/location data includes actual SDK source root and build-dependent layout; byte equality is not claimed across a fresh different root. Historical seal matched repeated same-root qualified build. Exact qualified CMake pins are unchanged.",
+  "root_path_content_observed": true
+}

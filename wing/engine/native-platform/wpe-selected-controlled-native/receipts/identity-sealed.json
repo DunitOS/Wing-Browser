@@ -1,0 +1,69 @@
+{
+  "additional_pins": {
+    "/app/gui_shbuf_peer": "f57f381c742f8b958621f1764e96e4a2425256d92990b9756744bce465cc5bf5",
+    "/assets/dwm/default.toml": "feee17afce3fda062a94c43ffad849b02d33c93eea8f11f11d30ae68f86adbeb",
+    "/assets/dwm/sdk/base.dss": "878e01880527c86c4c47ea0fded8f7baf8e609268956e8839e636ea0b2847131",
+    "/assets/dwm/sdk/iris/dark.dss": "fe61e640e30c14dcc92df074ac72ca2807cffb9720a108fbdd3c282c2583acb9",
+    "/assets/dwm/sdk/shell.dss": "7f39317947fcb26d904cae9a91c5ffaf23f5e057c79ae28eadc79592f912f1a0",
+    "/system/boot-services/netd-ipv4.conf": "1bb0bfc531078b0cb6f492bcea2e7213834db605c68013af0735ba4ef3fc3f38",
+    "/system/boot-services/netd.toml": "a1caf9c20fbe6809173a8272f29789ffe558ecd97b0c2d83f8835cd419635a32",
+    "/system/boot-services/wing-fonts/DejaVu-LICENSE.txt": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+    "/system/boot-services/wing-fonts/DejaVuSans.ttf": "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c",
+    "/system/boot-services/wing-fonts/DejaVuSansMono.ttf": "b5babc084554ebdd142fe099d8b7c573ff161738bca913723d3e84f5c3df1c78",
+    "/system/libexec/netd": "76aecdc64e9530d1fcabfa927886b60ace181e834c59da5a471d1d789b74f022",
+    "/system/share/network/defaults.toml": "cb825b92919aacbd5eef19442662d3a87967670a285df96090482d9e3e394cb5"
+  },
+  "authority_profile": "selected-private-dwm-child-v1",
+  "catalog_sha256": "043f50bae26ceb67fc12c7f0f072d46e84212b23e769dd8ccda1e33c7492f41d",
+  "dwm_commit": "a1891a155810a71b8cb94b620b862724be0184ec",
+  "dwm_profile_sha256": "feee17afce3fda062a94c43ffad849b02d33c93eea8f11f11d30ae68f86adbeb",
+  "exact_embedded_overlay_count": 116,
+  "final_role_build_receipt_sha256": "01a851c5bf2a2d6cd0105e8206275efc0d10dfeb7d6817902446db050cb5a4ff",
+  "installer_archive_kernel_efi_match": true,
+  "installer_esp_sha256": "b8af89ac99743eafa9630a28386acd8753fee9c803bff730e77e28f316950329",
+  "iso_sha256": "e78806b5dc280541e10d0b0f3b8447adca244f4faf494fd1bd4b10e29d6798b2",
+  "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+  "limine_config_sha256": "5e80accba84e0c0127629be0e0d18fff2a6c2b50d17053298dd1ca54a4038b55",
+  "network_profile": "isolated-static-e1000-wing-visual",
+  "os_commit": "821d808d5701a4f0cd996497fe7c384cfc6aa225",
+  "overlay_sha_manifest_sha256": "825c4aa181062f762714611e3606aa4d0994c9e0c9d1f3997e80ca50ca71291e",
+  "profile": "selected-static-wing-wpe-native",
+  "roles": {
+    "dwm": {
+      "bytes": 2501264,
+      "path": "/system/libexec/wing-native-dwm",
+      "sha256": "fa570b00f4ad75af2b59b22d4d6b0ef3099a43552e5360036c2ab2a23749f197"
+    },
+    "init": {
+      "bytes": 137456,
+      "path": "/app/init",
+      "sha256": "88694103e715ee044ef51f803a659408973f4e17c2f36ccab3bc3ec4dd384055"
+    },
+    "network": {
+      "bytes": 149116688,
+      "path": "/system/libexec/wing-native-network",
+      "sha256": "83ac83f484b9c80ac8eb4fc21453357ccdb8b2c7a9b7e8f7770f3f9226c374fe"
+    },
+    "ui": {
+      "bytes": 159469768,
+      "path": "/system/libexec/wing-native-ui",
+      "sha256": "e586cca77b7cf4553c7f639ea0bc607af54677a29922f1fe792ac132b7f799bd"
+    },
+    "web": {
+      "bytes": 157472512,
+      "path": "/system/libexec/wing-native-web",
+      "sha256": "1cde8c8efc451439fbe6b22882651868ec4a6a9d8b9e6629e223bdbc4d63a03c"
+    }
+  },
+  "root_archive_bytes": 478484558,
+  "root_archive_entries": 122,
+  "root_archive_sha256": "ea6b0a9385ff22aa0126b09e95436760faa2b881297636631ed608524dc2837d",
+  "schema": "dunit-wing-native-visual-image-v1",
+  "status": "sealed actual developer image verified; guest not run",
+  "trace_build": {
+    "c_define": "WING_ACCEPTANCE_TRACE=1",
+    "rust_feature": "acceptance-trace"
+  },
+  "wing_commit": "b4d495c8bee9c1106591283b50d3daec08ed0f5c",
+  "wpe_source_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c"
+}

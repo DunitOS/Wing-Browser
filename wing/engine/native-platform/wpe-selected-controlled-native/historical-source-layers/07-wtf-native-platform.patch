@@ -1,0 +1,56 @@
+--- a/Source/WTF/wtf/MemoryPressureHandler.cpp
++++ b/Source/WTF/wtf/MemoryPressureHandler.cpp
+@@ -70 +70 @@
+-#if (OS(LINUX) || OS(FREEBSD) || OS(HAIKU) || OS(QNX)) && !OS(ANDROID)
++#if (OS(LINUX) || OS(FREEBSD) || OS(HAIKU) || OS(QNX) || OS(DUNIT)) && !OS(ANDROID)
+--- a/Source/WTF/wtf/MemoryPressureHandler.h
++++ b/Source/WTF/wtf/MemoryPressureHandler.h
+@@ -271 +271 @@
+-#if (OS(LINUX) || OS(FREEBSD) || OS(HAIKU) || OS(QNX)) && !OS(ANDROID)
++#if (OS(LINUX) || OS(FREEBSD) || OS(HAIKU) || OS(QNX) || OS(DUNIT)) && !OS(ANDROID)
+--- a/Source/WTF/wtf/PlatformWPE.cmake
++++ b/Source/WTF/wtf/PlatformWPE.cmake
+@@ -40 +40,12 @@
+-if (ANDROID)
++if (CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++    # Dunit has native process memory telemetry and ordinary POSIX threads,
++    # not Linux /proc RSS or RealTimeKit scheduling services.
++    list(REMOVE_ITEM WTF_SOURCES
++        linux/CurrentProcessMemoryStatus.cpp
++        linux/HighPriorityThreads.cpp
++    )
++    list(APPEND WTF_SOURCES
++        generic/MemoryFootprintGeneric.cpp
++        unix/MemoryPressureHandlerUnix.cpp
++    )
++elseif (ANDROID)
+@@ -85,0 +97,8 @@
++if (CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++    list(REMOVE_ITEM WTF_PUBLIC_HEADERS
++        linux/CurrentProcessMemoryStatus.h
++        linux/HighPriorityThreads.h
++        linux/ProcessMemoryFootprint.h
++    )
++endif ()
++
+--- a/Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp
++++ b/Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp
+@@ -66,0 +67,3 @@
++// This native event entry point is only declared for the existing platforms
++// with a notification producer. Dunit does not advertise a Linux event source.
++#if OS(LINUX) || OS(FREEBSD) || OS(HAIKU) || OS(QNX)
+@@ -90,0 +94 @@
++#endif
+@@ -125,0 +130,5 @@
++#elif OS(DUNIT)
++    // Existing native memoryStatus() reports conservative owned + borrowed
++    // resident leaf mappings, not Linux private RSS or unique physical pages.
++    // Use this actual footprint for the hold-off decision's before/after delta.
++    return memoryFootprint();
+@@ -182,0 +192,6 @@
++#elif OS(DUNIT)
++    // The upstream logger labels these two metrics resident and resident+swap.
++    // Dunit's native leaf-mapping count is neither pair; report unavailable
++    // instead of inventing or conflating RSS/swap. Release/hold-off uses the
++    // genuine memoryFootprint() above.
++    return std::nullopt;

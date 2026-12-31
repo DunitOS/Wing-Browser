@@ -334,7 +334,9 @@ fn event_loop(s:&mut Session)->dunit::Result<()> {
     Ok(())
 }
 fn run()->dunit::Result<()> {
-    let connection=Window::connect(PixelFormat::Argb8888)?;
+    run_with_connection(Window::connect(PixelFormat::Argb8888)?)
+}
+fn run_with_connection(connection:WindowConnection)->dunit::Result<()> {
     let (w,h)=connection.screen_info().map(|s|(
         (s.work_area.w*79/100).clamp(580,1440),(s.work_area.h*80/100).clamp(360,920)
     )).unwrap_or((960,560));
@@ -344,15 +346,34 @@ fn run()->dunit::Result<()> {
         .ok_or(dunit::Error(dunit::errno::EINVAL))?;
     let mut owner=Owner{win:Some(win),browser,style,viewport:Default::default(),icons:Icons::default(),hits:Vec::new()};
     owner.paint()?;
+    #[cfg(feature="acceptance-trace")]
+    {
+        let (w,h)=owner.win.as_ref().unwrap().size();
+        let top=view::content_top(&owner.browser);
+        let _=dunit::println!("WING-ACCEPT window-ready pid={} width={} height={} content-top={}",dunit::process::id(),w,h,top);
+    }
     let mut session=Session::new(owner,KEYMAP)?;
     let result=require(session.visible(false)).and_then(|_|event_loop(&mut session));
     let close=session.close();
+    #[cfg(feature="acceptance-trace")]
+    if result.is_ok() && close.is_ok() {
+        let _=dunit::println!("WING-ACCEPT clean-close pid={}",dunit::process::id());
+    }
     result.and(close)
 }
 #[no_mangle]
 pub extern "C" fn wing_sdk_native_run()->i32 {
     if ATTEMPTED.swap(true,Ordering::AcqRel){return dunit::errno::EPIPE as i32;}
     match run(){Ok(())=>0,Err(e)=>{let _=dunit::println!("wing: native SDK failed {}",e);e.raw_os_error() as i32}}
+}
+// Explicit narrow C/Rust entry for the approved sealed DWM-owned UI only.
+// Ordinary wing_sdk_native_run and Window::connect behavior are unchanged.
+#[cfg(feature="private-wing-dwm-cohort-fixture")]
+#[no_mangle]
+pub extern "C" fn wing_sdk_native_run_selected(expected_dwm_pid:u32)->i32 {
+    if ATTEMPTED.swap(true,Ordering::AcqRel){return dunit::errno::EPIPE as i32;}
+    let result=Window::connect_private_wing(PixelFormat::Argb8888,expected_dwm_pid).and_then(run_with_connection);
+    match result{Ok(())=>0,Err(e)=>{let _=dunit::println!("wing: selected native SDK failed {}",e);e.raw_os_error() as i32}}
 }
 #[panic_handler]
 fn panic(info:&core::panic::PanicInfo<'_>)->! {dunit::__private::panic(info)}

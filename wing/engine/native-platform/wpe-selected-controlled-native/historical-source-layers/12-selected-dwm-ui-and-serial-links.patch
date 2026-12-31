@@ -1,0 +1,85 @@
+--- a/Source/WebKit/DunitStaticRoleAggregate.cmake
++++ b/Source/WebKit/DunitStaticRoleAggregate.cmake
+@@ -42,0 +43,5 @@
++# Selected static full-engine links are memory-heavy. Serialize only these
++# explicit developer targets; keep the ordinary shared/stock link pool and
++# all common compilation/link flags untouched.
++set_property(GLOBAL APPEND PROPERTY JOB_POOLS dunit_static_role_link=1)
++
+@@ -46 +51 @@
+-set_target_properties(DunitStaticNetworkProcess PROPERTIES OUTPUT_NAME WPENetworkProcess-dunit-static-candidate)
++set_target_properties(DunitStaticNetworkProcess PROPERTIES OUTPUT_NAME WPENetworkProcess-dunit-static-candidate JOB_POOL_LINK dunit_static_role_link)
+@@ -122 +127 @@
+-    set_target_properties(DunitStaticWebProcess PROPERTIES OUTPUT_NAME WPEWebProcess-dunit-static-candidate)
++    set_target_properties(DunitStaticWebProcess PROPERTIES OUTPUT_NAME WPEWebProcess-dunit-static-candidate JOB_POOL_LINK dunit_static_role_link)
+@@ -143,0 +149,4 @@
++option(DUNIT_SELECTED_DWM_UI_ACCEPTANCE "Use exact developer-only DWM-owned selected Wing UI and native acceptance traces" OFF)
++if (DUNIT_SELECTED_DWM_UI_ACCEPTANCE AND NOT DUNIT_STATIC_WING_UI_ROOT)
++    message(FATAL_ERROR "Selected DWM UI acceptance requires its exact staged native input")
++endif ()
+@@ -155 +164,26 @@
+-    if (NOT _wing_rust_sha256 STREQUAL "703dd299fcf71165ba66d0ac4b3e7549868aa4e425cc375afc62aa8d944feacd")
++    if (DUNIT_SELECTED_DWM_UI_ACCEPTANCE)
++        # Only the independently reviewed private SDK/trace variant. The
++        # selected Rust entry checks the real authenticated DWM sender before
++        # creating a WebKit session; ordinary legacy input is not accepted.
++        foreach (_pinned_file IN ITEMS
++                "blit.c=40776ec5f16e6a5d0fb7b38a7fa0600cb4b1f57a0357373fb2060f9d617eb955"
++                "blit.h=41fc4fe4f1724261b9447cac796cf11f680d1f21b0a88603a9fea966cff9352f"
++                "content.c=e06a2d210c7ec57c2828795eb86435f808dff3a53c71c996810c78222a359f87"
++                "content.h=9a87d4257ec44b15a9e3c852a204073687c297c398d1bb8e70e5e94e1597ea44"
++                "embed/frontend/main.cpp=b46dcdeb48ec51bd13a4f6d088c33e42a2c33cbdc176d96f3a0e91585775b13f"
++                "embed/native-load.h=1d14a626ba3579c0a6b04772b673f3bc8735f925b260aaee6648db397d967583"
++                "embed/wing-native-engine.c=9412a37017dfe77b9efb371266baf46bf4f68386c8bf8ff92c46c8e7271e868b"
++                "embed/wing-native-engine.h=19be640cd16327286e1266c5818c08e81e664373a67126cd6491b19fbdfd54ef"
++                "keymap.c=191f9e6ee131055c51acd64bd068edebd77068b49f96f971db9a0d5def09ba32"
++                "keymap.h=bf5cb26c9a6a82f88cddbd82834aac0b5c64bb050173f726d58d5248614dd437"
++                "wing-sdk.o=2874b736bc83d63e0638536cdfc014f6b8ec24845b94a2af3d64f2a378b89132"
++                )
++            string(REPLACE "=" ";" _pin "${_pinned_file}")
++            list(GET _pin 0 _file)
++            list(GET _pin 1 _expected)
++            file(SHA256 "${_wing_ui}/${_file}" _actual)
++            if (NOT _actual STREQUAL _expected)
++                message(FATAL_ERROR "Selected DWM UI acceptance input changed exact verified bytes: ${_file}")
++            endif ()
++        endforeach ()
++    elseif (NOT _wing_rust_sha256 STREQUAL "703dd299fcf71165ba66d0ac4b3e7549868aa4e425cc375afc62aa8d944feacd")
+@@ -173,0 +208,3 @@
++    if (DUNIT_SELECTED_DWM_UI_ACCEPTANCE)
++        target_compile_definitions(DunitStaticWingNativeEmbed PRIVATE WING_ACCEPTANCE_TRACE=1)
++    endif ()
+@@ -181 +218 @@
+-    set_target_properties(DunitStaticWingUI PROPERTIES OUTPUT_NAME Wing-dunit-static-candidate)
++    set_target_properties(DunitStaticWingUI PROPERTIES OUTPUT_NAME Wing-dunit-static-candidate JOB_POOL_LINK dunit_static_role_link)
+@@ -193,0 +231,30 @@
++
++# Explicit separate local-page qualification only. No UI/SDK replacement,
++# no DWM Bootstrap claim, not installed or included in the default build.
++set(DUNIT_STATIC_WING_HEADLESS_PROBE_SOURCE "" CACHE FILEPATH "Exact test-only real native headless page probe")
++set(DUNIT_STATIC_WING_HEADLESS_PROBE_SHA256 "" CACHE STRING "Hash of exact test-only headless source")
++if (DUNIT_STATIC_WING_HEADLESS_PROBE_SOURCE)
++    if (NOT DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE OR NOT ENABLE_DUNIT_CPU_FRAME_TRANSPORT
++        OR NOT IS_ABSOLUTE "${DUNIT_STATIC_WING_HEADLESS_PROBE_SOURCE}" OR NOT EXISTS "${DUNIT_STATIC_WING_HEADLESS_PROBE_SOURCE}")
++        message(FATAL_ERROR "Require selected real WPE CPU role graph and explicit headless test source")
++    endif ()
++    file(SHA256 "${DUNIT_STATIC_WING_HEADLESS_PROBE_SOURCE}" _headless_probe_sha256)
++    if (NOT _headless_probe_sha256 STREQUAL DUNIT_STATIC_WING_HEADLESS_PROBE_SHA256)
++        message(FATAL_ERROR "Headless local probe source differs from exact requested bytes")
++    endif ()
++    add_executable(DunitStaticWingHeadlessProbe EXCLUDE_FROM_ALL "${DUNIT_STATIC_WING_HEADLESS_PROBE_SOURCE}")
++    set_target_properties(DunitStaticWingHeadlessProbe PROPERTIES OUTPUT_NAME Wing-headless-pagecheck-dunit-static-candidate JOB_POOL_LINK dunit_static_role_link)
++    target_include_directories(DunitStaticWingHeadlessProbe PRIVATE $<TARGET_PROPERTY:WebKit,INCLUDE_DIRECTORIES>
++        "${WebKit_DERIVED_SOURCES_DIR}" "${WPEPlatform_DERIVED_SOURCES_DIR}" "${WEBKIT_DIR}/WPEPlatform")
++    target_include_directories(DunitStaticWingHeadlessProbe SYSTEM PRIVATE
++        "$<FILTER:$<TARGET_PROPERTY:WebKit,INCLUDE_DIRECTORIES>,INCLUDE,^${_dunit_role_stage_system}/(include|include/gio-unix-2[.]0|include/glib-2[.]0|lib/glib-2[.]0/include|include/libffi-call|include/libsoup-3[.]0)$>")
++    target_compile_definitions(DunitStaticWingHeadlessProbe PRIVATE $<TARGET_PROPERTY:WebKit,COMPILE_DEFINITIONS> DUNIT_WING_PRIVATE_COHORT_RUNTIME=1)
++    target_compile_options(DunitStaticWingHeadlessProbe PRIVATE $<TARGET_PROPERTY:WebKit,COMPILE_OPTIONS>)
++    WEBKIT_ADD_PREFIX_HEADER(DunitStaticWingHeadlessProbe WebKitPrefix.h PREFIX_NO_CODEGEN PREFIX_LANGUAGES CXX)
++    set_property(TARGET DunitStaticWingHeadlessProbe APPEND PROPERTY LINK_DEPENDS "${_dunit_role_objects};${_dunit_role_rsp};${_dunit_role_internal_archives}")
++    add_dependencies(DunitStaticWingHeadlessProbe ${_dunit_role_object_targets} Skia PAL SysProfCapture xdgmime webkitwpe-forwarding-headers)
++    target_link_options(DunitStaticWingHeadlessProbe PRIVATE -static "@${_dunit_role_rsp}" "-Wl,-Map=${CMAKE_BINARY_DIR}/DunitStaticWingHeadlessProbe.map")
++    target_link_libraries(DunitStaticWingHeadlessProbe PRIVATE
++        "-Wl,--start-group" ${_dunit_role_internal_archives} ${_dunit_role_archives}
++        -latomic -ldl "-Wl,--end-group")
++endif ()

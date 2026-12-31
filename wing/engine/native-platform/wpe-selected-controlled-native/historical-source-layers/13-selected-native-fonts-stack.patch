@@ -1,0 +1,164 @@
+--- a/Source/WebKit/CMakeLists.txt
++++ b/Source/WebKit/CMakeLists.txt
+@@ -1437 +1437,3 @@
+-    list(APPEND WebKit_C_SOURCES "${WEBKIT_DIR}/NetworkProcess/soup/dunit-network-trust.c")
++    list(APPEND WebKit_C_SOURCES
++        "${WEBKIT_DIR}/NetworkProcess/soup/dunit-network-trust.c"
++        "${WEBKIT_DIR}/Shared/dunit-wing-fonts.c")
+--- a/Source/WebKit/DunitStaticRoleAggregate.cmake
++++ b/Source/WebKit/DunitStaticRoleAggregate.cmake
+@@ -124,0 +125,5 @@
++    # One native ABI note per explicit selected executable only, never the
++    # common object response or the ordinary shared framework.
++    set(_dunit_selected_stack_note "${WEBKIT_DIR}/Shared/dunit-selected-main-stack.cpp")
++    set_source_files_properties("${_dunit_selected_stack_note}" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
++    target_sources(DunitStaticNetworkProcess PRIVATE "${_dunit_selected_stack_note}")
+@@ -127,0 +133 @@
++    target_sources(DunitStaticWebProcess PRIVATE "${_dunit_selected_stack_note}")
+@@ -173 +179 @@
+-                "embed/frontend/main.cpp=b46dcdeb48ec51bd13a4f6d088c33e42a2c33cbdc176d96f3a0e91585775b13f"
++                "embed/frontend/main.cpp=e458330f7c27e661a0caf06c600723b28e292dccb249ca3a2f95f6c228135cc2"
+@@ -218,0 +225 @@
++    target_sources(DunitStaticWingUI PRIVATE "${_dunit_selected_stack_note}")
+@@ -246,0 +254 @@
++    target_sources(DunitStaticWingHeadlessProbe PRIVATE "${_dunit_selected_stack_note}")
+--- /dev/null
++++ b/Source/WebKit/Shared/dunit-selected-main-stack.cpp
+@@ -0,0 +1,7 @@
++// Exactly one native main-stack request in each explicit selected executable.
++// This TU is never part of a common framework, DSO, or reusable archive.
++#if !defined(__DUNIT__) || !defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++#error "Dunit selected executable stack request requires the native private cohort profile"
++#endif
++#include <dunit/main-stack.h>
++DUNIT_REQUEST_MAIN_STACK_BYTES(DUNIT_MAIN_STACK_MAX);
+--- /dev/null
++++ b/Source/WebKit/Shared/dunit-wing-fonts.c
+@@ -0,0 +1,102 @@
++#include "dunit-wing-fonts.h"
++#include <fontconfig/fontconfig.h>
++#include <glib.h>
++#include <sys/stat.h>
++#include <fcntl.h>
++#include <errno.h>
++#include <stdint.h>
++#include <string.h>
++#include <unistd.h>
++
++#define FONT_DIR "/system/boot-services/wing-fonts/"
++struct font_pin { const char *path, *family, *sha; unsigned long size; };
++static const struct font_pin pins[] = {
++    {FONT_DIR "DejaVuSans.ttf", "DejaVu Sans", "6038a160b491e121c1f12c7bccb4a9c8730296e3adc1086a059404ed84b7451c", 759720ul},
++    {FONT_DIR "DejaVuSansMono.ttf", "DejaVu Sans Mono", "b5babc084554ebdd142fe099d8b7c573ff161738bca913723d3e84f5c3df1c78", 343140ul},
++};
++/* Genuine process-local Fontconfig rules using the exact real installed
++ * font files. No directory scanning, caches, system/home includes, host
++ * paths or ambient configuration. This limited font inventory is not full
++ * desktop font coverage; normal font matching still selects real faces. */
++static const FcChar8 profile_xml[] =
++    "<fontconfig>"
++    "<alias><family>sans-serif</family><prefer><family>DejaVu Sans</family></prefer></alias>"
++    "<alias><family>monospace</family><prefer><family>DejaVu Sans Mono</family></prefer></alias>"
++    "</fontconfig>";
++
++static int exact_font(const struct font_pin *pin)
++{
++    int fd = open(pin->path, O_RDONLY | O_CLOEXEC);
++    if (fd < 0) return 0;
++    struct stat st;
++    unsigned char bytes[4096];
++    unsigned long total = 0;
++    GChecksum *sha = NULL;
++    int ok = 0;
++    if (fstat(fd, &st) || !S_ISREG(st.st_mode) || st.st_size != (off_t)pin->size) goto out;
++    sha = g_checksum_new(G_CHECKSUM_SHA256);
++    if (!sha) goto out;
++    for (;;) {
++        ssize_t got = read(fd, bytes, sizeof bytes);
++        if (got < 0 && errno == EINTR) continue;
++        if (got < 0) goto out;
++        if (!got) break;
++        if ((unsigned long)got > pin->size - total) goto out;
++        g_checksum_update(sha, bytes, got);
++        total += (unsigned long)got;
++    }
++    const char *digest = g_checksum_get_string(sha);
++    ok = total == pin->size && digest && !strcmp(digest, pin->sha);
++out:
++    if (sha) g_checksum_free(sha);
++    if (close(fd)) ok = 0;
++    return ok;
++}
++
++static int exact_face(FcPattern *p, const struct font_pin *pin)
++{
++    FcChar8 *family = NULL, *file = NULL;
++    FcCharSet *charset = NULL;
++    return FcPatternGetString(p, FC_FAMILY, 0, &family) == FcResultMatch && family
++        && !strcmp((const char *)family, pin->family)
++        && FcPatternGetString(p, FC_FILE, 0, &file) == FcResultMatch && file
++        && !strcmp((const char *)file, pin->path)
++        && FcPatternGetCharSet(p, FC_CHARSET, 0, &charset) == FcResultMatch && charset
++        && FcCharSetHasChar(charset, 'A') && FcCharSetHasChar(charset, 0x0416);
++}
++
++int dunit_wing_fonts_install(void)
++{
++    static int attempted;
++    if (attempted) return 0;
++    attempted = 1;
++    /* The selected caller must use the existing sealed boot-services files.
++     * Verify original bytes before any Fontconfig/FreeType font parsing. */
++    for (unsigned i = 0; i < G_N_ELEMENTS(pins); ++i)
++        if (!exact_font(&pins[i])) return 0;
++    FcConfigEnableHome(FcFalse);
++    FcConfig *config = FcConfigCreate();
++    if (!config) return 0;
++    int ok = 0;
++    if (!FcConfigParseAndLoadFromMemory(config, profile_xml, FcTrue)
++        || !FcConfigSetRescanInterval(config, 0)
++        || !FcConfigBuildFonts(config)) goto out;
++    for (unsigned i = 0; i < G_N_ELEMENTS(pins); ++i)
++        if (!FcConfigAppFontAddFile(config, (const FcChar8 *)pins[i].path)) goto out;
++    FcFontSet *system = FcConfigGetFonts(config, FcSetSystem);
++    FcFontSet *app = FcConfigGetFonts(config, FcSetApplication);
++    if (!system || system->nfont != 0 || !app || app->nfont != (int)G_N_ELEMENTS(pins)) goto out;
++    for (unsigned i = 0; i < G_N_ELEMENTS(pins); ++i) {
++        int found = 0;
++        for (int j = 0; j < app->nfont; ++j)
++            if (exact_face(app->fonts[j], &pins[i])) ++found;
++        if (found != 1 || !exact_font(&pins[i])) goto out;
++    }
++    /* Publish the real Fontconfig process default used by unchanged WebCore
++     * FcInit/FcFontMatch and Skia. FcConfigSetCurrent owns a new reference. */
++    if (!FcConfigSetCurrent(config) || !FcInit() || FcConfigGetCurrent() != config) goto out;
++    ok = 1;
++out:
++    FcConfigDestroy(config);
++    return ok;
++}
+--- /dev/null
++++ b/Source/WebKit/Shared/dunit-wing-fonts.h
+@@ -0,0 +1,13 @@
++/* Explicit selected static visual profile; no OS policy or authority change. */
++#ifndef DUNIT_WING_FONTS_H
++#define DUNIT_WING_FONTS_H
++#ifdef __cplusplus
++extern "C" {
++#endif
++/* Call once before WebKit/Skia Fontconfig use, in the authenticated selected
++ * UI or WebProcess only. Failure is terminal for that process; no fallback. */
++int dunit_wing_fonts_install(void);
++#ifdef __cplusplus
++}
++#endif
++#endif
+--- a/Source/WebKit/WebProcess/wpe/WebProcessMainWPE.cpp
++++ b/Source/WebKit/WebProcess/wpe/WebProcessMainWPE.cpp
+@@ -33,0 +34 @@
++#include "dunit-wing-fonts.h"
+@@ -123 +124,3 @@
+-        return true;
++        // Exact sealed local fonts, before platformInitialize/Skia or
++        // InitializeWebKit2; failure retires the actual selected endpoint.
++        return dunit_wing_fonts_install() != 0;

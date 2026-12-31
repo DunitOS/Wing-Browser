@@ -1,0 +1,5 @@
+{
+  "algorithm": "sha256 over sorted relative path JSON arrays, file executable-bit/size/content-sha or symlink target; newline framing",
+  "files_and_symlinks": 39135,
+  "sha256": "0cbfd736f315787eadb2c0ac28cdd1d810def8b6a6b3af7d3c551444d5092687"
+}

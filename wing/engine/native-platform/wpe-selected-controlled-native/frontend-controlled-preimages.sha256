@@ -1,0 +1,7 @@
+2845a4e948cdcfd970080cba722df0aed8939c2b6e114d91b59da61cac7885e3  wing/engine/native-platform/content.c
+3e08437b2bd73eed5b8eacdca9ff3d2fadb4941aaf97b98683ee6328e1b36e9d  wing/engine/native-platform/content.h
+a6226a934acce832fb36df185321842c3b159ff893806bad66e8af5acce683bb  wing/engine/native-platform/embed/frontend/Cargo.toml
+f45d02f3788709b4f242c7a902832f3b57e34c94ea9c1ae46a2befcf4141934f  wing/engine/native-platform/embed/frontend/main.cpp
+61217ca14db4b50646be85c6b1dbf938ea75093035de050d463f7264c346f06b  wing/engine/native-platform/embed/frontend/src/lib.rs
+a909e8670f707467aeef6107d268588eec7bcfdf3acc90c5ab6c030771c94b50  wing/engine/native-platform/embed/frontend/src/native_owner.rs
+d95c2252a492f6db45c064ef1b560b939f6c2c642f97d866ff3cf235e9de26e6  wing/engine/native-platform/embed/wing-native-engine.c

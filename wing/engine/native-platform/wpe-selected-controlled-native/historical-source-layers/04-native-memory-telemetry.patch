@@ -1,0 +1,46 @@
+--- a/Source/WTF/wtf/AvailableMemory.cpp
++++ b/Source/WTF/wtf/AvailableMemory.cpp
+@@ -28,0 +29,7 @@
++#if OS(DUNIT)
++#include <dunit/process_memory.h>
++#include <dunit/syscall.h>
++#include <unistd.h>
++#include <wtf/Assertions.h>
++#endif
++
+@@ -60,0 +68 @@
++#if !OS(DUNIT)
+@@ -61,0 +70 @@
++#endif
+@@ -156,0 +166,7 @@
++#elif OS(DUNIT)
++    // Existing native GetSystemStats ABI: exactly 29 little-endian u64 words.
++    // Word 7 is total usable PMM bytes, not a Linux sysinfo or a guessed cap.
++    std::array<uint64_t, 29> stats { };
++    RELEASE_ASSERT(!syscall(SYS_GET_SYSTEM_STATS, stats.data(), 0L, 0L, 0L, 0L, 0L));
++    RELEASE_ASSERT(stats[7] && stats[7] <= std::numeric_limits<size_t>::max());
++    return static_cast<size_t>(stats[7]);
+@@ -185 +201 @@
+-#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD)
++#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD) || OS(DUNIT)
+@@ -197,0 +214,12 @@
++#elif OS(DUNIT)
++    // A conservative resident leaf-mapping count, not unique physical RSS.
++    // No PID, address, privilege or compatibility fallback is involved.
++    dunit_process_memory_v1 stats { };
++    static_assert(sizeof(stats) == DUNIT_PROCESS_MEMORY_BYTES_V1);
++    RELEASE_ASSERT(!syscall(SYS_PROCESS_MEMORY_STATS, &stats,
++        static_cast<long>(sizeof(stats)), static_cast<long>(DUNIT_PROCESS_MEMORY_VERSION_V1), 0L, 0L, 0L));
++    RELEASE_ASSERT(stats.version == DUNIT_PROCESS_MEMORY_VERSION_V1 && stats.size == sizeof(stats));
++    RELEASE_ASSERT(stats.borrowed_bytes <= std::numeric_limits<size_t>::max());
++    RELEASE_ASSERT(stats.owned_bytes <= std::numeric_limits<size_t>::max() - stats.borrowed_bytes);
++    size_t memoryFootprint = static_cast<size_t>(stats.owned_bytes + stats.borrowed_bytes);
++    RELEASE_ASSERT(stats.inaccessible_bytes <= memoryFootprint);
+--- a/Source/WTF/wtf/AvailableMemory.h
++++ b/Source/WTF/wtf/AvailableMemory.h
+@@ -35 +35 @@
+-#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD)
++#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD) || OS(DUNIT)
+@@ -58 +58 @@
+-#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD)
++#if PLATFORM(IOS_FAMILY) || OS(LINUX) || OS(FREEBSD) || OS(DUNIT)

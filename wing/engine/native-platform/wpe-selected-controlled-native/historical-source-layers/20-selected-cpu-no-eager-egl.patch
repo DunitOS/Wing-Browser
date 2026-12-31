@@ -1,0 +1,89 @@
+--- a/Source/WebKit/WebProcess/glib/WebProcessGLib.cpp
++++ b/Source/WebKit/WebProcess/glib/WebProcessGLib.cpp
+@@ -34,0 +35,4 @@
++#if OS(DUNIT) && PLATFORM(WPE) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++#include "DunitPrivateAuxiliaryEndpoint.h"
++#include <cstdio>
++#endif
+@@ -105,0 +110,20 @@
++
++#if OS(DUNIT) && PLATFORM(WPE) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++static void traceDunitCPUStartup(const char* stage)
++{
++    std::fputs(stage, stdout);
++    std::fflush(stdout);
++}
++
++static bool isDunitSelectedCPUWebProcess()
++{
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (!endpoint.selected())
++        return false;
++    if (endpoint.failed()) {
++        traceDunitCPUStartup("WING-WEB-INIT selected endpoint failed\n");
++        RELEASE_ASSERT_WITH_MESSAGE(false, "Dunit CPU WebProcess cannot use a retired private cohort");
++    }
++    return true;
++}
++#endif
+@@ -143,0 +168,9 @@
++#if OS(DUNIT) && PLATFORM(WPE) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    if (isDunitSelectedCPUWebProcess()) {
++        // This authenticated selected Web role has no accelerated buffers,
++        // before any page/renderer creation. The real Skia raster fallback
++        // remains available, including Canvas when no GPU display exists.
++        ProcessCapabilities::setCanUseAcceleratedBuffers(false);
++        traceDunitCPUStartup("WING-WEB-INIT selected CPU accelerated-buffers disabled\n");
++    }
++#endif
+@@ -148,0 +182,8 @@
++#if OS(DUNIT) && PLATFORM(WPE) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    if (isDunitSelectedCPUWebProcess()) {
++        // Any actual GPU request in this one CPU-only profile is unsupported.
++        // Do not fabricate a display or allow later GL access to null state.
++        traceDunitCPUStartup("WING-WEB-INIT unexpected GPU display request rejected\n");
++        RELEASE_ASSERT_WITH_MESSAGE(false, "Dunit CPU WebProcess cannot initialize an EGL display");
++    }
++#endif
+@@ -230,0 +272,14 @@
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
++    if (isDunitSelectedCPUWebProcess()) {
++        // The selected UI supplies exactly the real SharedMemory transport;
++        // hardware flags or an already-created GL display are not admissible.
++        if (m_rendererBufferTransportMode != OptionSet<RendererBufferTransportMode> { RendererBufferTransportMode::SharedMemory }
++            || PlatformDisplay::sharedDisplayIfExists()) {
++            traceDunitCPUStartup("WING-WEB-INIT selected CPU transport rejected\n");
++            RELEASE_ASSERT_WITH_MESSAGE(false, "Dunit CPU WebProcess requires exactly SharedMemory and no EGL display");
++        }
++        ProcessCapabilities::setCanUseAcceleratedBuffers(false);
++        traceDunitCPUStartup("WING-WEB-INIT selected CPU SharedMemory accepted; EGL/Vulkan initialization skipped\n");
++    } else
++#endif
++    {
+@@ -232,9 +287,9 @@
+-    if (!parameters.isServiceWorkerProcess) {
+-        if (m_rendererBufferTransportMode.isEmpty()) {
+-            auto& implementationLibraryName = parameters.implementationLibraryName;
+-            if (!implementationLibraryName.isNull() && implementationLibraryName.data()[0] != '\0')
+-                wpe_loader_init(parameters.implementationLibraryName.data());
+-            PlatformDisplay::setSharedDisplay(PlatformDisplayLibWPE::create(parameters.hostClientFileDescriptor.release()));
+-        } else
+-            initializePlatformDisplayIfNeeded();
+-    }
++        if (!parameters.isServiceWorkerProcess) {
++            if (m_rendererBufferTransportMode.isEmpty()) {
++                auto& implementationLibraryName = parameters.implementationLibraryName;
++                if (!implementationLibraryName.isNull() && implementationLibraryName.data()[0] != '\0')
++                    wpe_loader_init(parameters.implementationLibraryName.data());
++                PlatformDisplay::setSharedDisplay(PlatformDisplayLibWPE::create(parameters.hostClientFileDescriptor.release()));
++            } else
++                initializePlatformDisplayIfNeeded();
++        }
+@@ -242,3 +297,4 @@
+-    initializePlatformDisplayIfNeeded();
+-#endif
+-    initializeVulkanIfNeeded();
++        initializePlatformDisplayIfNeeded();
++#endif
++        initializeVulkanIfNeeded();
++    }

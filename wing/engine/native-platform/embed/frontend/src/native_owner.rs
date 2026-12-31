@@ -57,7 +57,11 @@ pub unsafe extern "C" fn present(ctx:*mut c_void,argb:*const c_void,bytes:usize,
     let Some(next)= (unsafe { Viewport::from_frame(argb,bytes,w,h,stride) }) else { return -1; };
     let previous=mem::replace(&mut owner.viewport,next);
     match owner.paint() {
-        Ok(true) => 0, // actual matching SDK frame and FRAME_DONE
+        Ok(true) => { // actual matching SDK frame and FRAME_DONE
+            #[cfg(feature="acceptance-trace")]
+            let _=dunit::println!("WING-ACCEPT sdk-draw-ok pid={} width={} height={}",dunit::process::id(),w,h);
+            0
+        }
         _ => { owner.viewport=previous; -1 }
     }
 }

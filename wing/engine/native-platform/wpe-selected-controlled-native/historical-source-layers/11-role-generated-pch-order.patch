@@ -1,0 +1,11 @@
+--- a/Source/WebKit/DunitStaticRoleAggregate.cmake
++++ b/Source/WebKit/DunitStaticRoleAggregate.cmake
+@@ -57 +57 @@
+-add_dependencies(DunitStaticNetworkProcess Skia PAL SysProfCapture xdgmime)
++add_dependencies(DunitStaticNetworkProcess ${_dunit_role_object_targets} Skia PAL SysProfCapture xdgmime)
+@@ -133 +133 @@
+-    add_dependencies(DunitStaticWebProcess Skia PAL SysProfCapture xdgmime)
++    add_dependencies(DunitStaticWebProcess ${_dunit_role_object_targets} Skia PAL SysProfCapture xdgmime)
+@@ -188 +188 @@
+-    add_dependencies(DunitStaticWingUI Skia PAL SysProfCapture xdgmime webkitwpe-forwarding-headers)
++    add_dependencies(DunitStaticWingUI ${_dunit_role_object_targets} Skia PAL SysProfCapture xdgmime webkitwpe-forwarding-headers)
