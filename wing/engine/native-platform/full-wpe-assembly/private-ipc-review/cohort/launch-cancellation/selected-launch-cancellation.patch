@@ -1,0 +1,202 @@
+--- a/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
+@@ -237,11 +237,15 @@
+ 
+ void AuxiliaryProcessProxy::connect()
+ {
+-#if OS(DUNIT)
++#if OS(DUNIT) && USE(GLIB)
++    bool dunitSelectedPrivateCohort = false;
++    bool dunitSelectedLaunchPrepared = false;
+     if (auto cohort = m_dunitCohortObservation.lock()) {
++        dunitSelectedPrivateCohort = true;
+         // Only record the ordinary selected proxy's actual launch attempt.
+         // Admission remains separate from this observation.
+-        if (!cohort->guard().beginLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64()))
++        dunitSelectedLaunchPrepared = cohort->guard().beginLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64());
++        if (!dunitSelectedLaunchPrepared)
+             retireDunitCohortObservation(false);
+     }
+ #endif
+@@ -249,6 +253,10 @@
+     m_processStart = MonotonicTime::now();
+     ProcessLauncher::LaunchOptions launchOptions { m_processIdentifier };
+     getLaunchOptions(launchOptions);
++#if OS(DUNIT) && USE(GLIB)
++    launchOptions.dunitSelectedPrivateCohort = dunitSelectedPrivateCohort;
++    launchOptions.dunitSelectedLaunchPrepared = dunitSelectedLaunchPrepared;
++#endif
+     m_processLauncher = ProcessLauncher::create(this, WTF::move(launchOptions));
+ }
+ 
+--- a/Source/WebKit/UIProcess/Launcher/ProcessLauncher.h
++++ b/Source/WebKit/UIProcess/Launcher/ProcessLauncher.h
+@@ -54,6 +54,11 @@
+ OBJC_CLASS BERenderingProcess;
+ #endif
+ 
++#if OS(DUNIT) && USE(GLIB)
++#include <gio/gio.h>
++#include <wtf/glib/GRefPtr.h>
++#endif
++
+ #if USE(GLIB) && OS(LINUX)
+ #include <wtf/glib/GSocketMonitor.h>
+ #endif
+@@ -91,6 +96,11 @@
+     HashMap<String, String> extraInitializationData { };
+     bool nonValidInjectedCodeAllowed { false };
+     bool shouldMakeProcessLaunchFailForTesting { false };
++#if OS(DUNIT) && USE(GLIB)
++    // Set only by the UI's exact selected cohort observer, not by messages.
++    bool dunitSelectedPrivateCohort { false };
++    bool dunitSelectedLaunchPrepared { false };
++#endif
+ 
+ #if PLATFORM(GTK) || PLATFORM(WPE)
+     HashMap<CString, SandboxPermission> extraSandboxPaths { };
+@@ -194,6 +204,12 @@
+     WTF::Win32Handle m_hProcess;
+ #endif
+ 
++#if OS(DUNIT) && USE(GLIB)
++    void cancelDunitSelectedChild();
++    GRefPtr<GSubprocess> m_dunitSelectedChild;
++    bool m_dunitSelectedLaunchCancelled { false };
++#endif
++
+     const LaunchOptions m_launchOptions;
+     bool m_isLaunching { true };
+     ProcessID m_processID { 0 };
+--- a/Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp
++++ b/Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp
+@@ -103,6 +103,14 @@
+ 
+ void ProcessLauncher::launchProcess()
+ {
++#if OS(DUNIT)
++    if (m_launchOptions.dunitSelectedPrivateCohort && !m_launchOptions.dunitSelectedLaunchPrepared) {
++        RunLoop::mainSingleton().dispatch([protectedThis = protect(*this), this] {
++            didFinishLaunchingProcess(0, { });
++        });
++        return;
++    }
++#endif
+ #if ENABLE(BUBBLEWRAP_SANDBOX)
+     RELEASE_ASSERT(m_launchOptions.processType != ProcessLauncher::ProcessType::DBusProxy);
+ #endif
+@@ -151,6 +159,14 @@
+ #endif
+ #if USE(LIBWPE) && !ENABLE(BUBBLEWRAP_SANDBOX)
+     if (ProcessProviderLibWPE::singleton().isEnabled()) {
++#if OS(DUNIT)
++        if (m_launchOptions.dunitSelectedPrivateCohort) {
++            RunLoop::mainSingleton().dispatch([protectedThis = protect(*this), this] {
++                didFinishLaunchingProcess(0, { });
++            });
++            return;
++        }
++#endif
+         std::array<char*, 3> argv = {
+             processIdentifier.get(),
+             webkitSocket.get(),
+@@ -267,8 +283,23 @@
+ #endif // OS(LINUX)
+         process = adoptGRef(g_subprocess_launcher_spawnv(launcher.get(), argv.span().data(), &error.outPtr()));
+ 
+-    if (!process.get())
++    if (!process.get()) {
++#if OS(DUNIT)
++        if (m_launchOptions.dunitSelectedPrivateCohort) {
++            // Report the real failed spawn through the existing callback.
++            RunLoop::mainSingleton().dispatch([protectedThis = protect(*this), this] {
++                didFinishLaunchingProcess(0, { });
++            });
++            return;
++        }
++#endif
+         g_error("Unable to spawn a new child process: %s", error->message);
++    }
++
++#if OS(DUNIT)
++    if (m_launchOptions.dunitSelectedPrivateCohort)
++        m_dunitSelectedChild = process;
++#endif
+ 
+ #if OS(LINUX)
+     if (isInsideFlatpak() || (sandboxEnabled && shouldUseBubblewrap())) {
+@@ -299,19 +330,60 @@
+ #endif
+ 
+     const char* processIdStr = g_subprocess_get_identifier(process.get());
+-    if (!processIdStr)
++    if (!processIdStr) {
++#if OS(DUNIT)
++        if (m_launchOptions.dunitSelectedPrivateCohort) {
++            m_dunitSelectedChild = nullptr;
++            RunLoop::mainSingleton().dispatch([protectedThis = protect(*this), this] {
++                didFinishLaunchingProcess(0, { });
++            });
++            return;
++        }
++#endif
+         g_error("Spawned process died immediately. This should not happen.");
++    }
+ 
+     m_processID = g_ascii_strtoll(processIdStr, nullptr, 0);
+     RELEASE_ASSERT(m_processID);
+ 
+     RunLoop::mainSingleton().dispatch([protectedThis = protect(*this), this, serverSocket = WTF::move(webkitSocketPair.server)] mutable {
++#if OS(DUNIT)
++        if (m_dunitSelectedLaunchCancelled) {
++            // The owned server endpoint is released on return. Do not
++            // report a valid connection for a cancelled child.
++            didFinishLaunchingProcess(0, { });
++            return;
++        }
++#endif
+         didFinishLaunchingProcess(m_processID, IPC::Connection::Identifier { WTF::move(serverSocket) });
+     });
+ }
+ 
++#if OS(DUNIT)
++void ProcessLauncher::cancelDunitSelectedChild()
++{
++    if (!m_dunitSelectedChild)
++        return;
++    auto child = WTF::move(m_dunitSelectedChild);
++    m_dunitSelectedChild = nullptr;
++    m_dunitSelectedLaunchCancelled = true;
++    // Existing GIO API on the exact owned direct subprocess. No lookup
++    // by caller-provided PID, no broader signal or process authority.
++    g_subprocess_force_exit(child.get());
++    m_processID = 0;
++}
++#endif
++
+ void ProcessLauncher::terminateProcess()
+ {
++#if OS(DUNIT)
++    if (m_launchOptions.dunitSelectedPrivateCohort) {
++        cancelDunitSelectedChild();
++        if (m_isLaunching)
++            invalidate();
++        return;
++    }
++#endif
+     if (m_isLaunching) {
+         invalidate();
+         return;
+@@ -353,6 +425,12 @@
+ 
+ void ProcessLauncher::platformInvalidate()
+ {
++#if OS(DUNIT)
++    // A selected direct child may already exist even while its success
++    // callback is still queued. Ordinary invalidate must not orphan it.
++    if (m_isLaunching && m_launchOptions.dunitSelectedPrivateCohort)
++        cancelDunitSelectedChild();
++#endif
+ }
+ 
+ } // namespace WebKit
