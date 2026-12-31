@@ -1,0 +1,261 @@
+--- a/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
+@@ -25,6 +25,9 @@
+ 
+ #include "config.h"
+ #include "AuxiliaryProcessProxy.h"
++#if OS(DUNIT)
++#include "DunitPrivateCohortLifecycle.h"
++#endif
+ 
+ #include "AuxiliaryProcessCreationParameters.h"
+ #include "AuxiliaryProcessMessages.h"
+@@ -209,7 +212,7 @@
+ }
+ 
+ #if OS(DUNIT)
+-void AuxiliaryProcessProxy::observeDunitCohort(const std::shared_ptr<Wing::NativeIPC::PrivateCohort>& cohort, Wing::NativeIPC::Role role)
++void AuxiliaryProcessProxy::observeDunitCohort(const std::shared_ptr<DunitPrivateCohortLifecycle>& cohort, Wing::NativeIPC::Role role)
+ {
+     RELEASE_ASSERT(isMainRunLoop());
+     RELEASE_ASSERT(!m_processLauncher && !m_connection);
+@@ -218,13 +221,17 @@
+     m_dunitCohortRole = role;
+ }
+ 
+-void AuxiliaryProcessProxy::retireDunitCohortObservation()
++void AuxiliaryProcessProxy::retireDunitCohortObservation(bool alreadyEnding)
+ {
+     if (auto cohort = m_dunitCohortObservation.lock()) {
+         RELEASE_ASSERT(isMainRunLoop());
+-        cohort->retire();
+-    }
+-    m_dunitCohortObservation.reset();
++        // A genuine teardown must mark this member, even if a previous
++        // failure already queued retirement of the entire cohort.
++        if (alreadyEnding)
++            cohort->retire(m_dunitCohortRole);
++        else
++            cohort->retire();
++    }
+ }
+ #endif
+ 
+@@ -234,8 +241,8 @@
+     if (auto cohort = m_dunitCohortObservation.lock()) {
+         // Only record the ordinary selected proxy's actual launch attempt.
+         // Admission remains separate from this observation.
+-        if (!cohort->beginLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64()))
+-            retireDunitCohortObservation();
++        if (!cohort->guard().beginLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64()))
++            retireDunitCohortObservation(false);
+     }
+ #endif
+     ASSERT(!m_processLauncher);
+@@ -499,8 +506,8 @@
+     // real control connection. No content message can report readiness.
+     if (auto cohort = m_dunitCohortObservation.lock()) {
+         if (!launcher || launcher != m_processLauncher.get() || m_connection.get() != connection.get()
+-            || !cohort->confirmLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64()))
+-            retireDunitCohortObservation();
++            || !cohort->guard().confirmLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64()))
++            retireDunitCohortObservation(false);
+     }
+ #endif
+     drainPendingMessages(*connection);
+--- a/Source/WebKit/UIProcess/AuxiliaryProcessProxy.h
++++ b/Source/WebKit/UIProcess/AuxiliaryProcessProxy.h
+@@ -54,6 +54,9 @@
+ 
+ namespace WebKit {
+ 
++#if OS(DUNIT)
++class DunitPrivateCohortLifecycle;
++#endif
+ class ExtensionCapabilityGrant;
+ class ProcessThrottler;
+ class ProcessAssertion;
+@@ -268,7 +271,7 @@
+     // ProcessLauncher::Client
+     void didFinishLaunching(ProcessLauncher*, IPC::Connection::Identifier&&) override;
+ #if OS(DUNIT)
+-    void retireDunitCohortObservation();
++    void retireDunitCohortObservation(bool alreadyEnding = true);
+ #endif
+ 
+     bool dispatchMessage(IPC::Connection&, IPC::Decoder&);
+@@ -315,8 +318,8 @@
+ #if OS(DUNIT)
+     friend class DunitPrivateProxySelection;
+     // The weak observer owns no launch or IPC authority.
+-    void observeDunitCohort(const std::shared_ptr<Wing::NativeIPC::PrivateCohort>&, Wing::NativeIPC::Role);
+-    std::weak_ptr<Wing::NativeIPC::PrivateCohort> m_dunitCohortObservation;
++    void observeDunitCohort(const std::shared_ptr<DunitPrivateCohortLifecycle>&, Wing::NativeIPC::Role);
++    std::weak_ptr<DunitPrivateCohortLifecycle> m_dunitCohortObservation;
+     Wing::NativeIPC::Role m_dunitCohortRole { Wing::NativeIPC::Role::Web };
+ #endif
+     virtual void connectionWillOpen(IPC::Connection&);
+--- /dev/null
++++ b/Source/WebKit/UIProcess/DunitPrivateCohortLifecycle.h
+@@ -0,0 +1,72 @@
++#pragma once
++
++#if OS(DUNIT)
++
++#include "DunitPrivateCohort.h"
++#include "DunitPrivateRetirementPlan.h"
++#include "NetworkProcessProxy.h"
++#include "ProcessTerminationReason.h"
++#include "WebProcessProxy.h"
++#include <memory>
++#include <optional>
++#include <wtf/RunLoop.h>
++#include <wtf/WeakPtr.h>
++
++namespace WebKit {
++
++// State for the two exact objects selected by the native UI. No generic
++// process lookup, new termination API, descriptor or network authority.
++class DunitPrivateCohortLifecycle final : public std::enable_shared_from_this<DunitPrivateCohortLifecycle> {
++public:
++    DunitPrivateCohortLifecycle(WebProcessProxy& web, NetworkProcessProxy& network)
++        : m_web(web)
++        , m_network(network)
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++    }
++
++    Wing::NativeIPC::PrivateCohort& guard() { return m_guard; }
++
++    void retire(std::optional<Wing::NativeIPC::Role> alreadyEnding = std::nullopt)
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++        m_guard.retire();
++        if (alreadyEnding)
++            m_retirement.markEnding(*alreadyEnding);
++        if (!m_retirement.schedule())
++            return;
++
++        // Existing termination can invoke arbitrary page callbacks. Defer the
++        // counterpart's ordinary cleanup to the main loop, not from inside
++        // the failing proxy's callback or destructor.
++        RunLoop::mainSingleton().dispatch([self = shared_from_this()] {
++            self->finishRetirement();
++        });
++    }
++
++private:
++    void finishRetirement()
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++        // Take each member before its existing cleanup, and test the other
++        // only after it returns because cleanup may be reentrant.
++        if (m_retirement.take(Wing::NativeIPC::Role::Web)) {
++            if (RefPtr web = m_web.get(); web && web->state() != AuxiliaryProcessProxy::State::Terminated)
++                web->requestTermination(ProcessTerminationReason::RequestedByClient);
++        }
++
++        if (m_retirement.take(Wing::NativeIPC::Role::Network)) {
++            if (RefPtr network = m_network.get(); network && network->state() != AuxiliaryProcessProxy::State::Terminated)
++                network->requestTermination();
++        }
++    }
++
++    WeakPtr<WebProcessProxy> m_web;
++    WeakPtr<NetworkProcessProxy> m_network;
++    Wing::NativeIPC::PrivateCohort m_guard;
++    Wing::NativeIPC::PrivateRetirementPlan m_retirement;
++};
++
++} // namespace WebKit
++
++#endif // OS(DUNIT)
+--- a/Source/WebKit/UIProcess/DunitPrivateProxySelection.h
++++ b/Source/WebKit/UIProcess/DunitPrivateProxySelection.h
+@@ -2,7 +2,7 @@
+ 
+ #if OS(DUNIT)
+ 
+-#include "DunitPrivateCohort.h"
++#include "DunitPrivateCohortLifecycle.h"
+ #include "NetworkProcessProxy.h"
+ #include "WebProcessProxy.h"
+ #include "WebsiteDataStore.h"
+@@ -40,7 +40,7 @@
+             || candidate->m_web->processID() || candidate->m_network->processID()
+             || candidate->m_web->state() != AuxiliaryProcessProxy::State::Terminated
+             || candidate->m_network->state() != AuxiliaryProcessProxy::State::Terminated
+-            || !candidate->m_state->prepare(candidate->m_web->coreProcessIdentifier().toUInt64(),
++            || !candidate->m_state->guard().prepare(candidate->m_web->coreProcessIdentifier().toUInt64(),
+                 candidate->m_network->coreProcessIdentifier().toUInt64()))
+             return nullptr;
+         candidate->m_web->observeDunitCohort(candidate->m_state, Wing::NativeIPC::Role::Web);
+@@ -68,13 +68,14 @@
+         : m_store(store)
+         , m_web(WebProcessProxy::createUnlaunchedForNativeCohort(pool, store, lockdownMode, enhancedSecurity, mode))
+         , m_network(NetworkProcessProxy::createUnlaunchedForNativeCohort())
++        , m_state(std::make_shared<DunitPrivateCohortLifecycle>(m_web.get(), m_network.get()))
+     {
+     }
+ 
+     Ref<WebsiteDataStore> m_store;
+     Ref<WebProcessProxy> m_web;
+     Ref<NetworkProcessProxy> m_network;
+-    std::shared_ptr<Wing::NativeIPC::PrivateCohort> m_state { std::make_shared<Wing::NativeIPC::PrivateCohort>() };
++    std::shared_ptr<DunitPrivateCohortLifecycle> m_state;
+ };
+ 
+ } // namespace WebKit
+--- /dev/null
++++ b/Source/WebKit/UIProcess/DunitPrivateRetirementPlan.h
+@@ -0,0 +1,50 @@
++#pragma once
++
++#include "DunitPrivateCohort.h"
++
++namespace Wing::NativeIPC {
++
++// Pure, main-thread-only bookkeeping. It contains no handles, process
++// identifiers, callbacks, external effects or permissions.
++class PrivateRetirementPlan final {
++public:
++    constexpr void markEnding(Role role)
++    {
++        if (role == Role::Web)
++            m_webEnding = true;
++        else if (role == Role::Network)
++            m_networkEnding = true;
++    }
++
++    [[nodiscard]] constexpr bool schedule()
++    {
++        if (m_scheduled)
++            return false;
++        m_scheduled = true;
++        return true;
++    }
++
++    // Consume a member before invoking ordinary termination. Reentrant
++    // callbacks and already-ending members cannot trigger a duplicate.
++    [[nodiscard]] constexpr bool take(Role role)
++    {
++        if (!m_scheduled)
++            return false;
++        if (role == Role::Web && !m_webEnding) {
++            m_webEnding = true;
++            return true;
++        }
++        if (role == Role::Network && !m_networkEnding) {
++            m_networkEnding = true;
++            return true;
++        }
++        return false;
++    }
++
++private:
++    bool m_scheduled { false };
++    bool m_webEnding { false };
++    bool m_networkEnding { false };
++};
++
++} // namespace Wing::NativeIPC

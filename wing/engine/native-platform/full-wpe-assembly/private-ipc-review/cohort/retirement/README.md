@@ -1,0 +1,10 @@
+# Retire the exact selected native cohort
+
+This source-only candidate follows the private proxy selection and launch observation deltas in main 0ace690fd88353245c4195398138093df988c9d7. Apply those two patches first, check observation-base.sha256 and then apply retire-selected-cohort.patch.
+
+The typed selector owns a lifecycle with weak references to the exact selected WebProcessProxy and NetworkProcessProxy. Any observed retirement first retires the existing guard. A single main-loop callback asks the remaining selected live member(s) to terminate using the ordinary WebKit requestTermination path. A member already undergoing ordinary shutdown is marked; each request is consumed before invocation; reentrant or double termination does not issue duplicate requests. A pre-admission consistency failure or destruction of the selector schedules both members. Unselected processes have no observer. No lookup by PID or message-supplied identity, authority transfer, generic endpoint passing, network policy or sandbox change is introduced.
+
+The native selector remains unconnected to production process creation. This patch does not provision endpoints or change the connection schema, and does not prove child cleanup at runtime. The owner must ultimately release its selected proxy references after the cohort has been retired. Existing process/data-store/session policies and real launcher callbacks still determine whether the normal process lifecycle proceeds.
+
+## Evidence
+The exact three preimages match and the delta dry-applies to five files. retirement-check.cpp exercises the pure plan in host execution and in Dunit target C++20 syntax/constant evaluation with -Wall -Wextra -Werror: no pre-schedule cleanup, both members, already-ending web or network, simultaneous retirement, and a reentrant counterpart. The real WPE translation units and live child termination have not been built or executed. No browser page or external network access is claimed; the full configuration blocker remains independent.
