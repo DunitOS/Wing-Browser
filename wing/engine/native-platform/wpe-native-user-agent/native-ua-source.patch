@@ -1,0 +1,38 @@
+--- a/Source/WebCore/platform/glib/UserAgentGLib.cpp
++++ b/Source/WebCore/platform/glib/UserAgentGLib.cpp
+@@ -52 +52,3 @@
+-#if OS(MACOS)
++#if OS(DUNIT)
++    return "DunitOS"_s;
++#elif OS(MACOS)
+@@ -63 +65,9 @@
+-#if OS(UNIX)
++#if OS(DUNIT)
++    // The Dunit native ABI has no uname identity interface. Use the actual
++    // build target; do not read an uninitialized utsname or invent a release.
++#if CPU(X86_64)
++    return "x86_64"_s;
++#else
++    return "Unknown"_s;
++#endif
++#elif OS(UNIX)
+@@ -68 +78,2 @@
+-    uname(&name);
++    if (uname(&name))
++        return "Unknown"_s;
+--- a/Source/WebKit/UIProcess/API/glib/WebKitProtocolHandler.cpp
++++ b/Source/WebKit/UIProcess/API/glib/WebKitProtocolHandler.cpp
+@@ -624 +624,5 @@
+-#if OS(UNIX)
++#if OS(DUNIT) && CPU(X86_64)
++    addTableRow(versionObject, "Operating system"_s, "DunitOS x86_64 (runtime release unavailable)"_s);
++#elif OS(DUNIT)
++    addTableRow(versionObject, "Operating system"_s, "DunitOS (runtime release unavailable)"_s);
++#elif OS(UNIX)
+@@ -626,2 +630,4 @@
+-    uname(&osName);
+-    addTableRow(versionObject, "Operating system"_s, makeString(unsafeSpan(osName.sysname), ' ', unsafeSpan(osName.release), ' ', unsafeSpan(osName.version), ' ', unsafeSpan(osName.machine)));
++    if (!uname(&osName))
++        addTableRow(versionObject, "Operating system"_s, makeString(unsafeSpan(osName.sysname), ' ', unsafeSpan(osName.release), ' ', unsafeSpan(osName.version), ' ', unsafeSpan(osName.machine)));
++    else
++        addTableRow(versionObject, "Operating system"_s, "Unknown"_s);

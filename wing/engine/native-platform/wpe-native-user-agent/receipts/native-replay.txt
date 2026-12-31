@@ -1,0 +1,21 @@
+DUNIT_WORKSPACE/.browser-work/sdk/wing-native-ua-startup-audit/publication-source/wing/engine/native-platform/wpe-native-user-agent/native-ua-witness-v2.cpp:20:9: warning: function 'strncmp' is unsafe [-Wunsafe-buffer-usage-in-libc-call]
+   20 |     if (std::strncmp(utf8.data(), prefix, sizeof(prefix)-1))
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+DUNIT_WORKSPACE/.browser-work/sdk/wing-native-ua-startup-audit/publication-source/wing/engine/native-platform/wpe-native-user-agent/native-ua-witness-v2.cpp:22:10: warning: function 'strstr' is unsafe [-Wunsafe-buffer-usage-in-libc-call]
+   22 |     if (!std::strstr(utf8.data(), "AppleWebKit/605.1.15") || !std::strstr(utf8.data(), "Version/60.5 Safari/605.1.15"))
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+DUNIT_WORKSPACE/.browser-work/sdk/wing-native-ua-startup-audit/publication-source/wing/engine/native-platform/wpe-native-user-agent/native-ua-witness-v2.cpp:22:63: warning: function 'strstr' is unsafe [-Wunsafe-buffer-usage-in-libc-call]
+   22 |     if (!std::strstr(utf8.data(), "AppleWebKit/605.1.15") || !std::strstr(utf8.data(), "Version/60.5 Safari/605.1.15"))
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+DUNIT_WORKSPACE/.browser-work/sdk/wing-native-ua-startup-audit/publication-source/wing/engine/native-platform/wpe-native-user-agent/native-ua-witness-v2.cpp:26:60: warning: function 'strstr' is unsafe [-Wunsafe-buffer-usage-in-libc-call]
+   26 |     if (!WebCore::isValidUserAgentHeaderValue(branded) || !std::strstr(brandedUTF8.data(), "WingNativeControl/1"))
+      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+DUNIT_WORKSPACE/.browser-work/sdk/wing-native-ua-startup-audit/publication-source/wing/engine/native-platform/wpe-native-user-agent/native-ua-witness-v2.cpp:28:5: warning: function 'printf' is unsafe [-Wunsafe-buffer-usage-in-libc-call]
+   28 |     std::printf("WING_NATIVE_UA_VALUE '%s'\n", utf8.data());
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+DUNIT_WORKSPACE/.browser-work/sdk/wing-native-ua-startup-audit/publication-source/wing/engine/native-platform/wpe-native-user-agent/native-ua-witness-v2.cpp:28:48: note: string argument is not guaranteed to be null-terminated
+   28 |     std::printf("WING_NATIVE_UA_VALUE '%s'\n", utf8.data());
+      |                                                ^~~~~~~~~~~
+5 warnings generated.
+[ELF] OK DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/ua-witness-replay-candidate/native-ua-witness-v2 loads=4 symbols=10288
+Actual native UA fixture exact replay PASS 8d709ee9404df1100dbfcccfc1cd07c58ee6cb1b75be7f51b798a3858309c3c6 3308016 bytes

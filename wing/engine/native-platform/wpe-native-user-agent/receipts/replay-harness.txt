@@ -1,0 +1,22 @@
+[qemu_test] launch: qemu-system-x86_64 -no-reboot -m 1G -display none -serial file:DUNIT_WORKSPACE/.browser-work/qemu-wing-native-ua-final-replay/harness/qemu-serial.log -qmp stdio -vga std -global VGA.vgamem_mb=32 -cdrom DUNIT_WORKSPACE/.browser-work/qemu-wing-native-ua-final/wing-native-ua-final.iso -boot d -machine q35,accel=tcg -L DUNIT_WORKSPACE/.cloud-tools/firmware -nic none -smp 2
+========================================================================
+ISO       : DUNIT_WORKSPACE/.browser-work/qemu-wing-native-ua-final/wing-native-ua-final.iso
+Booted    : True
+Result    : OK (completed)
+Serial log: DUNIT_WORKSPACE/.browser-work/qemu-wing-native-ua-final-replay/harness/qemu-serial.full.log (4842 bytes)
+Markers   : OK (marker budget satisfied)
+------------------------------------------------------------------------
+[1] $ exec /app/wing_native_ua  (5.53s)
+[EXEC] loading /app/wing_native_ua
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[ELF-TEST] userspace app started
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] WING_NATIVE_UA_VALUE 'Mozilla/5.0 (DunitOS; x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+[STDOUT] '
+[STDOUT] WING_NATIVE_UA_PASS: real WebCore default and branded UA valid, Dunit x86-64 identity
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/wing_native_ua returned code=0
+[PROCESS-RUN] VFS handles clean
+root@dunit:~#
+========================================================================

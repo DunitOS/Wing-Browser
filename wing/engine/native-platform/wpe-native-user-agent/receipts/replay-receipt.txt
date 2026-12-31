@@ -1,0 +1,29 @@
+Genuine native WebCore UserAgent/Quirks and HTTP validator/WTF witness, explicit Dunit x86-64 UA, not WebKit startup/page/window/network.
+OS 821d808d5701a4f0cd996497fe7c384cfc6aa225
+ISO SHA256 355f723d27bbdc5352ad92b353d4ae44741da2c1d7f930ce17a69fd707f4cb7e bytes 79464448
+Live archive 3480583 055213e48a5c643a34c8a775ddc332167a5cfce3a8ccb023d184e9976b3eebff 7 entries
+Kernel 4997728 77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af
+Actual config explicit limine_minimal.conf SHA a8a3be5f9e3c46cc7405d941944e281fc1ca54d9aee6c098791451e9d2904c40 both initial and replay same ISO; marker default config remains SDK terminal in original frozen file
+/app/wing_native_ua 3308016 8d709ee9404df1100dbfcccfc1cd07c58ee6cb1b75be7f51b798a3858309c3c6 EXACT MATCH
+Harness exit: 0 Serial SHA256 094d0955499796a42f939e2f1232e84f3bc2dd7c5305bb580acb1d0a628fcc67 Missing [] Forbidden []
+Marker file SHA b706618257d45a0b2679ca54c350a0c6e27fa7ec44ed78d54cc48e250a0a010f required 5 forbidden 4
+Independent reconstructed exact complete literal (ordered contiguous native frames): "WING_NATIVE_UA_VALUE 'Mozilla/5.0 (DunitOS; x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15'"
+Actual native semantic and exit markers:
+[EXEC] loading /app/wing_native_ua
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] WING_NATIVE_UA_VALUE 'Mozilla/5.0 (DunitOS; x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
+[STDOUT] '
+[STDOUT] WING_NATIVE_UA_PASS: real WebCore default and branded UA valid, Dunit x86-64 identity
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/wing_native_ua returned code=0
+[PROCESS-RUN] VFS handles clean
+uname sentinel1145307186 count 0 known brk sentinel1145307140 count 2
+8d709ee9404df1100dbfcccfc1cd07c58ee6cb1b75be7f51b798a3858309c3c6  DUNIT_WORKSPACE/.browser-work/qemu-wing-native-ua-final/overlay/app/wing_native_ua
+9939a63d760943c20d733c97a03de8031d8f5ce5dd004ce71860897022e46753  DUNIT_WORKSPACE/.browser-work/qemu-wing-native-ua-final/markers.json
+1a31ad3b21f8e9bdb9bda0e98e982e20bf0266b4c4cd12c4e4d90867f7464b8b  DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/ua-witness-link-candidate/native-ua-witness-v2.map
+f2b0e66844a3ea6a339b6391044c291200d248b6b1d2c9952b9c31f361d1f204  DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/ua-witness-link-candidate/UserAgent.o
+224f9e57c72998fe108d55571fde5ec73e86f1e89bfa215786155d0ff305ff7f  DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/ua-witness-link-candidate/UserAgentQuirks.o
+7e774d0203549c18e6321eeea64777f646875898ddeb4ed00a06eebea98e38cd  DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/ua-witness-link-candidate/input-objects-v2.sha256
+9deb06314b60019685aecda7ada75bb2279c4ff5a0dbd93fb71d7ba1b603e989  DUNIT_WORKSPACE/.browser-work/sdk/webkit-native-work/ua-witness-link-candidate/witness-v2.o

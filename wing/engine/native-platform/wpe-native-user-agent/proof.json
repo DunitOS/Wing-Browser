@@ -1,0 +1,80 @@
+{
+  "contextual_primary_source_patch_sha256": "db6566ab37fab7a87d1dee873501f2ca1c4cd06b4fc385b0eb8283eb36c4ed44",
+  "display_receipts": {
+    "console_text_path_and_trailing_whitespace_normalized": true,
+    "full_serial_base64_is_lossless": true
+  },
+  "exact_genuine_sources": {
+    "Source/WebCore/platform/glib/UserAgentQuirks.cpp": "b50b1de80cef3b29c6fd106c1ecff96bb66d37dd69ae4e9effa9274bf535e368",
+    "Source/WebCore/platform/network/HTTPParsers.cpp": "231b2a7a9517abf2024a65141c233f2618ba110fc23e2761a33236b71e1262ad",
+    "Source/WebCore/platform/network/RFC7230.cpp": "93c49e171255a57b51f2100f0cc9932dd4439df726f3fb6fc49ea99675e0392f"
+  },
+  "first_full_browser_guest_failure": {
+    "claim": "Definite unchecked unsupported uname source bug, exact prior UI abort causality remains unproven.",
+    "exact_assembly": "UserAgent call 0x452b6cd->uname 0x78c9d57 with literal syscall 0x44440032; ignored result, next uncached initialization reads two uninitialized fields through strlen",
+    "sentinel": 1145307186,
+    "serial_sha256": "805e76e3500aee579a748a22edc0744f8b954cdaade3fee97438299474b388e4",
+    "ui_elf_sha256": "de0e6745c23df967d7ec874a623658052d6840559a7e26c3af02e3ca36a1bbce"
+  },
+  "fresh_native_replay": {
+    "actual_link_exit": 0,
+    "exact_byte_identical_ELF": true,
+    "known_compile_warnings": "Five upstream graph unsafe libc call diagnostics in bounded test CString usage; no suppression/waiver.",
+    "original_output_log_sha256": "2a9a63c885edd401c042ac94288609c255353017c480d4179ecddfbd63d5a673",
+    "stock_ELF_checker_exit": 0
+  },
+  "guest": {
+    "actual_config": "limine_minimal.conf (explicit harness override of marker file default config)",
+    "actual_config_sha256": "a8a3be5f9e3c46cc7405d941944e281fc1ca54d9aee6c098791451e9d2904c40",
+    "actual_exact_default_ua": "Mozilla/5.0 (DunitOS; x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+    "entropy": "AT_RANDOM compatibility-only; no crypto claim",
+    "exact_extracted_app_matches_source": true,
+    "first_forbidden_count": 0,
+    "first_formal_exit": 1,
+    "first_marker_missing": "Original exact closing quote was split by native stdout frame; all semantic markers otherwise present and no forbiddens.",
+    "first_missing_count": 1,
+    "first_original_markers_sha256": "9939a63d760943c20d733c97a03de8031d8f5ce5dd004ce71860897022e46753",
+    "first_raw_serial_sha256": "094d0955499796a42f939e2f1232e84f3bc2dd7c5305bb580acb1d0a628fcc67",
+    "guest_exit": 0,
+    "initrd_sha256": "055213e48a5c643a34c8a775ddc332167a5cfce3a8ccb023d184e9976b3eebff",
+    "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+    "replay_forbidden_count": 4,
+    "replay_forbidden_hit_count": 0,
+    "replay_formal_exit": 0,
+    "replay_framed_markers_sha256": "b706618257d45a0b2679ca54c350a0c6e27fa7ec44ed78d54cc48e250a0a010f",
+    "replay_missing_count": 0,
+    "replay_raw_serial_sha256": "094d0955499796a42f939e2f1232e84f3bc2dd7c5305bb580acb1d0a628fcc67",
+    "replay_required_count": 5,
+    "same_elf_sha256": "8d709ee9404df1100dbfcccfc1cd07c58ee6cb1b75be7f51b798a3858309c3c6",
+    "same_iso_sha256": "355f723d27bbdc5352ad92b353d4ae44741da2c1d7f930ce17a69fd707f4cb7e",
+    "sentinel_brk_count": 2,
+    "sentinel_uname_count": 0,
+    "vfs_clean": true
+  },
+  "native_libc_sha256": "eb29b923b8aa88ef19c141c26805a790a09a7e25929e4aa4237f76b35d2fcd53",
+  "native_link": {
+    "ELF_profile": "PASS, 4 LOAD, 10288 symbols, ET_EXEC x86-64",
+    "main_stack_note": "PASS exact existing Dunit v1 1048576 bytes",
+    "sha256": "8d709ee9404df1100dbfcccfc1cd07c58ee6cb1b75be7f51b798a3858309c3c6",
+    "size": 3308016
+  },
+  "native_musl_commit": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+  "native_os_commit": "821d808d5701a4f0cd996497fe7c384cfc6aa225",
+  "native_target_compile": {
+    "UserAgentGLib_sha256": "f2b0e66844a3ea6a339b6391044c291200d248b6b1d2c9952b9c31f361d1f204",
+    "UserAgentQuirks_object_sha256": "224f9e57c72998fe108d55571fde5ec73e86f1e89bfa215786155d0ff305ff7f",
+    "UserAgent_validator_abort_retained": true,
+    "WebKitProtocolHandler_sha256": "532ead4a41fca8dc660caa8c49b94dab7a33fb035b89bcc890d232795f5e14c5",
+    "exact_existing_native_graph_objects": 357,
+    "input_archives_manifest_sha256": "dcf46571ce05193adc060f8d3fdb6534132d1892c09fae3c9fba78150475299f",
+    "input_objects_manifest_sha256": "0c7fdeb0b49090f90d735667b8e5a5c42b2712b04ebe67c23b67b26dc109c2d4",
+    "uname_undefined_reference_in_both": false,
+    "witness_object_sha256": "9deb06314b60019685aecda7ada75bb2279c4ff5a0dbd93fb71d7ba1b603e989"
+  },
+  "postimages_manifest_sha256": "297029892b54885dfd5e463a5d2282efdeccab23a1c6956962677db86efc4dc7",
+  "preimages_manifest_sha256": "f0e77f37d3c507faba1c76723892c27544fc30c59757da35419d53bc49ee3228",
+  "scope": "Bounded real native WebCore User-Agent default and branded form, exact truthful Dunit x86-64 identity and unchanged upstream RFC validity. No WebKit page, network, public URL or engine startup qualification.",
+  "source_patch_sha256": "356bfb78a13ce8edda82f0a16b03d2dd91fa40276d2056ab6066c5d94be1a233",
+  "upstream_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "upstream_wpe": "2.54.5"
+}

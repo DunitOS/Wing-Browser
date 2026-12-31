@@ -1,0 +1,23 @@
+{
+  "description": "Native actual WebCore default and branded UserAgent with exact truthful Dunit x86-64 target token and genuine RFC7231 validator; no browser/window/network claim.",
+  "run": {
+    "config": "limine_sdk_terminal.conf",
+    "cmd": ["exec /app/wing_native_ua"],
+    "command_actions": {
+      "exec /app/wing_native_ua": [
+        {"wait_marker": "WING_NATIVE_UA_VALUE 'Mozilla/5.0 (DunitOS; x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15'", "timeout": 60},
+        {"wait_marker": "WING_NATIVE_UA_PASS: real WebCore default and branded UA valid, Dunit x86-64 identity", "timeout": 60},
+        {"wait_marker": "[EXEC] /app/wing_native_ua returned code=0", "timeout": 60},
+        {"wait_marker": "[PROCESS-RUN] VFS handles clean", "timeout": 60}
+      ]
+    }
+  },
+  "required": [
+    "[TERM-007] Starting main loop",
+    "WING_NATIVE_UA_VALUE 'Mozilla/5.0 (DunitOS; x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15'",
+    "WING_NATIVE_UA_PASS: real WebCore default and branded UA valid, Dunit x86-64 identity",
+    "[EXEC] /app/wing_native_ua returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": ["[PANIC]", {"marker":"[PAGEFAULT]", "after":"[TERM-007] Starting main loop"}, {"marker":"[USER-FAULT]", "after":"[TERM-007] Starting main loop"}, {"marker":"invalid syscall number: 1145307186", "after":"[TERM-007] Starting main loop"}]
+}
