@@ -1,0 +1,48 @@
+{
+  "GraphicsContextSkia_original_replay_identical": true,
+  "compile_exit": 0,
+  "objects": {
+    "GraphicsContext.o": {
+      "bytes": 97496,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "e95f609b6e4a5b7ca415a6b7cbb03e72f33e2b9e606135ce188eb266ad7709b9"
+    },
+    "GraphicsContextSkia.o": {
+      "bytes": 112664,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "980e582beafeee37a597ee8d6f0f6e5caa11d41c0693603a981e7a09b39e3813"
+    },
+    "GraphicsContextState.o": {
+      "bytes": 31688,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "4aa19914e21ba0060db7bd57bb1758219b67cc3d6db77e2d87e1cab8b7925e61"
+    },
+    "ImageBufferSkiaBackend.o": {
+      "bytes": 9664,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "ba25d5892cf34cf8ed6ec6f7a7d9ab8c6abb6edc8329c6602756881186099235"
+    },
+    "ImageBufferSkiaSurfaceBackend.o": {
+      "bytes": 12744,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "e16dab3887709a1302ddbcd885b9a4997a894277263aa39a2a3577b87ef5a287"
+    },
+    "ImageBufferSkiaUnacceleratedBackend.o": {
+      "bytes": 15632,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "b6a07b23ed5672087c3247b94b2673734b7937865cab50ca920c697f13ae82d2"
+    },
+    "NativeImageSkia.o": {
+      "bytes": 7880,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "01a188a7e64b0ab2e8c4daeee8ca3d6075fa4bb2042b4352d14ab6ab5529fb5f"
+    },
+    "SkiaUtilities.o": {
+      "bytes": 20248,
+      "elf": "ELF64 LSB ET_REL x86-64",
+      "sha256": "e05fa43c135d963e2ec479c57c9db20217e7b28e71b0d0270bd0b6ad41d5a788"
+    }
+  },
+  "profile": "isolated native WPE flags BUILDING_WPE__ and USE_LIBEPOXY (actual staged native headers); compile-only",
+  "runtime_tested": false
+}
