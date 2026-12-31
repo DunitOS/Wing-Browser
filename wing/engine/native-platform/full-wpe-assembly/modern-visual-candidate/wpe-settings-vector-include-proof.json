@@ -1,0 +1,80 @@
+{
+  "actual_elf_object_inventory": {
+    "by_graph_directory": {
+      "JavaScriptCore": 156,
+      "ThirdParty": 859,
+      "WTF": 187,
+      "WebCore": 301,
+      "WebKit": 35,
+      "bmalloc": 168,
+      "compiler_id": 2
+    },
+    "bytes": 93470632,
+    "count": 1708,
+    "includes_compiler_id_objects": 2,
+    "manifest_sha256": "2f25fbb4b1578ce41692eff037805d6d907ce4c4debe0d0cdb2464030b20c054",
+    "structural_identity_only": true
+  },
+  "actual_predecessor_target_state": {
+    "dry_run_no_work": [
+      "JavaScriptCore",
+      "WebCore",
+      "WPEPlatform",
+      "WTF",
+      "PAL",
+      "Skia"
+    ],
+    "log_sha256": "f062e812cdd1eb5835d74343f61fbd6579888ab9e7d85e7822b16c3b9f1d7ac0",
+    "note": "Named graph target closures only, not all split owners or executables."
+  },
+  "critical_predecessor_file_sha256": {
+    "CMakeCache.txt": "7d36e3cbd4a205e4c70539c50aee8485c60825c79a7841f617deb33a7f50e52b",
+    "CMakeFiles/CMakeConfigureLog.yaml": "6878768b978bbba05efa058ab1caae02c4f6faac86cf008f5d0e7866574b348d",
+    "DerivedSources/WebKit/AcceleratedBackingStoreMessages.h": "e6865e06be807f7621196aaf94feb6db72bf8047b853771bd033673abe28a07c",
+    "DerivedSources/WebKit/AcceleratedSurfaceMessages.h": "45ad84326e32f5d9672a290466533ade68afa1bfca19e06b100f21cd1594a44f",
+    "DerivedSources/WebKit/MessageNames.h": "23e800ef14adf927f73a7d232912c88dccfb52dfe0d2c4d1b9943bcc1da4ede4",
+    "DerivedSources/WebKit/NetworkProcessMessages.h": "6cceef6d5b8eb8459d27f9922dfe3d408aac8db3f509d138d7855ef6692e8f68",
+    "DerivedSources/WebKit/WebProcessMessages.h": "16c23c96657d791a1563490b68b3e2d60c3de039ea64e050173bb533371e23f2",
+    "Source/WebKit/WPEPlatform/CMakeFiles/WPEPlatform.dir/wpe/WPESettings.cpp.o": "adabe2eaf80edc984f7c82e8d48abbf96b30b4127b82404fb746e863b70fba80",
+    "build.ninja": "025711ca1896c59436bb5fd0be0debdd62df9ad28d5fd8711648c508e4b29c7c",
+    "compile_commands.json": "86650449c941fd6e2971490670920073dbf854ebbf0c6ff12924314f21d98d17",
+    "lib/libPAL.a": "935b9b71a3254e88abb1db672477d8aff76fe4c72fc04450ec57553f66fd7ffe",
+    "lib/libSkia.a": "3545545832a542ea44cfb5b3455250a98eaab1b9b3838e6c0b8371a007e09d24"
+  },
+  "failed_native_gate": {
+    "diagnostic": "WPESettings.cpp:92:37: error: no template named 'vector' in namespace 'std'; did you mean 'Vector'?",
+    "exit_code": 1,
+    "log_sha256": "e362c81da7b6e88d3a072ef54b6333326991cae6ab74717c5158fba2ca8b0277",
+    "step": "1330/1336"
+  },
+  "patch_sha256": "996dcaf84cd82c9ca8bab33d1b71c5dafdea83a2f9dea2343bc7dda32b7e339f",
+  "postimage_sha256": "5642f1d75ca0a42f471e9071da60c27bf18fac4cf0b5cd1cb6d114938f95fe0e",
+  "predecessor_build_tree_inventory_sha256": "a4885a84b0983b11f7aec3cf4057bd5cda574ad5feeae5d8b1521cc26dde1fc4",
+  "predecessor_source_tree_inventory_sha256": "096a71668175f7caa3d4523d60fb9f5bd1591e13738673d9be40286e2c31c3af",
+  "preimage_sha256": "3a22258fede6bc1c16ce0cc73b7df1e47d9df8c3626fca73dcba88b6ee04a3d6",
+  "remaining_native_gate": {
+    "WPESettings_object_bytes": 44984,
+    "command": "ninja -C \"$BUILD\" -j3 DerivedSources/WebKit/MessageNames.h DerivedSources/WebKit/AcceleratedBackingStoreMessages.h DerivedSources/WebKit/AcceleratedSurfaceMessages.h DerivedSources/WebKit/WebProcessMessages.h DerivedSources/WebKit/NetworkProcessMessages.h",
+    "dry_run_sha256": "a8058142800e4a0c055f6465293878db374588f4d67c5a7935c7de9c26478f92",
+    "exit_code": 0,
+    "log_sha256": "114235c29ab3d4173bf2cffd720d0513fda7b2fc31a6052358cd900ebde71fbd",
+    "object_format": "ELF64 little-endian x86-64 ET_REL",
+    "steps": 6
+  },
+  "source_os_contract": "Dunit x86_64; same selected modern visual dependency/LLVM23.1.5 runtime profile documented in this directory",
+  "source_path": "Source/WebKit/WPEPlatform/wpe/WPESettings.cpp",
+  "source_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+  "status": "Actual same-root native prerequisite gate exit 0, exact portable include and object compiled; NOT full role/DSO link or guest/browser runtime.",
+  "thin_pal_archive": {
+    "members": 10,
+    "thin_index_bytes": 21364
+  },
+  "thin_skia_archive": {
+    "allocated_abs32_relocations": 0,
+    "members": 840,
+    "object_manifest_sha256": "e5aeab67f4a8022acf8bfb6c7a3763c9f0d328c142be616137606007713c7c2a",
+    "referenced_object_bytes": 19640088,
+    "thin_index_bytes": 1230236
+  },
+  "upstream": "wpewebkit-2.54.5"
+}

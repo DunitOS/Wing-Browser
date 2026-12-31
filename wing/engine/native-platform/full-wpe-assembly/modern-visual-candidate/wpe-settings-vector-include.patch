@@ -1,0 +1,10 @@
+--- a/Source/WebKit/WPEPlatform/wpe/WPESettings.cpp
++++ b/Source/WebKit/WPEPlatform/wpe/WPESettings.cpp
+@@ -27,6 +27,7 @@
+ #include "WPESettings.h"
+ 
+ #include <glib.h>
++#include <vector>
+ #include <wpe/WPEDisplay.h>
+ #include <wtf/HashMap.h>
+ #include <wtf/NeverDestroyed.h>
