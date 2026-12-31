@@ -1,0 +1,11 @@
+prefix=/system
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: libpng
+Description: Dunit PB's qualified generic static PNG library
+Version: 1.6.59
+Requires.private: zlib
+Libs: -L${libdir} -lpng
+Libs.private: -lm
+Cflags: -I${includedir}

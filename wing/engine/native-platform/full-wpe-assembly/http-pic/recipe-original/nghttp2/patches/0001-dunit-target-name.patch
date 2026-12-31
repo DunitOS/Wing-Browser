@@ -1,0 +1,10 @@
+--- a/config.sub
++++ b/config.sub
+@@ -2005,6 +2005,7 @@
+ 	| emx* \
+ 	| es* \
+ 	| fiwix* \
++	| dunit* \
+ 	| freebsd* \
+ 	| fuchsia* \
+ 	| genix* \

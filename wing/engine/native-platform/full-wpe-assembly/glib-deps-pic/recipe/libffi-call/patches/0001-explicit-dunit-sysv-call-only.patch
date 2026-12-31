@@ -1,0 +1,235 @@
+diff --git a/include/ffi.h.in b/include/ffi.h.in
+index cb0a7db..86fbfe6 100644
+--- a/include/ffi.h.in
++++ b/include/ffi.h.in
+@@ -293,6 +293,7 @@ typedef ffi_raw ffi_java_raw;
+ #endif
+ 
+ 
++#ifndef FFI_DUNIT_CALL_ONLY
+ FFI_API
+ void ffi_raw_call (ffi_cif *cif,
+ 		   void (*fn)(void),
+@@ -322,6 +323,8 @@ void ffi_java_raw_to_ptrarray (ffi_cif *cif, ffi_java_raw *raw, void **args) __a
+ FFI_API
+ size_t ffi_java_raw_size (ffi_cif *cif) __attribute__((deprecated));
+ 
++#endif /* !FFI_DUNIT_CALL_ONLY */
++
+ /* ---- Version API ------------------------------------------------------ */
+ 
+ #define FFI_VERSION_STRING "@FFI_VERSION_STRING@"
+@@ -338,7 +341,9 @@ FFI_API unsigned long ffi_get_version_number (void);
+ /* ---- Internals API ---------------------------------------------------- */
+ 
+ FFI_API unsigned int ffi_get_default_abi (void);
++#if FFI_CLOSURES
+ FFI_API size_t ffi_get_closure_size (void);
++#endif
+ 
+ /* ---- Definitions for closures ----------------------------------------- */
+ 
+diff --git a/src/prep_cif.c b/src/prep_cif.c
+index 89950b5..5f665c6 100644
+--- a/src/prep_cif.c
++++ b/src/prep_cif.c
+@@ -316,8 +316,13 @@ ffi_status FFI_HIDDEN ffi_prep_cif_core(ffi_cif *cif, ffi_abi abi,
+   FFI_ASSERT((!isvariadic) || (nfixedargs >= 1));
+   FFI_ASSERT(nfixedargs <= ntotalargs);
+ 
++#ifdef FFI_DUNIT_CALL_ONLY
++  if (abi != FFI_DEFAULT_ABI)
++    return FFI_BAD_ABI;
++#else
+   if (! (abi > FFI_FIRST_ABI && abi < FFI_LAST_ABI))
+     return FFI_BAD_ABI;
++#endif
+ 
+   cif->abi = abi;
+   cif->arg_types = atypes;
+@@ -490,8 +495,13 @@ ffi_get_struct_offsets (ffi_abi abi, ffi_type *struct_type, size_t *offsets)
+   ffi_type tmp;
+   ffi_status status;
+ 
++#ifdef FFI_DUNIT_CALL_ONLY
++  if (abi != FFI_DEFAULT_ABI)
++    return FFI_BAD_ABI;
++#else
+   if (! (abi > FFI_FIRST_ABI && abi < FFI_LAST_ABI))
+     return FFI_BAD_ABI;
++#endif
+   if (struct_type->type != FFI_TYPE_STRUCT)
+     return FFI_BAD_TYPEDEF;
+ 
+diff --git a/src/types.c b/src/types.c
+index 4ac45a4..5067059 100644
+--- a/src/types.c
++++ b/src/types.c
+@@ -48,10 +48,12 @@ unsigned int ffi_get_default_abi (void)
+   return FFI_DEFAULT_ABI;
+ }
+ 
++#if FFI_CLOSURES
+ size_t ffi_get_closure_size (void)
+ {
+   return sizeof(ffi_closure);
+ }
++#endif
+ 
+ /* Type definitions */
+ 
+diff --git a/src/x86/ffi64.c b/src/x86/ffi64.c
+index c0dacd6..841f49f 100644
+--- a/src/x86/ffi64.c
++++ b/src/x86/ffi64.c
+@@ -35,7 +35,9 @@
+ #include <stdint.h>
+ #include <stddef.h>
+ #include <string.h>
++#if FFI_CLOSURES
+ #include <tramp.h>
++#endif
+ #include "internal64.h"
+ 
+ #ifdef __x86_64__
+@@ -504,7 +506,7 @@ vector_type_unsupported (ffi_type *ty)
+ 
+ /* Perform machine dependent cif processing.  */
+ 
+-#ifndef __ILP32__
++#if !defined(__ILP32__) && !defined(FFI_DUNIT_CALL_ONLY)
+ extern ffi_status
+ ffi_prep_cif_machdep_efi64(ffi_cif *cif);
+ #endif
+@@ -518,7 +520,7 @@ ffi_prep_cif_machdep (ffi_cif *cif)
+   size_t bytes, n, rtype_size;
+   ffi_type *rtype;
+ 
+-#ifndef __ILP32__
++#if !defined(__ILP32__) && !defined(FFI_DUNIT_CALL_ONLY)
+   if (cif->abi == FFI_EFI64 || cif->abi == FFI_GNUW64)
+     return ffi_prep_cif_machdep_efi64(cif);
+ #endif
+@@ -1240,9 +1242,11 @@ ffi_call_plan_size (ffi_call_plan *plan)
+ 	 + (plan->fast != NULL ? plan->fast->alloc_bytes : 0);
+ }
+ 
++#ifndef FFI_DUNIT_CALL_ONLY
+ extern void
+ ffi_call_efi64(ffi_cif *cif, void (*fn)(void), void *rvalue, void **avalue);
+ #endif
++#endif
+ 
+ void
+ ffi_call (ffi_cif *cif, void (*fn)(void), void *rvalue, void **avalue)
+@@ -1273,7 +1277,7 @@ ffi_call (ffi_cif *cif, void (*fn)(void), void *rvalue, void **avalue)
+         }
+     }
+ 
+-#ifndef __ILP32__
++#if !defined(__ILP32__) && !defined(FFI_DUNIT_CALL_ONLY)
+   if (cif->abi == FFI_EFI64 || cif->abi == FFI_GNUW64)
+     {
+       ffi_call_efi64(cif, fn, rvalue, avalue);
+@@ -1307,6 +1311,7 @@ ffi_call_go (ffi_cif *cif, void (*fn)(void), void *rvalue,
+ 
+ #endif /* FFI_GO_CLOSURES */
+ 
++#if FFI_CLOSURES
+ extern void ffi_closure_unix64(void) FFI_HIDDEN;
+ extern void ffi_closure_unix64_sse(void) FFI_HIDDEN;
+ #if defined(FFI_EXEC_STATIC_TRAMP)
+@@ -1542,4 +1547,6 @@ ffi_tramp_arch (size_t *tramp_size, size_t *map_size)
+ }
+ #endif
+ 
++#endif /* FFI_CLOSURES */
++
+ #endif /* __x86_64__ */
+diff --git a/src/x86/ffitarget.h b/src/x86/ffitarget.h
+index eaf6a91..0a538d8 100644
+--- a/src/x86/ffitarget.h
++++ b/src/x86/ffitarget.h
+@@ -137,8 +137,13 @@ typedef enum ffi_abi {
+ 
+ /* ---- Definitions for closures ----------------------------------------- */
+ 
+-#define FFI_CLOSURES 1
+-#define FFI_GO_CLOSURES 1
++/* Dunit's static package deliberately exposes only the SysV call path.
++   This is a package profile, not a feature switch for applications. */
++#if !defined(X86_64) || defined(X86_WIN64) || defined(__ILP32__)
++#error "Dunit libffi-call requires native x86-64 LP64"
++#endif
++#define FFI_DUNIT_CALL_ONLY 1
++#define FFI_CLOSURES 0
+ 
+ #define FFI_TYPE_SMALL_STRUCT_1B (FFI_TYPE_LAST + 1)
+ #define FFI_TYPE_SMALL_STRUCT_2B (FFI_TYPE_LAST + 2)
+@@ -161,7 +166,9 @@ typedef enum ffi_abi {
+     || (defined (__x86_64__) && defined (X86_DARWIN))
+ /* 4 bytes of ENDBR64 + 7 bytes of LEA + 6 bytes of JMP + 7 bytes of NOP
+    + 8 bytes of pointer.  */
+-# define FFI_TRAMPOLINE_SIZE 32
++# if FFI_CLOSURES
++#  define FFI_TRAMPOLINE_SIZE 32
++# endif
+ # define FFI_NATIVE_RAW_API 0
+ #else
+ /* 4 bytes of ENDBR32 + 5 bytes of MOV + 5 bytes of JMP + 2 unused
+diff --git a/src/x86/unix64.S b/src/x86/unix64.S
+index 6520f81..ab30cb5 100644
+--- a/src/x86/unix64.S
++++ b/src/x86/unix64.S
+@@ -392,6 +392,7 @@ C(ffi_plan_gp6):
+ 	FFI_GP_TAIL
+ 	ENDF(C(ffi_plan_gp6))
+ 
++#if FFI_CLOSURES
+ /* 6 general registers, 8 vector registers,
+    32 bytes of rvalue, 8 bytes of alignment.  */
+ #define ffi_closure_OFS_G	0
+@@ -709,6 +710,7 @@ C(trampoline_code_table):
+ ENDF(C(trampoline_code_table))
+ 	.align	UNIX64_TRAMP_MAP_SIZE
+ #endif /* FFI_EXEC_STATIC_TRAMP */
++#endif /* FFI_CLOSURES */
+ 
+ /* Sadly, OSX cctools-as doesn't understand .cfi directives at all.  */
+ 
+@@ -776,6 +778,7 @@ L(SFDE1):
+ 	.balign	8
+ L(EFDE1):
+ 
++#if FFI_CLOSURES
+ 	.set	L(set2),L(EFDE2)-L(SFDE2)
+ 	.long	L(set2)			/* FDE Length */
+ L(SFDE2):
+@@ -828,6 +831,7 @@ L(SFDE5):
+ 	.byte	ffi_closure_FS + 8, 1	/* uleb128, assuming 128 <= FS < 255 */
+ 	.balign	8
+ L(EFDE5):
++#endif /* FFI_CLOSURES */
+ #ifdef __APPLE__
+ 	.subsections_via_symbols
+ 	.section __LD,__compact_unwind,regular,debug
+@@ -840,6 +844,7 @@ L(EFDE5):
+ 	.quad    0
+ 	.quad    0
+ 
++#if FFI_CLOSURES
+ 	/* compact unwind for ffi_closure_unix64_sse */
+ 	.quad    C(ffi_closure_unix64_sse)
+ 	.set     L2,L(UW7)-L(UW5)
+@@ -871,9 +876,10 @@ L(EFDE5):
+ 	.long    0x04000000 /* use dwarf unwind info */
+ 	.quad    0
+ 	.quad    0
++#endif /* FFI_CLOSURES */
+ #endif
+ 
+ #endif /* __x86_64__ */
+-#if defined __ELF__ && (defined __linux__ || defined __FreeBSD__)
++#if defined __ELF__ && (defined __linux__ || defined __FreeBSD__ || defined __dunit__)
+ 	.section	.note.GNU-stack,"",@progbits
+ #endif

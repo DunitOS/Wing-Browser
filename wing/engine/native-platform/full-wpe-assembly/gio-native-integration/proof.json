@@ -1,0 +1,45 @@
+{
+  "certificate_verification_changed": false,
+  "guest_runtime_tested_for_new_integration": false,
+  "native_pic_backend": {
+    "abs32_relocations": 0,
+    "abs64_data_sections": {
+      ".rela.data": 8,
+      ".rela.data.rel.ro": 16
+    },
+    "byte_identical_previous_normalized_independent_archives": true,
+    "bytes": 297582,
+    "native_elf64_x86_64_et_rel_members": 15,
+    "sha256": "ab27565eafdf060f67b3bf98e713d3ebaeb321420b496781878913d95c307a98",
+    "static_registration_symbols": [
+      "g_io_openssl_load",
+      "g_io_openssl_query",
+      "g_io_openssl_unload"
+    ]
+  },
+  "network_policy_changed": false,
+  "original_qualified_static_dependency_sha256": {
+    "crypto": "8a22a633c0ad6c3ba590aace251ee4171e14e9d4b08a79e921546b77b3e0beb2",
+    "gio-2.0": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+    "glib-2.0": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+    "gmodule-2.0": "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b",
+    "gobject-2.0": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+    "ssl": "c7db36f6da732915685b45d3dac396b06d9b64df94529bd5b119eade5e111b1b"
+  },
+  "patch_dry_run": [
+    "checking file Source/WebKit/Shared/WebKit2Initialize.cpp",
+    "checking file Source/WebKit/PlatformWPE.cmake"
+  ],
+  "patch_sha256": "9a6b34caeffc174af81df9a52599d9f9805345532e6721fc689897dee3686da7",
+  "pic_openssl_still_required": true,
+  "scope": "source-only Dunit WPE integration patch + native PIC archive relocation/symbol metadata; no full WebKit config/link/guest or public HTTPS claim",
+  "trusted_default_ca_store_still_required": true,
+  "unchanged_upstream_patch_inputs_sha256": {
+    "WebKit/PlatformWPE.cmake": "19052db9f9621cbedcbd4da6bdf725e176e859fb645a91a956b0f161400a22a1",
+    "WebKit/Shared/WebKit2Initialize.cpp": "f427bdee3a8e94406808ea969e9d030785402478e0b1aeae085c1af255c2d871"
+  },
+  "upstream_source": {
+    "WPE-WebKit-version": "2.54.5",
+    "glib-networking-2.90.1.tar.xz": "ea95636590098355a05e3027579dba1a9a950b05e456b2488ea03d82e4b6c18a"
+  }
+}

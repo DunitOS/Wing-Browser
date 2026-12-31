@@ -28,8 +28,27 @@ staged separately (`guest-runtime-manifest.json`). The core WPE PIC
 inventory still requires completion of the native ICU archives; actual
 HTTPS also requires the authentic TLS provider/runtime dependency assembly.
 
-The user asked for a complete browser build before further component
+The complete browser build is prioritized before further component
 runtime tests. The stage and configuration manifests record the remaining
 requirements without claiming Google, whole-engine linkage, or a runnable
 browser. See `manifest.json`, `pkgconfig-proof.json`, `pic-inventory.json`,
 `pic-closure.json` and the associated source recipes for exact provenance.
+
+## Final independent assembly and whole configure boundary
+
+The full independent stage now contains 25 PIC replacement archives, including
+ICU common/i18n and OpenSSL; the complete upstream ICU data is unchanged.
+Native shared WOFF2/Brotli decoder libraries and the actual existing PIC
+GIO OpenSSL backend are staged, with source-only registration integration
+prepared separately. See `pic-replacements-final.json`, `own-pic-proof.json`
+and `woff2-overlay.json`. Metadata finds no remaining selected absolute32
+relocations among the known core archive candidates (the shared C++ runtime
+is the actual replacement for the three old static C++ archives). This does
+not certify every possible shared link or target runtime.
+
+Fresh actual upstream WPE CMake configuration with the corrected shared
+compiler driver detects native libc++, libatomic-backed atomics and standard
+filesystem, then finds authentic GLib, HarfBuzz, ICU, JPEG, Epoxy, LibGcrypt
+and Soup3. It ends at the mandatory Tasn1_LIBRARY requirement; no Ninja build
+graph was generated. See `full-configure-proof.json`. No feature probe was
+forced and no mandatory package substituted.

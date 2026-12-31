@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+unset CPATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH OBJC_INCLUDE_PATH LIBRARY_PATH
+R=$("$DUNIT_LLVM_BIN/clang" -print-resource-dir)
+S="$DUNIT_SYSROOT"; B="$DUNIT_BUILTINS"
+args=(--target=x86_64-unknown-dunit --no-default-config --sysroot="$S" -nostdinc -D__DUNIT__=1 -D_GNU_SOURCE -fno-stack-protector -fPIC -isystem "$S/include" -isystem "$R/include")
+for a in "$@"; do case "$a" in -c|-S|-E|-M|-MM|-fsyntax-only|--version|-v|-print-*|-###) if [[ "$a" != -v ]] || [[ $# == 1 ]]; then exec "$DUNIT_LLVM_BIN/clang" "${args[@]}" "$@"; fi;; esac; done
+for a in "$@"; do case "$a" in
+ -l*) lib=${a#-l}; [[ -f "$S/lib/lib$lib.a" || ( -n ${DUNIT_DEP_PREFIX:-} && -f "$DUNIT_DEP_PREFIX/lib/lib$lib.a" ) ]] || { echo "Non-Dunit library: $a" >&2; exit 1; };;
+ -L*) [[ ${a#-L} == "$S/lib" || ( -n ${DUNIT_DEP_PREFIX:-} && ${a#-L} == "$DUNIT_DEP_PREFIX/lib" ) ]] || { echo "Non-Dunit library directory: $a" >&2; exit 1; };;
+ esac; done
+exec "$DUNIT_LLVM_BIN/clang" "${args[@]}" -fuse-ld=lld -nostdlib -static -no-pie "$S/lib/crt1.o" "$S/lib/crti.o" "$@" -L"$S/lib" -Wl,--start-group "$S/lib/libc.a" "$B" -Wl,--end-group "$S/lib/crtn.o"

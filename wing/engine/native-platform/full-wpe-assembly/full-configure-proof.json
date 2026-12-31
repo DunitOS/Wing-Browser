@@ -1,0 +1,29 @@
+{
+  "actual_feature_checks": {
+    "ATOMICS_ARE_BUILTIN": "failed as expected, 16-byte atomics require libatomic",
+    "ATOMICS_REQUIRE_LIBATOMIC": "success",
+    "C++ standard library": "LIBCPP 19+",
+    "STD_FILESYSTEM_IS_AVAILABLE": "success"
+  },
+  "build_graph_exists": false,
+  "configured": false,
+  "exit_code": 1,
+  "first_fatal_error": "Could NOT find Tasn1 (missing: Tasn1_LIBRARY)",
+  "log_sha256": "dea7a8dfff9888823adef6ac905fd781b934653527c69ae3126aef40d1ee0559",
+  "native_dependency_findings": [
+    "-- Found GLib: <ASSEMBLY>/prefix-final-independent/system/lib/libglib-2.0.a (found suitable version \"2.90.3\", minimum required is \"2.70.0\") found components: GioUnix Thread Module",
+    "-- Found the following HarfBuzz libraries:",
+    "-- Found HarfBuzz: <ASSEMBLY>/prefix-final-independent/system/include/harfbuzz (found suitable version \"15.2.0\", minimum required is \"2.7.4\")",
+    "-- Found ICU: <ASSEMBLY>/prefix-final-independent/system/include (found suitable version \"79.1\", minimum required is \"70.1\") found components: data i18n uc",
+    "-- Found JPEG: <ASSEMBLY>/prefix-final-independent/system/lib/libjpeg.a (found version \"62\")",
+    "-- Found Epoxy: <ASSEMBLY>/prefix-final-independent/system/lib/libepoxy.a (found suitable version \"1.5.10\", minimum required is \"1.5.4\")",
+    "-- Found LibGcrypt: <ASSEMBLY>/prefix-final-independent/system/lib/libgcrypt.a (found suitable version \"1.12.5\", minimum required is \"1.7.0\")",
+    "-- Found Soup3: <ASSEMBLY>/prefix-final-independent/system/lib/libsoup-3.0.a (found suitable version \"3.8.2\", minimum required is \"3.0.0\")"
+  ],
+  "no_forced_feature_outcomes": true,
+  "prior_driver_failures_corrected": [
+    "-mllvm operand incorrectly passed to direct link",
+    "--std=c++17 and --std=c++2b frontend-only option classification"
+  ],
+  "scope": "actual upstream whole-WPE native CMake configuration, no build graph or runtime created"
+}

@@ -1,0 +1,78 @@
+{
+  "archives": {
+    "libjpeg.a": {
+      "bytes": 790942,
+      "member_count": 101,
+      "missing_global_defined_symbols": [],
+      "new_global_defined_symbols": [],
+      "object_format": "ELF64 LSB ET_REL x86-64",
+      "pic_global_defined_symbols": 192,
+      "pic_selected_absolute32_relocations": 0,
+      "prior_global_defined_symbols": 192,
+      "prior_selected_absolute32_relocations": 891,
+      "sha256": "008978a4b95101a9dd43b44d8ca321f49903540762d8131329b26b55b7815b12"
+    },
+    "libpng.a": {
+      "bytes": 389254,
+      "member_count": 15,
+      "missing_global_defined_symbols": [],
+      "new_global_defined_symbols": [],
+      "object_format": "ELF64 LSB ET_REL x86-64",
+      "pic_global_defined_symbols": 384,
+      "pic_selected_absolute32_relocations": 0,
+      "prior_global_defined_symbols": 384,
+      "prior_selected_absolute32_relocations": 685,
+      "sha256": "5cf24757f1d2c8f884e5f700e9951da518c080130a068296f13e3d13a1556f7a"
+    },
+    "libsharpyuv.a": {
+      "bytes": 37264,
+      "member_count": 7,
+      "missing_global_defined_symbols": [],
+      "new_global_defined_symbols": [],
+      "object_format": "ELF64 LSB ET_REL x86-64",
+      "pic_global_defined_symbols": 17,
+      "pic_selected_absolute32_relocations": 0,
+      "prior_global_defined_symbols": 17,
+      "prior_selected_absolute32_relocations": 15,
+      "sha256": "6816ad6d9955ab498fa91353595b348bf2411f2c6253fa01f5da5027d92e96e4"
+    },
+    "libwebp.a": {
+      "bytes": 661562,
+      "member_count": 112,
+      "missing_global_defined_symbols": [],
+      "new_global_defined_symbols": [],
+      "object_format": "ELF64 LSB ET_REL x86-64",
+      "pic_global_defined_symbols": 527,
+      "pic_selected_absolute32_relocations": 0,
+      "prior_global_defined_symbols": 527,
+      "prior_selected_absolute32_relocations": 506,
+      "sha256": "6dc2a4390378e5758e9917cff4814950b4575ae8d1d60b26f280218014c00d11"
+    },
+    "libwebpdemux.a": {
+      "bytes": 22466,
+      "member_count": 2,
+      "missing_global_defined_symbols": [],
+      "new_global_defined_symbols": [],
+      "object_format": "ELF64 LSB ET_REL x86-64",
+      "pic_global_defined_symbols": 20,
+      "pic_selected_absolute32_relocations": 0,
+      "prior_global_defined_symbols": 20,
+      "prior_selected_absolute32_relocations": 26,
+      "sha256": "8fda00efa628ece1a374926e974cf8d029694e5b3660e5086a7b1cb6ffa3a9ee"
+    },
+    "libwebpmux.a": {
+      "bytes": 91064,
+      "member_count": 4,
+      "missing_global_defined_symbols": [],
+      "new_global_defined_symbols": [],
+      "object_format": "ELF64 LSB ET_REL x86-64",
+      "pic_global_defined_symbols": 57,
+      "pic_selected_absolute32_relocations": 0,
+      "prior_global_defined_symbols": 57,
+      "prior_selected_absolute32_relocations": 322,
+      "sha256": "f80b473bed6aa27d5632c6734c1305a7eaa909ee183dfb144eca15fac66464d0"
+    }
+  },
+  "qualified_runtime": false,
+  "scope": "native PIC compilation with original pinned source/features; metadata only; no full shared link or guest runtime"
+}

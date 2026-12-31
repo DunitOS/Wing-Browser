@@ -1,0 +1,37 @@
+{
+  "native_icu_archive_sha256": "e9fd25d386bf5929e41076b7e785b2c53000846483c141fc69eec1dd7364f435",
+  "original_recipe_source": "DunitOS/Dunit-PB/main, 4 exact file byte comparisons to prior local recipes",
+  "pic_archives": {
+    "libnghttp2": {
+      "global_def_inventory_identical": true,
+      "native_elf64_x86_64_et_rel_members": 26,
+      "old_abs32_relocations": 552,
+      "old_sha256": "f997391d598dfbf3bf3b8464d3a2879ad15267e6b7ce328f1f9f3a52ef5290a3",
+      "pic_abs32_relocations": 0,
+      "pic_abs64_sections": {
+        ".rela.data.rel.local.mem_default": 4,
+        ".rela.data.rel.local.version": 2,
+        ".rela.data.rel.ro.local.static_table": 244
+      },
+      "pic_bytes": 373860,
+      "pic_sha256": "486334fe4f9ef8df1f8b7fd86423a30cd9c0bbea2fa24eca70bb33553bfb2f80",
+      "public_headers_byte_identical": true
+    },
+    "libpsl": {
+      "global_def_inventory_identical": true,
+      "native_elf64_x86_64_et_rel_members": 2,
+      "old_abs32_relocations": 28,
+      "old_sha256": "ce84096c418657b1054badecca66df9a75dd17f33da5970a56b3abb92c5f97c6",
+      "pic_abs32_relocations": 0,
+      "pic_abs64_sections": {},
+      "pic_bytes": 80252,
+      "pic_sha256": "d2fbb230dfdc2ceb7b640daa4bf5cd2020985a0ab374197d6a41a235de578f22",
+      "public_headers_byte_identical": true
+    }
+  },
+  "scope": "PIC compilation and ELF relocation/symbol metadata only; no full shared link or guest runtime",
+  "source_sha256": {
+    "libpsl": "93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be",
+    "nghttp2": "19c0d906518f5bdd83d15a682380c5feada51af719ba80060d0d8b770ee7ef6e"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "archives": {
+    "libcrypto.a": {
+      "absolute32_relocations_all_sections": 0,
+      "bytes": 9918070,
+      "sha256": "0ac9ae9ff74f5efda4c1118259f05b6b9272b84ddbd2beaa01bd766d35bb9bf3",
+      "source": "openssl-pic/stage/system/lib/libcrypto.a"
+    },
+    "libexpat.a": {
+      "absolute32_relocations_all_sections": 0,
+      "bytes": 411930,
+      "sha256": "ae5e69125a7796e623e785209c683ae8a994853d12df7bed8b3ebfc81a3006bd",
+      "source": "expat-pic/stage/system/lib/libexpat.a"
+    },
+    "libfreetype.a": {
+      "absolute32_relocations_all_sections": 0,
+      "bytes": 1241244,
+      "sha256": "0c0f5220777675b1f704fc81c34d3d856105a4b4cb7f77cb154ffac611e6c7af",
+      "source": "freetype-pic/stage/system/lib/libfreetype.a"
+    },
+    "libsqlite3.a": {
+      "absolute32_relocations_all_sections": 0,
+      "bytes": 2141070,
+      "sha256": "e8ea62020c8519aec2819b35e86b0978a69f1c5909507b84acd05809ded2e8b4",
+      "source": "sqlite-pic/stage/system/lib/libsqlite3.a"
+    },
+    "libssl.a": {
+      "absolute32_relocations_all_sections": 0,
+      "bytes": 1994256,
+      "sha256": "6f1edbce395d1a2d2ee8756879c70d25093dbf59bfbe385e3a57500b92f9365b",
+      "source": "openssl-pic/stage/system/lib/libssl.a"
+    }
+  },
+  "scope": "source builds with genuine PIC flags; no component run or full WPE link",
+  "security_preservation": "Expat native entropy probes enabled and found; OpenSSL same prior source patches no-apps/no-tests and getrandom entropy, only -fPIC added. No certificate trust or permissions changed.",
+  "source_pins": {
+    "expat": "2.11.0 / pinned Git bbdb35e85b68284cb20ad8876c56e9b80175babb",
+    "freetype": "2.15.0 / SHA256 93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5",
+    "openssl": "3.5.10 / SHA256 809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+    "sqlite": "3.55.0 / SHA256 1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8"
+  }
+}

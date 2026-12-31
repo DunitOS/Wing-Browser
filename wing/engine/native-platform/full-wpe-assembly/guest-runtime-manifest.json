@@ -5,6 +5,16 @@
       "sha256": "4b64428e8635fb774c0a2abe8d1ba184b16231919826bc3d5768ab9d0da5e7f6",
       "source": "sysroot-strict-sdk/lib/ld-musl-x86_64.so.1"
     },
+    "libbrotlicommon.so.1": {
+      "bytes": 139120,
+      "sha256": "cc175bb0783cefd167c11dabf1f33b037482f9dea4ae54c3f96638204eec06c8",
+      "source": "full-wpe-assembly-work/woff2-pic/stage/system/lib/libbrotlicommon.so.1"
+    },
+    "libbrotlidec.so.1": {
+      "bytes": 59112,
+      "sha256": "08b1285e7701139c4fd0169fed76ddea07ffe581397750e3dd4c58f494b9e22b",
+      "source": "full-wpe-assembly-work/woff2-pic/stage/system/lib/libbrotlidec.so.1"
+    },
     "libc++.so.1": {
       "bytes": 1021256,
       "sha256": "e4b43fb3b56105e20c1eba3c04c6766b524eaeaa25a3ba03835f179f33bb7b5a",
@@ -24,6 +34,16 @@
       "bytes": 64032,
       "sha256": "8c38efdeadd2ff7cf264d5c735ebe487e2639ed820135efc6e50f40745a25c7d",
       "source": "full-wpe-assembly-work/shared-toolchain/runtime-pic/lib/libunwind.so.1"
+    },
+    "libwoff2common.so.1.0.2": {
+      "bytes": 16152,
+      "sha256": "ecddc87b34b21c58abcc903a46107e651086e5cdf1d71b7ace8e3384eeb0afad",
+      "source": "full-wpe-assembly-work/woff2-pic/stage/system/lib/libwoff2common.so.1.0.2"
+    },
+    "libwoff2dec.so.1.0.2": {
+      "bytes": 58464,
+      "sha256": "b09b36d973c1e680aa30f8b7e5a427139a2cae12310e94c5a98397226c05af25",
+      "source": "full-wpe-assembly-work/woff2-pic/stage/system/lib/libwoff2dec.so.1.0.2"
     }
   },
   "scope": "guest package preparation only; libraries not newly executed here"

@@ -1,0 +1,708 @@
+{
+  "builds": {
+    "brotli-build": {
+      "compile_commands": {
+        "bytes": 53715,
+        "sha256": "5df1a58fa90ded7639637bc738b9b16499020b95c2909642ed4e1b28a5383f68"
+      },
+      "objects": [
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 968,
+          "path": "CMakeFiles/brotlicommon.dir/c/common/constants.c.o",
+          "sha256": "0c64d0e194dc48de7e7f31e60fcff1493dfbfe16c56d6ded3cea0f5c38512ba5"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2912,
+          "path": "CMakeFiles/brotlicommon.dir/c/common/context.c.o",
+          "sha256": "2d40f3a8a57a2a4661e1f2ab1844340f49c174f037c7f3fb982fade5bf40d301"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 124600,
+          "path": "CMakeFiles/brotlicommon.dir/c/common/dictionary.c.o",
+          "sha256": "0f337d2522e3e83deacb5481cf95385f70ac5070b2f5e6ac3a0023f04a1ab263"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1344,
+          "path": "CMakeFiles/brotlicommon.dir/c/common/platform.c.o",
+          "sha256": "34e33c1d54f2e9f27b72232daca4d546fac28483e96df604b1b3e5764a7dbc5e"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2136,
+          "path": "CMakeFiles/brotlicommon.dir/c/common/shared_dictionary.c.o",
+          "sha256": "3ab60d3e590ec345b870436374835e2a81107c09a1b2202d8becbc22305fb8fa"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 5440,
+          "path": "CMakeFiles/brotlicommon.dir/c/common/transform.c.o",
+          "sha256": "6bd85d044aafea41394e717b973362ea66b36d90e7895a373bb582521299c7a4"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2136,
+          "path": "CMakeFiles/brotlidec.dir/c/dec/bit_reader.c.o",
+          "sha256": "bbe7d475ed9526673a7087140c93c6b05a743e0c93a4bf0e379109d6de22ee4e"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 43128,
+          "path": "CMakeFiles/brotlidec.dir/c/dec/decode.c.o",
+          "sha256": "bd923fa09d58096f5178535b263a4efb2210a46b44a40855872b3d9dfe0e9fc4"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 5376,
+          "path": "CMakeFiles/brotlidec.dir/c/dec/huffman.c.o",
+          "sha256": "6e8f85e8de887f5c36edb698eef1b187abfb10b4f098a1245c45156c436ca663"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 6472,
+          "path": "CMakeFiles/brotlidec.dir/c/dec/prefix.c.o",
+          "sha256": "f19aef9620fa527b714f933d41948e9aafd4d240bb6124e163227aae2c18d607"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 3256,
+          "path": "CMakeFiles/brotlidec.dir/c/dec/state.c.o",
+          "sha256": "0e1cf39a0de78947ffcda6957190dbccfb3095a07a8f6c38e642599159d12977"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1064,
+          "path": "CMakeFiles/brotlidec.dir/c/dec/static_init.c.o",
+          "sha256": "2ddea9ce7703848a881f68a4d2ba84138df2a7d047c8717094d0a64612482e68"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 210928,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/backward_references.c.o",
+          "sha256": "a8e6e5acab19b69283bcd1371d6966612bc422dd293cafa06572c4e098e06e3d"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 28680,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/backward_references_hq.c.o",
+          "sha256": "ec83ad1febb84aee4d8e71f1c1e6c80deba531448ec3ff11689b65a56e1d4ccc"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 13824,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/bit_cost.c.o",
+          "sha256": "df4634431b6e9181c7622a3ec948eadbec2cff9404f2215ea631caa656f7fe25"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 33432,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/block_splitter.c.o",
+          "sha256": "88a3dfd93fa55ccbcf5a7ccdac8241ea09c501dc846d808d114613c92bff656a"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 42960,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/brotli_bit_stream.c.o",
+          "sha256": "f07e922417fc23a05e4ec9070c6c3bc745aea8182fefcb601d92166e4fc51507"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 34744,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/cluster.c.o",
+          "sha256": "9aab7aba6afd7d21c688a3e8dbd6bd2dc73f6d7b33913bea1163eaa8f9511e3d"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1352,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/command.c.o",
+          "sha256": "4e92b5bce6fcb3c073e432891d926a6b8e586d99294b493291d557604300b5b1"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2784,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/compound_dictionary.c.o",
+          "sha256": "d1abee1c50c19e189118d09071a55f21e5ad883441cefc8163fe77e5fa734449"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 36096,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/compress_fragment.c.o",
+          "sha256": "23b4c7be58cef77971bfea5be9bf1ea3a65e1421e47af434f947e7773bf08e71"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 39368,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/compress_fragment_two_pass.c.o",
+          "sha256": "d07f13eb85166240f95d1433c6a78080759ffe611de9b63cfbad5396b6f1d188"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 99224,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/dictionary_hash.c.o",
+          "sha256": "fec04963a563f2db3f8d18e955d64db9cf50fe9c93fa7feb2ba0f0440e038937"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 52368,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/encode.c.o",
+          "sha256": "1b6d6dd991293d5030f5e8f14fa89ae55bc5f84ba21d548c557d66ad340e8a01"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 3328,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/encoder_dict.c.o",
+          "sha256": "349c03ffac493431e76a54b5d8e724007ed65b3358a4b18859ac2733405c3152"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 6560,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/entropy_encode.c.o",
+          "sha256": "e952cfe12786beaf234e293382849f5c674243a2f76099fb9391d049bdd6f460"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2904,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/fast_log.c.o",
+          "sha256": "50fda79c27914dbfb169c0d656676fc82802cd63256af2e797e9ea902d1b47a9"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2112,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/histogram.c.o",
+          "sha256": "712343bbea53d0100b44903b73778ba78f6c178d5d164a98b4d54b14f7d8b3fd"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 5624,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/literal_cost.c.o",
+          "sha256": "65b5d58d74c265192a521b44e5b240508704b72e66694d31ab75c2b62d89a256"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2104,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/memory.c.o",
+          "sha256": "f38e2cbb92b88b81cf8ba402921c13b274005c86ced7913f97ea103b1de4a313"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 23048,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/metablock.c.o",
+          "sha256": "3e19756fcc64641ef0c257c4df03407513db2a7781ad066e2a43d11466067711"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 14664,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/static_dict.c.o",
+          "sha256": "7c8f6131db6d5de335dd674c68d2108fdab46e26c085f83d49efa27cb773af33"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 193272,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/static_dict_lut.c.o",
+          "sha256": "0f4ce2718c99c7e2e18fcfb4f44b6ba250c0e56a35eb6a3737085f20d4a8abc1"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1064,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/static_init.c.o",
+          "sha256": "64b7a5f100a6ed9019fb3dba02b359057e462e8a9586edb4b0684001f5a99b6c"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1984,
+          "path": "CMakeFiles/brotlienc.dir/c/enc/utf8_util.c.o",
+          "sha256": "5d68c29641d0a6bc70c5b460ae67ab7874c4763637330fdefc62676185646b89"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 968,
+          "path": "CMakeFiles/brotlicommon-static.dir/c/common/constants.c.o",
+          "sha256": "0c64d0e194dc48de7e7f31e60fcff1493dfbfe16c56d6ded3cea0f5c38512ba5"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2912,
+          "path": "CMakeFiles/brotlicommon-static.dir/c/common/context.c.o",
+          "sha256": "2d40f3a8a57a2a4661e1f2ab1844340f49c174f037c7f3fb982fade5bf40d301"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 124600,
+          "path": "CMakeFiles/brotlicommon-static.dir/c/common/dictionary.c.o",
+          "sha256": "0f337d2522e3e83deacb5481cf95385f70ac5070b2f5e6ac3a0023f04a1ab263"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1344,
+          "path": "CMakeFiles/brotlicommon-static.dir/c/common/platform.c.o",
+          "sha256": "34e33c1d54f2e9f27b72232daca4d546fac28483e96df604b1b3e5764a7dbc5e"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2136,
+          "path": "CMakeFiles/brotlicommon-static.dir/c/common/shared_dictionary.c.o",
+          "sha256": "3ab60d3e590ec345b870436374835e2a81107c09a1b2202d8becbc22305fb8fa"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 5440,
+          "path": "CMakeFiles/brotlicommon-static.dir/c/common/transform.c.o",
+          "sha256": "6bd85d044aafea41394e717b973362ea66b36d90e7895a373bb582521299c7a4"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2136,
+          "path": "CMakeFiles/brotlidec-static.dir/c/dec/bit_reader.c.o",
+          "sha256": "bbe7d475ed9526673a7087140c93c6b05a743e0c93a4bf0e379109d6de22ee4e"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 43128,
+          "path": "CMakeFiles/brotlidec-static.dir/c/dec/decode.c.o",
+          "sha256": "bd923fa09d58096f5178535b263a4efb2210a46b44a40855872b3d9dfe0e9fc4"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 5376,
+          "path": "CMakeFiles/brotlidec-static.dir/c/dec/huffman.c.o",
+          "sha256": "6e8f85e8de887f5c36edb698eef1b187abfb10b4f098a1245c45156c436ca663"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 6472,
+          "path": "CMakeFiles/brotlidec-static.dir/c/dec/prefix.c.o",
+          "sha256": "f19aef9620fa527b714f933d41948e9aafd4d240bb6124e163227aae2c18d607"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 3256,
+          "path": "CMakeFiles/brotlidec-static.dir/c/dec/state.c.o",
+          "sha256": "0e1cf39a0de78947ffcda6957190dbccfb3095a07a8f6c38e642599159d12977"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1064,
+          "path": "CMakeFiles/brotlidec-static.dir/c/dec/static_init.c.o",
+          "sha256": "2ddea9ce7703848a881f68a4d2ba84138df2a7d047c8717094d0a64612482e68"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 210928,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/backward_references.c.o",
+          "sha256": "a8e6e5acab19b69283bcd1371d6966612bc422dd293cafa06572c4e098e06e3d"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 28680,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/backward_references_hq.c.o",
+          "sha256": "ec83ad1febb84aee4d8e71f1c1e6c80deba531448ec3ff11689b65a56e1d4ccc"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 13824,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/bit_cost.c.o",
+          "sha256": "df4634431b6e9181c7622a3ec948eadbec2cff9404f2215ea631caa656f7fe25"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 33432,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/block_splitter.c.o",
+          "sha256": "88a3dfd93fa55ccbcf5a7ccdac8241ea09c501dc846d808d114613c92bff656a"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 42960,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/brotli_bit_stream.c.o",
+          "sha256": "f07e922417fc23a05e4ec9070c6c3bc745aea8182fefcb601d92166e4fc51507"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 34744,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/cluster.c.o",
+          "sha256": "9aab7aba6afd7d21c688a3e8dbd6bd2dc73f6d7b33913bea1163eaa8f9511e3d"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1352,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/command.c.o",
+          "sha256": "4e92b5bce6fcb3c073e432891d926a6b8e586d99294b493291d557604300b5b1"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2784,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/compound_dictionary.c.o",
+          "sha256": "d1abee1c50c19e189118d09071a55f21e5ad883441cefc8163fe77e5fa734449"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 36096,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/compress_fragment.c.o",
+          "sha256": "23b4c7be58cef77971bfea5be9bf1ea3a65e1421e47af434f947e7773bf08e71"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 39368,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/compress_fragment_two_pass.c.o",
+          "sha256": "d07f13eb85166240f95d1433c6a78080759ffe611de9b63cfbad5396b6f1d188"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 99224,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/dictionary_hash.c.o",
+          "sha256": "fec04963a563f2db3f8d18e955d64db9cf50fe9c93fa7feb2ba0f0440e038937"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 52368,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/encode.c.o",
+          "sha256": "1b6d6dd991293d5030f5e8f14fa89ae55bc5f84ba21d548c557d66ad340e8a01"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 3328,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/encoder_dict.c.o",
+          "sha256": "349c03ffac493431e76a54b5d8e724007ed65b3358a4b18859ac2733405c3152"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 6560,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/entropy_encode.c.o",
+          "sha256": "e952cfe12786beaf234e293382849f5c674243a2f76099fb9391d049bdd6f460"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2904,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/fast_log.c.o",
+          "sha256": "50fda79c27914dbfb169c0d656676fc82802cd63256af2e797e9ea902d1b47a9"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2112,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/histogram.c.o",
+          "sha256": "712343bbea53d0100b44903b73778ba78f6c178d5d164a98b4d54b14f7d8b3fd"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 5624,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/literal_cost.c.o",
+          "sha256": "65b5d58d74c265192a521b44e5b240508704b72e66694d31ab75c2b62d89a256"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2104,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/memory.c.o",
+          "sha256": "f38e2cbb92b88b81cf8ba402921c13b274005c86ced7913f97ea103b1de4a313"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 23048,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/metablock.c.o",
+          "sha256": "3e19756fcc64641ef0c257c4df03407513db2a7781ad066e2a43d11466067711"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 14664,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/static_dict.c.o",
+          "sha256": "7c8f6131db6d5de335dd674c68d2108fdab46e26c085f83d49efa27cb773af33"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 193272,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/static_dict_lut.c.o",
+          "sha256": "0f4ce2718c99c7e2e18fcfb4f44b6ba250c0e56a35eb6a3737085f20d4a8abc1"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1064,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/static_init.c.o",
+          "sha256": "64b7a5f100a6ed9019fb3dba02b359057e462e8a9586edb4b0684001f5a99b6c"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1984,
+          "path": "CMakeFiles/brotlienc-static.dir/c/enc/utf8_util.c.o",
+          "sha256": "5d68c29641d0a6bc70c5b460ae67ab7874c4763637330fdefc62676185646b89"
+        }
+      ]
+    },
+    "woff2-build": {
+      "compile_commands": {
+        "bytes": 14984,
+        "sha256": "f2e624f9ee1984ee484d6124355035ba10f63397bbd539fc15ba65207f9126d9"
+      },
+      "objects": [
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1120,
+          "path": "CMakeFiles/woff2common.dir/src/table_tags.cc.o",
+          "sha256": "7db4458c37857f2ab19e71281d7566ec6b25a85a7a024a792faa37bc509dc41d"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 7328,
+          "path": "CMakeFiles/woff2common.dir/src/variable_length.cc.o",
+          "sha256": "1f494a3f4104eaa51d51f6ecac8d4af3248d159225570e499ced1342c7db67cd"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2288,
+          "path": "CMakeFiles/woff2common.dir/src/woff2_common.cc.o",
+          "sha256": "d06cf2c7773edf79a5755c10f52f4e87138f95210b51205c6d3ffed804e35c77"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 51944,
+          "path": "CMakeFiles/woff2dec.dir/src/woff2_dec.cc.o",
+          "sha256": "2290fbaaba1b14e3b422e9982556ccf6aa571b987a41d35fb62d96319af89fec"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 6568,
+          "path": "CMakeFiles/woff2dec.dir/src/woff2_out.cc.o",
+          "sha256": "527edf226f8ae0bad6551efd2a812895a24ed6c40c01519b1884bd754be4b6fd"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 27336,
+          "path": "CMakeFiles/woff2enc.dir/src/font.cc.o",
+          "sha256": "93b7ee5f2847cb63d50fdf4000e3834f1cb38b8303d7f2747902dade441d4182"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 14576,
+          "path": "CMakeFiles/woff2enc.dir/src/glyph.cc.o",
+          "sha256": "4bc5246edc371d9e251e2941e5157ff413e51c9f5db49eed13122b6000f67b3d"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 13400,
+          "path": "CMakeFiles/woff2enc.dir/src/normalize.cc.o",
+          "sha256": "ea06184006a03021f30f045a04cfa8a81cd2101cd665fc526549fd574e331f2b"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 26480,
+          "path": "CMakeFiles/woff2enc.dir/src/transform.cc.o",
+          "sha256": "3873bd29800d796e5d9bffcf36bacaee980e5ebf6256e57642dfd2794223e45c"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 27016,
+          "path": "CMakeFiles/woff2enc.dir/src/woff2_enc.cc.o",
+          "sha256": "c8022208d3464d167f8270b4bfe30f76823cf0cb01bcc3f712b2150e4a9e4e19"
+        }
+      ]
+    },
+    "woff2-static-build": {
+      "compile_commands": {
+        "bytes": 14890,
+        "sha256": "cc218c13fb74115875e9b4a02097c76c27e2cc11c939530d87465c2461cc91ee"
+      },
+      "objects": [
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 1120,
+          "path": "CMakeFiles/woff2common.dir/src/table_tags.cc.o",
+          "sha256": "7db4458c37857f2ab19e71281d7566ec6b25a85a7a024a792faa37bc509dc41d"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 7328,
+          "path": "CMakeFiles/woff2common.dir/src/variable_length.cc.o",
+          "sha256": "1f494a3f4104eaa51d51f6ecac8d4af3248d159225570e499ced1342c7db67cd"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 2288,
+          "path": "CMakeFiles/woff2common.dir/src/woff2_common.cc.o",
+          "sha256": "d06cf2c7773edf79a5755c10f52f4e87138f95210b51205c6d3ffed804e35c77"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 51944,
+          "path": "CMakeFiles/woff2dec.dir/src/woff2_dec.cc.o",
+          "sha256": "2290fbaaba1b14e3b422e9982556ccf6aa571b987a41d35fb62d96319af89fec"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 6568,
+          "path": "CMakeFiles/woff2dec.dir/src/woff2_out.cc.o",
+          "sha256": "527edf226f8ae0bad6551efd2a812895a24ed6c40c01519b1884bd754be4b6fd"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 27336,
+          "path": "CMakeFiles/woff2enc.dir/src/font.cc.o",
+          "sha256": "93b7ee5f2847cb63d50fdf4000e3834f1cb38b8303d7f2747902dade441d4182"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 14576,
+          "path": "CMakeFiles/woff2enc.dir/src/glyph.cc.o",
+          "sha256": "4bc5246edc371d9e251e2941e5157ff413e51c9f5db49eed13122b6000f67b3d"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 13400,
+          "path": "CMakeFiles/woff2enc.dir/src/normalize.cc.o",
+          "sha256": "ea06184006a03021f30f045a04cfa8a81cd2101cd665fc526549fd574e331f2b"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 26480,
+          "path": "CMakeFiles/woff2enc.dir/src/transform.cc.o",
+          "sha256": "3873bd29800d796e5d9bffcf36bacaee980e5ebf6256e57642dfd2794223e45c"
+        },
+        {
+          "absolute_32_alloc_relocations": 0,
+          "bytes": 27016,
+          "path": "CMakeFiles/woff2enc.dir/src/woff2_enc.cc.o",
+          "sha256": "c8022208d3464d167f8270b4bfe30f76823cf0cb01bcc3f712b2150e4a9e4e19"
+        }
+      ]
+    }
+  },
+  "native_dsos": {
+    "libbrotlicommon.so.1.2.1": {
+      "bytes": 139120,
+      "needed": [
+        "libc.so"
+      ],
+      "sha256": "cc175bb0783cefd167c11dabf1f33b037482f9dea4ae54c3f96638204eec06c8",
+      "soname": "libbrotlicommon.so.1"
+    },
+    "libbrotlidec.so.1.2.1": {
+      "bytes": 59112,
+      "needed": [
+        "libbrotlicommon.so.1",
+        "libc.so"
+      ],
+      "sha256": "08b1285e7701139c4fd0169fed76ddea07ffe581397750e3dd4c58f494b9e22b",
+      "soname": "libbrotlidec.so.1"
+    },
+    "libbrotlienc.so.1.2.1": {
+      "bytes": 767776,
+      "needed": [
+        "libbrotlicommon.so.1",
+        "libc.so"
+      ],
+      "sha256": "667113b9704bd2bb13ec467625c7d3bb3c18d71d507bf351d2c870f4abc0390b",
+      "soname": "libbrotlienc.so.1"
+    },
+    "libwoff2common.so.1.0.2": {
+      "bytes": 16152,
+      "needed": [
+        "libc++.so.1",
+        "libc++abi.so.1",
+        "libunwind.so.1",
+        "libc.so"
+      ],
+      "sha256": "ecddc87b34b21c58abcc903a46107e651086e5cdf1d71b7ace8e3384eeb0afad",
+      "soname": "libwoff2common.so.1.0.2"
+    },
+    "libwoff2dec.so.1.0.2": {
+      "bytes": 58464,
+      "needed": [
+        "libwoff2common.so.1.0.2",
+        "libbrotlidec.so.1",
+        "libc++.so.1",
+        "libc++abi.so.1",
+        "libunwind.so.1",
+        "libc.so"
+      ],
+      "sha256": "b09b36d973c1e680aa30f8b7e5a427139a2cae12310e94c5a98397226c05af25",
+      "soname": "libwoff2dec.so.1.0.2"
+    },
+    "libwoff2enc.so.1.0.2": {
+      "bytes": 74520,
+      "needed": [
+        "libwoff2common.so.1.0.2",
+        "libbrotlienc.so.1",
+        "libc++.so.1",
+        "libc++abi.so.1",
+        "libunwind.so.1",
+        "libc.so"
+      ],
+      "sha256": "f314134e287c2f2f4ce9773a948dc4af61e2a2e3eb424a76692aa61209cd6ea0",
+      "soname": "libwoff2enc.so.1.0.2"
+    }
+  },
+  "native_pic_archives": {
+    "libbrotlicommon-static.a": {
+      "bytes": 138256,
+      "sha256": "d3483a00704546c06bb45445233ffe3bd70fbb60b4b2854330a9ca6398115636"
+    },
+    "libbrotlidec-static.a": {
+      "bytes": 62710,
+      "sha256": "e643b88e2e2873570338255893307ab8a2ed82ee274d6b06df684fe37b873d0f"
+    },
+    "libbrotlienc-static.a": {
+      "bytes": 857082,
+      "sha256": "66d98de05af5496be3a75e27f354db37987f87a16e57caf377e0aed5289684f2"
+    },
+    "libwoff2common.a": {
+      "bytes": 11780,
+      "sha256": "043d5d9dc6dbeaa6093ceded9ad16e56bab5b77eaa099fb94405de0acd98cfad"
+    },
+    "libwoff2dec.a": {
+      "bytes": 62330,
+      "sha256": "8dadcfc98125b6ceb46e8fdd86c8a64c0f2b01500b3ebe250b1c148cd6dbd393"
+    },
+    "libwoff2enc.a": {
+      "bytes": 116902,
+      "sha256": "a766e6afe3d38865359dc8f0f541693947419749fd8db1cecb8c9e35a4e8d52c"
+    }
+  },
+  "pkg_config": {
+    "libbrotlicommon": {
+      "bytes": 265,
+      "sha256": "2a5b104bfb47178da9d2f5bfdd69b69b8821a44cc45e559ac9b726e3b661f08c",
+      "version": "1.2.1"
+    },
+    "libbrotlidec": {
+      "bytes": 291,
+      "sha256": "c4ddfa36956edfb8d8e65fbfe1f67f2376254bbfdac763fae1ab34a6910a8734",
+      "version": "1.2.1"
+    },
+    "libbrotlienc": {
+      "bytes": 291,
+      "sha256": "8e2b2d8e9db4a309469524046a54b1c4f2793231b280f1f8e6e58bfdadb89586",
+      "version": "1.2.1"
+    },
+    "libwoff2common": {
+      "bytes": 263,
+      "sha256": "f9a4c4456535b8b8e321b0ca327800d3a5b63ef413111a71bb4aed10749e6613",
+      "version": "1.0.2"
+    },
+    "libwoff2dec": {
+      "bytes": 280,
+      "sha256": "f225d89fa92578f569e6b9f7ba122090579792562396a83938e0746b40ba92bb",
+      "version": "1.0.2"
+    },
+    "libwoff2enc": {
+      "bytes": 280,
+      "sha256": "7ada5db7df686934f523e8cb6cdc1c922a2f081e6b7efeca8a9f90282869a6e9",
+      "version": "1.0.2"
+    }
+  },
+  "scope": "Original upstream CMake library targets; native PIC object and ELF/link metadata only. No execution, browser page or security qualification claimed. Archive hashes are recorded from official HTTPS source downloads, not a purported independent vendor checksum.",
+  "source": {
+    "brotli-1.2.1.tar.gz": {
+      "bytes": 646598,
+      "release": "https://github.com/google/brotli/releases/tag/v1.2.1",
+      "sha256": "98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f",
+      "tag_commit_prefix": "db24a98",
+      "url": "https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz"
+    },
+    "woff2-1.0.2.tar.gz": {
+      "bytes": 38934,
+      "release": "https://github.com/google/woff2/releases/tag/v1.0.2",
+      "sha256": "add272bb09e6384a4833ffca4896350fdb16e0ca22df68c0384773c67a175594",
+      "tag_commit_prefix": "1bccf20",
+      "url": "https://github.com/google/woff2/archive/refs/tags/v1.0.2.tar.gz"
+    }
+  }
+}

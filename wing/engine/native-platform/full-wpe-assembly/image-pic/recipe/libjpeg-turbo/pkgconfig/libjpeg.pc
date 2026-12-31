@@ -1,0 +1,9 @@
+prefix=/system
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: libjpeg
+Description: Dunit PB's qualified generic static libjpeg API
+Version: 3.2.2
+Libs: -L${libdir} -ljpeg
+Cflags: -I${includedir}

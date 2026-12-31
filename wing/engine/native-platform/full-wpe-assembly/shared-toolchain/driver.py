@@ -112,6 +112,14 @@ while i<len(args):
         continue
     if a.startswith('-Wl,'): link_args.extend(a[4:].split(',')); continue
     if a.startswith(('-L','-l')): link_args.append(a); continue
+    # WebKit's CMake passes global frontend flags to both compile and link
+    # steps. Preserve their actual values when a source is compiled here; an
+    # object-only ld.lld link has no frontend to receive these arguments.
+    if a in ('-mllvm','-Xassembler','-Xpreprocessor'):
+        if i>=len(args): fail(f'missing compiler argument for {a}')
+        compile_args.extend((a,args[i])); i+=1; continue
+    if a in ('-pipe','-Qunused-arguments','-no-canonical-prefixes'):
+        compile_args.append(a); continue
     if a.startswith(('-fuse-ld=','-stdlib=')) or a in ('-nostdlib','-nodefaultlibs','-nostartfiles','-static-libgcc','-static-libstdc++'):
         if a not in ('-fuse-ld=lld','-stdlib=libc++','-nostdlib'): fail(f'unsupported runtime/driver option: {a}')
         continue
@@ -124,7 +132,7 @@ while i<len(args):
         if a in ('-s','-r','--strip-debug','--strip-all'):
             if a=='-r': fail('relocatable link requires an explicit native build rule')
             link_args.append(a)
-        elif a.startswith(('-f','-m','-O','-g','-D','-U','-I','-W','-std=','-isystem','-include')):
+        elif a.startswith(('-f','-m','-O','-g','-D','-U','-I','-W','-std=','--std=','-isystem','-include')):
             compile_args.append(a)
         else:
             fail(f'unsupported driver link option: {a}')

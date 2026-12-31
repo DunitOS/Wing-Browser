@@ -1,0 +1,543 @@
+{
+  "archives": {
+    "libgcrypt": {
+      "headers_byte_identical": {
+        "gcrypt.h": true
+      },
+      "new_defined_symbol_names": 999,
+      "new_pic_archive": {
+        "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+        "bytes": 2084706,
+        "machine": "EM_X86_64",
+        "members": 127,
+        "sha256": "5d7b00abefddcdb1ee700ab951a805188b745b5591f1218b6caca1112e81e62f",
+        "type": "ET_REL"
+      },
+      "prior_defined_symbol_names": 999,
+      "prior_qualified_archive": {
+        "absolute_32bit_relocations_in_selected_allocatable_section_names": 6612,
+        "bytes": 2128810,
+        "machine": "EM_X86_64",
+        "members": 127,
+        "sha256": "21ccaee2bf4f8e2b23fba32f41b2cb2a4b9bc08e029ff2c70ee673888315ad8d",
+        "type": "ET_REL"
+      },
+      "recipe_sha256": "36991600c80d0d68fc8e6d87a827c55afa775b1fdd14c1fb158148b9c0cda274",
+      "same_defined_symbol_names": true,
+      "symbol_type_changes": [
+        [
+          "_gcry_digest_spec_blake2b_160",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_blake2b_256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_blake2b_384",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_blake2b_512",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_blake2s_128",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_blake2s_160",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_blake2s_224",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_blake2s_256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_crc24_rfc2440",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_crc32",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_crc32_rfc1510",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_cshake128",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_cshake256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_gost3411_94",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_gost3411_cp",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_md4",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_md5",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_rmd160",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sha1",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sha224",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sha256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sha384",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sha3_224",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sha3_256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sha3_384",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sha3_512",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sha512",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sha512_224",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sha512_256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_shake128",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_shake256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_sm3",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_stribog_256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_stribog_512",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_tiger",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_tiger1",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_tiger2",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_digest_spec_whirlpool",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_aes",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_aria",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_blowfish",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_camellia",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_cast5",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_gost28147",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_idea",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_rfc2268",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_seed",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_serpent",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_sm4",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_tripledes",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_cmac_twofish",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_gmac_aes",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_gmac_aria",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_gmac_camellia",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_gmac_seed",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_gmac_serpent",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_gmac_sm4",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_gmac_twofish",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_gost28147_imit",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_blake2b_160",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_blake2b_256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_blake2b_384",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_blake2b_512",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_blake2s_128",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_blake2s_160",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_blake2s_224",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_blake2s_256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_gost3411_94",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_gost3411_cp",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_md4",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_md5",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_rmd160",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sha1",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sha224",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sha256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sha384",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sha3_224",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sha3_256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sha3_384",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sha3_512",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sha512",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sha512_224",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sha512_256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_sm3",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_stribog256",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_stribog512",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_tiger1",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_hmac_whirlpool",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_poly1305mac",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_poly1305mac_aes",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_poly1305mac_aria",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_poly1305mac_camellia",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_poly1305mac_seed",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_poly1305mac_serpent",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_poly1305mac_sm4",
+          "R",
+          "D"
+        ],
+        [
+          "_gcry_mac_type_spec_poly1305mac_twofish",
+          "R",
+          "D"
+        ]
+      ],
+      "target_cc_sha256": "e784cb9b9fc19329c9b049bda95e998f6d544cd53d3bb7ab05585898d2a0c442"
+    },
+    "libgpg-error": {
+      "headers_byte_identical": {
+        "gpg-error.h": true,
+        "gpgrt.h": true
+      },
+      "new_defined_symbol_names": 415,
+      "new_pic_archive": {
+        "absolute_32bit_relocations_in_selected_allocatable_section_names": 0,
+        "bytes": 295752,
+        "machine": "EM_X86_64",
+        "members": 21,
+        "sha256": "e2d3e146ca0dbdaf707b913796ed784c8b9bf12bde52452065c7549fdb4cf4c4",
+        "type": "ET_REL"
+      },
+      "prior_defined_symbol_names": 415,
+      "prior_qualified_archive": {
+        "absolute_32bit_relocations_in_selected_allocatable_section_names": 538,
+        "bytes": 288304,
+        "machine": "EM_X86_64",
+        "members": 21,
+        "sha256": "eed0378981d83155f225ec33190b7143f6fcf6459e5428cc613f2040e43eb9d0",
+        "type": "ET_REL"
+      },
+      "recipe_sha256": "59422f5d54084176d49f3f1309fc72d14b94790da8d432452211894b5165d475",
+      "same_defined_symbol_names": true,
+      "symbol_type_changes": [],
+      "target_cc_sha256": "e784cb9b9fc19329c9b049bda95e998f6d544cd53d3bb7ab05585898d2a0c442"
+    }
+  },
+  "configure_feature_summary_matches_prior_qualified_recipe": true,
+  "configure_feature_summary_sha256": "25247fefc8cc51aa6d48d4f5f08b9a5f8749a98f068206808abcb8b9f1e1bfdf",
+  "scope": "PIC native x86-64 static archive compile/relocation metadata only; not a shared link or runtime qualification"
+}

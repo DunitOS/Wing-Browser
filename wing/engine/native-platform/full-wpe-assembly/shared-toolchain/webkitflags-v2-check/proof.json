@@ -1,0 +1,52 @@
+{
+  "atomic_source": {
+    "bytes": 2546,
+    "sha256": "c9b77020584b2632bb6d1d8d681eb76b47f5067e9f12fa32d5e04b11fc963518"
+  },
+  "candidate": {
+    "bytes": 12212,
+    "sha256": "841e8c90de05bedb7cc0bb41ecb669f7ad15be08a982266d1eb9749ed07354fa"
+  },
+  "filesystem_source": {
+    "bytes": 104,
+    "sha256": "0bfae66a713ac1610b543b552fcb001b96cf2e64bad578d872af37de6f918bc9"
+  },
+  "original": {
+    "bytes": 12203,
+    "sha256": "8223f014c85a66423ef41b7bd159bb5820c1328567828986479a802c880c7e1d"
+  },
+  "results": {
+    "ATOMICS_ARE_BUILTIN": {
+      "link_exit": 1,
+      "log": {
+        "bytes": 4052,
+        "sha256": "70323d8dfce93f12cee280d3bafacbf9dc39311c0761b76995ef678d710e3fab"
+      },
+      "reason": "real undefined 16-byte __atomic symbols, not wrapper refusal"
+    },
+    "ATOMICS_REQUIRE_LIBATOMIC": {
+      "elf": {
+        "bytes": 27760,
+        "sha256": "32f8f71f2c9e62565e82029c821a165145f29793eab76b2b8f65f6370718b6ee"
+      },
+      "link_exit": 0,
+      "metadata": {
+        "bytes": 2782,
+        "sha256": "1150a0ffe43af9f959d2c381fd0f733d1942c667c626b1b68fe7ff7104b57776"
+      }
+    },
+    "STD_FILESYSTEM_IS_AVAILABLE": {
+      "elf": {
+        "bytes": 29024,
+        "sha256": "7abb8af21ec7f520a9c68e5c5291be8e4036ffabdcea7a8a52db09c6dc495399"
+      },
+      "link_exit": 0,
+      "metadata": {
+        "bytes": 2666,
+        "sha256": "53c9dfef997af671bdf13fecc08ae75f5ed521c94391a97a6ccf1010afaf3948"
+      }
+    }
+  },
+  "root_cause": "Direct native driver object-only link parser accepted -std= but not upstream CMake --std=.",
+  "scope": "Exact upstream WebKitCompilerFlags C++ source compile and link probes; no guest execution or full WPE configure."
+}

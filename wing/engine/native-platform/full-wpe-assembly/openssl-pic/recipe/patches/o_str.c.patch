@@ -1,0 +1,12 @@
+--- a/crypto/o_str.c
++++ b/crypto/o_str.c
+@@ -374,6 +374,9 @@
+ {
+ #if defined(_MSC_VER) && _MSC_VER >= 1400 && !defined(_WIN32_WCE)
+     return !strerror_s(buf, buflen, errnum);
++#elif defined(OPENSSL_SYS_DUNIT)
++    /* Dunit musl exposes the POSIX integer-returning strerror_r. */
++    return !strerror_r(errnum, buf, buflen);
+ #elif defined(_GNU_SOURCE)
+     char *err;
+ 

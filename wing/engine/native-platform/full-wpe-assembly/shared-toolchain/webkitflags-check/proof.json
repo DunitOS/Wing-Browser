@@ -1,0 +1,35 @@
+{
+  "activation": "After current whole configure exits, copy driver-webkitflags.py over driver.py and use a fresh configure directory so false cached feature negatives are not reused.",
+  "candidate": {
+    "bytes": 12203,
+    "sha256": "8223f014c85a66423ef41b7bd159bb5820c1328567828986479a802c880c7e1d"
+  },
+  "checks": {
+    "probe-c": {
+      "elf": {
+        "bytes": 10744,
+        "sha256": "4f1f40c78fbbc912ead1e91defad1518ed6f6b6d1c3ed8eb85a9fd0d5940d779"
+      },
+      "metadata": {
+        "bytes": 2437,
+        "sha256": "a3960f7a349bf37edc8f42a783db3bb3e80df1290f781d13e6e8421ff5978d2f"
+      }
+    },
+    "probe-cxx": {
+      "elf": {
+        "bytes": 10800,
+        "sha256": "730f97e90b8cafb057883777622cfbb303811d4d6ad7b9b0868346083156a6b2"
+      },
+      "metadata": {
+        "bytes": 2656,
+        "sha256": "8f43da18dee2933b55d7dc843671b81c403cb8de0df7cec298300eb950d33b48"
+      }
+    }
+  },
+  "original": {
+    "bytes": 11687,
+    "sha256": "758bed49ff20094e4cec08660cef630b2848b3c1eb5e75e5ec3097fe7458e7c7"
+  },
+  "root_cause": "CMake repeated global -mllvm -dwarf-linkage-names=Abstract in object-only linker invocation. Old wrapper parsed -mllvm as an independent flag and rejected its argument.",
+  "scope": "Compile and direct native link metadata checks only; no guest execution or full WPE configure."
+}

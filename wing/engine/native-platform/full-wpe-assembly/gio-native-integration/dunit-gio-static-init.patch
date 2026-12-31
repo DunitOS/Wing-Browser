@@ -1,0 +1,87 @@
+--- a/Source/WebKit/Shared/WebKit2Initialize.cpp
++++ b/Source/WebKit/Shared/WebKit2Initialize.cpp
+@@ -33,12 +33,28 @@
+ #include <wtf/RefCounted.h>
+ #include <wtf/RunLoop.h>
+ 
++#if OS(DUNIT) && PLATFORM(WPE)
++#include <gio/gio.h>
++#include <mutex>
++
++extern "C" void g_io_openssl_load(GIOModule*);
++#endif
++
+ namespace WebKit {
+ 
+ #if !PLATFORM(COCOA)
+ 
+ void InitializeWebKit2()
+ {
++#if OS(DUNIT) && PLATFORM(WPE)
++    // Register the original upstream static backend in this process's GIO
++    // registry before WebKit creates any TLS-dependent sessions or objects.
++    // UI and auxiliary process entry points both call InitializeWebKit2().
++    static std::once_flag nativeTLSOnce;
++    std::call_once(nativeTLSOnce, [] {
++        g_io_openssl_load(nullptr);
++    });
++#endif
+     JSC::initialize();
+     WTF::initializeMainThread();
+     WebCore::initializeCommonAtomStrings();
+--- a/Source/WebKit/PlatformWPE.cmake
++++ b/Source/WebKit/PlatformWPE.cmake
+@@ -473,6 +473,53 @@
+     Soup3::Soup3
+ )
+ 
++if (CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++    # The Dunit profile links native PIC static GLib into WebKit. Link the
++    # original backend into that same DSO instead of a separate GIO module
++    # with a second copy of the static GObject/GIO registries.
++    set(DUNIT_GIO_OPENSSL_ARCHIVE "" CACHE FILEPATH "Exact native PIC built-in GIO OpenSSL archive")
++    set(DUNIT_GIO_OPENSSL_SSL_SHA256 "" CACHE STRING "Qualified PIC libssl.a SHA256")
++    set(DUNIT_GIO_OPENSSL_CRYPTO_SHA256 "" CACHE STRING "Qualified PIC libcrypto.a SHA256")
++    if (NOT IS_ABSOLUTE "${DUNIT_GIO_OPENSSL_ARCHIVE}" OR NOT EXISTS "${DUNIT_GIO_OPENSSL_ARCHIVE}")
++        message(FATAL_ERROR "Dunit WPE requires the exact native PIC built-in GIO OpenSSL archive")
++    endif ()
++    get_filename_component(_dunit_tls_libdir "${DUNIT_GIO_OPENSSL_ARCHIVE}" DIRECTORY)
++    set(_dunit_tls_ssl "${_dunit_tls_libdir}/libssl.a")
++    set(_dunit_tls_crypto "${_dunit_tls_libdir}/libcrypto.a")
++
++    function(_dunit_verify_tls_archive _file _expected)
++        string(LENGTH "${_expected}" _digest_length)
++        if (NOT EXISTS "${_file}" OR NOT _digest_length EQUAL 64 OR NOT _expected MATCHES "^[0-9a-f]+$")
++            message(FATAL_ERROR "Missing Dunit TLS archive or qualified digest: ${_file}")
++        endif ()
++        file(SHA256 "${_file}" _actual)
++        if (NOT _actual STREQUAL "${_expected}")
++            message(FATAL_ERROR "Dunit TLS archive digest does not match the selected native artifact: ${_file}")
++        endif ()
++    endfunction()
++    _dunit_verify_tls_archive("${DUNIT_GIO_OPENSSL_ARCHIVE}" "ab27565eafdf060f67b3bf98e713d3ebaeb321420b496781878913d95c307a98")
++    _dunit_verify_tls_archive("${_dunit_tls_ssl}" "${DUNIT_GIO_OPENSSL_SSL_SHA256}")
++    _dunit_verify_tls_archive("${_dunit_tls_crypto}" "${DUNIT_GIO_OPENSSL_CRYPTO_SHA256}")
++
++    # Verify the same native GLib ABI against which the unchanged upstream
++    # backend was built. All four existing imported targets must be reused.
++    get_target_property(_dunit_tls_gio GLib::Gio IMPORTED_LOCATION)
++    get_target_property(_dunit_tls_gmodule GLib::Module IMPORTED_LOCATION)
++    get_target_property(_dunit_tls_gobject GLib::Object IMPORTED_LOCATION)
++    get_target_property(_dunit_tls_glib GLib::GLib IMPORTED_LOCATION)
++    _dunit_verify_tls_archive("${_dunit_tls_gio}" "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a")
++    _dunit_verify_tls_archive("${_dunit_tls_gmodule}" "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b")
++    _dunit_verify_tls_archive("${_dunit_tls_gobject}" "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d")
++    _dunit_verify_tls_archive("${_dunit_tls_glib}" "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425")
++
++    add_library(DunitGIOOpenSSL STATIC IMPORTED)
++    set_target_properties(DunitGIOOpenSSL PROPERTIES
++        IMPORTED_LOCATION "${DUNIT_GIO_OPENSSL_ARCHIVE}"
++        INTERFACE_LINK_LIBRARIES "GLib::Gio;GLib::Module;${_dunit_tls_ssl};${_dunit_tls_crypto}"
++    )
++    list(APPEND WebKit_PRIVATE_LIBRARIES DunitGIOOpenSSL)
++endif ()
++
+ if (ENABLE_WPE_LEGACY_API)
+     list(APPEND WebKit_LIBRARIES WPE::libwpe)
+ endif ()

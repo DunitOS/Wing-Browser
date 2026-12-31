@@ -1,0 +1,10 @@
+prefix=/system
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+Name: icu-i18n
+Description: ICU internationalization library (native static Dunit target candidate)
+Version: 79.1
+Requires: icu-uc
+Libs: -L${libdir} -licui18n
+Cflags: -I${includedir} -DU_STATIC_IMPLEMENTATION

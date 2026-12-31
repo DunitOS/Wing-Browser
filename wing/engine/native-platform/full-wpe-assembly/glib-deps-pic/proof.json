@@ -1,0 +1,65 @@
+{
+  "archives": {
+    "libffi-call.a": {
+      "bytes": 24824,
+      "member_count": 4,
+      "missing_global_defined_symbols": [],
+      "new_global_defined_symbols": [],
+      "object_format": "ELF64 LSB ET_REL x86-64",
+      "pic_global_defined_symbols": 41,
+      "pic_selected_absolute32_relocations": 0,
+      "prior_global_defined_symbols": 41,
+      "prior_selected_absolute32_relocations": 14,
+      "sha256": "d5ad23775e48bd479d67ea9ccc5c5e30b346ce84a36f3b92759bf2c6612177b4"
+    },
+    "libpcre2-8.a": {
+      "bytes": 578498,
+      "member_count": 31,
+      "missing_global_defined_symbols": [],
+      "new_global_defined_symbols": [],
+      "object_format": "ELF64 LSB ET_REL x86-64",
+      "pic_global_defined_symbols": 152,
+      "pic_selected_absolute32_relocations": 0,
+      "prior_global_defined_symbols": 152,
+      "prior_selected_absolute32_relocations": 636,
+      "sha256": "9fdbf2ce666990233c3b1fdb479d7460901b8d4f54efc6dde433cf63a72f0fd9"
+    },
+    "libpcre2-posix.a": {
+      "bytes": 8778,
+      "member_count": 1,
+      "missing_global_defined_symbols": [],
+      "new_global_defined_symbols": [],
+      "object_format": "ELF64 LSB ET_REL x86-64",
+      "pic_global_defined_symbols": 4,
+      "pic_selected_absolute32_relocations": 0,
+      "prior_global_defined_symbols": 4,
+      "prior_selected_absolute32_relocations": 7,
+      "sha256": "f1aa1e40981b80b37e64c6762a181f41f14b971fdf7cdc5e6f5be2bffc3b3b1c"
+    }
+  },
+  "ffi_call_only_audit": {
+    "actual_gotpcrel_relocation_count": 2,
+    "exact_callable_undefined": [
+      "abort",
+      "free",
+      "malloc",
+      "memcpy",
+      "realloc"
+    ],
+    "explicit_anchor_relocations": [],
+    "ffi_closures": 0,
+    "ffi_dunit_call_only": 1,
+    "forbidden_symbols_absent": true,
+    "validated_non_callable_anchor_symtab": [
+      "14: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND _GLOBAL_OFFSET_TABLE_"
+    ]
+  },
+  "prior_headers_byte_identical": {
+    "libffi-call/ffi.h": true,
+    "libffi-call/ffitarget.h": true,
+    "pcre2.h": true,
+    "pcre2posix.h": true
+  },
+  "qualified_runtime": false,
+  "scope": "native PIC compilation with original pinned source/features; metadata only; no full shared link or guest runtime"
+}

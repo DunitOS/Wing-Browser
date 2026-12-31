@@ -1,0 +1,23 @@
+#!/bin/bash
+# Native target compilation; only permitted Dunit sysroot link libraries.
+set -euo pipefail
+LLVM=$(dirname "$DUNIT_LLVM_BIN")
+S="$DUNIT_SYSROOT"
+L="$DUNIT_CXX_PREFIX"
+B="$DUNIT_BUILTINS"
+comp=clang; mode=cc
+[[ $(basename "$0") == target-cxx ]] && { mode=cxx; comp=clang++; }
+resource=$("$DUNIT_LLVM_BIN/clang" -print-resource-dir)
+args=(--target=x86_64-unknown-dunit --no-default-config --sysroot="$S" -nostdinc -D__DUNIT__=1 -D_GNU_SOURCE -fno-stack-protector -fPIC)
+libs=()
+if [[ $mode == cxx ]]; then args+=(-nostdinc++ -isystem "$L/include/c++/v1"); libs+=("$L/lib/libc++.a" "$L/lib/libc++abi.a" "$L/lib/libunwind.a"); fi
+args+=(-isystem "$S/include" -isystem "$resource/include")
+for a in "$@"; do case "$a" in -c|-S|-E|-M|-MM|-fsyntax-only|--version|-v|-print-*|-###) if [[ "$a" != -v ]] || [[ $# == 1 ]]; then exec "$DUNIT_LLVM_BIN/$comp" "${args[@]}" "$@"; fi;; esac; done
+# Autoconf link tests must never resolve target libraries from host linker search paths.
+for a in "$@"; do
+ case "$a" in
+   -l*) lib=${a#-l}; [[ -f "$S/lib/lib$lib.a" ]] || { echo "Non-Dunit link library: $a" >&2; exit 1; };;
+   -L*) [[ ${a#-L} == "$S/lib" || ${a#-L} == "$L/lib" ]] || { echo "Non-Dunit link directory: $a" >&2; exit 1; };;
+ esac
+done
+exec "$DUNIT_LLVM_BIN/$comp" "${args[@]}" -fuse-ld=lld -nostdlib -static -no-pie "$S/lib/crt1.o" "$S/lib/crti.o" "$@" -L"$S/lib" -Wl,--start-group "${libs[@]}" "$S/lib/libc.a" "$B" -Wl,--end-group "$S/lib/crtn.o"

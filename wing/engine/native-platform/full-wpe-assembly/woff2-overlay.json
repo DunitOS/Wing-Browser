@@ -1,0 +1,133 @@
+{
+  "added_files": {
+    "include/brotli/decode.h": {
+      "bytes": 16759,
+      "sha256": "e2f5fdc3ae41e6b7e8986538e421ae79c095541bacf32f2bbfccf8e056405444"
+    },
+    "include/brotli/encode.h": {
+      "bytes": 20068,
+      "sha256": "f1842e38da557efac517a35f1b27d288d464a723ef50316d3d20fe03f6046c06"
+    },
+    "include/brotli/port.h": {
+      "bytes": 11439,
+      "sha256": "72b484d7a2561f3a9ad35ebd0d4f97f7a2d9863b619782ada5b083a4b6f40df5"
+    },
+    "include/brotli/shared_dictionary.h": {
+      "bytes": 3535,
+      "sha256": "86230f0aaf533044d85d92f84b5aec8b7e4e231d4b64b098604083e7866e8097"
+    },
+    "include/brotli/types.h": {
+      "bytes": 2651,
+      "sha256": "ebbd136dc411cc8167636d6f54b66ad0c234dc18989265c37a28c242eaae2efd"
+    },
+    "include/woff2/decode.h": {
+      "bytes": 1171,
+      "sha256": "61f72631df4fef3594d42869fe793dbf0229e49007ca49edb496a5d466f63590"
+    },
+    "include/woff2/encode.h": {
+      "bytes": 1434,
+      "sha256": "8c978541026420191f0eb1b29ef025e27d2afe5d478d62143d498f3e0cb85b00"
+    },
+    "include/woff2/output.h": {
+      "bytes": 2304,
+      "sha256": "74e81096a81a890f78bb8331732d686dcc8cbcddaf30a654f5837441448661b2"
+    },
+    "lib/libbrotlicommon-static.a": {
+      "bytes": 138256,
+      "sha256": "d3483a00704546c06bb45445233ffe3bd70fbb60b4b2854330a9ca6398115636"
+    },
+    "lib/libbrotlicommon.so": {
+      "bytes": 139120,
+      "sha256": "cc175bb0783cefd167c11dabf1f33b037482f9dea4ae54c3f96638204eec06c8"
+    },
+    "lib/libbrotlicommon.so.1": {
+      "bytes": 139120,
+      "sha256": "cc175bb0783cefd167c11dabf1f33b037482f9dea4ae54c3f96638204eec06c8"
+    },
+    "lib/libbrotlicommon.so.1.2.1": {
+      "bytes": 139120,
+      "sha256": "cc175bb0783cefd167c11dabf1f33b037482f9dea4ae54c3f96638204eec06c8"
+    },
+    "lib/libbrotlidec-static.a": {
+      "bytes": 62710,
+      "sha256": "e643b88e2e2873570338255893307ab8a2ed82ee274d6b06df684fe37b873d0f"
+    },
+    "lib/libbrotlidec.so": {
+      "bytes": 59112,
+      "sha256": "08b1285e7701139c4fd0169fed76ddea07ffe581397750e3dd4c58f494b9e22b"
+    },
+    "lib/libbrotlidec.so.1": {
+      "bytes": 59112,
+      "sha256": "08b1285e7701139c4fd0169fed76ddea07ffe581397750e3dd4c58f494b9e22b"
+    },
+    "lib/libbrotlidec.so.1.2.1": {
+      "bytes": 59112,
+      "sha256": "08b1285e7701139c4fd0169fed76ddea07ffe581397750e3dd4c58f494b9e22b"
+    },
+    "lib/libbrotlienc-static.a": {
+      "bytes": 857082,
+      "sha256": "66d98de05af5496be3a75e27f354db37987f87a16e57caf377e0aed5289684f2"
+    },
+    "lib/libbrotlienc.so": {
+      "bytes": 767776,
+      "sha256": "667113b9704bd2bb13ec467625c7d3bb3c18d71d507bf351d2c870f4abc0390b"
+    },
+    "lib/libbrotlienc.so.1": {
+      "bytes": 767776,
+      "sha256": "667113b9704bd2bb13ec467625c7d3bb3c18d71d507bf351d2c870f4abc0390b"
+    },
+    "lib/libbrotlienc.so.1.2.1": {
+      "bytes": 767776,
+      "sha256": "667113b9704bd2bb13ec467625c7d3bb3c18d71d507bf351d2c870f4abc0390b"
+    },
+    "lib/libwoff2common.so": {
+      "bytes": 16152,
+      "sha256": "ecddc87b34b21c58abcc903a46107e651086e5cdf1d71b7ace8e3384eeb0afad"
+    },
+    "lib/libwoff2common.so.1.0.2": {
+      "bytes": 16152,
+      "sha256": "ecddc87b34b21c58abcc903a46107e651086e5cdf1d71b7ace8e3384eeb0afad"
+    },
+    "lib/libwoff2dec.so": {
+      "bytes": 58464,
+      "sha256": "b09b36d973c1e680aa30f8b7e5a427139a2cae12310e94c5a98397226c05af25"
+    },
+    "lib/libwoff2dec.so.1.0.2": {
+      "bytes": 58464,
+      "sha256": "b09b36d973c1e680aa30f8b7e5a427139a2cae12310e94c5a98397226c05af25"
+    },
+    "lib/libwoff2enc.so": {
+      "bytes": 74520,
+      "sha256": "f314134e287c2f2f4ce9773a948dc4af61e2a2e3eb424a76692aa61209cd6ea0"
+    },
+    "lib/libwoff2enc.so.1.0.2": {
+      "bytes": 74520,
+      "sha256": "f314134e287c2f2f4ce9773a948dc4af61e2a2e3eb424a76692aa61209cd6ea0"
+    },
+    "lib/pkgconfig/libbrotlicommon.pc": {
+      "bytes": 265,
+      "sha256": "2a5b104bfb47178da9d2f5bfdd69b69b8821a44cc45e559ac9b726e3b661f08c"
+    },
+    "lib/pkgconfig/libbrotlidec.pc": {
+      "bytes": 291,
+      "sha256": "c4ddfa36956edfb8d8e65fbfe1f67f2376254bbfdac763fae1ab34a6910a8734"
+    },
+    "lib/pkgconfig/libbrotlienc.pc": {
+      "bytes": 291,
+      "sha256": "8e2b2d8e9db4a309469524046a54b1c4f2793231b280f1f8e6e58bfdadb89586"
+    },
+    "lib/pkgconfig/libwoff2common.pc": {
+      "bytes": 263,
+      "sha256": "f9a4c4456535b8b8e321b0ca327800d3a5b63ef413111a71bb4aed10749e6613"
+    },
+    "lib/pkgconfig/libwoff2dec.pc": {
+      "bytes": 280,
+      "sha256": "f225d89fa92578f569e6b9f7ba122090579792562396a83938e0746b40ba92bb"
+    },
+    "lib/pkgconfig/libwoff2enc.pc": {
+      "bytes": 280,
+      "sha256": "7ada5db7df686934f523e8cb6cdc1c922a2f081e6b7efeca8a9f90282869a6e9"
+    }
+  },
+  "scope": "upstream native compile/link artifacts staged, no guest execution or full WPE build"
+}

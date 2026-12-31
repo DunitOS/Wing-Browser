@@ -1,0 +1,27 @@
+        Enabled cipher algorithms: arcfour blowfish cast5 des aes twofish
+                                   serpent rfc2268 seed camellia idea salsa20
+                                   gost28147 chacha20 sm4 aria
+        Enabled digest algorithms: crc gostr3411-94 md4 md5 rmd160 sha1
+                                   sha256 sha512 sha3 tiger whirlpool stribog
+                                   blake2 sm3
+        Enabled kdf algorithms:    s2k pkdf2 scrypt
+        Enabled pubkey algorithms: dsa elgamal rsa ecc kyber dilithium
+        Random number generator:   getentropy
+        Try using jitter entropy:  no
+        Using linux capabilities:  no
+        FIPS module version:       
+        Try using Padlock crypto:  n/a
+        Try using AES-NI crypto:   n/a
+        Try using Intel SHAEXT:    n/a
+        Try using Intel PCLMUL:    n/a
+        Try using Intel SSE4.1:    n/a
+        Try using DRNG (RDRAND):   n/a
+        Try using Intel AVX:       n/a
+        Try using Intel AVX2:      n/a
+        Try using Intel AVX512:    n/a
+        Try using Intel GFNI:      n/a
+        Try using ARM NEON:        n/a
+        Try using ARMv8 crypto:    n/a
+        Try using ARMv8 SVE:       n/a
+        Try using ARMv9 SVE2:      n/a
+        Try using PPC crypto:      n/a
