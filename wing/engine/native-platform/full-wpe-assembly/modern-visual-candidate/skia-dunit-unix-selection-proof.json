@@ -1,0 +1,158 @@
+{
+  "Wing_base_at_draft": "d2a694793f4198c6dd434370f47f690665d922c8",
+  "Wing_base_at_publication": "d2a694793f4198c6dd434370f47f690665d922c8",
+  "actual_macro_probes": {
+    "after": [
+      "__DUNIT__=1",
+      "SK_BUILD_FOR_UNIX"
+    ],
+    "after_absent": [
+      "__linux__",
+      "__APPLE__",
+      "__unix__",
+      "SK_BUILD_FOR_MAC",
+      "SK_BUILD_FOR_IOS"
+    ],
+    "after_sha256": "70db9589847ddfabe852307f79e764aefb7e77e7f4fb4ed734820bee9d1dc1c3",
+    "before": [
+      "__DUNIT__=1",
+      "SK_BUILD_FOR_MAC"
+    ],
+    "before_sha256": "5ae8cfd2492db4b14c7229719cd177261d990aa0fd6b12b59ddc555bdb956b69",
+    "scope": "package-local existing portable category, not global OS identity spoof"
+  },
+  "actual_native_semaphore_object": {
+    "Apple_dispatch_imports": false,
+    "actual_imports": [
+      "sem_init",
+      "sem_destroy",
+      "sem_wait",
+      "sem_post"
+    ],
+    "log_sha256": "ea4a741f3620060b804beab05bc183e52bc87289f4a5e184e7f002b2a1d0e4b2",
+    "ninja_exit": 0,
+    "sha256": "2d58f095fe8ce4b2f80ac6bcc101da94a5055a0071860b182870f8d547a98330",
+    "type": "x86-64 ET_REL",
+    "undefined_inventory_sha256": "95488c192543665973a60e5cebf230c2544a2fefe91db72a29137af85c9f7435"
+  },
+  "actual_rebuild_invalidation": {
+    "actual_current_Skia_object_files": 507,
+    "actual_current_pre_corrected_header_objects": 0,
+    "all_dependent_previous_objects_scheduled_for_recompile": true,
+    "dry_run_log_sha256": "64c80a5335822b5a9ecf5600dfafd84b552d4c50b32019931b2077ab962d0506",
+    "previous_existing_Skia_objects_older_than_corrected_header": 211,
+    "previous_objects_with_actual_SkFeatures_h_dependency": 211,
+    "previous_objects_without_SkFeatures_h_dependency": [],
+    "scheduled_Skia_objects_in_dry_run": 839,
+    "scope": "Actual Ninja dependency audit and dry-run scheduling of all 211 prior header-dependent objects; at later live build checkpoint none of the actual existing Skia objects predated corrected header. Whole Skia/WPE build not complete.",
+    "sha256": "4e35770039357c6c32bdb8b0037a4ee856cb9e319f021a92646927eef0392a58"
+  },
+  "actual_witness": {
+    "DT_NEEDED": [
+      "libc++.so.1",
+      "libc++abi.so.1",
+      "libunwind.so.1",
+      "libc.so"
+    ],
+    "actual_elf_checker_6_files_pass": true,
+    "actual_imports": [
+      "pthread_create",
+      "pthread_join",
+      "sem_init",
+      "sem_destroy",
+      "sem_wait",
+      "sem_post"
+    ],
+    "actual_linked_native_PIE_sha256": "4afb43405cc6541db91c935d15377e0e2d1ac249868d557d1b9fb0cf33ddf261",
+    "canonical_interpreter": "/system/lib/ld-musl-x86_64.so.1",
+    "expected_guest_marker": "SKIA_SEMAPHORE_NATIVE_PASS trywait=count workers=2 wakes=2 joined=2",
+    "fresh_actual_exact_replay_exit": 0,
+    "fresh_actual_exact_replay_log_sha256": "c6df623979879129a7e1e9e39696e0ca8b8504bc176b60941963e563fe0a0f00",
+    "frozen_guest_file_sha256": {
+      "app/skia-semaphore-witness": "4afb43405cc6541db91c935d15377e0e2d1ac249868d557d1b9fb0cf33ddf261",
+      "system/lib/ld-musl-x86_64.so.1": "bfdebe880cbda8b236e682292ee58cb67a23a4846770dea78d2459f13ddfc216",
+      "system/lib/libc++.so.1": "e4b43fb3b56105e20c1eba3c04c6766b524eaeaa25a3ba03835f179f33bb7b5a",
+      "system/lib/libc++abi.so.1": "a4dd7c8cce47a73f96bfb0edb740f39da62382c43275eb38e4b391084bb6955b",
+      "system/lib/libc.so": "bfdebe880cbda8b236e682292ee58cb67a23a4846770dea78d2459f13ddfc216",
+      "system/lib/libunwind.so.1": "aae9ea3540f0cc445297e66fc3ceb35334b6247075f6e886afebc36db484fc03"
+    },
+    "link_guard_negative": "undeclared link input outside isolated witness build root correctly rejected; actual object copied byte-identical into declared input root, then genuine link passed",
+    "link_guard_negative_log_sha256": "74545ef933cde0da4fc1ad884729a831cf0caf6d2d6ab0707e551104187ab272",
+    "markers_sha256": "effc048a07a55411aa52816e0269cbe6312148defd8ab2be8f8d3395f73c4a44",
+    "object_sha256": "b6d7ae9768014e96123de5dbb71484c0e197bcf263d93d921b7f8ab6c838d5ab",
+    "overlay_manifest_sha256": "d58cc42b923757330ef7fa77df6f56ad44e02fe0f8502cceac8645ea0aa57b0b",
+    "replay_script_sha256": "b17d2a7b3c4ff93a90e50dc485c7dba1f4aa60f976b3cbfeb96b78d5aad70446",
+    "source_sha256": "ba51f60eaee845c93fe102b83ce14ac74c0ab7d0b258a46e6715bbaca133331a"
+  },
+  "applied_postimage_sha256": "0ae53d869416593407db5b321ecbdae1db21d61caf2985fce0fb8e2f4c75ef84",
+  "guest_execution": {
+    "ISO_sha256": "e5efead474592784b819d8a1ada4129e9f54e39d0fd613544f13861033918ae8",
+    "VFS_handles_clean": true,
+    "actual_command_sha256": "c6ea3dd40b28f06f5a4570b356e6d4e8f2fc4868e211c471bada7d3bb1636b2c",
+    "actual_native_threads": {
+      "exited_codes": [
+        0,
+        0
+      ],
+      "joined_kind0_codes": [
+        0,
+        0
+      ],
+      "ready": [
+        3,
+        4
+      ]
+    },
+    "actual_required_marker": "[STDOUT] SKIA_SEMAPHORE_NATIVE_PASS trywait=count workers=2 wakes=2 joined=2",
+    "all_six_actual_embedded_overlay_files_exact": true,
+    "embedded_initrd_bytes": 3288380,
+    "embedded_initrd_sha256": "ee5760471f3610dbea2145267a4b6939e4a7102757827bb8ea78e75c70048549",
+    "embedded_overlay_validation_sha256": "deb097fbceec788615d86b46f4d78ed8b30cc3c69cb102e7510d527f59648f5a",
+    "forbidden_hits": [],
+    "harness_exit": 0,
+    "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+    "marker_sha256": "effc048a07a55411aa52816e0269cbe6312148defd8ab2be8f8d3395f73c4a44",
+    "missing_markers": [],
+    "ok": true,
+    "profile": "official Dunit qemu_test.py build, minimal image, limine_sdk_terminal.conf, native initrd overlay, SeaBIOS TCG, 2 vCPU/1GiB, cpu=max, trusted entropy, NIC none, stdio QMP",
+    "program_exit_code": 0,
+    "raw_serial_sha256": "aabe575c053643e18d7f1524cdc9f38cac0e2c65f45767e98d6cd20a862973a9",
+    "receipt_text_sha256": "53a154c20c138386c9a787fe80a17441300438929b1ffa32136040234d285e03",
+    "scope": "Bounded real native SkSemaphore/POSIX semaphore and pthread count/wakeup/join fixture; no graphics, renderer, full WPE, process cohort or website qualification.",
+    "tested": true,
+    "trusted_entropy": "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1 trusted=ready source=virtio",
+    "unsupported_sentinel_scope": "Existing real invalid-syscall diagnostics retained; no support claim or ABI workaround. Actual witness exited0, no user fault/panic.",
+    "unsupported_syscall_sentinel_diagnostics": [
+      {
+        "decimal": 1145307140,
+        "hex": "0x44440004",
+        "occurrences": 2,
+        "pinned_musl_name": "brk"
+      },
+      {
+        "decimal": 1145307437,
+        "hex": "0x4444012d",
+        "occurrences": 1,
+        "pinned_musl_name": "membarrier"
+      }
+    ]
+  },
+  "larger_native_engine_build": "Actual original prerequisite graph resumed, not complete at receipt cutoff.",
+  "prior_actual_compile_failure": {
+    "diagnostic": "SkSemaphore.cpp:13 fatal error dispatch/dispatch.h not found; actual SkFeatures unknown target fell through to SK_BUILD_FOR_MAC",
+    "log_sha256": "296e217e72728f8dadd0c2783cc4d732f54f824363d1744bc6ac7e9bb31ecebd",
+    "ninja_exit": 1
+  },
+  "scope": "Actual native Dunit Skia portable platform-selection correction, exact same target object/native threaded witness compile-link replay and bounded native QEMU semaphore acceptance. Larger Skia/WebKit object graph still being built. No graphics, hardware, complete engine, page-load or website runtime claim.",
+  "source_patch_sha256": "4712db83e740e0d5f33e008c9daf53f1f40c39b5960a98514514a33fa5253242",
+  "source_semantics": {
+    "native_musl_commit": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+    "other_UNIX_category_users": "SkMemory_malloc uses actual native malloc.h/malloc_usable_size; Vulkan caps not in selected graph. Existing independent native Skia CPU profile already selected SK_BUILD_FOR_UNIX; no new CPU/GPU runtime claim.",
+    "sem_destroy": "unchanged upstream userspace semaphore has no kernel object to destroy; not a replacement shim",
+    "sem_init": "genuine atomic userspace semaphore state",
+    "sem_post": "atomic counter and real native wake",
+    "sem_wait": "real sem_timedwait calls native Dunit futex wait dispatcher"
+  },
+  "upstream_preimage_sha256": "d20d246f13400fe5a0e9f335611d825f936fa469e043e967849db673476196d1",
+  "upstream_source_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c"
+}

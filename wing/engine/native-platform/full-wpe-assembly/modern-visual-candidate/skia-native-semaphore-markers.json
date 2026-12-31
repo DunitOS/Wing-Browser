@@ -1,0 +1,6 @@
+{
+  "description": "Real native Skia SkSemaphore POSIX target object, try_wait count, two worker zero-gate blocking and wake, native pthread join; not hardware rendering or WPE runtime",
+  "run": {"config": "limine_sdk_terminal.conf", "cmd": ["exec /app/skia-semaphore-witness"], "trusted_entropy": true},
+  "required": ["[TERM-007] Starting main loop", "[STDOUT] SKIA_SEMAPHORE_NATIVE_PASS trywait=count workers=2 wakes=2 joined=2", "[EXEC] /app/skia-semaphore-witness returned code=0", "[PROCESS-RUN] VFS handles clean"],
+  "forbidden": ["SKIA_SEMAPHORE_FAIL", "[PANIC]", "[USER-FAULT]"]
+}
