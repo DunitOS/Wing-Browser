@@ -1,0 +1,225 @@
+--- a/Source/WebKit/CMakeLists.txt
++++ b/Source/WebKit/CMakeLists.txt
+@@ -1507,13 +1507,35 @@
+     # Use the same subtarget helper, compile definitions, includes, options
+     # and actual prefix header as the stock direct WebKit sources. The
+     # five existing process/derived PCH subtargets stay entirely unchanged.
+-    if (NOT COMPILER_IS_CLANG OR APPLE OR CMAKE_DISABLE_PRECOMPILE_HEADERS
+-        OR NOT WebKit_LIBRARY_TYPE STREQUAL "SHARED"
+-        OR NOT ENABLE_WPE_PLATFORM OR ENABLE_WPE_LEGACY_API
+-        OR ENABLE_WPE_PLATFORM_DRM OR ENABLE_WPE_PLATFORM_WAYLAND
+-        OR ENABLE_GPU_PROCESS OR USE_GSTREAMER OR ENABLE_VIDEO
+-        OR WebKit_ARC_SOURCES OR DEFINED WebKit_SWIFT_INTEROP_SOURCES)
+-        message(FATAL_ERROR "Static role aggregate is only qualified for the selected modern WPE CPU graph")
++    if (DUNIT_NATIVE_CPU_MEDIA_ROLE_CANDIDATE)
++        # Separate, explicitly unqualified role graph. Require genuine
++        # component-mode media closure and exact PCM sink package; unchanged
++        # role startup authority and existing no-GPU/native restrictions.
++        if (NOT COMPILER_IS_CLANG OR APPLE OR CMAKE_DISABLE_PRECOMPILE_HEADERS
++            OR NOT WebKit_LIBRARY_TYPE STREQUAL "SHARED"
++            OR NOT CMAKE_SYSTEM_NAME STREQUAL "Dunit"
++            OR NOT DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE
++            OR NOT DUNIT_GSTREAMER_STATIC_CPU OR NOT DUNIT_GSTREAMER_PCM_SERVICE
++            OR NOT USE_GSTREAMER OR NOT ENABLE_VIDEO OR NOT ENABLE_WEB_AUDIO OR NOT ENABLE_MEDIA_SOURCE
++            OR NOT ENABLE_WPE_PLATFORM OR ENABLE_WPE_LEGACY_API
++            OR ENABLE_WPE_PLATFORM_DRM OR ENABLE_WPE_PLATFORM_WAYLAND
++            OR ENABLE_GPU_PROCESS OR ENABLE_WEBGL OR USE_GSTREAMER_GL
++            OR USE_GSTREAMER_FULL OR USE_GSTREAMER_MPEGTS OR USE_GSTREAMER_WEBRTC
++            OR ENABLE_MEDIA_STREAM OR ENABLE_WEB_RTC OR ENABLE_MEDIA_RECORDER
++            OR ENABLE_ENCRYPTED_MEDIA OR ENABLE_WEB_CODECS
++            OR WebKit_ARC_SOURCES OR DEFINED WebKit_SWIFT_INTEROP_SOURCES)
++            message(FATAL_ERROR "Invalid separate Dunit CPU media role graph")
++        endif ()
++    else ()
++        # Original visual-only guard retained verbatim.
++        if (NOT COMPILER_IS_CLANG OR APPLE OR CMAKE_DISABLE_PRECOMPILE_HEADERS
++            OR NOT WebKit_LIBRARY_TYPE STREQUAL "SHARED"
++            OR NOT ENABLE_WPE_PLATFORM OR ENABLE_WPE_LEGACY_API
++            OR ENABLE_WPE_PLATFORM_DRM OR ENABLE_WPE_PLATFORM_WAYLAND
++            OR ENABLE_GPU_PROCESS OR USE_GSTREAMER OR ENABLE_VIDEO
++            OR WebKit_ARC_SOURCES OR DEFINED WebKit_SWIFT_INTEROP_SOURCES)
++            message(FATAL_ERROR "Static role aggregate is only qualified for the selected modern WPE CPU graph")
++        endif ()
+     endif ()
+     WEBKIT_DEFINE_SUBTARGET(DunitWebKitResidual WebKit ${WebKit_SOURCES} ${WebKit_C_SOURCES})
+     set(WebKit_SOURCES)
+--- a/Source/WebKit/DunitStaticRoleAggregate.cmake
++++ b/Source/WebKit/DunitStaticRoleAggregate.cmake
+@@ -45,10 +45,15 @@
+ # all common compilation/link flags untouched.
+ set_property(GLOBAL APPEND PROPERTY JOB_POOLS dunit_static_role_link=1)
+ 
++set(_dunit_role_output_suffix "dunit-static-candidate")
++if (DUNIT_NATIVE_CPU_MEDIA_ROLE_CANDIDATE)
++    set(_dunit_role_output_suffix "dunit-static-media-candidate")
++endif ()
++
+ # Existing upstream entry point, not a wrapper or simulated role. Do not
+ # alter the ordinary dynamic NetworkProcess, install or enable this candidate.
+ add_executable(DunitStaticNetworkProcess EXCLUDE_FROM_ALL ${NetworkProcess_SOURCES})
+-set_target_properties(DunitStaticNetworkProcess PROPERTIES OUTPUT_NAME WPENetworkProcess-dunit-static-candidate JOB_POOL_LINK dunit_static_role_link)
++set_target_properties(DunitStaticNetworkProcess PROPERTIES OUTPUT_NAME "WPENetworkProcess-${_dunit_role_output_suffix}" JOB_POOL_LINK dunit_static_role_link)
+ target_include_directories(DunitStaticNetworkProcess PRIVATE $<TARGET_PROPERTY:NetworkProcess,INCLUDE_DIRECTORIES>)
+ get_filename_component(_dunit_role_stage_lib "${DUNIT_GIO_OPENSSL_ARCHIVE}" DIRECTORY)
+ get_filename_component(_dunit_role_stage_system "${_dunit_role_stage_lib}" DIRECTORY)
+@@ -160,6 +165,9 @@
+ if (DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE AND NOT _dunit_gpg_selection_count EQUAL 1)
+     message(FATAL_ERROR "Expected precisely one selected static libgpg-error dependency, never both archive providers")
+ endif ()
++if (DUNIT_NATIVE_CPU_MEDIA_ROLE_CANDIDATE)
++    include(DunitMediaRoleArchives)
++endif ()
+ # All same-graph objects are direct link inputs; archives retain full native
+ # static resolution including the actually selected atomics implementation.
+ if (DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE)
+@@ -185,7 +193,7 @@
+     target_sources(DunitStaticNetworkProcess PRIVATE "${_dunit_selected_stack_note}")
+ 
+     add_executable(DunitStaticWebProcess EXCLUDE_FROM_ALL ${WebProcess_SOURCES})
+-    set_target_properties(DunitStaticWebProcess PROPERTIES OUTPUT_NAME WPEWebProcess-dunit-static-candidate JOB_POOL_LINK dunit_static_role_link)
++    set_target_properties(DunitStaticWebProcess PROPERTIES OUTPUT_NAME "WPEWebProcess-${_dunit_role_output_suffix}" JOB_POOL_LINK dunit_static_role_link)
+     target_sources(DunitStaticWebProcess PRIVATE "${_dunit_selected_stack_note}")
+     target_include_directories(DunitStaticWebProcess PRIVATE $<TARGET_PROPERTY:WebProcess,INCLUDE_DIRECTORIES>)
+     target_include_directories(DunitStaticWebProcess SYSTEM PRIVATE
+@@ -277,7 +285,7 @@
+     add_dependencies(DunitStaticWingNativeEmbed WPEPlatform webkitwpe-forwarding-headers)
+ 
+     add_executable(DunitStaticWingUI EXCLUDE_FROM_ALL "${_wing_ui}/embed/frontend/main.cpp" "${_wing_rust}" $<TARGET_OBJECTS:DunitStaticWingNativeEmbed>)
+-    set_target_properties(DunitStaticWingUI PROPERTIES OUTPUT_NAME Wing-dunit-static-candidate JOB_POOL_LINK dunit_static_role_link)
++    set_target_properties(DunitStaticWingUI PROPERTIES OUTPUT_NAME "Wing-${_dunit_role_output_suffix}" JOB_POOL_LINK dunit_static_role_link)
+     target_sources(DunitStaticWingUI PRIVATE "${_dunit_selected_stack_note}")
+     target_include_directories(DunitStaticWingUI PRIVATE $<TARGET_PROPERTY:WebKit,INCLUDE_DIRECTORIES>
+         "${WebKit_DERIVED_SOURCES_DIR}" "${WPEPlatform_DERIVED_SOURCES_DIR}" "${WEBKIT_DIR}/WPEPlatform")
+@@ -306,7 +314,7 @@
+         message(FATAL_ERROR "Headless local probe source differs from exact requested bytes")
+     endif ()
+     add_executable(DunitStaticWingHeadlessProbe EXCLUDE_FROM_ALL "${DUNIT_STATIC_WING_HEADLESS_PROBE_SOURCE}")
+-    set_target_properties(DunitStaticWingHeadlessProbe PROPERTIES OUTPUT_NAME Wing-headless-pagecheck-dunit-static-candidate JOB_POOL_LINK dunit_static_role_link)
++    set_target_properties(DunitStaticWingHeadlessProbe PROPERTIES OUTPUT_NAME "Wing-headless-pagecheck-${_dunit_role_output_suffix}" JOB_POOL_LINK dunit_static_role_link)
+     target_sources(DunitStaticWingHeadlessProbe PRIVATE "${_dunit_selected_stack_note}")
+     target_include_directories(DunitStaticWingHeadlessProbe PRIVATE $<TARGET_PROPERTY:WebKit,INCLUDE_DIRECTORIES>
+         "${WebKit_DERIVED_SOURCES_DIR}" "${WPEPlatform_DERIVED_SOURCES_DIR}" "${WEBKIT_DIR}/WPEPlatform")
+--- a/Source/cmake/DunitGStreamerStaticCPU.cmake
++++ b/Source/cmake/DunitGStreamerStaticCPU.cmake
+@@ -3,8 +3,25 @@
+ if (NOT USE_GSTREAMER OR USE_GSTREAMER_FULL OR USE_GSTREAMER_GL OR USE_GSTREAMER_MPEGTS OR USE_GSTREAMER_WEBRTC OR NOT ENABLE_VIDEO OR NOT ENABLE_WEB_AUDIO)
+     message(FATAL_ERROR "Dunit static CPU media requires GStreamer component mode, VIDEO and WEB_AUDIO, without GL/MPEGTS/WebRTC")
+ endif ()
+-if (DUNIT_STATIC_ROLE_AGGREGATE)
++if (DUNIT_STATIC_ROLE_AGGREGATE AND NOT DUNIT_NATIVE_CPU_MEDIA_ROLE_CANDIDATE)
+     message(FATAL_ERROR "Keep the qualified visual-only role aggregate separate from this media development graph")
++endif ()
++if (DUNIT_NATIVE_CPU_MEDIA_ROLE_CANDIDATE)
++    # This is intentionally a distinct graph and receipt, not permission to
++    # enable media in the qualified historical visual role build.
++    if (NOT DUNIT_STATIC_ROLE_AGGREGATE OR NOT DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE
++        OR NOT DUNIT_GSTREAMER_PCM_SERVICE OR NOT ENABLE_MEDIA_SOURCE
++        OR NOT CMAKE_SYSTEM_NAME STREQUAL "Dunit" OR NOT PORT STREQUAL "WPE"
++        OR NOT ENABLE_WPE_PLATFORM OR ENABLE_WPE_LEGACY_API
++        OR ENABLE_WPE_PLATFORM_DRM OR ENABLE_WPE_PLATFORM_WAYLAND
++        OR USE_LIBDRM OR USE_GBM OR ENABLE_GPU_PROCESS OR ENABLE_WEBGL
++        OR ENABLE_JIT OR ENABLE_DFG_JIT OR ENABLE_FTL_JIT OR ENABLE_WEBASSEMBLY
++        OR ENABLE_MEDIA_STREAM OR ENABLE_WEB_RTC OR ENABLE_MEDIA_RECORDER
++        OR ENABLE_ENCRYPTED_MEDIA OR ENABLE_LEGACY_ENCRYPTED_MEDIA
++        OR ENABLE_WEB_CODECS OR ENABLE_MEDIA_SOURCE_IN_WORKERS
++        OR USE_EXTERNAL_HOLEPUNCH OR ENABLE_MEDIA_TELEMETRY)
++        message(FATAL_ERROR "Unsupported feature in separate Dunit CPU media role candidate")
++    endif ()
+ endif ()
+ if (NOT DEFINED DUNIT_GSTREAMER_PREFIX OR NOT IS_ABSOLUTE "${DUNIT_GSTREAMER_PREFIX}")
+     message(FATAL_ERROR "DUNIT_GSTREAMER_PREFIX must name the verified target dependency DESTDIR")
+@@ -67,7 +84,6 @@
+ # Separate private audio-service development profile. The existing visual role
+ # guard remains intact; an independently qualified media-role graph must supply
+ # the selected cohort runtime, exact fd23 launch declaration and service image.
+-option(DUNIT_GSTREAMER_PCM_SERVICE "Use explicit selected Web-only PCM service client" OFF)
+ if (DUNIT_GSTREAMER_PCM_SERVICE)
+     if (NOT DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE OR NOT CMAKE_SYSTEM_NAME STREQUAL "Dunit")
+         message(FATAL_ERROR "PCM service requires a separately reviewed selected Dunit media-role graph")
+@@ -80,5 +96,17 @@
+     if (NOT _dunit_pcm_archive_sha256 STREQUAL "bb4cc5a975ead439814322162291a20ad09a2a1dc51cf8fc044c98a5d4fa0280")
+         message(FATAL_ERROR "Native PCM client archive changed from the actual selected candidate")
+     endif ()
++    file(SHA256 "${_dunit_gst_prefix}/system/include/wing-pcm/gst_dunit_pcm_sink.h" _dunit_pcm_header_sha256)
++    if (NOT _dunit_pcm_header_sha256 STREQUAL "40cb413ae2296d5e4b0f64f6ff8041909eb4b6450a0b2c28854c4df65a691ef2")
++        message(FATAL_ERROR "Unexpected selected private PCM client header: gst_dunit_pcm_sink.h")
++    endif ()
++    file(SHA256 "${_dunit_gst_prefix}/system/include/wing-pcm/pcm_client.h" _dunit_pcm_header_sha256)
++    if (NOT _dunit_pcm_header_sha256 STREQUAL "2bb5862da87ff38668bf37f7261340b4361f642b7d747842c5950f9e7602b7ca")
++        message(FATAL_ERROR "Unexpected selected private PCM client header: pcm_client.h")
++    endif ()
++    file(SHA256 "${_dunit_gst_prefix}/system/include/wing-pcm/pcm_wire.h" _dunit_pcm_header_sha256)
++    if (NOT _dunit_pcm_header_sha256 STREQUAL "0308545329533b40dd84fa5f8b61ffcb7ef38eeecb64000a3468bf03d7b257de")
++        message(FATAL_ERROR "Unexpected selected private PCM client header: pcm_wire.h")
++    endif ()
+     list(INSERT DUNIT_GSTREAMER_STATIC_CPU_LIBRARIES 1 "${DUNIT_WING_PCM_SINK_ARCHIVE}")
+ endif ()
+--- /dev/null
++++ b/Source/cmake/DunitMediaRoleArchives.cmake
+@@ -0,0 +1,49 @@
++# Media archive closure is actual selected pkg-config input; the ordinary
++# WebKit module already validated every absolute archive path. Append
++# exact paths to role links (outer group already exists), never duplicate
++# an already-selected archive or substitute a host/shared library.
++file(REAL_PATH "${DUNIT_GSTREAMER_PREFIX}/system/lib" _dunit_media_role_libdir)
++if (NOT _dunit_media_role_libdir STREQUAL _dunit_role_libdir)
++    message(FATAL_ERROR "Static media role must consume same exact selected native prefix")
++endif ()
++set(_dunit_role_media_archives)
++foreach (_flag IN LISTS DUNIT_GSTREAMER_STATIC_CPU_LIBRARIES)
++    if (_flag STREQUAL "-Wl,--start-group" OR _flag STREQUAL "-Wl,--end-group")
++        continue ()
++    elseif (_flag STREQUAL "-pthread")
++        set(_flag "-lpthread") # Actual selected musl alias.
++    endif ()
++    if (_flag STREQUAL "-lm" OR _flag STREQUAL "-lpthread")
++        if (NOT _flag IN_LIST _dunit_role_archives)
++            list(APPEND _dunit_role_archives "${_flag}")
++        endif ()
++        continue ()
++    endif ()
++    if (NOT IS_ABSOLUTE "${_flag}" OR NOT _flag MATCHES "[.]a$" OR NOT EXISTS "${_flag}")
++        message(FATAL_ERROR "Invalid genuine selected media role archive: ${_flag}")
++    endif ()
++    file(REAL_PATH "${_flag}" _resolved_media_archive)
++    get_filename_component(_media_archive_dir "${_resolved_media_archive}" DIRECTORY)
++    if (NOT _resolved_media_archive STREQUAL _flag OR
++        (NOT _media_archive_dir STREQUAL _dunit_media_role_libdir AND
++         NOT _media_archive_dir STREQUAL "${_dunit_media_role_libdir}/gstreamer-1.0"))
++        message(FATAL_ERROR "Media role archive outside exact selected native closure")
++    endif ()
++    if (NOT _resolved_media_archive IN_LIST _dunit_role_media_archives)
++        list(APPEND _dunit_role_media_archives "${_resolved_media_archive}")
++    endif ()
++    if (NOT _resolved_media_archive IN_LIST _dunit_role_archives)
++        list(APPEND _dunit_role_archives "${_resolved_media_archive}")
++    endif ()
++endforeach ()
++# The whole media role uses the existing outer static rescan group. Remove
++# exact repeated archive/alias inputs while retaining their first order.
++# This is only the new candidate; visual historical inputs are unchanged.
++list(REMOVE_DUPLICATES _dunit_role_archives)
++if (NOT _dunit_role_media_archives)
++    message(FATAL_ERROR "Separate media role has no actual media archive inputs")
++endif ()
++# Post-configure check-role-graph.py compares the exact actual ordinary
++# shared-link objects, generated role response, and all role link archives.
++file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/DunitMediaRoleArchives-$<CONFIG>.txt"
++    CONTENT "$<JOIN:${_dunit_role_media_archives},\n>\n")
+--- a/Source/cmake/GStreamerChecks.cmake
++++ b/Source/cmake/GStreamerChecks.cmake
+@@ -85,6 +85,14 @@
+ endif ()
+ 
+ option(DUNIT_GSTREAMER_STATIC_CPU "Explicit native CPU static media development profile" OFF)
++option(DUNIT_NATIVE_CPU_MEDIA_ROLE_CANDIDATE "Separate uninstalled Dunit CPU media role graph for qualification" OFF)
++option(DUNIT_GSTREAMER_PCM_SERVICE "Use explicit selected Web-only PCM service client" OFF)
++if (DUNIT_NATIVE_CPU_MEDIA_ROLE_CANDIDATE AND NOT DUNIT_GSTREAMER_STATIC_CPU)
++    message(FATAL_ERROR "CPU media role requires actual native static component graph")
++endif ()
++if (DUNIT_GSTREAMER_PCM_SERVICE AND (NOT DUNIT_GSTREAMER_STATIC_CPU OR NOT DUNIT_NATIVE_CPU_MEDIA_ROLE_CANDIDATE))
++    message(FATAL_ERROR "Selected PCM service requires separate CPU media role candidate")
++endif ()
+ if (DUNIT_GSTREAMER_STATIC_CPU)
+     include(DunitGStreamerStaticCPU)
+ endif ()

@@ -1,0 +1,31 @@
+--- a/Source/WebCore/platform/graphics/gstreamer/MediaPlayerPrivateGStreamer.cpp
++++ b/Source/WebCore/platform/graphics/gstreamer/MediaPlayerPrivateGStreamer.cpp
+@@ -2830,7 +2830,7 @@
+     if (startsWith(name.span(), "urisourcebin"_s) && !m_isLegacyPlaybin && m_preload == MediaPlayer::Preload::Auto) {
+         if (isBlob)
+             g_object_set(element, "ring-buffer-max-size", static_cast<guint64>(2 * MB), nullptr);
+-        else if (!isMediaSource() && !isMediaStreamPlayer())
++        else if (!isMediaSource() && !isMediaStreamPlayer() && !isMediaDiskCacheDisabled())
+             g_object_set(element, "download", TRUE, nullptr);
+     }
+ 
+@@ -3471,6 +3471,11 @@
+ 
+ bool isMediaDiskCacheDisabled()
+ {
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_AUDIO_RUNTIME)
++    // The isolated native WebProcess has no writable /var/tmp media cache.
++    // Use GStreamer's bounded streaming buffers without widening filesystem access.
++    return true;
++#else
+     static bool result = false;
+ #if PLATFORM(WPE)
+     static std::once_flag once;
+@@ -3484,6 +3489,7 @@
+ #endif
+     GST_DEBUG("Should disable media disk cache: %s", boolForPrinting(result));
+     return result;
++#endif
+ }
+ 
+ void MediaPlayerPrivateGStreamer::updateDownloadBufferingFlag()

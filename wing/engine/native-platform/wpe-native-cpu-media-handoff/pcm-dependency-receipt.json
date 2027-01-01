@@ -1,0 +1,20 @@
+{
+  "stage_files": {
+    "include/wing-pcm/gst_dunit_pcm_sink.h": {
+      "bytes": 869,
+      "sha256": "40cb413ae2296d5e4b0f64f6ff8041909eb4b6450a0b2c28854c4df65a691ef2"
+    },
+    "include/wing-pcm/pcm_client.h": {
+      "bytes": 911,
+      "sha256": "2bb5862da87ff38668bf37f7261340b4361f642b7d747842c5950f9e7602b7ca"
+    },
+    "include/wing-pcm/pcm_wire.h": {
+      "bytes": 1545,
+      "sha256": "0308545329533b40dd84fa5f8b61ffcb7ef38eeecb64000a3468bf03d7b257de"
+    },
+    "lib/libwing-pcm-sink.a": {
+      "bytes": 29026,
+      "sha256": "bb4cc5a975ead439814322162291a20ad09a2a1dc51cf8fc044c98a5d4fa0280"
+    }
+  }
+}

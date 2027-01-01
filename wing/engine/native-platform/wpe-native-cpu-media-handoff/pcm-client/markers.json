@@ -1,0 +1,48 @@
+{
+  "description": "Real process-owned Dunit PCM endpoint lease in actual WPE helper + GstBaseSink; simultaneous second sink denied, sequential two actual 48000 stereo streams drain/reset/reuse same service sequence.",
+  "run": {
+    "trusted_entropy": true,
+    "cmd": [
+      "exec /app/gstpcmlease"
+    ],
+    "command_actions": {
+      "exec /app/gstpcmlease": [
+        {
+          "wait_marker": "[EXEC] /app/gstpcmlease returned code=",
+          "timeout": 100
+        },
+        {
+          "wait_marker": "[PROCESS-RUN] VFS handles clean",
+          "timeout": 10
+        }
+      ]
+    }
+  },
+  "required": [
+    "[VIRTIO-RNG] ready queue_size=",
+    "seeded=64B",
+    "trusted=ready source=virtio",
+    "[TERM-007] Starting main loop",
+    "[GST-DUNIT-PCM] separate native service started with one private inherited endpoint",
+    "[GST-DUNIT-PCM] real mono->stereo conversion 48000 exact frames; service drain-ACK EOS PASS",
+    "[EXEC] /app/gstpcmlease returned code=0",
+    "[PROCESS-RUN] VFS handles clean",
+    "[GST-DUNIT-PCM-LEASE] endpointless sink rejects absent service PASS",
+    "[GST-DUNIT-PCM-LEASE] concurrent second actual sink refused shared endpoint PASS",
+    "[GST-DUNIT-PCM-LEASE] first actual sink drained and released private lease PASS",
+    "[GST-DUNIT-PCM-LEASE] second actual sink same live sequence drained and released PASS",
+    "[GST-DUNIT-PCM-LEASE] one endpoint reused sequentially; actual service cleanly reaped PASS"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[GST-DUNIT-PCM] FAIL",
+    "[GST-DUNIT-PCM] pipeline error:",
+    "[GST-DUNIT-PCM] capture error",
+    "AT_RANDOM compatibility-only",
+    "[VIRTIO-RNG] unavailable",
+    "[VIRTIO-RNG] device offline",
+    "GStreamer-CRITICAL",
+    "pcm service: audio session failed"
+  ]
+}

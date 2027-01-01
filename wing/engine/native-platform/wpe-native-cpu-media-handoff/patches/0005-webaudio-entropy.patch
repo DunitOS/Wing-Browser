@@ -1,0 +1,25 @@
+--- a/Source/WebCore/platform/audio/AudioUtilities.cpp
++++ b/Source/WebCore/platform/audio/AudioUtilities.cpp
+@@ -28,6 +28,7 @@
+ 
+ #include "AudioUtilities.h"
+ #include <random>
++#include <wtf/CryptographicallyRandomNumber.h>
+ #include <wtf/HashFunctions.h>
+ #include <wtf/MathExtras.h>
+ #include <wtf/WeakRandomNumber.h>
+@@ -80,8 +81,14 @@
+ 
+ void applyNoise(std::span<float> values, float standardDeviation)
+ {
++#if OS(DUNIT)
++    // The selected native libc++ deliberately has no std::random_device.
++    // Use WebKit's existing trusted OS entropy path; never a fixed or weak seed.
++    std::mt19937 generator(cryptographicallyRandomNumber<unsigned>());
++#else
+     std::random_device device;
+     std::mt19937 generator(device());
++#endif
+     std::normal_distribution<float> distribution(1, standardDeviation);
+ 
+     constexpr auto maximumTableSize = 2048;

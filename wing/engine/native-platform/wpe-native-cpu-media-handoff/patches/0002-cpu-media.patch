@@ -1,0 +1,251 @@
+--- a/Source/WebCore/platform/GStreamer.cmake
++++ b/Source/WebCore/platform/GStreamer.cmake
+@@ -217,3 +217,8 @@
+     endif ()
+ endif ()
+ 
++
++if (DUNIT_GSTREAMER_STATIC_CPU)
++    list(APPEND WebCore_SOURCES platform/graphics/gstreamer/DunitGStreamerStaticPlugins.cpp)
++    list(APPEND WebCore_LIBRARIES ${DUNIT_GSTREAMER_STATIC_CPU_LIBRARIES})
++endif ()
+--- /dev/null
++++ b/Source/WebCore/platform/graphics/gstreamer/DunitGStreamerStaticPlugins.cpp
+@@ -0,0 +1,38 @@
++/*
++ * Explicit native CPU media plugin registry. The selected static GStreamer
++ * core calls this symbol during gst_init_check(). No plugin scanner,
++ * installer, ambient device/network access or host plugin fallback.
++ */
++#include <gst/gst.h>
++
++extern "C" {
++GST_PLUGIN_STATIC_DECLARE(coreelements);
++GST_PLUGIN_STATIC_DECLARE(app);
++GST_PLUGIN_STATIC_DECLARE(matroska);
++GST_PLUGIN_STATIC_DECLARE(opus);
++GST_PLUGIN_STATIC_DECLARE(vpx);
++GST_PLUGIN_STATIC_DECLARE(audioconvert);
++GST_PLUGIN_STATIC_DECLARE(audioresample);
++GST_PLUGIN_STATIC_DECLARE(videoconvertscale);
++GST_PLUGIN_STATIC_DECLARE(playback);
++GST_PLUGIN_STATIC_DECLARE(volume);
++GST_PLUGIN_STATIC_DECLARE(typefindfunctions);
++GST_PLUGIN_STATIC_DECLARE(videoparsersbad);
++GST_PLUGIN_STATIC_DECLARE(opusparse);
++void gst_init_static_plugins()
++{
++    GST_PLUGIN_STATIC_REGISTER(coreelements);
++    GST_PLUGIN_STATIC_REGISTER(app);
++    GST_PLUGIN_STATIC_REGISTER(matroska);
++    GST_PLUGIN_STATIC_REGISTER(opus);
++    GST_PLUGIN_STATIC_REGISTER(vpx);
++    GST_PLUGIN_STATIC_REGISTER(audioconvert);
++    GST_PLUGIN_STATIC_REGISTER(audioresample);
++    GST_PLUGIN_STATIC_REGISTER(videoconvertscale);
++    GST_PLUGIN_STATIC_REGISTER(playback);
++    GST_PLUGIN_STATIC_REGISTER(volume);
++    GST_PLUGIN_STATIC_REGISTER(typefindfunctions);
++    GST_PLUGIN_STATIC_REGISTER(videoparsersbad);
++    GST_PLUGIN_STATIC_REGISTER(opusparse);
++}
++}
+--- /dev/null
++++ b/Source/WebCore/platform/graphics/gstreamer/GStreamerSystemMemory.h
+@@ -0,0 +1,25 @@
++#pragma once
++
++#include <gst/gst.h>
++
++namespace WebCore {
++// Fix classification only for a negotiated concrete CPU buffer. Empty caps
++// features are semantically SystemMemory; ANY, contradictory distinct memory
++// features, or unknown memory must not be interpreted as addressable CPU RAM.
++inline bool gstreamerCapsUseSystemMemory(const GstCaps* caps)
++{
++    if (!caps || !gst_caps_is_fixed(caps))
++        return false;
++    auto* features = gst_caps_get_features(caps, 0);
++    if (!features)
++        return true;
++    if (gst_caps_features_is_any(features) || !gst_caps_features_contains(features, GST_CAPS_FEATURE_MEMORY_SYSTEM_MEMORY))
++        return false;
++    for (guint i = 0; i < gst_caps_features_get_size(features); ++i) {
++        auto* feature = gst_caps_features_get_nth(features, i);
++        if (g_str_has_prefix(feature, "memory:") && g_strcmp0(feature, GST_CAPS_FEATURE_MEMORY_SYSTEM_MEMORY))
++            return false;
++    }
++    return true;
++}
++}
+--- a/Source/WebCore/platform/graphics/gstreamer/GStreamerVideoFrameConverter.cpp
++++ b/Source/WebCore/platform/graphics/gstreamer/GStreamerVideoFrameConverter.cpp
+@@ -24,6 +24,7 @@
+ 
+ #include "FloatSize.h"
+ #include "GStreamerCommon.h"
++#include "GStreamerSystemMemory.h"
+ #include <gst/allocators/gstdmabuf.h>
+ #include <gst/app/gstappsink.h>
+ #include <gst/app/gstappsrc.h>
+@@ -231,6 +232,11 @@
+ GRefPtr<GstSample> GStreamerVideoFrameConverter::convert(const GRefPtr<GstSample>& sample, const GRefPtr<GstCaps>& destinationCaps)
+ {
+     auto inputCaps = gst_sample_get_caps(sample.get());
++#if !USE(GSTREAMER_GL)
++    if (!gstreamerCapsUseSystemMemory(inputCaps)
++        || !gstreamerCapsUseSystemMemory(destinationCaps.get()))
++        return nullptr;
++#endif
+     if (gst_caps_is_equal(inputCaps, destinationCaps.get()))
+         return GRefPtr(sample);
+ 
+--- a/Source/WebCore/platform/graphics/gstreamer/VideoFrameGStreamer.cpp
++++ b/Source/WebCore/platform/graphics/gstreamer/VideoFrameGStreamer.cpp
+@@ -28,6 +28,7 @@
+ #include "GLContext.h"
+ #include "GStreamerCommon.h"
+ #include "GStreamerVideoFrameConverter.h"
++#include "GStreamerSystemMemory.h"
+ #include "GraphicsContext.h"
+ #include "ImageGStreamer.h"
+ #include "ImageOrientation.h"
+@@ -803,13 +804,16 @@
+ 
+ void VideoFrameGStreamer::setMemoryTypeFromCaps()
+ {
++#if !USE(GSTREAMER_GL)
++    m_memoryType = gstreamerCapsUseSystemMemory(gst_sample_get_caps(m_sample.get())) ? MemoryType::System : MemoryType::Unsupported;
++#else
+     auto features = gst_caps_get_features(gst_sample_get_caps(m_sample.get()), 0);
+     if (!features) {
+         m_memoryType = MemoryType::System;
+         return;
+     }
+ 
+-#if USE(GSTREAMER_GL)
++
+ #if USE(GBM)
+     if (gst_caps_features_contains(features, GST_CAPS_FEATURE_MEMORY_DMABUF)) {
+         m_memoryType = MemoryType::DMABuf;
+@@ -820,11 +824,8 @@
+         m_memoryType = MemoryType::GL;
+         return;
+     }
+-#else
+-    m_memoryType = MemoryType::Unsupported;
+-    return;
++    m_memoryType = MemoryType::System;
+ #endif // USE(GSTREAMER_GL)
+-    m_memoryType = MemoryType::System;
+ }
+ 
+ #if USE(GBM) && GST_CHECK_VERSION(1, 24, 0)
+--- a/Source/WebCore/platform/graphics/gstreamer/VideoSinkGStreamer.cpp
++++ b/Source/WebCore/platform/graphics/gstreamer/VideoSinkGStreamer.cpp
+@@ -48,7 +48,11 @@
+ #define GST_CAPS_FORMAT "{ xRGB, ARGB }"
+ #endif
+ 
++#if USE(GSTREAMER_GL)
+ #define WEBKIT_VIDEO_SINK_PAD_CAPS GST_VIDEO_CAPS_MAKE_WITH_FEATURES(GST_CAPS_FEATURE_META_GST_VIDEO_GL_TEXTURE_UPLOAD_META, GST_CAPS_FORMAT) ";" GST_VIDEO_CAPS_MAKE(GST_CAPS_FORMAT)
++#else
++#define WEBKIT_VIDEO_SINK_PAD_CAPS GST_VIDEO_CAPS_MAKE(GST_CAPS_FORMAT)
++#endif
+ 
+ static GstStaticPadTemplate s_videoSinkTemplate = GST_STATIC_PAD_TEMPLATE("sink", GST_PAD_SINK, GST_PAD_ALWAYS, GST_STATIC_CAPS(WEBKIT_VIDEO_SINK_PAD_CAPS));
+ 
+--- /dev/null
++++ b/Source/cmake/DunitGStreamerStaticCPU.cmake
+@@ -0,0 +1,65 @@
++# Explicit component-mode CPU development graph. No plugin scanner, dynamic
++# GStreamer package alias, host library, GPU device or player service grant.
++if (NOT USE_GSTREAMER OR USE_GSTREAMER_FULL OR USE_GSTREAMER_GL OR USE_GSTREAMER_MPEGTS OR USE_GSTREAMER_WEBRTC OR NOT ENABLE_VIDEO OR NOT ENABLE_WEB_AUDIO)
++    message(FATAL_ERROR "Dunit static CPU media requires GStreamer component mode, VIDEO and WEB_AUDIO, without GL/MPEGTS/WebRTC")
++endif ()
++if (DUNIT_STATIC_ROLE_AGGREGATE)
++    message(FATAL_ERROR "Keep the qualified visual-only role aggregate separate from this media development graph")
++endif ()
++if (NOT DEFINED DUNIT_GSTREAMER_PREFIX OR NOT IS_ABSOLUTE "${DUNIT_GSTREAMER_PREFIX}")
++    message(FATAL_ERROR "DUNIT_GSTREAMER_PREFIX must name the verified target dependency DESTDIR")
++endif ()
++file(REAL_PATH "${DUNIT_GSTREAMER_PREFIX}" _dunit_gst_prefix)
++if (NOT "$ENV{PKG_CONFIG_SYSROOT_DIR}" STREQUAL "${_dunit_gst_prefix}" OR NOT "$ENV{PKG_CONFIG_PATH}" STREQUAL "")
++    message(FATAL_ERROR "Dunit GStreamer pkg-config must be confined to the verified target prefix")
++endif ()
++set(_dunit_gst_libdir "${_dunit_gst_prefix}/system/lib")
++set(_dunit_gst_plugindir "${_dunit_gst_libdir}/gstreamer-1.0")
++if (NOT "$ENV{PKG_CONFIG_LIBDIR}" STREQUAL "${_dunit_gst_libdir}/pkgconfig:${_dunit_gst_plugindir}/pkgconfig")
++    message(FATAL_ERROR "Unexpected Dunit static GStreamer pkg-config search path")
++endif ()
++find_package(PkgConfig REQUIRED)
++set(_dunit_gst_plugins
++    gstcoreelements gstapp gstmatroska gstopus gstvpx gstaudioconvert
++    gstaudioresample gstvideoconvertscale gstplayback gstvolume gsttypefindfunctions
++    gstvideoparsersbad gstopusparse gstreamer-fft-1.0 gio-2.0)
++pkg_check_modules(DUNIT_GSTREAMER_CPU REQUIRED ${_dunit_gst_plugins})
++# FindGStreamer chooses only the primary archive. Expand actual static
++# dependencies from pinned target .pc metadata, validate every path, and pass
++# absolute archive files into the final native shared/role link.
++execute_process(COMMAND "${PKG_CONFIG_EXECUTABLE}" --static --libs ${_dunit_gst_plugins}
++    RESULT_VARIABLE _dunit_gst_status OUTPUT_VARIABLE _dunit_gst_flags OUTPUT_STRIP_TRAILING_WHITESPACE)
++if (NOT _dunit_gst_status EQUAL 0)
++    message(FATAL_ERROR "Target GStreamer static dependency closure unavailable")
++endif ()
++separate_arguments(_dunit_gst_flags UNIX_COMMAND "${_dunit_gst_flags}")
++set(DUNIT_GSTREAMER_STATIC_CPU_LIBRARIES "-Wl,--start-group")
++foreach (_flag IN LISTS _dunit_gst_flags)
++    if (_flag STREQUAL "-L${_dunit_gst_libdir}" OR _flag STREQUAL "-L${_dunit_gst_plugindir}")
++        continue()
++    elseif (_flag STREQUAL "-pthread" OR _flag STREQUAL "-lpthread" OR _flag STREQUAL "-lm")
++        # These are resolved by the selected native sysroot compiler/link driver.
++        list(APPEND DUNIT_GSTREAMER_STATIC_CPU_LIBRARIES "${_flag}")
++    elseif (_flag MATCHES "^-l([A-Za-z0-9_+.-]+)$")
++        set(_name "${CMAKE_MATCH_1}")
++        set(_archive "")
++        foreach (_dir IN ITEMS "${_dunit_gst_libdir}" "${_dunit_gst_plugindir}")
++            if (EXISTS "${_dir}/lib${_name}.a")
++                if (_archive)
++                    message(FATAL_ERROR "Ambiguous target GStreamer archive: ${_name}")
++                endif ()
++                file(REAL_PATH "${_dir}/lib${_name}.a" _archive)
++                if (NOT "${_archive}" STREQUAL "${_dir}/lib${_name}.a")
++                    message(FATAL_ERROR "Unexpected archive symlink: ${_name}")
++                endif ()
++            endif ()
++        endforeach ()
++        if (NOT _archive)
++            message(FATAL_ERROR "Missing native static GStreamer dependency: ${_name}")
++        endif ()
++        list(APPEND DUNIT_GSTREAMER_STATIC_CPU_LIBRARIES "${_archive}")
++    else ()
++        message(FATAL_ERROR "Unexpected GStreamer dependency linker flag: ${_flag}")
++    endif ()
++endforeach ()
++list(APPEND DUNIT_GSTREAMER_STATIC_CPU_LIBRARIES "-Wl,--end-group")
+--- a/Source/cmake/GStreamerChecks.cmake
++++ b/Source/cmake/GStreamerChecks.cmake
+@@ -9,7 +9,13 @@
+       else ()
+           set(GSTREAMER_COMPONENTS app pbutils)
+           if (ENABLE_VIDEO)
+-              list(APPEND GSTREAMER_COMPONENTS video mpegts tag gl)
++              list(APPEND GSTREAMER_COMPONENTS video tag)
++              if (USE_GSTREAMER_MPEGTS)
++                  list(APPEND GSTREAMER_COMPONENTS mpegts)
++              endif ()
++              if (USE_GSTREAMER_GL)
++                  list(APPEND GSTREAMER_COMPONENTS gl)
++              endif ()
+           endif ()
+ 
+           if (ENABLE_WEB_AUDIO)
+@@ -77,3 +83,8 @@
+ if (NOT ENABLE_WPE_PLATFORM)
+   SET_AND_EXPOSE_TO_BUILD(ENABLE_MEDIA_TELEMETRY OFF)
+ endif ()
++
++option(DUNIT_GSTREAMER_STATIC_CPU "Explicit native CPU static media development profile" OFF)
++if (DUNIT_GSTREAMER_STATIC_CPU)
++    include(DunitGStreamerStaticCPU)
++endif ()

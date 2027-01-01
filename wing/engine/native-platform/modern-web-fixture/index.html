@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WING_MODERN_WEB_PENDING</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Wing native development / web capability fixture</p>
+      <h1>Modern Web Compatibility</h1>
+      <p>These are feature checks on this actual browser, not a browser-version claim.</p>
+      <p id="summary" role="status">Waiting for JavaScript.</p>
+      <p class="identity">Reported user agent: <span id="ua">Not read</span></p>
+    </header>
+    <section class="examples" aria-label="Rendered examples">
+      <div>
+        <h2>CSS Grid</h2>
+        <div id="grid"><span class="swatch blue"></span><span class="swatch green"></span></div>
+      </div>
+      <div>
+        <h2>Flexbox + custom property</h2>
+        <div id="flex"><span class="swatch blue"></span><span id="variable" class="swatch"></span></div>
+      </div>
+      <div>
+        <h2>Canvas 2D</h2>
+        <canvas id="canvas" width="172" height="32"></canvas>
+      </div>
+    </section>
+    <section aria-label="Automatic results">
+      <h2>Required checks</h2>
+      <table>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr id="result-grid"><th scope="row">CSS Grid: computed geometry</th><td>Pending</td></tr>
+          <tr id="result-flex"><th scope="row">Flexbox: computed geometry</th><td>Pending</td></tr>
+          <tr id="result-variable"><th scope="row">CSS custom property: computed color</th><td>Pending</td></tr>
+          <tr id="result-canvas"><th scope="row">Canvas 2D: pixel round-trip</th><td>Pending</td></tr>
+          <tr id="result-custom"><th scope="row">Custom elements and Shadow DOM</th><td>Pending</td></tr>
+          <tr id="result-fetch"><th scope="row">Same-origin Fetch: response bytes</th><td>Pending</td></tr>
+          <tr id="result-module"><th scope="row">ES modules: static import</th><td>Pending</td></tr>
+          <tr id="result-syntax"><th scope="row">Modern JS: optional chaining / nullish / entries</th><td>Pending</td></tr>
+          <tr id="result-async"><th scope="row">Modern JS: asynchronous Promise resolution</th><td>Pending</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Real input</h2>
+      <button id="input-probe" type="button">Click, then press A</button>
+      <p id="input-status" role="status">Waiting for JavaScript.</p>
+    </section>
+    <section>
+      <h2>Other API exposure (not execution tests)</h2>
+      <p id="optional">Not read</p>
+    </section>
+  </main>
+  <noscript>JavaScript did not run. No compatibility pass can be reported.</noscript>
+  <script src="probe.js"></script>
+  <script type="module" src="module-probe.mjs"></script>
+</body>
+</html>

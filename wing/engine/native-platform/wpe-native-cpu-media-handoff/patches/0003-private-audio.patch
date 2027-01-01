@@ -1,0 +1,313 @@
+--- a/Source/WebCore/platform/GStreamer.cmake
++++ b/Source/WebCore/platform/GStreamer.cmake
+@@ -222,3 +222,10 @@
+     list(APPEND WebCore_SOURCES platform/graphics/gstreamer/DunitGStreamerStaticPlugins.cpp)
+     list(APPEND WebCore_LIBRARIES ${DUNIT_GSTREAMER_STATIC_CPU_LIBRARIES})
+ endif ()
++
++if (DUNIT_GSTREAMER_PCM_SERVICE)
++    list(APPEND WebCore_PRIVATE_DEFINITIONS DUNIT_WING_PRIVATE_AUDIO_RUNTIME=1)
++    list(APPEND WebCore_SOURCES platform/graphics/gstreamer/DunitAudioEndpoint.cpp)
++    list(APPEND WebCore_PRIVATE_FRAMEWORK_HEADERS platform/graphics/gstreamer/DunitAudioEndpoint.h)
++    list(APPEND WebCore_SYSTEM_INCLUDE_DIRECTORIES "${DUNIT_GSTREAMER_PREFIX}/system/include")
++endif ()
+--- /dev/null
++++ b/Source/WebCore/platform/graphics/gstreamer/DunitAudioEndpoint.cpp
+@@ -0,0 +1,76 @@
++#include "DunitAudioEndpoint.h"
++#include <wing-pcm/gst_dunit_pcm_sink.h>
++#include <wing-pcm/pcm_client.h>
++#include <atomic>
++
++namespace WebCore {
++namespace {
++enum class EndpointState : unsigned { Empty, Installing, Available, Leased, Retiring, Dead };
++std::atomic<EndpointState> state { EndpointState::Empty };
++struct wing_pcm_client client { .fd = -1, .seq = 0, .state = 0, .free_frames = 0, .remote_result = 0, .device_error = 0, .submitted = 0, .epoch = 0, .error = 0 };
++
++struct wing_pcm_client* claim(void*)
++{
++    auto expected = EndpointState::Available;
++    if (!state.compare_exchange_strong(expected, EndpointState::Leased, std::memory_order_acq_rel))
++        return nullptr;
++    if (client.fd < 0) {
++        state.store(EndpointState::Dead, std::memory_order_release);
++        return nullptr;
++    }
++    return &client;
++}
++void release(void*, struct wing_pcm_client* returned)
++{
++    if (returned != &client)
++        return; // Cannot transfer or replace the process-owned endpoint.
++    // Sink has completed RESET or poisoned/closed the connection before
++    // release. Keep sequence numbers and service state with the same owner.
++    auto expected = EndpointState::Leased;
++    if (client.fd >= 0 && client.state == PCM_READY && client.free_frames == PCM_RING_FRAMES
++        && state.compare_exchange_strong(expected, EndpointState::Available, std::memory_order_acq_rel))
++        return;
++    // Retired concurrently, poisoned or non-reusable remote state. No later
++    // sink may replay ambiguous accepted data.
++    wing_pcm_close(&client);
++    state.store(EndpointState::Dead, std::memory_order_release);
++}
++}
++
++bool installDunitAudioServiceEndpoint(int fd)
++{
++    auto expected = EndpointState::Empty;
++    if (!state.compare_exchange_strong(expected, EndpointState::Installing, std::memory_order_acq_rel))
++        return false;
++    bool ok = wing_pcm_adopt(&client, fd);
++    expected = EndpointState::Installing;
++    if (!ok || !state.compare_exchange_strong(expected, EndpointState::Available, std::memory_order_acq_rel)) {
++        wing_pcm_close(&client);
++        state.store(EndpointState::Dead, std::memory_order_release);
++        return false;
++    }
++    return true;
++}
++
++void retireDunitAudioServiceEndpoint()
++{
++    auto previous = state.load(std::memory_order_acquire);
++    for (;;) {
++        if (previous == EndpointState::Dead || previous == EndpointState::Retiring)
++            return;
++        // An outstanding lease owns transport I/O until its stop/finalize.
++        // On normal process exit the OS also closes the only endpoint.
++        auto target = previous == EndpointState::Leased ? EndpointState::Retiring : EndpointState::Dead;
++        if (state.compare_exchange_weak(previous, target, std::memory_order_acq_rel)) {
++            if (previous == EndpointState::Available)
++                wing_pcm_close(&client);
++            return;
++        }
++    }
++}
++
++GstElement* createDunitAudioServiceSink()
++{
++    return wing_dunit_pcm_sink_new_with_provider(claim, release, nullptr);
++}
++}
+--- /dev/null
++++ b/Source/WebCore/platform/graphics/gstreamer/DunitAudioEndpoint.h
+@@ -0,0 +1,13 @@
++#pragma once
++
++#include <gst/gst.h>
++
++namespace WebCore {
++// Only the exact sealed selected WebProcess startup calls install. The
++// audio endpoint is expressly inherited by that role, never searched for.
++[[nodiscard]] bool installDunitAudioServiceEndpoint(int fd);
++void retireDunitAudioServiceEndpoint();
++// Returns a real service sink, even when unavailable. The element claims the
++// sole private stream at its start transition and fails explicitly if unavailable.
++GstElement* createDunitAudioServiceSink();
++}
+--- a/Source/WebCore/platform/graphics/gstreamer/GStreamerCommon.cpp
++++ b/Source/WebCore/platform/graphics/gstreamer/GStreamerCommon.cpp
+@@ -28,6 +28,9 @@
+ #include "FloatSize.h"
+ #include "GLVideoSinkGStreamer.h"
+ #include "GStreamerAudioMixer.h"
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_AUDIO_RUNTIME)
++#include "DunitAudioEndpoint.h"
++#endif
+ #include "GStreamerQuirks.h"
+ #include "GStreamerRegistryScanner.h"
+ #include "GStreamerSinksWorkarounds.h"
+@@ -1176,6 +1179,10 @@
+ 
+ GstElement* /* (transfer floating) */ createAutoAudioSink(const String& role)
+ {
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_AUDIO_RUNTIME)
++    UNUSED_PARAM(role);
++    return createDunitAudioServiceSink();
++#else
+     auto* audioSink = makeGStreamerElement("autoaudiosink"_s);
+     g_signal_connect_data(audioSink, "child-added", G_CALLBACK(+[](GstChildProxy*, GObject* object, gchar*, gpointer userData) {
+         auto* role = reinterpret_cast<StringImpl*>(userData);
+@@ -1197,10 +1204,19 @@
+     }), static_cast<GConnectFlags>(0));
+     ASSERT(g_object_is_floating(audioSink));
+     return audioSink;
++#endif
+ }
+ 
+ GstElement* /* (transfer floating) */ createPlatformAudioSink(const String& role, const String& deviceId, const GRefPtr<GstDevice>& device)
+ {
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_AUDIO_RUNTIME)
++    UNUSED_PARAM(role);
++    UNUSED_PARAM(deviceId);
++    UNUSED_PARAM(device);
++    // Always a real service element: no endpoint causes resource error at
++    // state transition, not WebKit null assertion or auto/dummy fallback.
++    return createDunitAudioServiceSink();
++#else
+     GstElement* audioSink = webkitAudioSinkNew(role, deviceId, device);
+     if (!audioSink) {
+         // This means the WebKit audio sink configuration failed. It can happen for the following reasons:
+@@ -1214,6 +1230,7 @@
+     }
+ 
+     return audioSink;
++#endif
+ }
+ 
+ bool webkitGstSetElementStateSynchronously(GstElement* pipeline, GstState targetState, Function<bool(GstMessage*)>&& messageHandler)
+--- a/Source/WebCore/platform/graphics/gstreamer/MediaPlayerPrivateGStreamer.cpp
++++ b/Source/WebCore/platform/graphics/gstreamer/MediaPlayerPrivateGStreamer.cpp
+@@ -1645,6 +1645,7 @@
+ 
+ GstElement* MediaPlayerPrivateGStreamer::createAudioSink()
+ {
++#if !(OS(DUNIT) && defined(DUNIT_WING_PRIVATE_AUDIO_RUNTIME))
+     auto& quirksManager = GStreamerQuirksManager::singleton();
+ 
+     if (quirksManager.isEnabled()) {
+@@ -1652,6 +1653,7 @@
+             return sink;
+     }
+ 
++#endif
+     RefPtr player = m_player.get();
+     if (!player)
+         return nullptr;
+--- a/Source/WebCore/platform/gstreamer/GStreamerQuirks.cpp
++++ b/Source/WebCore/platform/gstreamer/GStreamerQuirks.cpp
+@@ -182,6 +182,9 @@
+ 
+ GstElement* GStreamerQuirksManager::createWebAudioSink()
+ {
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_AUDIO_RUNTIME)
++    return createPlatformAudioSink("webaudio"_s);
++#else
+     for (const auto& quirk : m_quirks) {
+         auto* sink = quirk->createWebAudioSink();
+         if (!sink)
+@@ -193,6 +196,7 @@
+ 
+     GST_DEBUG("Quirks didn't specify a WebAudioSink, falling back to default sink");
+     return createPlatformAudioSink("webaudio"_s);
++#endif
+ }
+ 
+ GstElement* GStreamerQuirksManager::createHolePunchVideoSink(bool isLegacyPlaybin, const MediaPlayer* player)
+--- a/Source/WebKit/CMakeLists.txt
++++ b/Source/WebKit/CMakeLists.txt
+@@ -1434,6 +1434,9 @@
+         message(FATAL_ERROR "Selected role runtime requires the actual Dunit same-object aggregate graph")
+     endif ()
+     target_compile_definitions(WebKit PRIVATE DUNIT_WING_PRIVATE_COHORT_RUNTIME=1)
++    if (DUNIT_GSTREAMER_PCM_SERVICE)
++        target_compile_definitions(WebKit PRIVATE DUNIT_WING_PRIVATE_AUDIO_RUNTIME=1)
++    endif ()
+     list(APPEND WebKit_C_SOURCES
+         "${WEBKIT_DIR}/NetworkProcess/soup/dunit-network-trust.c"
+         "${WEBKIT_DIR}/Shared/dunit-wing-fonts.c")
+--- a/Source/WebKit/Shared/DunitPrivateAuxiliaryEndpoint.h
++++ b/Source/WebKit/Shared/DunitPrivateAuxiliaryEndpoint.h
+@@ -18,6 +18,10 @@
+ public:
+     static constexpr int uiFD = 20;
+     static constexpr int dataFD = 21;
++#if defined(DUNIT_WING_PRIVATE_AUDIO_RUNTIME)
++    static constexpr int audioFD = 23; // exact separate selected Web-only opt-in cohort
++    static_assert(audioFD != uiFD && audioFD != dataFD);
++#endif
+ 
+     DunitPrivateAuxiliaryEndpoint() = default;
+     DunitPrivateAuxiliaryEndpoint(const DunitPrivateAuxiliaryEndpoint&) = delete;
+--- a/Source/WebKit/WebProcess/wpe/WebProcessMainWPE.cpp
++++ b/Source/WebKit/WebProcess/wpe/WebProcessMainWPE.cpp
+@@ -48,6 +48,9 @@
+ 
+ #if USE(GSTREAMER)
+ #include <WebCore/GStreamerCommon.h>
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_AUDIO_RUNTIME)
++#include <WebCore/DunitAudioEndpoint.h>
++#endif
+ #endif
+ 
+ #if USE(SYSPROF_CAPTURE)
+@@ -96,6 +99,9 @@
+     {
+ #if USE(GSTREAMER)
+         deinitializeGStreamer();
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_AUDIO_RUNTIME)
++        retireDunitAudioServiceEndpoint();
++#endif
+ #endif
+     }
+ };
+@@ -103,6 +109,14 @@
+ #if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
+ int WebProcessMainDunitSelected(int argc, char** argv)
+ {
++#if USE(GSTREAMER) && defined(DUNIT_WING_PRIVATE_AUDIO_RUNTIME)
++    // Only the exact separately sealed Web audio role has the fifth argument
++    // and a private initial fd23. Do not accept an arbitrary descriptor/value
++    // or feed this opt-in token to the ordinary WebKit option parser.
++    if (argc != 5 || std::strcmp(argv[4], "--dunit-private-wing-audio"))
++        return EXIT_FAILURE;
++    --argc;
++#endif
+     NeverDestroyed<WebProcessMainWPE> main;
+     // This selected Web role does not obtain a network grant. Its own
+     // pre-inherited control and peer endpoints are validated by runDunitSelected.
+@@ -123,7 +137,27 @@
+         }
+         // Exact sealed local fonts, before platformInitialize/Skia or
+         // InitializeWebKit2; failure retires the actual selected endpoint.
+-        return dunit_wing_fonts_install() != 0;
++        if (!dunit_wing_fonts_install())
++            return false;
++#if USE(GSTREAMER) && defined(DUNIT_WING_PRIVATE_AUDIO_RUNTIME)
++        // The scoped POSIX façade genuinely verifies the inherited local
++        // packet capability. Its target/type alone is not authentication:
++        // the sealed startup and approved owner launch provide identity.
++        constexpr int fd = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::audioFD;
++        int type = 0;
++        socklen_t size = sizeof type;
++        if (getsockopt(fd, SOL_SOCKET, SO_TYPE, &type, &size) || size != sizeof type || type != SOCK_SEQPACKET)
++            return false;
++        int domain = 0;
++        size = sizeof domain;
++        if (getsockopt(fd, SOL_SOCKET, SO_DOMAIN, &domain, &size) || size != sizeof domain || domain != AF_UNIX)
++            return false;
++        // Installs the one exclusive nonblocking O_RDWR endpoint, immediately
++        // restores FD_CLOEXEC; later actual sink start claims the lease.
++        return installDunitAudioServiceEndpoint(fd);
++#else
++        return true;
++#endif
+     };
+     return main->runDunitSelected(argc, argv, prepare, [](auto& endpoint) { return endpoint.available(); });
+ }
+--- a/Source/cmake/DunitGStreamerStaticCPU.cmake
++++ b/Source/cmake/DunitGStreamerStaticCPU.cmake
+@@ -63,3 +63,22 @@
+     endif ()
+ endforeach ()
+ list(APPEND DUNIT_GSTREAMER_STATIC_CPU_LIBRARIES "-Wl,--end-group")
++
++# Separate private audio-service development profile. The existing visual role
++# guard remains intact; an independently qualified media-role graph must supply
++# the selected cohort runtime, exact fd23 launch declaration and service image.
++option(DUNIT_GSTREAMER_PCM_SERVICE "Use explicit selected Web-only PCM service client" OFF)
++if (DUNIT_GSTREAMER_PCM_SERVICE)
++    if (NOT DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE OR NOT CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++        message(FATAL_ERROR "PCM service requires a separately reviewed selected Dunit media-role graph")
++    endif ()
++    set(DUNIT_WING_PCM_SINK_ARCHIVE "${_dunit_gst_libdir}/libwing-pcm-sink.a")
++    if (NOT EXISTS "${DUNIT_WING_PCM_SINK_ARCHIVE}")
++        message(FATAL_ERROR "Missing exact native process-owned PCM client archive")
++    endif ()
++    file(SHA256 "${DUNIT_WING_PCM_SINK_ARCHIVE}" _dunit_pcm_archive_sha256)
++    if (NOT _dunit_pcm_archive_sha256 STREQUAL "bb4cc5a975ead439814322162291a20ad09a2a1dc51cf8fc044c98a5d4fa0280")
++        message(FATAL_ERROR "Native PCM client archive changed from the actual selected candidate")
++    endif ()
++    list(INSERT DUNIT_GSTREAMER_STATIC_CPU_LIBRARIES 1 "${DUNIT_WING_PCM_SINK_ARCHIVE}")
++endif ()

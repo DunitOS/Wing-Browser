@@ -1,0 +1,29 @@
+--- a/Source/WebKit/DunitStaticRoleAggregate.cmake
++++ b/Source/WebKit/DunitStaticRoleAggregate.cmake
+@@ -238,7 +238,7 @@
+                 "embed/wing-native-engine.h=19be640cd16327286e1266c5818c08e81e664373a67126cd6491b19fbdfd54ef"
+                 "keymap.c=191f9e6ee131055c51acd64bd068edebd77068b49f96f971db9a0d5def09ba32"
+                 "keymap.h=bf5cb26c9a6a82f88cddbd82834aac0b5c64bb050173f726d58d5248614dd437"
+-                "wing-sdk.o=f0504109670486c4a017ecc4872023ee1f6bad078c6188fe2ffbee8ef98f694b"
++                "wing-sdk.o=619ff05074004771505ef72bdd91fe51db44dcd2cc9848c44bd860bd6aca3623"
+                 )
+             string(REPLACE "=" ";" _pin "${_pinned_file}")
+             list(GET _pin 0 _file)
+--- a/Source/cmake/OptionsCommon.cmake
++++ b/Source/cmake/OptionsCommon.cmake
+@@ -324,7 +324,14 @@
+     WEBKIT_CHECK_HAVE_FUNCTION(HAVE_MALLOC_TRIM malloc_trim malloc.h)
+     WEBKIT_CHECK_HAVE_FUNCTION(HAVE_STATX statx sys/stat.h)
+     WEBKIT_CHECK_HAVE_FUNCTION(HAVE_TIMEGM timegm time.h)
+-    WEBKIT_CHECK_HAVE_FUNCTION(HAVE_TIMERFD timerfd_create sys/timerfd.h)
++    if (CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++        # The target libc exposes the POSIX symbol, but the current native
++        # runtime does not support pollable timer descriptors. Use the genuine
++        # GLib ready-time path until that native facility is implemented.
++        SET_AND_EXPOSE_TO_BUILD(HAVE_TIMERFD OFF)
++    else ()
++        WEBKIT_CHECK_HAVE_FUNCTION(HAVE_TIMERFD timerfd_create sys/timerfd.h)
++    endif ()
+     WEBKIT_CHECK_HAVE_FUNCTION(HAVE_VASPRINTF vasprintf stdio.h)
+ 
+     # Check for symbols

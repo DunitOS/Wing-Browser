@@ -11,22 +11,45 @@ Development follows the
 Use the native SDK and compositor contracts, and distinguish host-side tests
 from native runtime verification.
 
-## WebKit architecture
+## WebKit architecture and qualification
 
-The DunitOS application sends URLs and input events through the SDK's
-`BrowserClient` to the isolated `browser_netd` service. A local Linux host
-process renders real pages using WPE WebKit 2.0 and WPEBackend-fdo. The host
-bridge returns compressed BGRA shared-memory frames, which the guest decodes
-and draws into the Dunit-WM window. The client runs natively on DunitOS;
-WebKit currently runs on the QEMU host. A standalone WebKit port to the
-DunitOS ABI is not included in this repository.
+Wing has two explicitly separate development profiles. The native target uses
+WPE WebKit 2.54.5 inside the DunitOS guest (WebProcess, NetworkProcess and
+Wing UI), with a CPU shared-memory content surface presented by the existing
+Rust SDK window. The legacy Linux host bridge below remains a development
+profile; it is not the native engine or a supported release fallback.
 
-The shell's model, window/input loop, appearance, rendering and frame
-transport are separated in `src/model.rs`, `src/main.rs`, `src/theme.rs`,
-`src/view.rs` / `src/paint.rs`, and `src/web.rs` / `src/frame.rs`,
-respectively.
+The [selected native integration and qualification record](engine/native-platform/wpe-selected-graceful-close/README.md)
+documents the exact source, image/role hashes, and acceptance results. At the
+recorded OS revision `4823dfa`, the controlled HTML/CSS/JavaScript load, input,
+reload and graceful close passed with all three guest roles exiting zero. A
+separate real Google HTTPS load and reload presented page pixels, but failed
+its strict close gate: Network exited zero, Web received SIGABRT and UI
+returned EIO. The abort location is not established. This is a genuine
+native rendering milestone, **not a stable public browser release**.
 
-## Running the host engine
+The selected profile is a default-off developer build with one active WebKit
+view, CPU rendering, an interpreter and a private scoped role lifecycle. Its
+exact source patch chain is tracked here; the original compiled native roles,
+paired images and raw captures must be supplied by their producers. See the
+[reproduction and acceptance instructions](engine/native-platform/wpe-selected-graceful-close/README.md)
+before attempting a new qualification run. The public HTTPS gate requires
+KVM; a controlled local TCG run is a different test, not a substitute. Keep
+both gates strict and distinguish a successful host test from a guest run.
+
+The separate [native CPU media handoff](engine/native-platform/wpe-native-cpu-media-handoff/README.md)
+records the actual locally qualified direct VP8/Opus playback, native PCM service,
+muxed MediaSource fragments, pause/seek/EOS and orderly closure in CPU-only TCG.
+Public Google/YouTube, independent tabs/history, downloads, persistence, GPU,
+accessibility and a genuine bounded replacement remain separate gates. The actual
+local result is not a public-site or release claim.
+
+The shared shell model and chrome are in `src/model.rs`, `src/theme.rs`,
+`src/view.rs` and `src/paint.rs`. The selected guest frontend is in
+`engine/native-platform/embed/frontend`; `src/main.rs`, `src/web.rs` and
+`src/frame.rs` are used by the legacy bridge profile.
+
+## Running the legacy host engine
 
 On Linux with WPE WebKit 2.0 installed, run the following in separate
 terminals from the `wing` directory:
@@ -59,7 +82,7 @@ the interface for up to six seconds. The WebKit viewport is fixed at
 1024 x 512; frames compressed to more than 1,000,000 bytes, guest audio,
 smooth video playback and file downloads are not supported.
 
-## Live images and verification
+## Legacy host-bridge live images and verification
 
 The demo builds separate dark and light Live ISOs for QEMU BIOS and ordinary
 VGA, using Dunit-WM system profiles with Iris wallpaper. It adds Wing to
@@ -95,7 +118,10 @@ Dunit-WM draws the wallpaper and window frame. The old native appearance
 and toolbar editor is removed; an internal WebKit settings page is not
 implemented yet. Edit the TOML configuration to customize appearance.
 
-## Controls
+## Legacy shell controls
+
+The selected native profile currently limits tab actions to one view; the
+legacy shell supports the controls below.
 
 - Ctrl+T, Ctrl+Tab and Ctrl+W create, switch and close tabs.
 - Ctrl+L opens the address field even when it is hidden from the toolbar.
@@ -119,7 +145,10 @@ implemented yet. Edit the TOML configuration to customize appearance.
   placed on the top toolbar. Limits are four quick shortcuts, 32 bookmarks
   and 24 tabs.
 
-## Building
+## Building the legacy host-bridge shell
+
+For the separate selected native WPE build, follow its pinned source and
+producer instructions linked above.
 
 The original project documentation records verification with DunitOS
 `d5b2f9cc5ac157a24132929414e6e201c3fa940e`, Dunit-WM

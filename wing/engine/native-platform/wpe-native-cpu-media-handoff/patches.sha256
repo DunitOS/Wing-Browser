@@ -1,0 +1,6 @@
+9756143cb1882d8bd1104a21c486d8517ed7e4c96aef3265d2ac24be38f0d55b  patches/0001-visual-native-timer-and-frontend.patch
+5f4421a8f713c2e0a531bbcbef5d23df4a94e92ddf044872c147cb68b2f26c89  patches/0002-cpu-media.patch
+d40a7194d285bbb181c0a18e0ece6bbbf8726aec92e05b6b9e470ff630d28e24  patches/0003-private-audio.patch
+de806fdb6b4e00d9b5ac5950d20fbc05b011e369875abac645e018b0d3d00c87  patches/0004-static-media-role.patch
+76afafa4865a0ceff8f6c4be453b0b2b0f3f8ff8f585def66ad8e408bd4b273f  patches/0005-webaudio-entropy.patch
+1e97bfd1f0d71cad06f81f5afa45ddd9d9c63f39efef554f4741c3b7c83d5795  patches/0006-memory-buffer.patch

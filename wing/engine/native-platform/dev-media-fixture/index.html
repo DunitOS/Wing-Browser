@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wing local media witness</title>
+<style>
+body { font: 16px system-ui, sans-serif; background: #151c23; color: #eee; padding: 1rem; }
+video { width: 320px; max-width: 100%; background: black; }
+li[data-result="pass"] { color: #90e9a1; }
+li[data-result="fail"] { color: #ff9a94; }
+</style>
+<h1>Local software media witness</h1>
+<p>Generated video and 997 Hz test signal; no Internet data.</p>
+<video id="video" controls preload="metadata" src="fixture.webm"></video>
+<p><button id="run">Run playback and seek</button></p>
+<ol id="results" aria-live="polite"></ol>
+<script src="check.js" defer></script>
+</html>
