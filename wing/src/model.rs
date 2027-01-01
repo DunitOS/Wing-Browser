@@ -1,4 +1,4 @@
-use alloc::{format, string::String, vec, vec::Vec};
+use alloc::{string::String, vec, vec::Vec};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
@@ -125,6 +125,84 @@ pub enum Focus {
     Address,
     Search,
     Pin,
+}
+const MAX_ADDRESS_BYTES: usize = 512;
+
+// Classify a bare address before a scheme: example.org:443 and localhost:80
+// are hosts with ports, not URI schemes. Leave URL parsing itself to WebKit.
+fn bare_web_host(authority: &str) -> bool {
+    let valid_port = |s: &str| {
+        !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit()) && s.parse::<u16>().is_ok()
+    };
+    if let Some(rest) = authority.strip_prefix('[') {
+        return rest.split_once(']').is_some_and(|(address, suffix)| {
+            address.parse::<core::net::Ipv6Addr>().is_ok()
+                && (suffix.is_empty() || suffix.strip_prefix(':').is_some_and(valid_port))
+        });
+    }
+    let (host, port) = authority.split_once(':').unwrap_or((authority, ""));
+    (host.contains('.') || host.eq_ignore_ascii_case("localhost"))
+        && (host.len() == authority.len() || valid_port(port))
+}
+
+fn resolve_address(input: &str) -> Result<String, &'static str> {
+    const INVALID: &str = "Enter an HTTP or HTTPS address";
+    const TOO_LONG: &str = "Address too long";
+    const SEARCH: &str = "https://duckduckgo.com/?q=";
+    if input.len() > MAX_ADDRESS_BYTES {
+        return Err(TOO_LONG);
+    }
+    let no_space = !input.chars().any(|c| c.is_whitespace() || c.is_control());
+    let authority = |s: &str| s.find(['/', '?', '#']).unwrap_or(s.len());
+    let bare = bare_web_host(&input[..authority(input)]);
+    let web_url = |prefix: &str, tail: &str| {
+        if prefix.len() + tail.len() > MAX_ADDRESS_BYTES {
+            return Err(TOO_LONG);
+        }
+        let mut url = String::with_capacity(prefix.len() + tail.len());
+        url.push_str(prefix);
+        url.push_str(tail);
+        Ok(url)
+    };
+    if let Some((scheme, rest)) = input.split_once(':') {
+        let is_scheme = scheme.as_bytes().first().is_some_and(u8::is_ascii_alphabetic)
+            && scheme.bytes().all(|c| c.is_ascii_alphanumeric() || matches!(c, b'+' | b'-' | b'.'));
+        if is_scheme && !bare {
+            let prefix = if scheme.eq_ignore_ascii_case("http") {
+                "http://"
+            } else if scheme.eq_ignore_ascii_case("https") {
+                "https://"
+            } else {
+                // An unsupported URI is not a request to send its text to search.
+                return Err(INVALID);
+            };
+            let tail = rest.strip_prefix("//").ok_or(INVALID)?;
+            if !no_space || authority(tail) == 0 {
+                return Err(INVALID);
+            }
+            return web_url(prefix, tail);
+        }
+    }
+    if bare && no_space {
+        return web_url("https://", input);
+    }
+    let encoded = input.bytes().map(|b| if b.is_ascii_alphanumeric() { 1 } else { 3 }).sum::<usize>();
+    if SEARCH.len() + encoded > MAX_ADDRESS_BYTES {
+        return Err(TOO_LONG);
+    }
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let mut url = String::with_capacity(SEARCH.len() + encoded);
+    url.push_str(SEARCH);
+    for b in input.bytes() {
+        if b.is_ascii_alphanumeric() {
+            url.push(b as char);
+        } else {
+            url.push('%');
+            url.push(HEX[(b >> 4) as usize] as char);
+            url.push(HEX[(b & 15) as usize] as char);
+        }
+    }
+    Ok(url)
 }
 #[derive(Default)]
 pub struct Tab {
@@ -286,7 +364,7 @@ impl Browser {
             }
             _ => {
                 if let Some(v) = ch {
-                    if s.len() + v.len_utf8() <= 512 {
+                    if s.len() + v.len_utf8() <= MAX_ADDRESS_BYTES {
                         s.insert(self.caret, v);
                         self.caret += v.len_utf8()
                     }
@@ -349,30 +427,9 @@ impl Browser {
                     }
                     self.dismiss()
                 } else if self.focus.is_some() {
-                    let url = if !q.contains(' ')
-                        && (q.starts_with("https://") || q.starts_with("http://"))
-                    {
-                        String::from(q)
-                    } else if q.contains(' ') || !q.contains('.') {
-                        let mut url = String::from("https://duckduckgo.com/?q=");
-                        for b in q.bytes() {
-                            if b.is_ascii_alphanumeric() {
-                                url.push(b as char)
-                            } else {
-                                url.push_str(&format!("%{b:02X}"))
-                            }
-                        }
-                        url
-                    } else if q.contains("://") {
-                        self.message = "Enter an HTTP or HTTPS address";
-                        return;
-                    } else {
-                        format!("https://{q}")
-                    };
-                    if url.len() <= 512 {
-                        self.open(url)
-                    } else {
-                        self.message = "Address too long"
+                    match resolve_address(q) {
+                        Ok(url) => self.open(url),
+                        Err(message) => self.message = message,
                     }
                 }
             }

@@ -88,6 +88,68 @@ fn unicode_edit_and_query() {
 }
 
 #[test]
+fn address_bar_keeps_authority_path_and_query_intact() {
+    let mut b = browser();
+    for (typed, expected) in [
+        ("  HTTP://Intranet:8000/P?V=a%2Fb#X  ", "http://Intranet:8000/P?V=a%2Fb#X"),
+        ("HtTps://example.org/", "https://example.org/"),
+        ("docs.example:8443/path", "https://docs.example:8443/path"),
+        ("localhost:8080/app", "https://localhost:8080/app"),
+        ("LOCALHOST", "https://LOCALHOST"),
+        ("127.0.0.1:8000", "https://127.0.0.1:8000"),
+        ("[2001:db8::1]:8443/a", "https://[2001:db8::1]:8443/a"),
+        ("[::1]", "https://[::1]"),
+    ] {
+        b.act(A::Tool(T::Address));
+        type_in(&mut b, typed);
+        b.act(A::Go);
+        assert_eq!(b.tab().url(), expected, "{typed}");
+    }
+}
+
+#[test]
+fn unsupported_or_malformed_explicit_address_does_not_search_or_navigate() {
+    let mut b = browser();
+    b.open("https://prior.test/".into());
+    for typed in [
+        "ftp://intranet/private", "file:///private", "custom+scheme:value",
+        "mailto:person@example.org", "about:blank", "https://", "http:missing-slashes",
+        "https:///no-host", "https://test.invalid/a b",
+    ] {
+        b.act(A::Tool(T::Address));
+        type_in(&mut b, typed);
+        b.act(A::Go);
+        assert_eq!(b.message, "Enter an HTTP or HTTPS address", "{typed}");
+        assert_eq!(b.text, typed);
+        assert_eq!(b.focus, Some(model::Focus::Address));
+        assert_eq!(b.tab().url(), "https://prior.test/");
+        assert_eq!(b.history, ["https://prior.test/"]);
+    }
+}
+
+#[test]
+fn search_queries_encode_once_and_obey_the_final_byte_limit() {
+    let mut b = browser();
+    let prefix = "https://duckduckgo.com/?q=";
+    b.act(A::Search);
+    type_in(&mut b, "look up example.org &?");
+    b.act(A::Go);
+    assert_eq!(b.tab().url(), format!("{prefix}look%20up%20example%2Eorg%20%26%3F"));
+    let query = "а".repeat((512 - prefix.len()) / 6);
+    b.act(A::Tool(T::Address));
+    type_in(&mut b, &query);
+    b.act(A::Go);
+    let accepted = format!("{prefix}{}", "%D0%B0".repeat(query.len() / 2));
+    assert_eq!(b.tab().url(), accepted);
+    assert_eq!(accepted.len(), 512);
+    b.act(A::Tool(T::Address));
+    type_in(&mut b, &(query + "x"));
+    b.act(A::Go);
+    assert_eq!(b.message, "Address too long");
+    assert_eq!(b.tab().url(), accepted);
+}
+
+#[test]
 fn layout_presets() {
     let minimal = Settings::parse(DEFAULTS).unwrap();
     let air = Settings::parse(include_str!("../assets/air.toml")).unwrap();
