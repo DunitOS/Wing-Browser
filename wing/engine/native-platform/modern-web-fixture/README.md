@@ -56,22 +56,13 @@ Open `http://127.0.0.1:19763/` in that host browser. All files are local;
 do not expose the HTTP fixture to the Internet. Serve `.mjs` with a
 JavaScript MIME type and serve the external CSS and resource bytes unchanged.
 
-## Native verification (pending)
+## Native verification status
 
-Do not modify the exact historical selected-control or graceful-close local
-HTML, peer, manifests, expected hashes or gate. Their original test remains
-required. This independent page must be served by its own explicitly approved
-controlled same-origin peer in a **new** developer test profile. The existing
-isolated peer only accepts its pinned old document and resource; it is not
-configured to serve this fixture. Use the existing DunitOS
-`tools/qemu_test.py` harness, with the same native role isolation and strict
-TLS policy. Bind the new fixture and peer bytes into the new evidence receipt.
-
-Once genuinely built native Wing artifacts and controlled guest-origin
-routing are available, navigate to the fixture, sample the actual table and
-rendered examples in a QMP capture, click the button and press A, observe both
-required titles and actual frame/input evidence, reload and repeat the
-checks, and verify clean process retirement separately. Keep the actual
-failure outcomes. Only a fresh actual native runtime run can establish the
-feature result. Real public-site rendering, HTTPS/TLS, process swaps,
-WebAssembly, WebGL, media and persistence need their own independent gates.
+The independent [controlled HTTPS profile](controlled/README.md) served these
+six unmodified resources on a historical sealed developer image. In the first
+run, the UI exited with EAGAIN before native SDK connection. On an identical
+second boot, initial navigation and F5 reload each passed all nine automatic
+checks; native frames were captured and Web, Network and UI retired cleanly.
+These runs did not exercise the button + A, public sites, media, or WebAssembly.
+See the [positive and negative receipt](controlled/proof-2027-01-01.json).
+The original controlled-COOP fixture, certificate policy and gates are unchanged.

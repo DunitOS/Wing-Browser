@@ -1,0 +1,122 @@
+{
+  "scope": "Historical isolated CPU WPE developer image; six unmodified modern-web-fixture resources, not current main browser/OS or a public site.",
+  "date_utc": "2027-01-01",
+  "fixture_source_commit": "9cd9e71242f8e938cfe2121e379b48c07b1cdd77",
+  "base_os_commit": "4823dfa57f34622b99f161e6bfdd88cf4be26b46",
+  "iso_sha256": "8d3b6c4cfbf08fe34a6a3721df82959e130fcb45523387618f6face39addeda2",
+  "seal_sha256": "5f483aa74e172e09b2df623853f8036b35c6bc91012ab297de8a80a3a4e77849",
+  "embedded_initrd_sha256": "258349c48dc5e0d4a3dec33702f8ceb14d052eae8bc0494f491dda71fd6d6ccc",
+  "roles": {
+    "dwm": {
+      "bytes": 2500176,
+      "path": "/system/libexec/wing-native-dwm",
+      "sha256": "09545ee5e863689e2ca4df162a7fe162ddfd5f3a30901bd13ad17224178868cd"
+    },
+    "init": {
+      "bytes": 148160,
+      "path": "/app/init",
+      "sha256": "8bdc49bafcc7bedffaa8a61534e5a30b31755f8beb55354d859b9985fe8b2383"
+    },
+    "network": {
+      "bytes": 149146072,
+      "path": "/system/libexec/wing-native-network",
+      "sha256": "f0e65e08d4a20e828ec801fd6edae0745cc4d571ee84c88f6e55e24adcf3729f"
+    },
+    "ui": {
+      "bytes": 159533760,
+      "path": "/system/libexec/wing-native-ui",
+      "sha256": "f059d462c15518575a9f876a63372e49109162b961e7b81f25c9c7a6ca2e75ed"
+    },
+    "web": {
+      "bytes": 157524328,
+      "path": "/system/libexec/wing-native-web",
+      "sha256": "beb0136952a65efe423259e3a84e2a8ae9e2d1a069a336c7da4d11214bada0ec"
+    }
+  },
+  "executed_prepublication_profile_sha256": "16589f3eba3cfe78accc48b6eb3f4d4e3cdc4a0def747b5f932564abfab6e003",
+  "official_harness_sha256": "8cccc0fbf4e8f1a2340fc4e2c454159b689e1c33ec8e8e57c89a0ba2f54d9a07",
+  "qemu_sha256": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+  "features": [
+    "CSS grid geometry",
+    "CSS flex geometry",
+    "CSS custom property computed color",
+    "Canvas 2D pixel readback",
+    "custom elements and Shadow DOM",
+    "same-origin exact fetch",
+    "ES module static import",
+    "modern JS syntax and Object.fromEntries",
+    "Promise/async resolution"
+  ],
+  "runs": [
+    {
+      "attempt": 1,
+      "result": "failed before engine startup",
+      "serial_sha256": "3693abc35b5c08a932a7ff0179c8af28a9be1996210f8e6f86db9f1f2fdff7ae",
+      "status": "error: command action marker not seen: '[WING-SDK] connected expected DWM pid='; marker budget failed: 17 missing, 2 forbidden",
+      "ui_pid": 6,
+      "sdk_error": "EAGAIN before WING-SDK connected; exact failing call unproven",
+      "actual_ui_wait": {
+        "kind": 0,
+        "code": -11
+      },
+      "network_stages": [],
+      "http_responses": 0,
+      "screenshots": 0
+    },
+    {
+      "attempt": 2,
+      "result": "9/9 automatic checks on first navigation and native reload, clean close",
+      "serial_sha256": "0969ae69cdf57f85d176b756bec802559b3a06f11c0ec2756dd1273a1daa9459",
+      "actual_harness_exit": 0,
+      "missing_markers": 0,
+      "forbidden_hits": 0,
+      "stages": [
+        "dns_resolved",
+        "tls_handshake_ok"
+      ],
+      "resource_fetch_counts": {
+        "index.html": 2,
+        "style.css": 2,
+        "probe.js": 2,
+        "module-probe.mjs": 2,
+        "resource.txt": 2,
+        "module-values.mjs": 2
+      },
+      "navigation_serials": [
+        1,
+        2
+      ],
+      "native_present_counts": [
+        4,
+        4
+      ],
+      "result_QMP_sha256": [
+        "81c159e147bb407d66c2037c51c059cf43c2372d1daacb8258a00119a2175529",
+        "fc0b119792550a8b8dd74015a38f218bb1f23f62d7f41f674fdd45003b080f8f"
+      ],
+      "reaped_auxiliary_wait_pids_unordered": [
+        11,
+        12
+      ],
+      "ui_pid": 6,
+      "named_waits": {
+        "Web": {
+          "kind": 0,
+          "code": 0
+        },
+        "Network": {
+          "kind": 0,
+          "code": 0
+        },
+        "UI": {
+          "kind": 0,
+          "code": 0
+        }
+      },
+      "private_endpoints_retired": true,
+      "trusted_click_plus_A": "not exercised"
+    }
+  ],
+  "raw_evidence_tar_gz_sha256": "6694947d3ab4b62c624a8a3da2221b1182b930c21b54fa4a96436ddd3b790bc9",
+  "lossless_reload_png_sha256": "a71a2ede6ac9796bf9b04dc126d4e28083f5efd4c3ae9fe993dc8fd1d79e981b"
+}
