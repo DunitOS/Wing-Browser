@@ -1,0 +1,41 @@
+--- a/Source/WebKit/CMakeLists.txt
++++ b/Source/WebKit/CMakeLists.txt
+@@ -1429,11 +1429,22 @@
+ WEBKIT_COMPUTE_SOURCES(WebKit)
+ 
+ option(DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE "Compile selected static auxiliary role startup, not installed or activated" OFF)
++option(DUNIT_SELECTED_REPLACEMENT_RUNTIME_CANDIDATE "Compile fixed one-slot selected replacement for a separate, inactive developer candidate" OFF)
++if (DUNIT_SELECTED_REPLACEMENT_RUNTIME_CANDIDATE AND
++    (NOT DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE OR NOT DUNIT_STATIC_ROLE_AGGREGATE OR NOT CMAKE_SYSTEM_NAME STREQUAL "Dunit" OR NOT ENABLE_DUNIT_CPU_FRAME_TRANSPORT))
++    message(FATAL_ERROR "Selected replacement requires the actual selected Dunit CPU-frame static role graph")
++endif ()
+ if (DUNIT_SELECTED_COHORT_RUNTIME_CANDIDATE)
+     if (NOT DUNIT_STATIC_ROLE_AGGREGATE OR NOT CMAKE_SYSTEM_NAME STREQUAL "Dunit")
+         message(FATAL_ERROR "Selected role runtime requires the actual Dunit same-object aggregate graph")
+     endif ()
+     target_compile_definitions(WebKit PRIVATE DUNIT_WING_PRIVATE_COHORT_RUNTIME=1)
++    if (DUNIT_SELECTED_REPLACEMENT_RUNTIME_CANDIDATE)
++        # The existing split subtargets and aggregate role entries inherit
++        # WebKit's actual compile definitions, including generated IPC names.
++        # Never opt in only one process or compile a mixed-message graph.
++        target_compile_definitions(WebKit PRIVATE DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME=1)
++    endif ()
+     list(APPEND WebKit_C_SOURCES
+         "${WEBKIT_DIR}/NetworkProcess/soup/dunit-network-trust.c"
+         "${WEBKIT_DIR}/Shared/dunit-wing-fonts.c")
+--- a/Source/WebKit/DunitStaticRoleAggregate.cmake
++++ b/Source/WebKit/DunitStaticRoleAggregate.cmake
+@@ -194,6 +194,13 @@
+     target_compile_definitions(DunitStaticWebProcess PRIVATE
+         $<TARGET_PROPERTY:WebProcess,COMPILE_DEFINITIONS>
+         DUNIT_WING_PRIVATE_COHORT_RUNTIME=1 DUNIT_WING_PRIVATE_COHORT_ENTRY=1)
++    if (DUNIT_SELECTED_REPLACEMENT_RUNTIME_CANDIDATE)
++        # The static role entry targets are separate from WebKit's split
++        # object subtargets; keep their feature-conditioned declarations
++        # consistent with the genuine shared internal message graph.
++        target_compile_definitions(DunitStaticNetworkProcess PRIVATE DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME=1)
++        target_compile_definitions(DunitStaticWebProcess PRIVATE DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME=1)
++    endif ()
+     target_compile_options(DunitStaticWebProcess PRIVATE $<TARGET_PROPERTY:WebProcess,COMPILE_OPTIONS>)
+     WEBKIT_ADD_PREFIX_HEADER(DunitStaticWebProcess WebKitPrefix.h PREFIX_NO_CODEGEN PREFIX_LANGUAGES CXX)
+     set_property(TARGET DunitStaticWebProcess APPEND PROPERTY LINK_DEPENDS "${_dunit_role_objects};${_dunit_role_rsp};${_dunit_role_internal_archives}")

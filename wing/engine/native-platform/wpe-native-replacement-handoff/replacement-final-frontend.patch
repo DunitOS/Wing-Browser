@@ -1,0 +1,36 @@
+--- a/wing/engine/native-platform/embed/frontend/main.cpp
++++ b/wing/engine/native-platform/embed/frontend/main.cpp
+@@ -85,9 +85,19 @@
+ 
+ int main(int argc, char** argv)
+ {
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    if (argc != 3 && argc != 4)
++        return EXIT_FAILURE;
++#else
+     if (argc != 3)
+         return EXIT_FAILURE;
++#endif
+     auto args = unsafeMakeSpan(argv, argc);
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    const bool reserveReplacement = argc == 4 && std::string_view(args[3]) == WING_REPLACEMENT_ARG;
++    if (argc == 4 && !reserveReplacement)
++        return EXIT_FAILURE;
++#endif
+     if (std::string_view(args[1]) != "--dunit-private-cohort")
+         return EXIT_FAILURE;
+     std::string_view expectedText(args[2]);
+@@ -119,8 +129,13 @@
+             return EXIT_FAILURE;
+     }
+     auto owner = std::make_shared<Owner>();
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    if (!owner->adoptInitialEndpoints(reserveReplacement))
++        return EXIT_FAILURE;
++#else
+     if (!owner->adoptInitialEndpoints())
+         return EXIT_FAILURE;
++#endif
+     pendingOwner = owner;
+     int status = wing_sdk_native_run_selected(expectedDwmPid);
+     pendingOwner.reset();

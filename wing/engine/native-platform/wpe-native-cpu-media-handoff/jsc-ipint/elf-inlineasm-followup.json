@@ -1,0 +1,6 @@
+{
+  "scope": "Separate JSCOnly compiler-observed missing ELF local label macro. Select existing GNU assembler local labels and ELF hidden symbols for genuine Dunit x64, no other OS or visibility rule changed.",
+  "file": "Source/WTF/wtf/InlineASM.h",
+  "base_sha256": "6305669014715bc26ec80a370951adfec0eee411def10ad5eae6b8042defa3d1",
+  "candidate_sha256": "a50f36eba182bee64e474aaec3b70c97f5b28fc73ac95f437398725b6438ab99"
+}

@@ -1,0 +1,1821 @@
+--- a/Source/WebKit/NetworkProcess/NetworkConnectionToWebProcess.cpp
++++ b/Source/WebKit/NetworkProcess/NetworkConnectionToWebProcess.cpp
+@@ -175,7 +175,11 @@
+ #if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
+     auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
+     if (endpoint.selected()) {
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        RELEASE_ASSERT(endpoint.matchesConsumedNetworkPeer(webProcessIdentifier.toUInt64()));
++#else
+         RELEASE_ASSERT(!endpoint.available() && !endpoint.failed() && endpoint.peer() == webProcessIdentifier.toUInt64());
++#endif
+         protectedConnection->enableDunitBodyTransport();
+     }
+ #endif
+--- a/Source/WebKit/NetworkProcess/NetworkProcess.cpp
++++ b/Source/WebKit/NetworkProcess/NetworkProcess.cpp
+@@ -567,6 +567,92 @@
+ }
+ #endif
+ 
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++void NetworkProcess::createDunitReplacementNetworkConnection(ProcessIdentifier original, ProcessIdentifier candidate, PAL::SessionID sessionID, NetworkProcessConnectionParameters&& parameters, CompletionHandler<void(bool, uint64_t, HTTPCookieAcceptPolicy)>&& completionHandler)
++{
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (!endpoint.selected()) {
++        completionHandler(false, 0, HTTPCookieAcceptPolicy::Never);
++        return;
++    }
++    RefPtr originalConnection = m_webProcessConnections.get(original);
++    CheckedPtr storage = storageSession(sessionID);
++    auto* session = networkSession(sessionID);
++    // Same exact already-admitted ephemeral Network session and real
++    // original data connection. The dedicated UI receiver owns this
++    // request; no renderer can nominate a new data endpoint or grant.
++    if (m_webProcessConnections.size() != 1 || m_networkSessions.size() != 1
++        || !originalConnection || !originalConnection->connection().isValid() || originalConnection->sessionID() != sessionID
++        || !sessionID.isEphemeral() || !storage || !session || m_webProcessConnections.contains(candidate)
++        || !DunitPrivateNetworkStartup::singleton().sessionTrustReady(static_cast<NetworkSessionSoup&>(*session).soupSession())) {
++        endpoint.retire();
++        completionHandler(false, 0, HTTPCookieAcceptPolicy::Never);
++        terminate();
++        return;
++    }
++    int fd = endpoint.takeDormantNetworkPeer(original.toUInt64(), candidate.toUInt64());
++    if (fd < 0) {
++        completionHandler(false, 0, HTTPCookieAcceptPolicy::Never);
++        terminate();
++        return;
++    }
++    auto cookiePolicy = storage->cookieAcceptPolicy();
++    auto connection = registerWebProcessConnection(candidate, sessionID, parameters, IPC::Connection::Identifier { UnixFileDescriptor { fd, UnixFileDescriptor::Adopt } });
++    completeWebProcessConnectionRegistration(candidate, sessionID, parameters, WTF::move(connection));
++    completionHandler(true, endpoint.own(), cookiePolicy);
++}
++
++void NetworkProcess::prepareDunitOriginalReplacementClose(uint64_t ownCore, ProcessIdentifier original, ProcessIdentifier candidate, CompletionHandler<void(bool)>&& completionHandler)
++{
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (!endpoint.selected()) {
++        completionHandler(false);
++        return;
++    }
++    RefPtr old = m_webProcessConnections.get(original);
++    RefPtr next = m_webProcessConnections.get(candidate);
++    auto sessionID = old ? old->sessionID() : PAL::SessionID::defaultSessionID();
++    auto* session = old ? networkSession(sessionID) : nullptr;
++    bool prepared = m_webProcessConnections.size() == 2 && m_networkSessions.size() == 1
++        && old && next && old->connection().isValid() && next->connection().isValid()
++        && next->sessionID() == sessionID && sessionID.isEphemeral() && session
++        && DunitPrivateNetworkStartup::singleton().sessionTrustReady(static_cast<NetworkSessionSoup&>(*session).soupSession())
++        && endpoint.prepareOriginalReplacementClose(ownCore, original.toUInt64(), candidate.toUInt64());
++    if (!prepared)
++        endpoint.retire();
++    completionHandler(prepared);
++    if (!prepared)
++        terminate();
++}
++
++void NetworkProcess::confirmDunitReplacementDataPromotion(ProcessIdentifier original, ProcessIdentifier candidate, CompletionHandler<void(bool, bool)>&& completionHandler)
++{
++    auto& endpoint = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::selectedRole();
++    if (!endpoint.selected()) {
++        completionHandler(false, false);
++        return;
++    }
++    using Status = Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::PromotionStatus;
++    auto status = endpoint.replacementPromotionStatus(original.toUInt64(), candidate.toUInt64());
++    RefPtr next = m_webProcessConnections.get(candidate);
++    auto* session = next ? networkSession(next->sessionID()) : nullptr;
++    if (next && next->connection().isValid() && next->sessionID().isEphemeral() && m_networkSessions.size() == 1 && session
++        && DunitPrivateNetworkStartup::singleton().sessionTrustReady(static_cast<NetworkSessionSoup&>(*session).soupSession())) {
++        if (status == Status::Ready && m_webProcessConnections.size() == 1 && !m_webProcessConnections.contains(original)) {
++            completionHandler(true, false);
++            return;
++        }
++        if (status == Status::Pending && m_webProcessConnections.size() == 2 && m_webProcessConnections.contains(original)) {
++            completionHandler(false, true);
++            return;
++        }
++    }
++    endpoint.retire();
++    completionHandler(false, false);
++    terminate();
++}
++#endif
++
+ void NetworkProcess::sharedPreferencesForWebProcessDidChange(WebCore::ProcessIdentifier identifier, SharedPreferencesForWebProcess&& sharedPreferences, CompletionHandler<void()>&& completionHandler)
+ {
+     if (RefPtr connection = m_webProcessConnections.get(identifier))
+--- a/Source/WebKit/NetworkProcess/NetworkProcess.h
++++ b/Source/WebKit/NetworkProcess/NetworkProcess.h
+@@ -574,6 +574,11 @@
+ #if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
+     void prepareDunitNormalClose(uint64_t ownCore, uint64_t peerCore, CompletionHandler<void(bool)>&&);
+ #endif
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    void createDunitReplacementNetworkConnection(WebCore::ProcessIdentifier original, WebCore::ProcessIdentifier candidate, PAL::SessionID, NetworkProcessConnectionParameters&&, CompletionHandler<void(bool, uint64_t, WebCore::HTTPCookieAcceptPolicy)>&&);
++    void prepareDunitOriginalReplacementClose(uint64_t ownCore, WebCore::ProcessIdentifier original, WebCore::ProcessIdentifier candidate, CompletionHandler<void(bool)>&&);
++    void confirmDunitReplacementDataPromotion(WebCore::ProcessIdentifier original, WebCore::ProcessIdentifier candidate, CompletionHandler<void(bool, bool)>&&);
++#endif
+     void createNetworkConnectionToWebProcess(WebCore::ProcessIdentifier, PAL::SessionID, NetworkProcessConnectionParameters&&,  CompletionHandler<void(std::optional<IPC::Connection::Handle>&&, WebCore::HTTPCookieAcceptPolicy)>&&);
+ #if OS(DUNIT)
+     void createDunitPrivateNetworkConnection(WebCore::ProcessIdentifier, PAL::SessionID, NetworkProcessConnectionParameters&&, CompletionHandler<void(bool, uint64_t, WebCore::HTTPCookieAcceptPolicy)>&&);
+--- a/Source/WebKit/NetworkProcess/NetworkProcess.messages.in
++++ b/Source/WebKit/NetworkProcess/NetworkProcess.messages.in
+@@ -35,6 +35,11 @@
+ #if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT)
+     PrepareDunitNormalClose(uint64_t ownCore, uint64_t peerCore) -> (bool prepared)
+ #endif
++#if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    CreateDunitReplacementNetworkConnection(WebCore::ProcessIdentifier originalIdentifier, WebCore::ProcessIdentifier candidateIdentifier, PAL::SessionID sessionID, struct WebKit::NetworkProcessConnectionParameters parameters) -> (bool ready, uint64_t networkCore, enum:uint8_t WebCore::HTTPCookieAcceptPolicy cookieAcceptPolicy) AllowedWhenWaitingForSyncReply
++    PrepareDunitOriginalReplacementClose(uint64_t ownCore, WebCore::ProcessIdentifier originalIdentifier, WebCore::ProcessIdentifier candidateIdentifier) -> (bool prepared)
++    ConfirmDunitReplacementDataPromotion(WebCore::ProcessIdentifier originalIdentifier, WebCore::ProcessIdentifier candidateIdentifier) -> (bool ready, bool pending)
++#endif
+     SharedPreferencesForWebProcessDidChange(WebCore::ProcessIdentifier processIdentifier, struct WebKit::SharedPreferencesForWebProcess sharedPreferencesForWebProcess) -> ()
+ 
+     AddAllowedFirstPartyForCookies(WebCore::ProcessIdentifier processIdentifier, WebCore::Site firstPartyForCookies, enum:bool WebKit::LoadedWebArchive loadedWebArchive) -> ()
+--- a/Source/WebKit/NetworkProcess/soup/NetworkProcessMainSoup.cpp
++++ b/Source/WebKit/NetworkProcess/soup/NetworkProcessMainSoup.cpp
+@@ -34,6 +34,7 @@
+ #if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
+ #include "DunitPrivateNetworkStartup.h"
+ #include <cstdio>
++#include <string_view>
+ #endif
+ #include <WebCore/NetworkStorageSession.h>
+ 
+@@ -73,9 +74,24 @@
+     auto& startup = DunitPrivateNetworkStartup::singleton();
+     std::fputs("WING-NET-INIT selected-entry begin\n", stdout);
+     std::fflush(stdout);
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    static_assert(Wing::NativeIPC::DunitPrivateAuxiliaryEndpoint::dormantNetworkFD == WING_NETWORK_DORMANT_REPLACEMENT_FD);
++    if (argc != 4 && argc != 5)
++        return EXIT_FAILURE;
++    auto args = unsafeMakeSpan(argv, argc);
++    const bool reserveReplacement = argc == 5 && std::string_view(args[4]) == WING_REPLACEMENT_ARG;
++    if (argc == 5 && !reserveReplacement)
++        return EXIT_FAILURE;
++    int status = main->runDunitSelected(4, argv,
++        [&startup, reserveReplacement](auto& endpoint) {
++            return (!reserveReplacement || endpoint.adoptDormantNetworkPeer()) && startup.prepare(endpoint);
++        },
++        [&startup](auto& endpoint) { return startup.installAndAcknowledge(endpoint); });
++#else
+     int status = main->runDunitSelected(argc, argv,
+         [&startup](auto& endpoint) { return startup.prepare(endpoint); },
+         [&startup](auto& endpoint) { return startup.installAndAcknowledge(endpoint); });
++#endif
+     std::fprintf(stdout, "WING-NET-INIT selected-entry returned code=%d\n", status);
+     std::fflush(stdout);
+     return status;
+--- a/Source/WebKit/Shared/DunitPrivateAuxiliaryEndpoint.h
++++ b/Source/WebKit/Shared/DunitPrivateAuxiliaryEndpoint.h
+@@ -18,6 +18,9 @@
+ public:
+     static constexpr int uiFD = 20;
+     static constexpr int dataFD = 21;
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    static constexpr int dormantNetworkFD = 22;
++#endif
+ 
+     DunitPrivateAuxiliaryEndpoint() = default;
+     DunitPrivateAuxiliaryEndpoint(const DunitPrivateAuxiliaryEndpoint&) = delete;
+@@ -42,63 +45,131 @@
+         if (m_state != State::Ordinary)
+             return reject();
+         m_state = State::Failed; // sticky even if validation fails
+-        m_data = dataFD;
++        m_peerData.ownInitialFD(dataFD);
+         if (!validCore(ownCore) || !validCore(expectedPeer) || ownCore == expectedPeer
+             || !localPacket(uiFD) || !localPacket(dataFD))
+             return reject();
+         m_own = ownCore;
+-        m_peer = expectedPeer;
+-        m_state = State::Available;
++        m_peerData.markAvailable(expectedPeer);
++        m_state = State::Selected;
+         return true;
+     }
+ 
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    // Only the explicitly selected Network entry calls this, before any
++    // WebKit initialization. The pre-created peer remains dormant, with no
++    // peer identity or registration/lookup authority until a later admitted
++    // replacement transaction. No generic FD argument.
++    [[nodiscard]] bool adoptDormantNetworkPeer()
++    {
++        if (!available() || m_replacementPhase != ReplacementPhase::None)
++            return reject();
++        m_dormantNetworkPeer = dormantNetworkFD;
++        if (!localPacket(m_dormantNetworkPeer))
++            return reject();
++        m_replacementPhase = ReplacementPhase::Dormant;
++        return true;
++    }
++
++    // Only the actual NetworkProcess's authenticated UI registration path
++    // can consume this one already-owned local peer. Never a descriptor
++    // registry, direct Web networking, or path/FD request.
++    [[nodiscard]] int takeDormantNetworkPeer(uint64_t original, uint64_t candidate)
++    {
++        if (m_state != State::Selected || m_replacementPhase != ReplacementPhase::Dormant
++            || m_dormantNetworkPeer < 0 || !m_peerData.consumed() || m_peerData.closing()
++            || original != m_peerData.peer() || !validCore(candidate) || candidate == original || candidate == m_own) {
++            reject();
++            return -1;
++        }
++        m_replacementOriginalCore = original;
++        m_replacementPeerData.ownInitialFD(std::exchange(m_dormantNetworkPeer, -1));
++        m_replacementPeerData.markAvailable(candidate);
++        m_replacementPhase = ReplacementPhase::Registered;
++        return m_replacementPeerData.take();
++    }
++
++    bool matchesConsumedNetworkPeer(uint64_t candidate) const
++    {
++        if (m_state != State::Selected)
++            return false;
++        if (m_peerData.consumed() && m_peerData.peer() == candidate)
++            return true;
++        return (m_replacementPhase == ReplacementPhase::Registered || m_replacementPhase == ReplacementPhase::OldPrepared)
++            && m_replacementPeerData.consumed() && m_replacementPeerData.peer() == candidate;
++    }
++
++    [[nodiscard]] bool prepareOriginalReplacementClose(uint64_t own, uint64_t original, uint64_t candidate)
++    {
++        if (m_state != State::Selected || m_replacementPhase != ReplacementPhase::Registered
++            || own != m_own || original != m_replacementOriginalCore || original != m_peerData.peer()
++            || candidate != m_replacementPeerData.peer() || !m_peerData.consumed() || !m_replacementPeerData.consumed()
++            || m_peerData.closing() || m_replacementPeerData.closing())
++            return reject();
++        m_replacementPhase = ReplacementPhase::OldPrepared;
++        return true;
++    }
++
++    enum class PromotionStatus : uint8_t { Failed, Pending, Ready };
++    PromotionStatus replacementPromotionStatus(uint64_t original, uint64_t candidate) const
++    {
++        if (m_state != State::Selected || original != m_replacementOriginalCore)
++            return PromotionStatus::Failed;
++        if (m_replacementPhase == ReplacementPhase::OldPrepared && candidate == m_replacementPeerData.peer())
++            return PromotionStatus::Pending;
++        if (m_replacementPhase == ReplacementPhase::Promoted && candidate == m_peerData.peer() && m_peerData.consumed())
++            return PromotionStatus::Ready;
++        return PromotionStatus::Failed;
++    }
++#endif
++
+     [[nodiscard]] bool selected() const { return m_state != State::Ordinary; }
+-    [[nodiscard]] bool available() const { return m_state == State::Available; }
++    [[nodiscard]] bool available() const { return m_state == State::Selected && m_peerData.available(); }
+     [[nodiscard]] bool failed() const { return m_state == State::Failed; }
+     [[nodiscard]] uint64_t own() const { return m_own; }
+-    [[nodiscard]] uint64_t peer() const { return m_peer; }
++    [[nodiscard]] uint64_t peer() const { return m_peerData.peer(); }
+ 
+     // Existing WebKit Connection is the sole endpoint owner after success.
+     // Exact authenticated peer in status receipt, not a received handle.
+     // Wrong/duplicate/retired requests cannot create a replacement pair.
+     [[nodiscard]] int take(uint64_t expectedPeer)
+     {
+-        if (m_state != State::Available || expectedPeer != m_peer) {
++        if (!available() || expectedPeer != peer()) {
+             reject();
+             return -1;
+         }
+-        m_state = State::Consumed;
+-        return std::exchange(m_data, -1);
++        return m_peerData.take();
+     }
+ 
+     [[nodiscard]] bool prepareNormalClose(uint64_t ownCore, uint64_t peerCore, bool requiresDataCleanup)
+     {
+-        if (m_state != State::Consumed || m_close != CloseState::Idle
+-            || ownCore != m_own || peerCore != m_peer)
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (m_replacementPhase == ReplacementPhase::Registered || m_replacementPhase == ReplacementPhase::OldPrepared)
++            return reject();
++#endif
++        if (m_state != State::Selected || ownCore != m_own
++            || !m_peerData.prepareNormalClose(peerCore, requiresDataCleanup))
+             return reject();
+-        m_close = requiresDataCleanup ? CloseState::NetworkPrepared : CloseState::WebPrepared;
+         return true;
+     }
+ 
+-    [[nodiscard]] bool closing() const { return m_close != CloseState::Idle; }
++    [[nodiscard]] bool closing() const { return m_peerData.closing(); }
+     [[nodiscard]] bool readyForCleanExit() const
+     {
+-        return m_state == State::Consumed && (m_close == CloseState::WebShutdown || m_close == CloseState::NetworkReady);
++        return m_state == State::Selected && m_peerData.readyForCleanExit();
++    }
++    [[nodiscard]] bool cleanComplete() const
++    {
++        return m_state == State::Selected && m_peerData.cleanComplete();
+     }
+-    [[nodiscard]] bool cleanComplete() const { return m_state == State::Consumed && m_close == CloseState::Complete; }
+ 
+     // Called only from the actual parent's existing ShutDown IPC after the
+     // role-specific authenticated Prepare, never from generic terminate/EOF.
+     [[nodiscard]] bool authorizeNormalShutdown()
+     {
+-        if (m_state != State::Consumed)
++        if (m_state != State::Selected || !m_peerData.authorizeNormalShutdown())
+             return reject();
+-        switch (m_close) {
+-        case CloseState::WebPrepared: m_close = CloseState::WebShutdown; return true;
+-        case CloseState::NetworkPrepared: m_close = CloseState::NetworkShutdown; return true;
+-        case CloseState::NetworkDataCleaned: m_close = CloseState::NetworkReady; return true;
+-        default: return reject();
+-        }
++        return true;
+     }
+ 
+     // Only the actual NetworkConnectionToWebProcess cleanup owner calls this
+@@ -106,20 +177,29 @@
+     // without prior explicit preparation, and no completion solely from EOF.
+     [[nodiscard]] bool networkDataCleaned(uint64_t peerCore, bool observedPeerEOF)
+     {
+-        if (m_state != State::Consumed || peerCore != m_peer || !observedPeerEOF)
+-            return reject();
+-        switch (m_close) {
+-        case CloseState::NetworkPrepared: m_close = CloseState::NetworkDataCleaned; return true;
+-        case CloseState::NetworkShutdown: m_close = CloseState::NetworkReady; return true;
+-        default: return reject();
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (m_replacementPhase == ReplacementPhase::Registered || m_replacementPhase == ReplacementPhase::OldPrepared) {
++            // Only the actually removed original's real data EOF after the
++            // explicit old-role close preparation can promote the distinct
++            // already-consumed candidate. The same Network role stays live.
++            if (m_state != State::Selected || m_replacementPhase != ReplacementPhase::OldPrepared
++                || peerCore != m_replacementOriginalCore || peerCore != m_peerData.peer() || !observedPeerEOF
++                || !m_replacementPeerData.consumed())
++                return reject();
++            m_peerData = std::exchange(m_replacementPeerData, PeerData { });
++            m_replacementPhase = ReplacementPhase::Promoted;
++            return true;
+         }
++#endif
++        if (m_state != State::Selected || !m_peerData.networkDataCleaned(peerCore, observedPeerEOF))
++            return reject();
++        return true;
+     }
+ 
+     [[nodiscard]] bool completeNormalClose()
+     {
+-        if (!readyForCleanExit())
++        if (m_state != State::Selected || !m_peerData.completeNormalClose())
+             return reject();
+-        m_close = CloseState::Complete;
+         return true;
+     }
+ 
+@@ -127,15 +207,91 @@
+     {
+         if (m_state != State::Ordinary)
+             m_state = State::Failed;
+-        if (m_data >= 0)
+-            close(std::exchange(m_data, -1));
++        m_peerData.retire();
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (m_dormantNetworkPeer >= 0)
++            close(std::exchange(m_dormantNetworkPeer, -1));
++        m_replacementPeerData.retire();
++#endif
+     }
+ 
+ private:
+-    enum class State : uint8_t { Ordinary, Available, Consumed, Failed };
+-    enum class CloseState : uint8_t { Idle, WebPrepared, WebShutdown, NetworkPrepared, NetworkShutdown, NetworkDataCleaned, NetworkReady, Complete };
++    enum class State : uint8_t { Ordinary, Selected, Failed };
+     bool reject() { retire(); return false; }
+ 
++    // A data connection's ownership and close evidence belong to its exact
++    // peer. Keep them separate from a selected role's identity/admission.
++    // The existing profile still has exactly one such private slot, and only
++    // the dedicated role wrapper can adopt or consume its inherited endpoint.
++    class PeerData final {
++    public:
++        void ownInitialFD(int fd) { m_fd = fd; }
++        void markAvailable(uint64_t peer) { m_peer = peer; m_state = State::Available; }
++        bool available() const { return m_state == State::Available; }
++        bool consumed() const { return m_state == State::Consumed; }
++        uint64_t peer() const { return m_peer; }
++        int take()
++        {
++            m_state = State::Consumed;
++            return std::exchange(m_fd, -1);
++        }
++        bool prepareNormalClose(uint64_t peerCore, bool requiresDataCleanup)
++        {
++            if (m_state != State::Consumed || m_close != CloseState::Idle || peerCore != m_peer)
++                return false;
++            m_close = requiresDataCleanup ? CloseState::NetworkPrepared : CloseState::WebPrepared;
++            return true;
++        }
++        bool closing() const { return m_close != CloseState::Idle; }
++        bool readyForCleanExit() const
++        {
++            return m_state == State::Consumed && (m_close == CloseState::WebShutdown || m_close == CloseState::NetworkReady);
++        }
++        bool cleanComplete() const { return m_state == State::Consumed && m_close == CloseState::Complete; }
++        bool authorizeNormalShutdown()
++        {
++            if (m_state != State::Consumed)
++                return false;
++            switch (m_close) {
++            case CloseState::WebPrepared: m_close = CloseState::WebShutdown; return true;
++            case CloseState::NetworkPrepared: m_close = CloseState::NetworkShutdown; return true;
++            case CloseState::NetworkDataCleaned: m_close = CloseState::NetworkReady; return true;
++            default: return false;
++            }
++        }
++        bool networkDataCleaned(uint64_t peerCore, bool observedPeerEOF)
++        {
++            if (m_state != State::Consumed || peerCore != m_peer || !observedPeerEOF)
++                return false;
++            switch (m_close) {
++            case CloseState::NetworkPrepared: m_close = CloseState::NetworkDataCleaned; return true;
++            case CloseState::NetworkShutdown: m_close = CloseState::NetworkReady; return true;
++            default: return false;
++            }
++        }
++        bool completeNormalClose()
++        {
++            if (!readyForCleanExit())
++                return false;
++            m_close = CloseState::Complete;
++            return true;
++        }
++        void retire()
++        {
++            m_state = State::Retired;
++            if (m_fd >= 0)
++                close(std::exchange(m_fd, -1));
++        }
++
++    private:
++        enum class State : uint8_t { Dormant, Available, Consumed, Retired };
++        enum class CloseState : uint8_t { Idle, WebPrepared, WebShutdown, NetworkPrepared, NetworkShutdown, NetworkDataCleaned, NetworkReady, Complete };
++        State m_state { State::Dormant };
++        CloseState m_close { CloseState::Idle };
++        int m_fd { -1 };
++        uint64_t m_peer { 0 };
++    };
++
+     static bool localPacket(int fd)
+     {
+         int value = 0;
+@@ -150,10 +306,15 @@
+     }
+ 
+     State m_state { State::Ordinary };
+-    CloseState m_close { CloseState::Idle };
+-    int m_data { -1 };
+     uint64_t m_own { 0 };
+-    uint64_t m_peer { 0 };
++    PeerData m_peerData;
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    enum class ReplacementPhase : uint8_t { None, Dormant, Registered, OldPrepared, Promoted };
++    int m_dormantNetworkPeer { -1 };
++    uint64_t m_replacementOriginalCore { 0 };
++    ReplacementPhase m_replacementPhase { ReplacementPhase::None };
++    PeerData m_replacementPeerData;
++#endif
+ };
+ 
+ } // namespace Wing::NativeIPC
+--- a/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/AuxiliaryProcessProxy.cpp
+@@ -237,6 +237,12 @@
+     using Role = Wing::NativeIPC::Role;
+     RefPtr web = m_web.get();
+     RefPtr network = m_network.get();
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    if (m_replacementPhase != ReplacementPhase::Idle && m_replacementPhase != ReplacementPhase::Complete) {
++        failClose();
++        return false;
++    }
++#endif
+     if (m_closePhase != ClosePhase::Idle || m_guard.state() != Wing::NativeIPC::State::Admitted
+         || !web || !network || !web->hasConnection() || !network->hasConnection()
+         || !web->connection().isValid() || !network->connection().isValid()) {
+@@ -328,6 +334,17 @@
+ bool DunitPrivateCohortLifecycle::beginExpectedClose(AuxiliaryProcessProxy& proxy, IPC::Connection& connection, Wing::NativeIPC::Role role)
+ {
+     RELEASE_ASSERT(RunLoop::isMain());
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    if (m_replacementPhase == ReplacementPhase::AwaitingOriginal && role == Wing::NativeIPC::Role::Web && m_web.get() == &proxy) {
++        if (m_replacementOriginalCleanup || m_replacementOriginalCleanupComplete || !proxy.hasConnection(connection)
++            || connection.uniqueID().toUInt64() != m_replacementOriginalConnection || !connection.dunitObservedPeerEOF()) {
++            retire();
++            return false;
++        }
++        m_replacementOriginalCleanup = true;
++        return true;
++    }
++#endif
+     auto& member = closeMember(role);
+     // An ordinary invalidation, decode error, send error or synthetic close
+     // is not EOF. Even actual peer EOF remains only an expected cleanup
+@@ -342,9 +359,21 @@
+     return true;
+ }
+ 
+-void DunitPrivateCohortLifecycle::endExpectedClose(Wing::NativeIPC::Role role)
++void DunitPrivateCohortLifecycle::endExpectedClose(AuxiliaryProcessProxy& proxy, Wing::NativeIPC::Role role)
+ {
+     RELEASE_ASSERT(RunLoop::isMain());
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    if (role == Wing::NativeIPC::Role::Web && m_web.get() == &proxy && m_replacementOriginalCleanup) {
++        m_replacementOriginalCleanup = false;
++        if (m_replacementPhase == ReplacementPhase::AwaitingOriginal) {
++            m_replacementOriginalCleanupComplete = true;
++            scheduleReplacementAdvance();
++        }
++        return;
++    }
++#else
++    UNUSED_PARAM(proxy);
++#endif
+     auto& member = closeMember(role);
+     RELEASE_ASSERT(member.inCleanup);
+     member.inCleanup = false;
+@@ -352,6 +381,236 @@
+         member.cleanupComplete = true;
+ }
+ 
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++bool DunitPrivateCohortLifecycle::beginNavigationReplacement(WebProcessProxy& original, uint64_t navigation)
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    if (m_replacementPhase != ReplacementPhase::Idle || !m_supervisor->replacementAvailable())
++        return false; // no second slot; never reuse an old process instead
++    RefPtr network = m_network.get();
++    if (!navigation || m_closePhase != ClosePhase::Idle || m_guard.state() != Wing::NativeIPC::State::Admitted
++        || m_web.get() != &original || !original.hasConnection() || !original.connection().isValid()
++        || !network || !network->hasConnection() || !network->connection().isValid()) {
++        retire();
++        return false;
++    }
++    m_replacementOriginalOwner = &original;
++    m_originalShutdownScope = original.shutdownPreventingScope();
++    m_replacementOriginalConnection = original.connection().uniqueID().toUInt64();
++    m_replacementNetworkConnection = network->connection().uniqueID().toUInt64();
++    m_replacementNavigation = navigation;
++    m_replacementDeadline = MonotonicTime::now() + 30_s;
++    m_replacementPhase = ReplacementPhase::PreparingProxy;
++    scheduleReplacementAdvance();
++    return true;
++}
++
++bool DunitPrivateCohortLifecycle::attachReplacementProxy(WebProcessProxy& candidate)
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    RefPtr original = m_web.get();
++    if (m_replacementPhase != ReplacementPhase::PreparingProxy || !original || m_candidate
++        || &candidate == original.get() || candidate.websiteDataStore() != original->websiteDataStore()
++        || candidate.hasConnection() || candidate.processID()
++        || !m_supervisor->prepareReplacement(candidate.coreProcessIdentifier().toUInt64())) {
++        retire();
++        return false;
++    }
++    m_candidate = WeakPtr { candidate };
++    m_replacementPhase = ReplacementPhase::ProxyPrepared;
++    return true;
++}
++
++bool DunitPrivateCohortLifecycle::replacementConnectionsValid(bool includeOriginal) const
++{
++    RefPtr original = m_web.get();
++    RefPtr candidate = m_candidate.get();
++    RefPtr network = m_network.get();
++    auto matches = [](AuxiliaryProcessProxy* proxy, uint64_t connectionID) {
++        return proxy && connectionID && proxy->hasConnection() && proxy->connection().isValid()
++            && proxy->connection().uniqueID().toUInt64() == connectionID;
++    };
++    return matches(candidate.get(), m_replacementCandidateConnection) && matches(network.get(), m_replacementNetworkConnection)
++        && (!includeOriginal || matches(original.get(), m_replacementOriginalConnection));
++}
++
++void DunitPrivateCohortLifecycle::scheduleReplacementAdvance()
++{
++    if (m_replacementAdvanceScheduled || m_replacementPhase == ReplacementPhase::Idle
++        || m_replacementPhase == ReplacementPhase::Complete || m_replacementPhase == ReplacementPhase::Failed)
++        return;
++    m_replacementAdvanceScheduled = true;
++    RunLoop::mainSingleton().dispatchAfter(20_ms, [self = shared_from_this()] {
++        self->m_replacementAdvanceScheduled = false;
++        self->advanceReplacement();
++    });
++}
++
++void DunitPrivateCohortLifecycle::didCommitReplacement(WebProcessProxy& candidate, uint64_t navigation, bool oldPageWillClose)
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    // Actual upstream commit hook only, with distinct selected proxy, exact
++    // navigation and actual old page ownership decision. Never evict a
++    // legitimately retained BFCache/remote page merely to fit this slot.
++    if (m_replacementPhase != ReplacementPhase::Ready || !isReplacementCandidate(candidate, navigation)
++        || !oldPageWillClose || !replacementConnectionsValid(true)) {
++        retire();
++        return;
++    }
++    m_replacementPhase = ReplacementPhase::Committed;
++    scheduleReplacementAdvance();
++}
++
++void DunitPrivateCohortLifecycle::didPrepareReplacementOriginal(Wing::NativeIPC::Role role, bool prepared)
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    if (m_replacementPhase != ReplacementPhase::PreparingOriginal || !prepared || !replacementConnectionsValid(true)) {
++        retire();
++        return;
++    }
++    bool& stored = role == Wing::NativeIPC::Role::Web ? m_replacementWebPrepared : m_replacementNetworkPrepared;
++    if (stored) {
++        retire();
++        return;
++    }
++    stored = true;
++    scheduleReplacementAdvance();
++}
++
++void DunitPrivateCohortLifecycle::didConfirmReplacementNetwork(bool ready, bool pending)
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    if (m_replacementPhase != ReplacementPhase::ConfirmingNetwork || !m_replacementNetworkQueryPending
++        || ready == pending || !replacementConnectionsValid(false)) {
++        retire();
++        return;
++    }
++    m_replacementNetworkQueryPending = false;
++    if (pending) {
++        scheduleReplacementAdvance();
++        return;
++    }
++    RefPtr original = m_web.get();
++    RefPtr candidate = m_candidate.get();
++    RefPtr network = m_network.get();
++    if (!original || !candidate || !network || !m_replacementOriginalCleanupComplete || !m_replacementOwnerReapConfirmed
++        || MonotonicTime::now() >= m_replacementDeadline
++        || !m_guard.promoteReplacement(original->coreProcessIdentifier().toUInt64(), candidate->coreProcessIdentifier().toUInt64(), network->coreProcessIdentifier().toUInt64())
++        || !original->completeDunitReplacementRetirement(*this)) {
++        retire();
++        return;
++    }
++    m_web = WeakPtr { *candidate };
++    m_candidate = nullptr;
++    m_replacementPhase = ReplacementPhase::Complete;
++    // Original local cleanup, real PID1 clean wait and same Network data
++    // promotion are all independently confirmed before releasing ownership.
++    m_originalShutdownScope = nullptr;
++    m_replacementOriginalOwner = nullptr;
++}
++
++void DunitPrivateCohortLifecycle::advanceReplacement()
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    using Role = Wing::NativeIPC::Role;
++    using Result = Wing::NativeIPC::DunitPrivateSupervisorClient::Result;
++    if (m_replacementPhase == ReplacementPhase::Idle || m_replacementPhase == ReplacementPhase::Complete || m_replacementPhase == ReplacementPhase::Failed)
++        return;
++    if (MonotonicTime::now() >= m_replacementDeadline) {
++        retire();
++        return;
++    }
++    RefPtr original = m_web.get();
++    RefPtr candidate = m_candidate.get();
++    RefPtr network = m_network.get();
++    if (!original || !network || !network->hasConnection() || !network->connection().isValid()
++        || network->connection().uniqueID().toUInt64() != m_replacementNetworkConnection) {
++        retire();
++        return;
++    }
++    if (m_replacementPhase == ReplacementPhase::Committed) {
++        if (!replacementConnectionsValid(true)) {
++            retire();
++            return;
++        }
++        if (original->canRetireDunitReplacementOriginal()) {
++            if (!m_supervisor->commitReplacement(candidate->coreProcessIdentifier().toUInt64())) {
++                retire();
++                return;
++            }
++            m_replacementPhase = ReplacementPhase::WaitingCommit;
++        }
++    } else if (m_replacementPhase == ReplacementPhase::WaitingCommit) {
++        if (!replacementConnectionsValid(true)) {
++            retire();
++            return;
++        }
++        auto receipt = m_supervisor->pollReplacementCommit();
++        if (receipt == Result::Failed) {
++            retire();
++            return;
++        }
++        if (receipt == Result::Ready) {
++            m_replacementPhase = ReplacementPhase::PreparingOriginal;
++            auto oldCore = original->coreProcessIdentifier();
++            auto netCore = network->coreProcessIdentifier();
++            if (!original->sendWithAsyncReply(Messages::WebProcess::PrepareDunitNormalClose(oldCore.toUInt64(), netCore.toUInt64()),
++                    [self = shared_from_this()](bool prepared) { self->didPrepareReplacementOriginal(Role::Web, prepared); })
++                || !network->sendWithAsyncReply(Messages::NetworkProcess::PrepareDunitOriginalReplacementClose(netCore.toUInt64(), oldCore, candidate->coreProcessIdentifier()),
++                    [self = shared_from_this()](bool prepared) { self->didPrepareReplacementOriginal(Role::Network, prepared); })) {
++                retire();
++                return;
++            }
++        }
++    } else if (m_replacementPhase == ReplacementPhase::PreparingOriginal) {
++        if (!replacementConnectionsValid(true)) {
++            retire();
++            return;
++        }
++        if (m_replacementWebPrepared && m_replacementNetworkPrepared && original->canRetireDunitReplacementOriginal()) {
++            m_replacementPhase = ReplacementPhase::AwaitingOriginal;
++            // Genuine existing old Web shutdown only after real upstream
++            // commit + owner acceptance + both typed preparation replies.
++            // Do not terminate or shut down the same admitted NetworkProcess.
++            if (!original->send(Messages::AuxiliaryProcess::ShutDown(), 0)) {
++                retire();
++                return;
++            }
++        }
++    } else if (m_replacementPhase == ReplacementPhase::AwaitingOriginal) {
++        if (!replacementConnectionsValid(false)) {
++            retire();
++            return;
++        }
++        if (!m_replacementOwnerReapConfirmed) {
++            auto receipt = m_supervisor->pollReplacementReap();
++            if (receipt == Result::Failed) {
++                retire();
++                return;
++            }
++            if (receipt == Result::Ready)
++                m_replacementOwnerReapConfirmed = true;
++        }
++        if (m_replacementOwnerReapConfirmed && m_replacementOriginalCleanupComplete)
++            m_replacementPhase = ReplacementPhase::ConfirmingNetwork;
++    } else if (m_replacementPhase == ReplacementPhase::ConfirmingNetwork) {
++        if (!replacementConnectionsValid(false)) {
++            retire();
++            return;
++        }
++        if (!m_replacementNetworkQueryPending) {
++            m_replacementNetworkQueryPending = true;
++            if (!network->sendWithAsyncReply(Messages::NetworkProcess::ConfirmDunitReplacementDataPromotion(original->coreProcessIdentifier(), candidate->coreProcessIdentifier()),
++                    [self = shared_from_this()](bool ready, bool pending) { self->didConfirmReplacementNetwork(ready, pending); })) {
++                retire();
++                return;
++            }
++        }
++    }
++    scheduleReplacementAdvance();
++}
++#endif // DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME
++
+ #endif // ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
+ 
+ void AuxiliaryProcessProxy::observeDunitCohort(const std::shared_ptr<DunitPrivateCohortLifecycle>& cohort, Wing::NativeIPC::Role role)
+@@ -364,6 +623,21 @@
+     m_dunitCohortRole = role;
+ }
+ 
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++bool AuxiliaryProcessProxy::completeDunitReplacementRetirement(DunitPrivateCohortLifecycle& lifecycle)
++{
++    RELEASE_ASSERT(isMainRunLoop());
++    auto observer = m_dunitCohortObservation.lock();
++    if (!m_dunitWasSelected || m_dunitCohortRole != Wing::NativeIPC::Role::Web || observer.get() != &lifecycle
++        || m_connection || !m_processLauncher || !m_processLauncher->confirmDunitSelectedReap())
++        return false;
++    // Keep sticky selected identity; old object cannot be selected again
++    // or fall back to ordinary launch. Its known owner is genuinely reaped.
++    m_dunitCohortObservation.reset();
++    return true;
++}
++#endif
++
+ void AuxiliaryProcessProxy::retireDunitCohortObservation(bool alreadyEnding)
+ {
+     if (auto cohort = m_dunitCohortObservation.lock()) {
+@@ -373,8 +647,8 @@
+         if (alreadyEnding) {
+             // Suppress only the ordinary cleanup re-entry of an actual
+             // selected EOF callback. Explicit termination is still failure.
+-            if (!cohort->isExpectedCleanup(m_dunitCohortRole))
+-                cohort->retire(m_dunitCohortRole);
++            if (!cohort->isExpectedCleanup(*this, m_dunitCohortRole))
++                cohort->retireMember(*this, m_dunitCohortRole);
+         } else
+             cohort->retire();
+     }
+@@ -399,7 +673,7 @@
+         dunitSupervisor = cohort->supervisor();
+         // Only record the ordinary selected proxy's actual launch attempt.
+         // Admission remains separate from this observation.
+-        dunitSelectedLaunchPrepared = cohort->guard().beginLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64());
++        dunitSelectedLaunchPrepared = cohort->recordLaunchAttempt(*this, m_dunitCohortRole, coreProcessIdentifier().toUInt64());
+         if (!dunitSelectedLaunchPrepared)
+             retireDunitCohortObservation(false);
+     }
+@@ -422,7 +696,7 @@
+     // An explicit termination is never the expected EOF cleanup, even
+     // if ordinary cleanup is reentrant. Preserve the actual-ending bit.
+     if (auto cohort = m_dunitCohortObservation.lock())
+-        cohort->retire(m_dunitCohortRole);
++        cohort->retireMember(*this, m_dunitCohortRole);
+ #endif
+     RELEASE_LOG(Process, "AuxiliaryProcessProxy::terminate: PID=%d", processID());
+ 
+@@ -641,7 +915,7 @@
+         // On refusal do not open the received endpoint or drain pending IPC.
+         if (!cohort || !launcher || launcher != m_processLauncher.get()
+             || !launcher->processID()
+-            || !cohort->guard().confirmLaunch(m_dunitCohortRole, coreProcessIdentifier().toUInt64())) {
++            || !cohort->recordLaunchConfirmed(*this, m_dunitCohortRole, coreProcessIdentifier().toUInt64())) {
+             retireDunitCohortObservation(false);
+             if (launcher && launcher == m_processLauncher.get())
+                 launcher->terminateProcess();
+@@ -766,7 +1040,7 @@
+ 
+     bool sendShutdown = canSendMessage();
+ #if OS(DUNIT)
+-    if (auto cohort = m_dunitCohortObservation.lock(); cohort && cohort->isExpectedCleanup(m_dunitCohortRole))
++    if (auto cohort = m_dunitCohortObservation.lock(); cohort && cohort->isExpectedCleanup(*this, m_dunitCohortRole))
+         sendShutdown = false; // the genuine selected message was sent before this EOF
+ #endif
+     if (sendShutdown)
+--- a/Source/WebKit/UIProcess/AuxiliaryProcessProxy.h
++++ b/Source/WebKit/UIProcess/AuxiliaryProcessProxy.h
+@@ -319,6 +319,10 @@
+ private:
+ #if OS(DUNIT)
+     friend class DunitPrivateProxySelection;
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    friend class DunitPrivateCohortLifecycle;
++    bool completeDunitReplacementRetirement(DunitPrivateCohortLifecycle&);
++#endif
+     // The weak observer owns no launch or IPC authority.
+     void observeDunitCohort(const std::shared_ptr<DunitPrivateCohortLifecycle>&, Wing::NativeIPC::Role);
+     std::weak_ptr<DunitPrivateCohortLifecycle> m_dunitCohortObservation;
+--- a/Source/WebKit/UIProcess/DunitPrivateCohort.h
++++ b/Source/WebKit/UIProcess/DunitPrivateCohort.h
+@@ -74,6 +74,20 @@
+         return true;
+     }
+ 
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    // The actual lifecycle owner alone calls after genuine new role data
++    // registration, navigation commit, local old cleanup and actual PID1
++    // old reap. Identity metadata only; no launch/endpoint authority.
++    [[nodiscard]] constexpr bool promoteReplacement(Identifier original, Identifier candidate, Identifier network)
++    {
++        if (state_ != State::Admitted || !matches(&web_, original) || !matches(&network_, network)
++            || !candidate || candidate == original || candidate == network)
++            return reject();
++        web_ = { candidate, Launch::Confirmed };
++        return true;
++    }
++#endif
++
+     // The owner handles all resources: close pending ends, retire both
+     // members using the existing child lifecycle and cancel pending replies.
+     // An instance can never be reopened after retirement.
+--- a/Source/WebKit/UIProcess/DunitPrivateCohortLauncher.h
++++ b/Source/WebKit/UIProcess/DunitPrivateCohortLauncher.h
+@@ -4,6 +4,7 @@
+ 
+ #include "DunitPrivateProxySelection.h"
+ #include <memory>
++#include <utility>
+ 
+ namespace WebKit {
+ 
+@@ -39,9 +40,49 @@
+             m_supervisor->retire();
+             return nullptr;
+         }
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        // In the opted-in replacement profile ordinary pool/page ownership
++        // retains the initial Web. The lifecycle explicitly retains it
++        // across the one actual transaction and releases it after real reap.
++        if (m_selection->m_state->hasReplacementProfile())
++            return std::exchange(m_selection->m_web, nullptr);
++        return m_selection->m_web;
++#else
+         return m_selection->m_web.ptr();
++#endif
+     }
+ 
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    bool hasReplacementProfile() const { return m_selection && m_selection->m_state->hasReplacementProfile(); }
++    [[nodiscard]] bool beginNavigationReplacement(WebProcessProxy& original, uint64_t navigation)
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++        return m_selection && m_selection->m_state->beginNavigationReplacement(original, navigation);
++    }
++    RefPtr<WebProcessProxy> createReplacement(WebProcessPool& pool, WebsiteDataStore& store, WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity, WebCore::CrossOriginMode mode)
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++        if (!m_selection)
++            return nullptr;
++        return m_selection->createReplacement(pool, store, lockdownMode, enhancedSecurity, mode);
++    }
++    bool isReplacementCandidate(WebProcessProxy& proxy, uint64_t navigation) const
++    {
++        return m_selection && m_selection->m_state->isReplacementCandidate(proxy, navigation);
++    }
++    void didCommitReplacement(WebProcessProxy& proxy, uint64_t navigation, bool oldPageWillClose)
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++        if (m_selection)
++            m_selection->m_state->didCommitReplacement(proxy, navigation, oldPageWillClose);
++    }
++    void cancelReplacement()
++    {
++        if (m_selection)
++            m_selection->m_state->retire();
++    }
++#endif
++
+ #if ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
+     [[nodiscard]] bool beginGracefulClose()
+     {
+--- a/Source/WebKit/UIProcess/DunitPrivateCohortLifecycle.h
++++ b/Source/WebKit/UIProcess/DunitPrivateCohortLifecycle.h
+@@ -34,12 +34,75 @@
+ 
+     bool matchesDataPair(WebProcessProxy& web, NetworkProcessProxy& network) const
+     {
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (isReplacementDataPair(web, network))
++            return true;
++#endif
+         return m_web.get() == &web && m_network.get() == &network;
+     }
+ 
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    bool hasReplacementProfile() const { return m_supervisor && m_supervisor->hasReplacementProfile(); }
++    bool beginNavigationReplacement(WebProcessProxy& original, uint64_t navigation);
++    bool attachReplacementProxy(WebProcessProxy&);
++    bool isReplacementCandidate(WebProcessProxy& web, uint64_t navigation) const
++    {
++        return m_candidate.get() == &web && m_replacementNavigation == navigation;
++    }
++    bool isReplacementDataPair(WebProcessProxy& web, NetworkProcessProxy& network) const
++    {
++        return m_replacementPhase == ReplacementPhase::DataRegistering && m_candidate.get() == &web && m_network.get() == &network;
++    }
++    WebProcessProxy* replacementOriginal() const { return m_web.get(); }
++    void didCommitReplacement(WebProcessProxy&, uint64_t navigation, bool oldPageWillClose);
++    WebProcessProxy* activeWeb() const { return m_web.get(); }
++#endif
++
++    bool recordLaunchAttempt(AuxiliaryProcessProxy& proxy, Wing::NativeIPC::Role role, uint64_t core)
++    {
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (RefPtr candidate = m_candidate.get(); candidate.get() == &proxy) {
++            if (role != Wing::NativeIPC::Role::Web || core != candidate->coreProcessIdentifier().toUInt64()
++                || m_replacementPhase != ReplacementPhase::ProxyPrepared)
++                return false;
++            m_replacementPhase = ReplacementPhase::Launching;
++            return true;
++        }
++#else
++        UNUSED_PARAM(proxy);
++#endif
++        return m_guard.beginLaunch(role, core);
++    }
++    bool recordLaunchConfirmed(AuxiliaryProcessProxy& proxy, Wing::NativeIPC::Role role, uint64_t core)
++    {
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (RefPtr candidate = m_candidate.get(); candidate.get() == &proxy) {
++            if (role != Wing::NativeIPC::Role::Web || core != candidate->coreProcessIdentifier().toUInt64()
++                || m_replacementPhase != ReplacementPhase::Launching)
++                return false;
++            m_replacementPhase = ReplacementPhase::LaunchConfirmed;
++            return true;
++        }
++#else
++        UNUSED_PARAM(proxy);
++#endif
++        return m_guard.confirmLaunch(role, core);
++    }
++
+     bool beginDataRegistration(WebProcessProxy& web, NetworkProcessProxy& network)
+     {
+         RELEASE_ASSERT(RunLoop::isMain());
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (m_candidate.get() == &web) {
++            if (m_replacementPhase != ReplacementPhase::LaunchConfirmed || m_network.get() != &network
++                || !web.hasConnection() || !network.hasConnection()) {
++                retire();
++                return false;
++            }
++            m_replacementPhase = ReplacementPhase::DataRegistering;
++            return true;
++        }
++#endif
+         if (m_dataRequested || !matchesDataPair(web, network)
+             || m_guard.state() != Wing::NativeIPC::State::Prepared
+             || !web.hasConnection() || !network.hasConnection()) {
+@@ -53,6 +116,19 @@
+     bool confirmDataRegistration(WebProcessProxy& web, NetworkProcessProxy& network, uint64_t networkCore)
+     {
+         RELEASE_ASSERT(RunLoop::isMain());
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (m_candidate.get() == &web) {
++            if (!isReplacementDataPair(web, network) || networkCore != network.coreProcessIdentifier().toUInt64()
++                || !web.hasConnection() || !network.hasConnection()
++                || !m_supervisor->confirmReplacementReady(web.coreProcessIdentifier().toUInt64())) {
++                retire();
++                return false;
++            }
++            m_replacementCandidateConnection = web.connection().uniqueID().toUInt64();
++            m_replacementPhase = ReplacementPhase::Ready;
++            return true;
++        }
++#endif
+         if (!m_dataRequested || !matchesDataPair(web, network)
+             || networkCore != network.coreProcessIdentifier().toUInt64()
+             || !web.hasConnection() || !network.hasConnection()
+@@ -67,18 +143,45 @@
+     [[nodiscard]] bool beginGracefulClose();
+     CloseResult pollGracefulClose();
+     [[nodiscard]] bool beginExpectedClose(AuxiliaryProcessProxy&, IPC::Connection&, Wing::NativeIPC::Role);
+-    void endExpectedClose(Wing::NativeIPC::Role);
++    void endExpectedClose(AuxiliaryProcessProxy&, Wing::NativeIPC::Role);
+     bool isExpectedCleanup(Wing::NativeIPC::Role role) const
+     {
+         return m_closePhase == ClosePhase::AwaitingReaps && closeMember(role).inCleanup;
+     }
+ 
++    bool isExpectedCleanup(AuxiliaryProcessProxy& proxy, Wing::NativeIPC::Role role) const
++    {
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (role == Wing::NativeIPC::Role::Web && m_web.get() == &proxy && m_replacementOriginalCleanup)
++            return m_replacementPhase == ReplacementPhase::AwaitingOriginal;
++#endif
++        auto* expected = role == Wing::NativeIPC::Role::Web ? static_cast<AuxiliaryProcessProxy*>(m_web.get()) : static_cast<AuxiliaryProcessProxy*>(m_network.get());
++        return expected == &proxy && isExpectedCleanup(role);
++    }
++
++    void retireMember(AuxiliaryProcessProxy& proxy, Wing::NativeIPC::Role role)
++    {
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (m_candidate.get() == &proxy && m_web.get() != &proxy) {
++            m_replacementCandidateEnding = true;
++            retire();
++            return;
++        }
++#else
++        UNUSED_PARAM(proxy);
++#endif
++        retire(role);
++    }
++
+     void retire(std::optional<Wing::NativeIPC::Role> alreadyEnding = std::nullopt)
+     {
+         RELEASE_ASSERT(RunLoop::isMain());
+         if (m_closePhase == ClosePhase::Complete)
+             return;
+         m_closePhase = ClosePhase::Failed;
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        m_replacementPhase = ReplacementPhase::Failed;
++#endif
+         m_guard.retire();
+         if (m_supervisor)
+             m_supervisor->retire();
+@@ -118,6 +221,14 @@
+     void finishRetirement()
+     {
+         RELEASE_ASSERT(RunLoop::isMain());
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (!m_replacementCandidateEnding) {
++            m_replacementCandidateEnding = true;
++            if (RefPtr candidate = m_candidate.get(); candidate && m_web.get() != candidate.get()
++                && candidate->state() != AuxiliaryProcessProxy::State::Terminated)
++                candidate->requestTermination(ProcessTerminationReason::RequestedByClient);
++        }
++#endif
+         // Take each member before its existing cleanup, and test the other
+         // only after it returns because cleanup may be reentrant.
+         if (m_retirement.take(Wing::NativeIPC::Role::Web)) {
+@@ -129,6 +240,10 @@
+             if (RefPtr network = m_network.get(); network && network->state() != AuxiliaryProcessProxy::State::Terminated)
+                 network->requestTermination();
+         }
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        m_originalShutdownScope = nullptr;
++        m_replacementOriginalOwner = nullptr;
++#endif
+     }
+ 
+     WeakPtr<WebProcessProxy> m_web;
+@@ -141,6 +256,31 @@
+     MonotonicTime m_closeDeadline;
+     ClosingMember m_closingMembers[2];
+     bool m_actualReapsConfirmed { false };
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    enum class ReplacementPhase : uint8_t { Idle, PreparingProxy, ProxyPrepared, Launching, LaunchConfirmed, DataRegistering, Ready, Committed, WaitingCommit, PreparingOriginal, AwaitingOriginal, ConfirmingNetwork, Complete, Failed };
++    ReplacementPhase m_replacementPhase { ReplacementPhase::Idle };
++    WeakPtr<WebProcessProxy> m_candidate;
++    RefPtr<WebProcessProxy> m_replacementOriginalOwner;
++    WebProcessProxy::ShutdownPreventingScopeCounter::Token m_originalShutdownScope;
++    uint64_t m_replacementNavigation { 0 };
++    MonotonicTime m_replacementDeadline;
++    bool m_replacementCandidateEnding { false };
++    bool m_replacementOriginalCleanup { false };
++    bool m_replacementOriginalCleanupComplete { false };
++    bool m_replacementOwnerReapConfirmed { false };
++    bool m_replacementWebPrepared { false };
++    bool m_replacementNetworkPrepared { false };
++    bool m_replacementNetworkQueryPending { false };
++    bool m_replacementAdvanceScheduled { false };
++    uint64_t m_replacementCandidateConnection { 0 };
++    uint64_t m_replacementOriginalConnection { 0 };
++    uint64_t m_replacementNetworkConnection { 0 };
++    void advanceReplacement();
++    void didPrepareReplacementOriginal(Wing::NativeIPC::Role, bool);
++    void didConfirmReplacementNetwork(bool ready, bool pending);
++    bool replacementConnectionsValid(bool includeOriginal) const;
++    void scheduleReplacementAdvance();
++#endif
+ };
+ 
+ } // namespace WebKit
+--- a/Source/WebKit/UIProcess/DunitPrivateProxySelection.h
++++ b/Source/WebKit/UIProcess/DunitPrivateProxySelection.h
+@@ -5,6 +5,9 @@
+ #include "DunitPrivateCohortLifecycle.h"
+ #include "NetworkProcessProxy.h"
+ #include "WebProcessProxy.h"
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++#include "WebProcessPool.h" // actual inline processPool() identity
++#endif
+ #include "WebsiteDataStore.h"
+ #include <memory>
+ #include <wtf/RunLoop.h>
+@@ -92,18 +95,50 @@
+     }
+ 
+ 
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    RefPtr<WebProcessProxy> createReplacement(WebProcessPool& pool, WebsiteDataStore& store, WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity, WebCore::CrossOriginMode mode)
++    {
++        RELEASE_ASSERT(RunLoop::isMain());
++        RefPtr original = m_state->activeWeb();
++        if (&store != m_store.ptr() || store.isPersistent() || store.ignoreTLSErrors()
++            || !original || &pool != &original->processPool() || store.networkProcessIfExists() != m_network.ptr()) {
++            m_state->retire();
++            return nullptr;
++        }
++        auto candidate = WebProcessProxy::createUnlaunchedForNativeCohort(pool, store, lockdownMode, enhancedSecurity, mode);
++        if (candidate->websiteDataStore() != m_store.ptr() || candidate->processID()
++            || candidate->state() != AuxiliaryProcessProxy::State::Terminated || !m_state->attachReplacementProxy(candidate.get())) {
++            m_state->retire();
++            return nullptr;
++        }
++        candidate->observeDunitCohort(m_state, Wing::NativeIPC::Role::Web);
++        candidate->launchSelectedWebProcess();
++        return candidate.ptr();
++    }
++#endif
++
+     DunitPrivateProxySelection(WebProcessPool& pool, WebsiteDataStore& store,
+         WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity,
+         WebCore::CrossOriginMode mode, std::shared_ptr<Wing::NativeIPC::DunitPrivateSupervisorClient> supervisor)
+         : m_store(store)
+         , m_web(WebProcessProxy::createUnlaunchedForNativeCohort(pool, store, lockdownMode, enhancedSecurity, mode))
+         , m_network(NetworkProcessProxy::createUnlaunchedForNativeCohort())
+-        , m_state(std::make_shared<DunitPrivateCohortLifecycle>(m_web.get(), m_network.get(), WTF::move(supervisor)))
++        , m_state(std::make_shared<DunitPrivateCohortLifecycle>(
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++            *m_web,
++#else
++            m_web.get(),
++#endif
++            m_network.get(), WTF::move(supervisor)))
+     {
+     }
+ 
+     Ref<WebsiteDataStore> m_store;
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    RefPtr<WebProcessProxy> m_web;
++#else
+     Ref<WebProcessProxy> m_web;
++#endif
+     Ref<NetworkProcessProxy> m_network;
+     std::shared_ptr<DunitPrivateCohortLifecycle> m_state;
+     bool m_launchInvoked { false };
+--- a/Source/WebKit/UIProcess/DunitPrivateSupervisorClient.h
++++ b/Source/WebKit/UIProcess/DunitPrivateSupervisorClient.h
+@@ -33,15 +33,32 @@
+     // Only the explicit, trusted supervised UI entrypoint may call this
+     // once, before creating WebKit processes. Type is not authentication:
+     // provenance is the sealed PID1 launch and its explicit initial Dup.
+-    [[nodiscard]] bool adoptInitialEndpoints()
++    [[nodiscard]] bool adoptInitialEndpoints(
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        bool reserveReplacement = false
++#endif
++    )
+     {
+         if (m_state != State::Fresh)
+             return reject();
+         m_control = WING_SUPERVISOR_FD;
+         m_members[0].endpoint = WING_UI_WEB_FD;
+         m_members[1].endpoint = WING_UI_NETWORK_FD;
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (reserveReplacement) {
++            m_dormantReplacementEndpoint = WING_UI_DORMANT_REPLACEMENT_FD;
++            m_replacementPhase = ReplacementPhase::Reserved;
++        }
++#endif
+         if (!localPacket(m_control) || !localPacket(m_members[0].endpoint) || !localPacket(m_members[1].endpoint))
+             return reject();
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        // Only the distinct, explicitly opted-in sealed startup can own this
++        // extra peer. It remains dormant; no launch/transfer is permitted by
++        // the initial two-member selection or generic API.
++        if (reserveReplacement && !localPacket(m_dormantReplacementEndpoint))
++            return reject();
++#endif
+         m_state = State::Inherited;
+         return true;
+     }
+@@ -69,8 +86,86 @@
+         return true;
+     }
+ 
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    bool hasReplacementProfile() const { return m_replacementPhase != ReplacementPhase::None; }
++    bool replacementAvailable() const
++    {
++        return m_replacementPhase == ReplacementPhase::Reserved && m_state == State::Started
++            && m_members[0].taken && m_members[1].taken && m_dormantReplacementEndpoint >= 0;
++    }
++
++    // Called only for the actual unlaunched replacement proxy created by
++    // the selected UI's upstream navigation path. One fixed reserve, never
++    // a generic role or process factory. Core values are consistency data.
++    [[nodiscard]] bool prepareReplacement(uint64_t candidateCore)
++    {
++        if (!replacementAvailable() || !candidateCore || candidateCore >= UINT64_MAX - 1
++            || candidateCore == m_members[0].core || candidateCore == m_members[1].core)
++            return reject();
++        m_replacementCore = candidateCore;
++        m_replacementPhase = ReplacementPhase::Prepared;
++        return true;
++    }
++
++    [[nodiscard]] bool confirmReplacementReady(uint64_t candidateCore)
++    {
++        // Actual replacement Web launch + genuine same-Network connection
++        // registration must already be confirmed by the owning proxy path.
++        if (m_replacementPhase != ReplacementPhase::CandidateStarted || candidateCore != m_replacementCore
++            || !sendReplacement(WING_REPLACEMENT_READY))
++            return reject();
++        m_replacementPhase = ReplacementPhase::Ready;
++        return true;
++    }
++
++    [[nodiscard]] bool commitReplacement(uint64_t candidateCore)
++    {
++        // Actual upstream navigation commit, never a renderer-originated
++        // arbitrary launch request. Wait for CommitAccepted before old close.
++        if (m_replacementPhase != ReplacementPhase::Ready || candidateCore != m_replacementCore
++            || !sendReplacement(WING_REPLACEMENT_COMMIT))
++            return reject();
++        m_replacementPhase = ReplacementPhase::WaitingCommit;
++        return true;
++    }
++
++    Result pollReplacementCommit()
++    {
++        if (m_replacementPhase != ReplacementPhase::WaitingCommit)
++            return failReplacement();
++        auto result = receiveReplacement(WING_REPLACEMENT_COMMIT_ACCEPTED, false);
++        if (result == Result::Ready)
++            m_replacementPhase = ReplacementPhase::WaitingOriginalReap;
++        return result;
++    }
++
++    Result pollReplacementReap()
++    {
++        if (m_replacementPhase != ReplacementPhase::WaitingOriginalReap)
++            return failReplacement();
++        auto result = receiveReplacement(WING_REPLACEMENT_ORIGINAL_REAPED, false);
++        if (result == Result::Ready) {
++            // PID1 has actually reaped the original child normally. No
++            // locally guessed PID or recycled original data peer. The exact
++            // genuine candidate connection is already owned by WebKit.
++            m_members[0].core = m_replacementCore;
++            m_members[0].pid = m_replacementPID;
++            m_replacementPhase = ReplacementPhase::Complete;
++        }
++        return result;
++    }
++#endif
++
+     [[nodiscard]] bool begin(Role role, uint64_t core)
+     {
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (role == Role::Web && core == m_replacementCore && m_replacementPhase == ReplacementPhase::Prepared) {
++            if (!sendReplacement(WING_REPLACEMENT_BEGIN))
++                return reject();
++            m_replacementPhase = ReplacementPhase::WaitingStarted;
++            return true;
++        }
++#endif
+         auto* member = select(role);
+         if (m_state != State::Prepared || !member || core != member->core || member->begun)
+             return reject();
+@@ -94,6 +189,18 @@
+     Result take(Role role, uint64_t core, Launch& launch)
+     {
+         launch = {};
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (role == Role::Web && core == m_replacementCore && m_replacementPhase == ReplacementPhase::WaitingStarted) {
++            auto result = receiveReplacement(WING_REPLACEMENT_STARTED, true);
++            if (result == Result::Ready) {
++                m_replacementPhase = ReplacementPhase::CandidateStarted;
++                launch.pid = m_replacementPID;
++                launch.endpoint = m_dormantReplacementEndpoint;
++                m_dormantReplacementEndpoint = -1;
++            }
++            return result;
++        }
++#endif
+         auto* member = select(role);
+         if (!member || core != member->core || !member->begun || member->taken
+             || (m_state != State::Prepared && m_state != State::Waiting && m_state != State::Started)) {
+@@ -139,6 +246,11 @@
+     {
+         if (m_state != State::Started || !m_members[0].taken || !m_members[1].taken)
+             return reject();
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        if (m_replacementPhase != ReplacementPhase::None && m_replacementPhase != ReplacementPhase::Reserved
++            && m_replacementPhase != ReplacementPhase::Complete)
++            return reject();
++#endif
+         std::array<uint8_t, packetSize> packet { WING_COHORT_MAGIC[0], WING_COHORT_MAGIC[1], WING_COHORT_MAGIC[2], WING_COHORT_MAGIC[3], WING_COHORT_VERSION, 0, WING_COHORT_GRACEFUL_RETIRE, 0 };
+         store64<WING_COHORT_WEB_CORE_OFFSET>(packet, m_members[0].core);
+         store64<WING_COHORT_NET_CORE_OFFSET>(packet, m_members[1].core);
+@@ -200,6 +312,11 @@
+         closeEndpoint(m_control);
+         closeEndpoint(m_members[0].endpoint);
+         closeEndpoint(m_members[1].endpoint);
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        closeEndpoint(m_dormantReplacementEndpoint);
++        if (m_replacementPhase != ReplacementPhase::Complete)
++            m_replacementPhase = ReplacementPhase::Failed;
++#endif
+     }
+ 
+ private:
+@@ -261,6 +378,59 @@
+         return value;
+     }
+ 
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    enum class ReplacementPhase : uint8_t { None, Reserved, Prepared, WaitingStarted, CandidateStarted, Ready, WaitingCommit, WaitingOriginalReap, Complete, Failed };
++    bool sendReplacement(uint8_t op)
++    {
++        std::array<uint8_t, packetSize> packet { WING_REPLACEMENT_MAGIC[0], WING_REPLACEMENT_MAGIC[1], WING_REPLACEMENT_MAGIC[2], WING_REPLACEMENT_MAGIC[3], WING_REPLACEMENT_VERSION, 0, op, 0 };
++        store64<WING_REPLACEMENT_ORIGINAL_OFFSET>(packet, m_members[0].core);
++        store64<WING_REPLACEMENT_NETWORK_OFFSET>(packet, m_members[1].core);
++        store64<WING_REPLACEMENT_CANDIDATE_OFFSET>(packet, m_replacementCore);
++        return send(m_control, packet.data(), packet.size(), MSG_DONTWAIT | MSG_NOSIGNAL) == packetSize;
++    }
++    Result failReplacement()
++    {
++        retire();
++        return Result::Failed;
++    }
++    Result receiveReplacement(uint8_t expectedOp, bool starting)
++    {
++        if (m_state != State::Started || m_control < 0)
++            return failReplacement();
++        std::array<uint8_t, packetSize + 1> packet;
++        auto n = recv(m_control, packet.data(), packet.size(), MSG_DONTWAIT);
++        if (n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR))
++            return Result::Pending;
++        if (n != packetSize || packet[0] != WING_REPLACEMENT_MAGIC[0] || packet[1] != WING_REPLACEMENT_MAGIC[1]
++            || packet[2] != WING_REPLACEMENT_MAGIC[2] || packet[3] != WING_REPLACEMENT_MAGIC[3]
++            || packet[4] != WING_REPLACEMENT_VERSION || packet[5] || packet[6] != expectedOp || packet[7]
++            || load64<WING_REPLACEMENT_ORIGINAL_OFFSET>(packet) != m_members[0].core
++            || load64<WING_REPLACEMENT_NETWORK_OFFSET>(packet) != m_members[1].core
++            || load64<WING_REPLACEMENT_CANDIDATE_OFFSET>(packet) != m_replacementCore
++            || load32<WING_REPLACEMENT_RESERVED_OFFSET>(packet))
++            return failReplacement();
++        auto pid = load32<WING_REPLACEMENT_PID_OFFSET>(packet);
++        if (pid <= 1 || pid > INT_MAX || pid == static_cast<uint32_t>(m_members[0].pid)
++            || pid == static_cast<uint32_t>(m_members[1].pid)
++            || (!starting && pid != static_cast<uint32_t>(m_replacementPID)))
++            return failReplacement();
++        // The owner will not emit the next receipt before the actual UI
++        // advances the transaction. No extra queued packet is admissible.
++        for (unsigned attempt = 0; attempt < 8; ++attempt) {
++            n = recv(m_control, packet.data(), packet.size(), MSG_DONTWAIT);
++            if (n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
++                if (starting)
++                    m_replacementPID = static_cast<pid_t>(pid);
++                return Result::Ready;
++            }
++            if (n < 0 && errno == EINTR)
++                continue;
++            return failReplacement();
++        }
++        return failReplacement();
++    }
++#endif
++
+     bool matchesOriginal(const std::array<uint8_t, packetSize + 1>& packet) const
+     {
+         return packet[0] == WING_COHORT_MAGIC[0] && packet[1] == WING_COHORT_MAGIC[1]
+@@ -279,6 +449,11 @@
+         closeEndpoint(m_control);
+         closeEndpoint(m_members[0].endpoint);
+         closeEndpoint(m_members[1].endpoint);
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        closeEndpoint(m_dormantReplacementEndpoint);
++        if (m_replacementPhase != ReplacementPhase::Complete)
++            m_replacementPhase = ReplacementPhase::Failed;
++#endif
+         return CloseResult::Failed;
+     }
+ 
+@@ -321,6 +496,12 @@
+     State m_state { State::Fresh };
+     int m_control { -1 };
+     Member m_members[2];
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    int m_dormantReplacementEndpoint { -1 };
++    uint64_t m_replacementCore { 0 };
++    pid_t m_replacementPID { 0 };
++    ReplacementPhase m_replacementPhase { ReplacementPhase::None };
++#endif
+ };
+ 
+ } // namespace Wing::NativeIPC
+--- a/Source/WebKit/UIProcess/DunitPrivateSupervisorProtocol.h
++++ b/Source/WebKit/UIProcess/DunitPrivateSupervisorProtocol.h
+@@ -8,6 +8,25 @@
+ #define WING_UI_NETWORK_FD 22
+ #define WING_CHILD_UI_FD 20
+ #define WING_CHILD_DATA_FD 21
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++#define WING_REPLACEMENT_ARG "--dunit-private-wing-replacement"
++#define WING_UI_DORMANT_REPLACEMENT_FD 23
++#define WING_NETWORK_DORMANT_REPLACEMENT_FD 22
++/* Separate fixed one-slot owner transaction; not a new public ABI. */
++#define WING_REPLACEMENT_MAGIC "WNR1"
++#define WING_REPLACEMENT_VERSION 1
++#define WING_REPLACEMENT_BEGIN 1
++#define WING_REPLACEMENT_STARTED 2
++#define WING_REPLACEMENT_READY 3
++#define WING_REPLACEMENT_COMMIT 4
++#define WING_REPLACEMENT_COMMIT_ACCEPTED 5
++#define WING_REPLACEMENT_ORIGINAL_REAPED 6
++#define WING_REPLACEMENT_ORIGINAL_OFFSET 8
++#define WING_REPLACEMENT_NETWORK_OFFSET 16
++#define WING_REPLACEMENT_CANDIDATE_OFFSET 24
++#define WING_REPLACEMENT_PID_OFFSET 32
++#define WING_REPLACEMENT_RESERVED_OFFSET 36
++#endif
+ #define WING_COHORT_PACKET_BYTES 40
+ #define WING_COHORT_MAGIC "WNGC"
+ #define WING_COHORT_VERSION 1
+--- a/Source/WebKit/UIProcess/Launcher/ProcessLauncher.h
++++ b/Source/WebKit/UIProcess/Launcher/ProcessLauncher.h
+@@ -210,6 +210,11 @@
+     void cancelDunitSelectedChild();
+     void finishDunitSelectedLaunch(MonotonicTime deadline);
+     bool m_dunitSelectedLaunchCancelled { false };
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    friend class AuxiliaryProcessProxy;
++    bool confirmDunitSelectedReap();
++    bool m_dunitSelectedReapConfirmed { false };
++#endif
+ #endif
+ 
+     const LaunchOptions m_launchOptions;
+--- a/Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp
++++ b/Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp
+@@ -390,10 +390,30 @@
+     }
+ }
+ 
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++bool ProcessLauncher::confirmDunitSelectedReap()
++{
++    RELEASE_ASSERT(RunLoop::isMain());
++    if (!m_launchOptions.dunitSelectedPrivateCohort || m_isLaunching || !m_processID
++        || m_dunitSelectedLaunchCancelled || m_dunitSelectedReapConfirmed)
++        return false;
++    // Only the owning proxy calls after actual PID1 clean old wait and
++    // exact local cleanup. Later destruction of this reaped launcher must
++    // not cancel the still-live same-network replacement's owner.
++    m_dunitSelectedReapConfirmed = true;
++    m_processID = 0;
++    return true;
++}
++#endif
++
+ void ProcessLauncher::cancelDunitSelectedChild()
+ {
+     RELEASE_ASSERT(RunLoop::isMain());
+     m_dunitSelectedLaunchCancelled = true;
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    if (m_dunitSelectedReapConfirmed)
++        return;
++#endif
+     if (m_launchOptions.dunitSupervisor)
+         m_launchOptions.dunitSupervisor->retire();
+     m_processID = 0;
+--- a/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/Network/NetworkProcessProxy.cpp
+@@ -421,7 +421,16 @@
+     }
+     startResponsivenessTimer(UseLazyStop::No);
+     auto parameters = connectionParametersForWebProcess(webProcessProxy);
+-    sendWithAsyncReply(Messages::NetworkProcess::CreateDunitPrivateNetworkConnection { webProcessProxy.coreProcessIdentifier(), webProcessProxy.sessionID(), parameters }, [weakThis = WeakPtr { *this }, cohort = WTF::move(cohort), reply = WTF::move(reply)](bool ready, uint64_t networkCore, WebCore::HTTPCookieAcceptPolicy policy) mutable {
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    bool isReplacement = cohort->isReplacementDataPair(webProcessProxy, *this);
++    RefPtr original = isReplacement ? cohort->replacementOriginal() : nullptr;
++    if (isReplacement && !original) {
++        stopResponsivenessTimer();
++        cohort->retire();
++        return reply(false, 0, WebCore::HTTPCookieAcceptPolicy::Never);
++    }
++#endif
++    auto completion = [weakThis = WeakPtr { *this }, cohort = WTF::move(cohort), reply = WTF::move(reply)](bool ready, uint64_t networkCore, WebCore::HTTPCookieAcceptPolicy policy) mutable {
+         RefPtr process = weakThis.get();
+         if (process)
+             process->stopResponsivenessTimer();
+@@ -430,7 +439,14 @@
+             return reply(false, 0, WebCore::HTTPCookieAcceptPolicy::Never);
+         }
+         reply(true, networkCore, policy);
+-    }, 0, IPC::SendOption::DispatchMessageEvenWhenWaitingForSyncReply);
++    };
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    if (original) {
++        sendWithAsyncReply(Messages::NetworkProcess::CreateDunitReplacementNetworkConnection { original->coreProcessIdentifier(), webProcessProxy.coreProcessIdentifier(), webProcessProxy.sessionID(), parameters }, WTF::move(completion), 0, IPC::SendOption::DispatchMessageEvenWhenWaitingForSyncReply);
++        return;
++    }
++#endif
++    sendWithAsyncReply(Messages::NetworkProcess::CreateDunitPrivateNetworkConnection { webProcessProxy.coreProcessIdentifier(), webProcessProxy.sessionID(), parameters }, WTF::move(completion), 0, IPC::SendOption::DispatchMessageEvenWhenWaitingForSyncReply);
+ }
+ #endif
+ 
+@@ -579,7 +595,7 @@
+ {
+ #if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
+     if (auto cohort = dunitCohortObservation(); cohort && cohort->beginExpectedClose(*this, connection, Wing::NativeIPC::Role::Network)) {
+-        auto cleanup = WTF::makeScopeExit([cohort] { cohort->endExpectedClose(Wing::NativeIPC::Role::Network); });
++        auto cleanup = WTF::makeScopeExit([cohort, protectedThis = Ref { *this }] { cohort->endExpectedClose(protectedThis.get(), Wing::NativeIPC::Role::Network); });
+         shutDownProcess();
+         networkProcessDidTerminate(ProcessTerminationReason::RequestedByClient);
+         return;
+--- a/Source/WebKit/UIProcess/WebPageProxy.cpp
++++ b/Source/WebKit/UIProcess/WebPageProxy.cpp
+@@ -26,6 +26,9 @@
+ 
+ #include "config.h"
+ #include "WebPageProxy.h"
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++#include "DunitPrivateCohortLauncher.h"
++#endif
+ 
+ #include "APIArray.h"
+ #include "APIAttachment.h"
+@@ -6262,6 +6265,12 @@
+     ASSERT(m_provisionalPage);
+     RefPtr provisionalPage = std::exchange(m_provisionalPage, nullptr);
+     WEBPAGEPROXY_RELEASE_LOG(Loading, "commitProvisionalPage: newPID=%i", provisionalPage->process().processID());
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    auto replacementLauncher = m_configuration->dunitPrivateCohort().lock();
++    auto replacementNavigation = provisionalPage->navigationID().toUInt64();
++    if (replacementLauncher && !replacementLauncher->isReplacementCandidate(provisionalPage->process(), replacementNavigation))
++        replacementLauncher.reset();
++#endif
+ 
+     RefPtr mainFrameInPreviousProcess = m_mainFrame;
+     Ref preferences = m_preferences;
+@@ -6322,7 +6331,8 @@
+         m_mainFrameWebsitePolicies = mainFrameWebsitePolicies->copy();
+ 
+     // There is no way we'll be able to return to the page in the previous page so close it.
+-    if (!didSuspendPreviousPage && shouldClosePreviousPage(*provisionalPage))
++    bool oldPageWillClose = !didSuspendPreviousPage && shouldClosePreviousPage(*provisionalPage);
++    if (oldPageWillClose)
+         protect(legacyMainFrameProcess())->sendPageCloseMessage(identifier(), webPageIDInMainFrameProcess());
+ 
+ #if ENABLE(MODEL_ELEMENT_IMMERSIVE)
+@@ -6337,6 +6347,14 @@
+     didCommitLoadForFrame(connection, frameID, WTF::move(frameInfo), WTF::move(request), navigationID, WTF::move(mimeType), frameHasCustomContentProvider, frameLoadType, hasCertificateInfo, usedLegacyTLS, privateRelayed, WTF::move(proxyName), source, containsPluginDocument, hasInsecureContent, mouseEventPolicy, WTF::move(documentSecurityPolicy), WTF::move(cspOriginsThatUpgradeInsecureNavigations), userData, restoredFromBackForwardCache, WTF::move(redirectReplaceFrameState));
+ 
+     m_inspectorController->didCommitProvisionalPage(oldMainFrameID, oldProcessID, oldWebPageID, m_webPageID);
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    if (replacementLauncher) {
++        if (navigationID && navigationID->toUInt64() == replacementNavigation)
++            replacementLauncher->didCommitReplacement(legacyMainFrameProcess(), replacementNavigation, oldPageWillClose);
++        else
++            replacementLauncher->cancelReplacement();
++    }
++#endif
+ }
+ 
+ bool WebPageProxy::shouldClosePreviousPage(const ProvisionalPageProxy& provisionalPage)
+@@ -10545,6 +10563,16 @@
+     if (!navigation)
+         return completionHandler(std::nullopt);
+ 
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    auto replacementLauncher = m_configuration->dunitPrivateCohort().lock();
++    if (replacementLauncher && replacementLauncher->hasReplacementProfile()) {
++        RefPtr priorProvisional = m_provisionalPage;
++        auto& original = priorProvisional ? priorProvisional->process() : legacyMainFrameProcess();
++        if (!replacementLauncher->beginNavigationReplacement(original, navigationID.toUInt64()))
++            return completionHandler(std::nullopt);
++    } else
++        replacementLauncher.reset();
++#endif
+     m_openedMainFrameName = { };
+     setBrowsingContextGroup(BrowsingContextGroup::create());
+ 
+@@ -10555,10 +10583,27 @@
+     Ref processForNavigation = [&]() -> Ref<WebProcessProxy> {
+         if (browsingContextGroupSwitchDecision == BrowsingContextGroupSwitchDecision::NewIsolatedGroup) {
+             auto enableWebAssemblyDebugger = protect(m_configuration->preferences())->webAssemblyDebuggerEnabled() ? WebProcessProxy::EnableWebAssemblyDebugger::Yes : WebProcessProxy::EnableWebAssemblyDebugger::No;
+-            return protect(m_configuration->processPool())->createNewWebProcess(protect(websiteDataStore()).ptr(), lockdownMode, enhancedSecurity, enableWebAssemblyDebugger, WebProcessProxy::IsPrewarmed::No, CrossOriginMode::Isolated, WebKit::jscOptionsForWebProcess(protect(m_configuration->preferences())->store(), lockdownMode == WebProcessProxy::LockdownMode::Enabled));
++            return protect(m_configuration->processPool())->createNewWebProcess(protect(websiteDataStore()).ptr(), lockdownMode, enhancedSecurity, enableWebAssemblyDebugger, WebProcessProxy::IsPrewarmed::No, CrossOriginMode::Isolated, WebKit::jscOptionsForWebProcess(protect(m_configuration->preferences())->store(), lockdownMode == WebProcessProxy::LockdownMode::Enabled)
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++                , replacementLauncher.get()
++#endif
++            );
+         }
+-        return protect(m_configuration->processPool())->processForSite(protect(websiteDataStore()), WebProcessProxy::IsolatedProcessType::MainFrame, responseSite, responseSite, { }, lockdownMode, enhancedSecurity, m_configuration, WebCore::ProcessSwapDisposition::COOP);
++        return protect(m_configuration->processPool())->processForSite(protect(websiteDataStore()), WebProcessProxy::IsolatedProcessType::MainFrame, responseSite, responseSite, { }, lockdownMode, enhancedSecurity, m_configuration, WebCore::ProcessSwapDisposition::COOP
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++            , replacementLauncher.get()
++#endif
++        );
+     }();
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    // Never force upstream to reuse the original to fit this one-slot
++    // profile. If its normal selection did not choose our genuine new
++    // selected proxy, fail closed without abandoning COOP isolation.
++    if (replacementLauncher && !replacementLauncher->isReplacementCandidate(processForNavigation.get(), navigationID.toUInt64())) {
++        replacementLauncher->cancelReplacement();
++        return completionHandler(std::nullopt);
++    }
++#endif
+ 
+     performProcessSwapForNavigationResponse(*navigation, m_browsingContextGroup.copyRef(), WTF::move(processForNavigation), WebCore::ProcessSwapDisposition::COOP, existingNetworkResourceLoadIdentifierToResume, WTF::move(completionHandler));
+ }
+--- a/Source/WebKit/UIProcess/WebProcessPool.cpp
++++ b/Source/WebKit/UIProcess/WebProcessPool.cpp
+@@ -838,9 +838,25 @@
+     platformResolvePathsForSandboxExtensions();
+ }
+ 
+-Ref<WebProcessProxy> WebProcessPool::createNewWebProcess(WebsiteDataStore* websiteDataStore, WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity, WebProcessProxy::EnableWebAssemblyDebugger enableWebAssemblyDebugger, WebProcessProxy::IsPrewarmed isPrewarmed, CrossOriginMode crossOriginMode, JSCOptionsForWebProcess jscOptions)
+-{
++Ref<WebProcessProxy> WebProcessPool::createNewWebProcess(WebsiteDataStore* websiteDataStore, WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity, WebProcessProxy::EnableWebAssemblyDebugger enableWebAssemblyDebugger, WebProcessProxy::IsPrewarmed isPrewarmed, CrossOriginMode crossOriginMode, JSCOptionsForWebProcess jscOptions
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    , DunitPrivateCohortLauncher* replacementLauncher
++#endif
++)
++{
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    auto processProxy = [&]() -> Ref<WebProcessProxy> {
++        if (replacementLauncher) {
++            RELEASE_ASSERT(websiteDataStore && isPrewarmed == WebProcessProxy::IsPrewarmed::No);
++            auto candidate = replacementLauncher->createReplacement(*this, *websiteDataStore, lockdownMode, enhancedSecurity, crossOriginMode);
++            RELEASE_ASSERT_WITH_MESSAGE(candidate, "Dunit fixed selected replacement creation refused");
++            return candidate.releaseNonNull();
++        }
++        return WebProcessProxy::create(*this, websiteDataStore, lockdownMode, enhancedSecurity, isPrewarmed, crossOriginMode, WebProcessProxy::ShouldLaunchProcess::Yes);
++    }();
++#else
+     auto processProxy = WebProcessProxy::create(*this, websiteDataStore, lockdownMode, enhancedSecurity, isPrewarmed, crossOriginMode, WebProcessProxy::ShouldLaunchProcess::Yes);
++#endif
+     initializeNewWebProcess(processProxy, websiteDataStore, isPrewarmed, enableWebAssemblyDebugger, jscOptions);
+     m_processes.append(processProxy.copyRef());
+ 
+@@ -1302,7 +1318,11 @@
+ #endif
+ }
+ 
+-Ref<WebProcessProxy> WebProcessPool::processForSite(WebsiteDataStore& websiteDataStore, WebProcessProxy::IsolatedProcessType isolatedProcessType, const std::optional<Site>& site, const std::optional<Site>& mainFrameSite, const HashSet<RegistrableDomain>& isolatedDomains, WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity, const API::PageConfiguration& pageConfiguration, ProcessSwapDisposition processSwapDisposition)
++Ref<WebProcessProxy> WebProcessPool::processForSite(WebsiteDataStore& websiteDataStore, WebProcessProxy::IsolatedProcessType isolatedProcessType, const std::optional<Site>& site, const std::optional<Site>& mainFrameSite, const HashSet<RegistrableDomain>& isolatedDomains, WebProcessProxy::LockdownMode lockdownMode, EnhancedSecurity enhancedSecurity, const API::PageConfiguration& pageConfiguration, ProcessSwapDisposition processSwapDisposition
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    , DunitPrivateCohortLauncher* replacementLauncher
++#endif
++)
+ {
+     if (isolatedProcessType == WebProcessProxy::IsolatedProcessType::Shared) {
+         ASSERT(mainFrameSite);
+@@ -1362,7 +1382,11 @@
+         }
+     }
+     auto enableWebAssemblyDebugger = protect(pageConfiguration.preferences())->webAssemblyDebuggerEnabled() ? WebProcessProxy::EnableWebAssemblyDebugger::Yes : WebProcessProxy::EnableWebAssemblyDebugger::No;
+-    Ref process = createNewWebProcess(&websiteDataStore, lockdownMode, enhancedSecurity, enableWebAssemblyDebugger, WebProcessProxy::IsPrewarmed::No, CrossOriginMode::Shared, WebKit::jscOptionsForWebProcess(pageConfiguration.preferences().store(), lockdownMode == WebProcessProxy::LockdownMode::Enabled));
++    Ref process = createNewWebProcess(&websiteDataStore, lockdownMode, enhancedSecurity, enableWebAssemblyDebugger, WebProcessProxy::IsPrewarmed::No, CrossOriginMode::Shared, WebKit::jscOptionsForWebProcess(pageConfiguration.preferences().store(), lockdownMode == WebProcessProxy::LockdownMode::Enabled)
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        , replacementLauncher
++#endif
++    );
+     process->setIsolatedProcessType(isolatedProcessType, mainFrameSite);
+     if (processSwapDisposition == ProcessSwapDisposition::COOP)
+         process->setIneligbleForWebProcessCache();
+--- a/Source/WebKit/UIProcess/WebProcessPool.h
++++ b/Source/WebKit/UIProcess/WebProcessPool.h
+@@ -149,6 +149,10 @@
+ enum class CallDownloadDidStart : bool;
+ enum class ProcessSwapRequestedByClient : bool;
+ 
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++class DunitPrivateCohortLauncher;
++#endif
++
+ class WebProcessPool final
+     : public API::ObjectImpl<API::Object::Type::ProcessPool>
+     , public IPC::MessageReceiver
+@@ -331,7 +335,11 @@
+     void reportWebContentCPUTime(Seconds cpuTime, uint64_t activityState);
+ 
+     Ref<WebProcessProxy> processForSite(WebsiteDataStore&, WebProcessProxy::IsolatedProcessType, const std::optional<WebCore::Site>&, const std::optional<WebCore::Site>& mainFrameSite, const HashSet<WebCore::RegistrableDomain>& isolatedDomains,
+-        WebProcessProxy::LockdownMode, EnhancedSecurity, const API::PageConfiguration&, WebCore::ProcessSwapDisposition); // Will return an existing one if limit is met or due to caching.
++        WebProcessProxy::LockdownMode, EnhancedSecurity, const API::PageConfiguration&, WebCore::ProcessSwapDisposition
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        , DunitPrivateCohortLauncher* = nullptr
++#endif
++    ); // Will return an existing one if limit is met or due to caching.
+ 
+     void prewarmProcess(WebsiteDataStore* = nullptr);
+ 
+@@ -555,7 +563,11 @@
+     static void platformInitializeNetworkProcess(NetworkProcessCreationParameters&);
+     static Vector<String> urlSchemesWithCustomProtocolHandlers();
+ 
+-    Ref<WebProcessProxy> createNewWebProcess(WebsiteDataStore*, WebProcessProxy::LockdownMode, EnhancedSecurity, WebProcessProxy::EnableWebAssemblyDebugger = WebProcessProxy::EnableWebAssemblyDebugger::No, WebProcessProxy::IsPrewarmed = WebProcessProxy::IsPrewarmed::No, WebCore::CrossOriginMode = WebCore::CrossOriginMode::Shared, JSCOptionsForWebProcess = { });
++    Ref<WebProcessProxy> createNewWebProcess(WebsiteDataStore*, WebProcessProxy::LockdownMode, EnhancedSecurity, WebProcessProxy::EnableWebAssemblyDebugger = WebProcessProxy::EnableWebAssemblyDebugger::No, WebProcessProxy::IsPrewarmed = WebProcessProxy::IsPrewarmed::No, WebCore::CrossOriginMode = WebCore::CrossOriginMode::Shared, JSCOptionsForWebProcess = { }
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++        , DunitPrivateCohortLauncher* = nullptr
++#endif
++    );
+ 
+     bool hasAudibleMediaActivity() const { return !!m_audibleMediaActivity; }
+ #if PLATFORM(IOS_FAMILY)
+--- a/Source/WebKit/UIProcess/WebProcessProxy.cpp
++++ b/Source/WebKit/UIProcess/WebProcessProxy.cpp
+@@ -1503,7 +1503,7 @@
+ {
+ #if OS(DUNIT) && ENABLE(DUNIT_CPU_FRAME_TRANSPORT) && defined(DUNIT_WING_PRIVATE_COHORT_RUNTIME)
+     if (auto cohort = dunitCohortObservation(); cohort && cohort->beginExpectedClose(*this, connection, Wing::NativeIPC::Role::Web)) {
+-        auto cleanup = WTF::makeScopeExit([cohort] { cohort->endExpectedClose(Wing::NativeIPC::Role::Web); });
++        auto cleanup = WTF::makeScopeExit([cohort, protectedThis = Ref { *this }] { cohort->endExpectedClose(protectedThis.get(), Wing::NativeIPC::Role::Web); });
+         processDidTerminateOrFailedToLaunch(ProcessTerminationReason::RequestedByClient);
+         return;
+     }
+@@ -1892,6 +1892,19 @@
+     shutDown();
+ }
+ 
++#if OS(DUNIT) && defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++bool WebProcessProxy::canRetireDunitReplacementOriginal()
++{
++    // The single replacement owner's own held scope is expected. Every
++    // other upstream page/cache/worker/frame/scope ownership still wins.
++    return isDunitSelectedCohortProxy() && hasConnection() && connection().isValid()
++        && m_pageMap.isEmpty() && m_remotePages.isEmptyIgnoringNullReferences()
++        && m_suspendedPages.isEmptyIgnoringNullReferences() && m_provisionalPages.isEmptyIgnoringNullReferences()
++        && !m_frameProcessCount && !m_isInProcessCache && m_shutdownPreventingScopeCounter.value() == 1
++        && !isRunningWorkers() && processPool().shouldTerminate(*this);
++}
++#endif
++
+ bool WebProcessProxy::canTerminateAuxiliaryProcess()
+ {
+     if (!m_pageMap.isEmpty()
+--- a/Source/WebKit/UIProcess/WebProcessProxy.h
++++ b/Source/WebKit/UIProcess/WebProcessProxy.h
+@@ -188,6 +188,9 @@
+ public:
+ #if OS(DUNIT)
+     bool usesDunitSelectedRole() const { return isDunitSelectedCohortProxy(); }
++#if defined(DUNIT_WING_PRIVATE_REPLACEMENT_RUNTIME)
++    bool canRetireDunitReplacementOriginal();
++#endif
+ #endif
+     using WebPageProxyMap = HashMap<WebPageProxyIdentifier, WeakRef<WebPageProxy>>;
+     using UserInitiatedActionByAuthorizationTokenMap = HashMap<WTF::UUID, Ref<API::UserInitiatedAction>>;

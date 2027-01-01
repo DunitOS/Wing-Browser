@@ -1,0 +1,21 @@
+{
+  "scope": "Separate source-only native interpreter candidate; no JIT, no new policy, native syntax-only previous agent; not built/guest qualified",
+  "files": {
+    "Source/WTF/wtf/PlatformHave.h": {
+      "base_sha256": "408ca38ec7160b785fb9020189d4e909aa539c550a0f53fbd3eaf7ab221909fb",
+      "candidate_sha256": "23b29c52cd362626eb051ec121a758aef0fb4930447b194df7c37b5111541c9d"
+    },
+    "Source/JavaScriptCore/runtime/MachineContext.h": {
+      "base_sha256": "c3fa16a556e16715a4666b874512a32979b5ae8bc789e6e1d11d1890939a8b00",
+      "candidate_sha256": "dba3b8215e796243e79b5b4e8e18fa056bce3eff5337381feafcaba89260a78d"
+    },
+    "Source/JavaScriptCore/CMakeLists.txt": {
+      "base_sha256": "3cfedfb3b1d8bbaaa520bd86a660b8bcbf932d1ffefe48feabcabbb827a52a01",
+      "candidate_sha256": "51f6bd3398e61077f6aff034575dc8ce3ce81a9e5f77a11f412cab06a87a8883"
+    },
+    "Source/JavaScriptCore/llint/LowLevelInterpreter.cpp": {
+      "base_sha256": "decd4c4a761c6bfdadcdfb2a123307c5608bc15847d2c9ba088e5b981b37c219",
+      "candidate_sha256": "423f5f267bc4367de043e8a6f8baf081f2b6b1d8abfd1870bb3fde6b10d55d14"
+    }
+  }
+}

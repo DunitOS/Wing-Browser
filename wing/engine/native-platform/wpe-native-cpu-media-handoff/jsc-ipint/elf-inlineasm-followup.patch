@@ -1,0 +1,18 @@
+--- a/Source/WTF/wtf/InlineASM.h
++++ b/Source/WTF/wtf/InlineASM.h
+@@ -64,6 +64,7 @@
+     // IBM's own file format
+ #define HIDE_SYMBOL(name) ".lglobl " #name
+ #elif  OS(LINUX)               \
++    || (OS(DUNIT) && CPU(X86_64)) \
+     || OS(FREEBSD)             \
+     || OS(FUCHSIA)             \
+     || OS(HAIKU)               \
+@@ -83,6 +84,7 @@
+ #if OS(DARWIN)
+ #define LOCAL_LABEL_STRING(name) "L" #name
+ #elif  OS(LINUX)               \
++    || (OS(DUNIT) && CPU(X86_64)) \
+     || OS(FREEBSD)             \
+     || OS(FUCHSIA)             \
+     || OS(OPENBSD)             \
