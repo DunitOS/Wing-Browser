@@ -1,0 +1,77 @@
+{
+  "description": "DunitOS Minimal offline stand-alone JSCOnly x86_64 no-JIT ordinary native interpreter contract; real no-fast and no-fault-signal options, no browser/HTTP claim",
+  "run": {
+    "trusted_entropy": true,
+    "cmd": [
+      "exec /app/jsc-ipint-witness"
+    ],
+    "command_actions": {
+      "exec /app/jsc-ipint-witness": [
+        {
+          "wait_marker": "JSC_IPINT_JS_PASS",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "JSC_IPINT_VALIDATE_PASS",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "JSC_IPINT_IMPORT_PASS",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "JSC_IPINT_BOUNDS_PASS",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "JSC_IPINT_GROW_PASS",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "JSC_IPINT_RECOVERY_PASS",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "JSC_IPINT_COMPLETE",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "[EXEC] /app/jsc-ipint-witness returned code=0",
+          "timeout": 120
+        },
+        {
+          "wait_marker": "[PROCESS-RUN] VFS handles clean",
+          "timeout": 120
+        }
+      ]
+    }
+  },
+  "required": [
+    "All JSC options:",
+    "useJIT=false",
+    "useDFGJIT=false",
+    "useFTLJIT=false",
+    "useBBQJIT=false",
+    "useOMGJIT=false",
+    "useWasm=true",
+    "useWasmIPInt=true",
+    "useWasmFastMemory=false",
+    "useWasmFaultSignalHandler=false",
+    "JSC_IPINT_JS_PASS",
+    "JSC_IPINT_VALIDATE_PASS",
+    "JSC_IPINT_IMPORT_PASS",
+    "JSC_IPINT_BOUNDS_PASS",
+    "JSC_IPINT_GROW_PASS",
+    "JSC_IPINT_RECOVERY_PASS",
+    "JSC_IPINT_COMPLETE",
+    "[EXEC] /app/jsc-ipint-witness returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": [
+    "JSC_IPINT_FAIL",
+    "JSC_IPINT_SHARED_FAIL",
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[PAGEFAULT]"
+  ]
+}

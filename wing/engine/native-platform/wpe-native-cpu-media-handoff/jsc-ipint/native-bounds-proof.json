@@ -1,0 +1,146 @@
+{
+  "build": {
+    "additional_generated_closure_objects": 53,
+    "before_fix_all_646_ninja_edges_finished": true,
+    "byte_identical_compile_records": 679,
+    "configured_compile_command_count": 680,
+    "executable_options": "standalone JSCOnly, STATIC_JSC=ON, C_LOOP=OFF, WEBASSEMBLY=ON; JIT, DFG, FTL, BBQ and OMG all OFF",
+    "first_native_link": "undefined symbol: WTF::MemoryPressureHandler::holdOffTimerFired()",
+    "fixed_build_action_count": 2,
+    "fixed_file_sha256": "3190c22ab377bf75fc273840bd80869165e4a4465e33e04290834e2d21f2d495",
+    "note": "Published diff removes one unchanged blank context line; exact pre/post bytes are identical to the actual build.",
+    "original_file_sha256": "b12832bc3368bf59afca5fff7d776d760c149e72bdebb27afccb105c8a1f862f",
+    "published_patch_sha256": "04d1564c42828258985f1f516c312c1cbe2914caee9605da3279e216da35da2b",
+    "rebuilt_archive": "lib/libWTF.a",
+    "recompiled_object": "Source/WTF/wtf/CMakeFiles/WTF.dir/unix/MemoryPressureHandlerUnix.cpp.o",
+    "source_file": "Source/WTF/wtf/PlatformJSCOnly.cmake"
+  },
+  "guest_image": {
+    "initrd_sha256": "85f91298bc9714c34a98a0401764385be771da63d4cbf0a285e5b7fb525d472f",
+    "iso_bytes": 166166528,
+    "iso_sha256": "a599dc563aafcc0455cd86037f486e62d993cf56b67a7110a258fda57de6fb54",
+    "kernel": "c4da705099571e66e89829c6e5377276e62037e4c554d5438af6cfe7c7d3870e",
+    "limine": "aad3edd370955449717a334f0289dee10e2c5f01",
+    "members": {
+      "/app/calc": "995e6b114247f3efe29ef1f53e46bee9ad7bcd6fa43e7161915826cf6314f440",
+      "/app/dsh": "4fe360f1cfd8aacde13ad16895483f2501ac49e1a7671d19cebb58bd0c11ab2d",
+      "/app/dufetch": "26846e07ae00b16bc4e2053ee828f8dfd02f5aa5b12fc067cbde07b40753cb03",
+      "/app/fsck_dunit": "cfc666387efae5fea506b61b07123d004649fac25da6d616358cccce62e8ab38",
+      "/app/jsc-ipint-witness": "e89f97030f5b590bebc07fd2f050dbc369115d4156d1c484190bd5a072d11c7f",
+      "/assets/exec-path": "0912ec3982593ce020bba53ceba58f7d99388c3bb809cd24ae563f92a44180b7",
+      "/system/share/dunit-image.json": "753de34ee029e86545d059bc898e60347ba6c7f697d1a4b0d377fb187e1e2fb7"
+    },
+    "source": "2343d911d5390974b4aa1e4a87d828e045552bf3",
+    "verified_iso_kernel_initrd_and_esp_kernel_initrd": true
+  },
+  "guest_options": {
+    "useBBQJIT": "false",
+    "useDFGJIT": "false",
+    "useFTLJIT": "false",
+    "useJIT": "false",
+    "useOMGJIT": "false",
+    "useWasm": "true",
+    "useWasmFastMemory": "false",
+    "useWasmFaultSignalHandler": "false",
+    "useWasmIPInt": "true"
+  },
+  "ordered_checks": [
+    "[TERM-007] Starting main loop",
+    "[EXEC] loading /app/jsc-ipint-witness",
+    "All JSC options:",
+    "JSC_IPINT_JS_PASS",
+    "JSC_IPINT_VALIDATE_PASS",
+    "JSC_IPINT_IMPORT_PASS",
+    "JSC_IPINT_BOUNDS_PASS",
+    "JSC_IPINT_GROW_PASS",
+    "JSC_IPINT_RECOVERY_PASS",
+    "JSC_IPINT_COMPLETE",
+    "[EXEC] /app/jsc-ipint-witness returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "patch_sha256": "4da2c3f3407d3d5e34cc7dbccf6999ae851fd3cc3b5da12920b5edba2b8644fb",
+  "scope": "native off-line standalone JSCOnly IPInt; not Wing/WPE browser, shared constructor, performance or public-site proof",
+  "separate_shared_constructor_control": {
+    "actual_test_result": [
+      false,
+      true,
+      "[object ArrayBuffer]"
+    ],
+    "constructor_source_sha256": "0a2564590f722844642172fb554c16b125fd4fa1836bd6eb13b6c1be34cf70bd",
+    "expected_test_result": [
+      true,
+      false,
+      "TypeError"
+    ],
+    "explicit_refusal_pass": false,
+    "guest_exit": 3,
+    "guest_image": {
+      "initrd_sha256": "56ba2c991d2a8b13761c1b0c2ee00517d13ca3ca957fba39af75074153fade15",
+      "iso_bytes": 166166528,
+      "iso_sha256": "f8a5f2e7327a80a20c4765610fe45a518214eee3b10c380f27587ffc15038aaa",
+      "kernel": "c4da705099571e66e89829c6e5377276e62037e4c554d5438af6cfe7c7d3870e",
+      "limine": "aad3edd370955449717a334f0289dee10e2c5f01",
+      "members": {
+        "/app/calc": "995e6b114247f3efe29ef1f53e46bee9ad7bcd6fa43e7161915826cf6314f440",
+        "/app/dsh": "4fe360f1cfd8aacde13ad16895483f2501ac49e1a7671d19cebb58bd0c11ab2d",
+        "/app/dufetch": "26846e07ae00b16bc4e2053ee828f8dfd02f5aa5b12fc067cbde07b40753cb03",
+        "/app/fsck_dunit": "cfc666387efae5fea506b61b07123d004649fac25da6d616358cccce62e8ab38",
+        "/app/jsc-ipint-shared-memory-witness": "f0e17459188fed41792d0c0fe2c61bb3dd1a8b541a279b8acab3db097beb949c",
+        "/assets/exec-path": "0912ec3982593ce020bba53ceba58f7d99388c3bb809cd24ae563f92a44180b7",
+        "/system/share/dunit-image.json": "753de34ee029e86545d059bc898e60347ba6c7f697d1a4b0d377fb187e1e2fb7"
+      },
+      "source": "2343d911d5390974b4aa1e4a87d828e045552bf3",
+      "verified_iso_kernel_initrd_and_esp_kernel_initrd": true
+    },
+    "harness_exit": 1,
+    "nonshared_control_pass": true,
+    "policy": "Unresolved product requirement; TypeError with a specified maximum is not an upstream disabled-mode guarantee. No runtime change or sharing enabled.",
+    "recovery_and_complete_reached": false,
+    "requested_descriptor": {
+      "initial": 1,
+      "maximum": 2,
+      "shared": true
+    },
+    "serial_sha256": "b593ad55499634af959be10cf5750eb9a8f23f20bf25978c84ac34d25c611c29",
+    "test_only_patch_sha256": "328de74d21ee124b5f6b88727317798131e84e63d4c6336ceda71c082f2dda44",
+    "test_source_sha256": "6a065f23c85712107186e1bc87a5858894d3edb530061348f5c39d3afef5a4ee",
+    "vfs_handles_clean": true
+  },
+  "source_after": "2e6affccc509433cafe9a676c140fe6838f1f06c22d4aad527c9a24c7b49a545",
+  "source_before": "675182b506439ddf281441b2c7389ea6dbf2f867f64724ba8bfa7256be6d3c5c",
+  "stock_harness": {
+    "command": "exec /app/jsc-ipint-witness",
+    "duration_s": 6.79,
+    "forbidden": [],
+    "missing": [],
+    "ok": true,
+    "serial_bytes": 21947,
+    "serial_sha256": "0afc9b40303b88bbb1bd049fc43133866e5962792e0a02cc505ebe391b0a8aad"
+  },
+  "target_elf": {
+    "DUNIT_stack_note": 1048576,
+    "arch": "x86_64",
+    "binary": "jsc-ipint-witness",
+    "bytes": 56281352,
+    "load_segment_count": 4,
+    "local_crt_linker_sentinel_count": 1,
+    "map_sha256": "a5848368e452c2f022cd5ed9bd0bcdef1f779ce89b0aaa45bc82e7f5fe6185bb",
+    "required_symbols_verified": [
+      "JSEvaluateScript",
+      "JSGlobalContextCreate",
+      "ipint_i32_add",
+      "ipint_memory_grow"
+    ],
+    "sha256": "e89f97030f5b590bebc07fd2f050dbc369115d4156d1c484190bd5a072d11c7f",
+    "static": true,
+    "symbol_count": 37197,
+    "unresolved_external_symbols": 0,
+    "unresolved_relocations": 0
+  },
+  "unsupported_syscall_numbers_retained": [
+    "1145307140",
+    "1145307140",
+    "1145307153"
+  ],
+  "wing_base": "9cd9e71242f8e938cfe2121e379b48c07b1cdd77"
+}

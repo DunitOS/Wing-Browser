@@ -1,0 +1,14 @@
+--- a/Source/WTF/wtf/PlatformJSCOnly.cmake
++++ b/Source/WTF/wtf/PlatformJSCOnly.cmake
+@@ -112,5 +112,11 @@
+         unix/MemoryPressureHandlerUnix.cpp
+     )
++elseif (CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++    # Match WPE's native Dunit footprint and pressure hold-off timer.
++    list(APPEND WTF_SOURCES
++        generic/MemoryFootprintGeneric.cpp
++        unix/MemoryPressureHandlerUnix.cpp
++    )
+ elseif (CMAKE_SYSTEM_NAME MATCHES "FreeBSD")
+     list(APPEND WTF_SOURCES
+         generic/MemoryFootprintGeneric.cpp
