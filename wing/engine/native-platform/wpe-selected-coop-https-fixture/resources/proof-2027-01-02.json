@@ -1,0 +1,162 @@
+{
+  "scope": "Actual native owned offline HTTPS resource fixture on the original historical developer ISO. Not public sites, current browser/media builds or release qualification.",
+  "date": "2027-01-02",
+  "native_environment": "CachyOS host; QEMU KVM x86-64, 4 vCPU, 6 GiB guest RAM, dedicated fixture Ethernet/DNS/TLS1.3, actual DWM input and QMP frames",
+  "source_os_commit": "4823dfa57f34622b99f161e6bfdd88cf4be26b46",
+  "stock_os_input_sha256": {
+    "tools/qemu_test.py": "8cccc0fbf4e8f1a2340fc4e2c454159b689e1c33ec8e8e57c89a0ba2f54d9a07",
+    "tools/net_https_transport.py": "83068812f707636b181b487603042da8f866bbbfb172ba063ffc5c3b051d5248",
+    "tests/fixtures/net-https/system/etc/ssl/roots.dcrt": "bb269253bf951def1ba4442c883f6e210acf5f5eff1579760f14aec15bf58188"
+  },
+  "historical_developer_image": {
+    "iso_bytes": 1024196608,
+    "iso_sha256": "8d3b6c4cfbf08fe34a6a3721df82959e130fcb45523387618f6face39addeda2",
+    "initrd_sha256": "258349c48dc5e0d4a3dec33702f8ceb14d052eae8bc0494f491dda71fd6d6ccc",
+    "identity_seal_sha256": "5f483aa74e172e09b2df623853f8036b35c6bc91012ab297de8a80a3a4e77849",
+    "dedicated_ca_sha256": "0fe25df21adf2fbc8dca669aa5533390af26dd719a11ac893f231faf93a47fb6",
+    "profile": "scoped-one-web-transition-isolated-https-test-ca"
+  },
+  "actual_executed_source_sha256": {
+    "check_resources.py": "207594fc3a27925ba274b814f95a10fa8c4c86602dc087e26db7ab71395bb3bb",
+    "resource_guest.py": "2ae07082c36a0fc46fb28a93f234baebde2f01bf8b7b00985f5e1b49e999d007",
+    "resource_pages.py": "65d497c99d3b21d77b28942549755e5e7dd6edfab88fcdf7513b335dc0d64bf6",
+    "resource_peer.py": "bd5b006ac5b098556f9ee7d2f9577da45558f43175a967d238fd39dd70ea8771",
+    "run_resource_peer.py": "ab25345d770bc2ac28d31694c4fee25e86c32b936aacdc5802c9f145d32392a4",
+    "test_resources.py": "002c471817b63977709d331744262e6014e08d63a0aacd1d3ad2b9f7f1169136"
+  },
+  "actual_original_fixture_and_common_guard_sha256": {
+    ".browser-work/scoped-replacement-fixture/wing/engine/native-platform/wpe-selected-coop-https-fixture/fixture_pages.py": "b26a3302fdcdbf9e920ee113e4b2fffadee6a6c6ef845a282647d0cafafc257d",
+    ".browser-work/scoped-replacement-fixture/wing/engine/native-platform/wpe-selected-coop-https-fixture/coop_peer.py": "07ee8056c2aef8124c5db8bfb7f53367dbbcbe916f4da0315224142024936879",
+    ".browser-work/scoped-replacement-fixture/wing/engine/native-platform/wpe-selected-coop-https-fixture/run_peer.py": "323672f27d82cfec19d9fbde2be77104eeba982af61f6583831c3842515bb8a0",
+    ".browser-work/scoped-replacement-fixture/wing/engine/native-platform/wpe-selected-coop-https-fixture/test_fixture.py": "7c5e7c64af23dbb4bab23226b7c5c30655258c32f664590e64bdb7854757a1d5",
+    ".browser-work/scoped-replacement-guest-acceptance/controlled_guest.py": "5f12cef3952c29dd426a07da9e644d553468bbe705a787d380e567e6057a14a1",
+    ".browser-work/scoped-replacement-guest-acceptance/check_observation.py": "63cbb3bf5d784029586b00586d988afe533aa953d72c498d018015b2762a2853",
+    "Wing-Browser/wing/engine/native-platform/wpe-selected-graceful-close/acceptance-guard/wing_acceptance.py": "c5fe2d0d6bf8032b86db86acff56fa0c7b63e757902fb1ed15fae694a1804d51",
+    "Wing-Browser/wing/engine/native-platform/wpe-selected-graceful-close/acceptance-guard/wing_graceful_gate.py": "c3238018df329387f948ad4e0adc382828a5a3158e1925698781547f5092fcca"
+  },
+  "repository_source_sha256": {
+    "check_resources.py": "207594fc3a27925ba274b814f95a10fa8c4c86602dc087e26db7ab71395bb3bb",
+    "resource_guest.py": "d14bb894e162e2d9c96df14e52c1411ec507881e214ec33b5db08215838a8898",
+    "resource_pages.py": "65d497c99d3b21d77b28942549755e5e7dd6edfab88fcdf7513b335dc0d64bf6",
+    "resource_peer.py": "bd5b006ac5b098556f9ee7d2f9577da45558f43175a967d238fd39dd70ea8771",
+    "run_resource_peer.py": "ab25345d770bc2ac28d31694c4fee25e86c32b936aacdc5802c9f145d32392a4",
+    "test_resources.py": "002c471817b63977709d331744262e6014e08d63a0aacd1d3ad2b9f7f1169136"
+  },
+  "repository_replay": {
+    "layout_change_only": "resource_guest.py resolves existing tracked fixture and common guard sources, copies exact pinned sources into the same fresh conventional layout",
+    "actual_native_gate_replay_exit": 0,
+    "actual_gate_result_byte_identical": true,
+    "original_manifest_semantic_identity": "77 action entries, all required and forbidden gates identical; only six absolute screenshot destinations differ",
+    "host_positive_tests_passed": 5,
+    "prepare_only_exit": 0,
+    "guest_reexecution": false
+  },
+  "actual_results": {
+    "stock_harness_exit": 0,
+    "peer_exit": 0,
+    "independent_resource_gate_exit": 0,
+    "actual_processes": {
+      "Web": {
+        "pid": 11,
+        "kernel_exit": 0,
+        "actual_wait_kind": 0,
+        "actual_wait_code": 0
+      },
+      "WebReplacement": {
+        "pid": 32,
+        "kernel_exit": 0,
+        "actual_wait_kind": 0,
+        "actual_wait_code": 0
+      },
+      "Network": {
+        "pid": 12,
+        "kernel_exit": 0,
+        "actual_wait_kind": 0,
+        "actual_wait_code": 0
+      },
+      "UI": {
+        "pid": 6,
+        "kernel_exit": 0,
+        "actual_wait_kind": 0,
+        "actual_wait_code": 0
+      }
+    },
+    "same_network_pid": 12,
+    "single_swap": true,
+    "main_frame_load_serials": [
+      1,
+      2,
+      3
+    ],
+    "actual_frame_hashes": [
+      "4daadc09d766755a",
+      "0e408a79afe47352",
+      "40eb61549e0c8888",
+      "3efb6b0c2efcdf61"
+    ],
+    "prepared_document_count": 3,
+    "prepared_asset_count": 8,
+    "prepared_asset_routes": [
+      "/assets/1/picture.png",
+      "/assets/1/script.js",
+      "/assets/1/status.json",
+      "/assets/1/style.css",
+      "/assets/2/picture.png",
+      "/assets/2/script.js",
+      "/assets/2/status.json",
+      "/assets/2/style.css"
+    ],
+    "actual_resource_color_samples": {
+      "coop": {
+        "523e8c": 4565,
+        "d27024": 2096,
+        "c94245": 576,
+        "39a66c": 576,
+        "286fc4": 576,
+        "e5b643": 576,
+        "267b74": 2088
+      },
+      "marked": {
+        "523e8c": 4565,
+        "d27024": 2096,
+        "c94245": 576,
+        "39a66c": 576,
+        "286fc4": 576,
+        "e5b643": 576,
+        "267b74": 2088
+      },
+      "reload": {
+        "523e8c": 4565,
+        "395daa": 2096,
+        "c94245": 576,
+        "39a66c": 576,
+        "286fc4": 576,
+        "e5b643": 576,
+        "8a3475": 2088
+      }
+    },
+    "actual_visually_reviewed": {
+      "marked-native.png": "Green COOP 1, marked state, CSS tile, script 1, image and status 1",
+      "reload-native.png": "Orange COOP 2, secure context, fresh resources ready 2, CSS tile, script 2, image and status 2"
+    },
+    "image_conversion": "Original QMP PPMs retained; PNG conversions verified pixel-identical (AE=0)."
+  },
+  "raw_evidence_sha256": {
+    "archive": "2a759db279eb3aaa90df1beec2766c736f730ecb821231cf0d7a4ee7f1e2c89e",
+    "serial": "90a34a1206c392e0ad6ed707d52ba6358986b6e661c712d1174315296917804a",
+    "resource_gate_json": "d31fb548dfd517cb5fdafd1dc8f0116f735bab18767a4df2d4b5a4c491c8ebd2",
+    "peer_json": "f7edec825d456c9c41b422a2f726a2ba80a86cb96676c99d573484b8ae735dda",
+    "native_preflight_json": "ad2640c8bf6da96616f6b9e0595a3c56da577c6c46ff3616b960cb21cc26e3a1",
+    "executed_source_preflight_json": "d9c1f8822094357d2c11380c8b2f7277328d98f5c58469081e38aeb69c0afcd7",
+    "original_qmp_ppm": {
+      "before": "dc78d67908e420894a313d44ecc0c922f43ccaff1b03d41128d2ca9e52927300",
+      "start": "9952aca3d4bbfe8226f4f8baffc878f656b3cf97374239da991d4e540b8dd62a",
+      "coop": "faad5e8885afe2bf085340725d35df96abcf1a7b79d9abc71e72ef32b6229126",
+      "marked": "94ee14eee0645d9c843f2184f80e8f9a23c1f89b94f72eac37f7b82c259fcc84",
+      "reload": "90878b429fe1796713061ffc8a522264de8a762986ceca437b8e6b1a0f04f5b2",
+      "closed": "0229ae089e081170c2cd284a4283301248159e00a87798fbd515904077914226"
+    },
+    "marked_native_png": "a29f12151182c45063c56fdd93fd6db88671d543be53068f8c9bc6583f6c5bd5",
+    "reload_native_png": "073e8210d7de8b9ed815ac8787ae0167ac45ee8153a17d3fdc276881599a1dd6"
+  }
+}
