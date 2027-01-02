@@ -1,0 +1,170 @@
+{
+  "schema": "wing.native-cpu-media-coop.build-observation.v1",
+  "date_utc": "2027-01-02",
+  "scope": "Original four-target native Ninja build and offline ELF checks only. Not a staging receipt or a runtime result.",
+  "report_base": "68756f32fa09ca57afe0cc5a362796fab17b86f5",
+  "inputs": {
+    "webkit": "WPE WebKit 2.54.5",
+    "native_target": "x86_64-unknown-dunit (Dunit musl)",
+    "canonical_source": {
+      "algorithm": "sha256 over sorted relative path JSON arrays, file executable-bit/size/content-sha or symlink target; newline framing",
+      "files_and_symlinks": 39147,
+      "sha256": "40057a1b0d1c4c8440431c146e615768a933031ebb9947772bbad41a0f94163a"
+    },
+    "pre_overlay_source_sha256": "706df71808e13302211e5ffbaf0107b8074d174fa5295a2df351342a780475b9",
+    "source_overlay_sha256": "8f511e68893e7714783e4e2921155b6e158416017887bb52fd1223c7372ff77f",
+    "ui_source_wing_revision": "9cd9e71242f8e938cfe2121e379b48c07b1cdd77",
+    "ui_sdk_os_revision": "4823dfa57f34622b99f161e6bfdd88cf4be26b46",
+    "ui_sdk_musl_revision": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+    "selected_native_prefix_files": 1412,
+    "selected_native_prefix_archive_sha256": "9c5eb7f88a98137eab2e27e9bf38e3b74538ad3a00b7bd0c86465affd1c2c069",
+    "historical_native_sdk_archive_sha256": "535134dc0c43e07fc411bc1bee9c904f3613e89ba6ddb59008aba6d5cc88f182",
+    "clang_version": "23.1.5",
+    "clang_sha256": "2033aa32d783adec2a3d30a5d9229b60d9a7594ad73e19e87c3fd2b5ed21a9c2",
+    "lld_sha256": "6f4b80ec87e2f2aca80a90564b0cbff2e223ba95cba1c8a40f288ae4e74f6337",
+    "native_driver_sha256": "841e8c90de05bedb7cc0bb41ecb669f7ad15be08a982266d1eb9749ed07354fa",
+    "ninja_sha256": "e8e646527e23aa7a66d0f04b86b89f1bb2f25edcc1c5e402a0989e5364c8779b",
+    "generated_graph_files_sha256": {
+      "build.ninja": "2ded6684b3b5b1c38485330f5ab4ae84045cf245c446161d15baa9b0941a9156",
+      "compile_commands.json": "aabbde283b09c5f1392e73b8c0897c7ba6848cf5bca1d32d7dda485118f8d723",
+      "cmakeconfig.h": "7f6248e1457cbd304b6c4ae3da15600f957ecfe8b6c2daf9bd563a602173918f",
+      "CMakeFiles/rules.ninja": "6ed143d4d04f5e5aa508d31194ccab756edcefa09ffd42b3940795f3e277ae87",
+      "CMakeCache.txt": "e212a56817cc731793549890c17f8e57fc8c8ae5f9662224a488af81d54b46cf"
+    },
+    "common_response_sha256": "746fd1ac880740561ccb3e5211e641d406463d100330cde6a32b601c433b29b2",
+    "flags": {
+      "ENABLE_GPU_PROCESS": 0,
+      "ENABLE_JIT": 0,
+      "ENABLE_MEDIA_SOURCE": 1,
+      "ENABLE_VIDEO": 1,
+      "ENABLE_WEBASSEMBLY": 0,
+      "ENABLE_WEBGL": 0,
+      "USE_ANGLE": 0,
+      "USE_GBM": 0,
+      "USE_GSTREAMER": 1,
+      "USE_GSTREAMER_GL": 0,
+      "USE_SKIA": 1
+    }
+  },
+  "original_ninja": {
+    "exit": 0,
+    "actual_steps": 8512,
+    "original_verbose_log_sha256": "b7df5bfa321b55702dd919ea785d830c28549f97be4abbf4e2971fa32b9dc591",
+    "wall_seconds": 3109.573,
+    "max_parallel_jobs": 3,
+    "unchanged_role_link_pool_depth": 1,
+    "graph_and_config_unchanged": true,
+    "compiled_CXX_actions": 2330,
+    "compiled_C_actions": 166,
+    "other_actions": 6016,
+    "post_run_rebuild_actions": 0,
+    "post_run_forwarding_header_commands": 1,
+    "post_run_dry_stdout_sha256": "4641f1f9efbdedcfc504502f5ddf9fce7800714ea556572472d9a14d95f6947d"
+  },
+  "qualified_inputs": {
+    "common_response_objects": 1607,
+    "common_objects_preexisting_verified": 1082,
+    "common_objects_independently_compiled": 525,
+    "common_objects_byte_equal_after_real_ninja": 1607,
+    "separate_role_specific_objects": 13,
+    "selected_Skia_objects": 840,
+    "media_archive_count": 35,
+    "link_archive_occurrences_per_role": 104,
+    "distinct_link_archive_paths_per_role": 73,
+    "final_compiler_database_outputs_present": 2508,
+    "final_objects": 2490,
+    "final_pch": 18
+  },
+  "four_roles": {
+    "network": {
+      "ninja_target": "bin/WPENetworkProcess-dunit-static-scoped-media-fresh-candidate",
+      "original_link_step": 8509,
+      "elf_bytes": 159723680,
+      "elf_sha256": "c264c06787b9e716a557f01f39b4f5158fbe42f2eaff44a0afebe403fc626b14",
+      "map_bytes": 145077041,
+      "map_sha256": "904d94811bd7236b458bc772a3cbbea94ee130b257fdfa00e6f42b3e7a6a1039",
+      "original_link_command_sha256": "5bfdc040f8cac554a69a65900aee91adf34ee0772bccbae5a41998bef810d9d2",
+      "original_ninja_recorded_link_inputs": 1694,
+      "recorded_link_input_set_matches_engineering": true,
+      "strip_debug_copy_bytes": 159256824,
+      "strip_unneeded_copy_bytes": 130505016,
+      "strip_unneeded_copy_sha256": "e424ef60b50f17aedb5d02cedc8177b0d6b50c0521a64d529937d2b8b9b9069f"
+    },
+    "web": {
+      "ninja_target": "bin/WPEWebProcess-dunit-static-scoped-media-fresh-candidate",
+      "original_link_step": 8510,
+      "elf_bytes": 168016976,
+      "elf_sha256": "2b103beec9a9c2ad225c3ae00ec48c9c61f5446036ff9889a207347e1bd822d2",
+      "map_bytes": 159373970,
+      "map_sha256": "a8a456fa6c138e5e44195062ec99f2c8ea29821c268626f388a3daef4ebea112",
+      "original_link_command_sha256": "4d6afa28762679ceaa0edf4859426d7e495fa93359aba5d63fde7e0c200fa61f",
+      "original_ninja_recorded_link_inputs": 1694,
+      "recorded_link_input_set_matches_engineering": true,
+      "strip_debug_copy_bytes": 167548176,
+      "strip_unneeded_copy_bytes": 136046904,
+      "strip_unneeded_copy_sha256": "2b124bff7d5f4c4ca616d5d48d9dcff0fa9cd0c0c0dcbc743b4377618c2dc8ce"
+    },
+    "ui": {
+      "ninja_target": "bin/Wing-dunit-static-scoped-media-fresh-candidate",
+      "original_link_step": 8511,
+      "elf_bytes": 170012208,
+      "elf_sha256": "1dceecc567773917372792935010e205b0c1687761fb02e6c2f891a6125b40a1",
+      "map_bytes": 160727297,
+      "map_sha256": "3beb98f7301a3d1accca0b2728c367c9ebdcb51fbb68b18aaafc10584a07e213",
+      "original_link_command_sha256": "5b6121046ae3c0579b1211421db9a0a1f4f937767671cdfad4bc9a04ab37060e",
+      "original_ninja_recorded_link_inputs": 1699,
+      "recorded_link_input_set_matches_engineering": true,
+      "strip_debug_copy_bytes": 169544024,
+      "strip_unneeded_copy_bytes": 137521512,
+      "strip_unneeded_copy_sha256": "941b00ded64c5e3acb5956b549f2e9f84ce556e4aaf01fc70089a2a748f09359"
+    },
+    "headless_test_only": {
+      "ninja_target": "bin/Wing-headless-pagecheck-dunit-static-scoped-media-fresh-candidate",
+      "original_link_step": 8512,
+      "elf_bytes": 168351768,
+      "elf_sha256": "2f46ae54df82fb928b7c4ea820765fab254d10218d57af46233f6f6e29da1d04",
+      "map_bytes": 160299187,
+      "map_sha256": "67d5a3900e744c440b65953cf5b1030968f8dc782a3db265046444c03cfd7252",
+      "original_link_command_sha256": "95f184cda00073facb71b2161c7303b1e51823cc516fecf630e4c3d8f81fd612",
+      "original_ninja_recorded_link_inputs": 1694,
+      "recorded_link_input_set_matches_engineering": true,
+      "strip_debug_copy_bytes": 167883984,
+      "strip_unneeded_copy_bytes": 136108344,
+      "strip_unneeded_copy_sha256": "b7ffeb8cf6201b5c8aa44b55969555bcafc750bad3ce79cd182efa7331740679"
+    }
+  },
+  "stock_elf_checks": {
+    "format": "x86-64 ET_EXEC",
+    "check_userspace_elf_py_exit": 0,
+    "dunit_cxx_require_profile_image_pie_false": "pass",
+    "PT_INTERP": false,
+    "PT_DYNAMIC": false,
+    "DT_NEEDED": [],
+    "runtime_relocations": 0,
+    "external_undefined_symbols": 0,
+    "symbol_table_note": "A local hidden UND _DYNAMIC remains; there is no relocation or external import for it.",
+    "DUNIT_main_stack_request_bytes": 1048576,
+    "both_stock_checker_files_identical_between_revisions": [
+      "4823dfa57f34622b99f161e6bfdd88cf4be26b46",
+      "0d907772cb0ee82dc66ec2f0ae4901661e10cb33"
+    ],
+    "check_userspace_elf_py_sha256": "e416bc169c1b650e076789590f82f992ef6fba445820d567ca37078bffb5d149",
+    "dunit_cxx_py_sha256": "67a30f9ed9498a6b4ec0f6370e43c1aa826fc4df0cf007bdc079da8169452a8f"
+  },
+  "size_measurements": {
+    "raw_three_roles_bytes": 497752864,
+    "independent_gzip6_streams_original_not_package_bytes": 179661550,
+    "debug_stripped_raw_three_bytes": 496349024,
+    "unneeded_stripped_raw_three_bytes": 404073432,
+    "independent_gzip6_streams_unneeded_stripped_not_package_bytes": 164967274,
+    "headless_distributed": false
+  },
+  "full_native_build_audit_archive_sha256": "81be3130c5b7b9275f5d54df4d60d66585546fb17c28c58afc5ca900f9f8469d",
+  "unverified": [
+    "historical staging/role seal or current-OS integration",
+    "installation or PB package",
+    "bootable ISO, guest startup, RAM, cold-start time, isolation runtime and process lifecycle",
+    "HTTPS, public Google or YouTube, video playback and screenshot",
+    "WebAssembly/IPInt in this profile"
+  ]
+}
